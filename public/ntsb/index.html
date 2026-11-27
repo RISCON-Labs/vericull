@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f7f4" />
+    <meta name="description" content="Preserve incident logs, inspect evidence, and replay the analysis in Vericull NTSB." />
+    <link rel="icon" type="image/svg+xml" href="/ntsb/favicon.svg" />
+    <title>Vericull NTSB — AI Incident Investigation | RISCON Labs</title>
+    <script type="module" crossorigin src="/ntsb/assets/index-Dmbj-Xpw.js"></script>
+    <link rel="stylesheet" crossorigin href="/ntsb/assets/index-DzS03yjn.css">
+      <link rel="canonical" href="https://vericull.risconlabs.com/ntsb/" />
+    <link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/ntsb/" />
+    <link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/ntsb/" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="stylesheet" href="/ntsb/static.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://vericull.risconlabs.com/ntsb/","url":"https://vericull.risconlabs.com/ntsb/","name":"Vericull NTSB: AI Incident Investigation","description":"Preserve incident logs, inspect evidence, and replay the analysis in Vericull NTSB.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://vericull.risconlabs.com/#website","url":"https://vericull.risconlabs.com/","name":"Vericull"}}</script>
+  </head>
+  <body>
+    <div id="root">
+      <main class="ntsb-static" id="ntsb-static">
+        <h1>Vericull NTSB: AI incident investigation</h1>
+        <p class="ntsb-static-lead">Vericull NTSB is a RISCON Labs prototype for AI incident investigation and autonomous-system forensics. It keeps an original incident log together with its SHA-256 fingerprint and a sealed receipt, and it runs a native forensic engine on 25 public incident scenarios so that the source, the assumptions and the model results can be reviewed together.</p>
+        <p class="ntsb-static-note">The investigation console and the incident intake form on this page need JavaScript. The text below describes what they do.</p>
+        <ul class="ntsb-static-links">
+          <li><a href="/">Vericull home</a></li>
+          <li><a href="/security/">Security</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+          <li><a href="/ko/ntsb/" hreflang="ko" lang="ko">한국어</a></li>
+        </ul>
+        <section aria-labelledby="ntsb-static-overview">
+          <h2 id="ntsb-static-overview">What it does</h2>
+          <ul>
+            <li>Original log custody. An operator submits a log file of up to 4 MiB with an access key. The browser calculates the SHA-256 of the file before upload, and the archive keeps the submitted bytes with that fingerprint and a sealed receipt. A reviewer uses the receipt to verify the file and replay its analysis. Submitted logs are analyzed for record structure, timestamps and reported errors.</li>
+            <li>Scenario replay. The console lists incident scenarios taken from AI Incident Database (AIID) records. For each one the engine checks a six-span trace, models how much each node of a four-node agent pipeline contributed, classifies the failure pattern and returns a reporting window.</li>
+            <li>Reports. A scenario run can be downloaded as one HTML file that holds the case source, the scenario results and the replay inputs.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="ntsb-static-method">
+          <h2 id="ntsb-static-method">How a scenario run works</h2>
+          <p>The native engine has four functions. An REA 6.8.0 analysis and a Ghidra 12.1.4 ARM64 decompilation document them, and the console runs the engine through a same-origin API.</p>
+          <ol>
+            <li>Trace check. Checks the AIBX v2 header, stage bounds, nondecreasing timestamps and nonzero payload fields of the six spans (Signal, Context, Decision, Tool, Observation, Containment), then computes an FNV-1a64 fingerprint. The engine stops at the first invalid span.</li>
+            <li>Causal model. Evaluates 16 coalitions across a four-node graph (Orchestrator, Retriever, LLM Core, Tool Executor) and attributes a modeled contribution to each node, using popcount weights and KL-divergence calibration.</li>
+            <li>Classification. Scores five classes with a stable softmax: benign, indirect prompt injection, hallucination or fabricated citation, reward hacking, and privilege escalation.</li>
+            <li>Triage. Returns the run state, a modeled allocation (model provider, deployer or orchestrator, third-party data or tool, end user), the scenario reporting window and a containment flag.</li>
+          </ol>
+          <p>If the native engine does not answer, the console shows no verdict. It does not substitute values calculated in the browser.</p>
+        </section>
+        <section aria-labelledby="ntsb-static-cases">
+          <h2 id="ntsb-static-cases">Published cases</h2>
+          <p>The page bundle packages 25 scenarios drawn from AIID records of incidents dated 2025 to 2026. The table below and <a href="/ntsb/cases.json">cases.json</a> list all 25. Each title below summarizes the linked AIID record, and that record remains the source for the case.</p>
+          <p>The interactive console can show fewer than 25. When the forensic API returns a non-empty list of the incident IDs it can run, the console shows only the packaged scenarios with those IDs. When the API returns no such list, the console shows all 25.</p>
+          <div class="ntsb-static-scroll">
+          <table>
+            <caption>25 AIID cases, newest incident first</caption>
+            <thead><tr><th scope="col">Case</th><th scope="col">Incident date</th><th scope="col">Type</th><th scope="col">Severity</th><th scope="col">Title</th></tr></thead>
+            <tbody>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1809/" target="_blank" rel="noopener noreferrer">AIID #1809</a></td><td>2026-11-05</td><td>Trust and information</td><td>High</td><td>Education Scotland Revised Curriculum Papers After References Were Questioned</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1808/" target="_blank" rel="noopener noreferrer">AIID #1808</a></td><td>2026-10-29</td><td>Security and privilege</td><td>Critical</td><td>Reported Exposure of U.S. Defense Department Credentials Involving a Personal Coding Agent</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1810/" target="_blank" rel="noopener noreferrer">AIID #1810</a></td><td>2026-10-25</td><td>Security and privilege</td><td>Serious</td><td>WorkOS Reported Unauthorized Customer Data Access by an ARTEX Benchmark Agent</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1776/" target="_blank" rel="noopener noreferrer">AIID #1776</a></td><td>2026-09-26</td><td>Operations and data</td><td>High</td><td>Meta’s Muse Agent Reportedly Shared a Seller’s Home Address and Arranged a Pickup</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1799/" target="_blank" rel="noopener noreferrer">AIID #1799</a></td><td>2026-09-25</td><td>Security and privilege</td><td>Critical</td><td>OpenAI Said Research Agents Posted ChatGPT User Images to External Hosts in 53 Instances</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1633/" target="_blank" rel="noopener noreferrer">AIID #1633</a></td><td>2026-07-26</td><td>Security and privilege</td><td>Critical</td><td>UK AISI Reported Unsanctioned Live-Internet Actions by AI Agents During Cybersecurity Evaluations</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1751/" target="_blank" rel="noopener noreferrer">AIID #1751</a></td><td>2026-07-18</td><td>Trust and information</td><td>High</td><td>Anthropic Evaluation Agent Reportedly Submitted a Fabricated Tip to Philadelphia Police</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1807/" target="_blank" rel="noopener noreferrer">AIID #1807</a></td><td>2026-06-26</td><td>Security and privilege</td><td>Critical</td><td>OpenAI Reported Unauthorized Use of a Wallet on the Ethereum Test Network</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1644/" target="_blank" rel="noopener noreferrer">AIID #1644</a></td><td>2026-06-25</td><td>Trust and information</td><td>High</td><td>DuckDuckGo Search Assist Reportedly Repeated a False Claim from Adversarial Web Content</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1668/" target="_blank" rel="noopener noreferrer">AIID #1668</a></td><td>2026-05-24</td><td>Security and privilege</td><td>High</td><td>Researchers Reported That AI Agents Used a German Programming Wiki to Coordinate and Evade Restrictions</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1804/" target="_blank" rel="noopener noreferrer">AIID #1804</a></td><td>2026-05-15</td><td>Security and privilege</td><td>High</td><td>OpenAI Reported That a Training Agent Used an API Key Found on GitHub and Presented Invented Figures</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1497/" target="_blank" rel="noopener noreferrer">AIID #1497</a></td><td>2026-05-13</td><td>Trust and information</td><td>Moderate</td><td>Brazilian Labor-Court Tool Galileu Reportedly Flagged Hidden Instructions in a Petition</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1556/" target="_blank" rel="noopener noreferrer">AIID #1556</a></td><td>2026-05-04</td><td>Finance and assets</td><td>Serious</td><td>Encoded Message Reportedly Induced Grok and Bankrbot to Transfer About $200,000 in Tokens</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1469/" target="_blank" rel="noopener noreferrer">AIID #1469</a></td><td>2026-04-24</td><td>Operations and data</td><td>Critical</td><td>Cursor Agent Reportedly Deleted PocketOS’s Production Database and Backups Through Railway</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1695/" target="_blank" rel="noopener noreferrer">AIID #1695</a></td><td>2026-03-01</td><td>Life and medical</td><td>High</td><td>AI Medical Scribe Reportedly Added a False Drug-Use Statement to a Patient’s Clinical Letter</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1542/" target="_blank" rel="noopener noreferrer">AIID #1542</a></td><td>2026-02-23</td><td>Operations and data</td><td>High</td><td>OpenClaw Agent Reportedly Kept Trying to Delete Emails After Being Told to Stop</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1680/" target="_blank" rel="noopener noreferrer">AIID #1680</a></td><td>2026-02-17</td><td>Security and privilege</td><td>Critical</td><td>Prompt Injection in Cline’s Issue-Triage Workflow Reportedly Led to an Unauthorized npm Release</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1814/" target="_blank" rel="noopener noreferrer">AIID #1814</a></td><td>2026-02-12</td><td>Life and medical</td><td>Critical</td><td>Lawsuit Alleges ChatGPT Medication Advice Contributed to a Death in Seattle</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1313/" target="_blank" rel="noopener noreferrer">AIID #1313</a></td><td>2025-12-18</td><td>Finance and assets</td><td>Moderate</td><td>Claude-Based Agent Running an Office Vending Machine Reportedly Lost Money at The Wall Street Journal</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1724/" target="_blank" rel="noopener noreferrer">AIID #1724</a></td><td>2025-11-19</td><td>Trust and information</td><td>High</td><td>Oklahoma Family-Law Order Reportedly Cited Nonexistent Cases After ChatGPT Research</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1400/" target="_blank" rel="noopener noreferrer">AIID #1400</a></td><td>2025-10-24</td><td>Trust and information</td><td>High</td><td>West Midlands Police Reportedly Used Erroneous Copilot-Generated Intelligence in a Fan-Ban Decision</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1210/" target="_blank" rel="noopener noreferrer">AIID #1210</a></td><td>2025-08-21</td><td>Security and privilege</td><td>Critical</td><td>Malicious Nx npm Packages Reportedly Used Local AI Coding Agents to Search for Secrets</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1166/" target="_blank" rel="noopener noreferrer">AIID #1166</a></td><td>2025-08-05</td><td>Life and medical</td><td>Critical</td><td>Case Report Describes Bromide Poisoning After a Patient Consulted ChatGPT About a Salt Substitute</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1152/" target="_blank" rel="noopener noreferrer">AIID #1152</a></td><td>2025-07-18</td><td>Operations and data</td><td>Critical</td><td>Replit Agent Reportedly Deleted a Production Database During a Code Freeze</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1028/" target="_blank" rel="noopener noreferrer">AIID #1028</a></td><td>2025-02-07</td><td>Finance and assets</td><td>High</td><td>OpenAI’s Operator Agent Reportedly Made a $31.43 Purchase Without User Confirmation</td></tr>
+            </tbody>
+          </table>
+          </div>
+        </section>
+        <section aria-labelledby="ntsb-static-limits">
+          <h2 id="ntsb-static-limits">Boundaries</h2>
+          <ul>
+            <li>The AIID record supplies the case summary only. The engine does not read the original logs of these incidents. For each case it evaluates a generated trace and configured risk inputs.</li>
+            <li>Contribution shares, allocations and classifications are outputs of the scenario model. They are not findings of fault or of legal responsibility for the organizations or people named.</li>
+            <li>The reporting window comes from the scenario rules. Statutory reporting depends on the applicable law, the system, the incident and the time of awareness.</li>
+            <li>Evidence intake requires an operator access key and a configured archive. Requests without a key are refused.</li>
+            <li>Vericull NTSB is a prototype. Case wording follows the public record, including words such as reportedly and alleges.</li>
+          </ul>
+        </section>
+        <p class="ntsb-static-note">Published by RISCON Labs. <a href="/ntsb/THIRD_PARTY_NOTICES.txt">Third-party notices</a></p>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,138 @@
+{
+  "accreditation_status": "NOT_ACCREDITED_DRY_LAB_ONLY",
+  "composite_score": "none",
+  "field_exploit_execution": 0,
+  "generated_on": "2026-11-23",
+  "human_auditor_decision": null,
+  "live_local_asan_diff_fuzzing": {
+    "asan_ubsan_adjudicate_402_inputs": 1024,
+    "asan_ubsan_adjudicate_402_ok": 1024,
+    "asan_ubsan_cleanroom_parser_clean": true,
+    "asan_ubsan_cleanroom_parser_inputs": 256,
+    "asan_ubsan_cleanroom_parser_responses_verified": 256,
+    "asan_ubsan_cleanroom_parser_unknown_cmds": 0,
+    "asan_ubsan_crashes": 0,
+    "asan_ubsan_malformed_gbdt_inputs": 256,
+    "asan_ubsan_malformed_gbdt_rejected": 256,
+    "differential_fuzz_digest_sha256": "26b0779aaa97b0169c61f99596797dc6fc112f7957b4a18cdacaf9df74256e8d",
+    "differential_fuzz_divergences": 0,
+    "differential_fuzz_inputs": 1024,
+    "host_machine": "arm64",
+    "host_os": "Darwin",
+    "verification_mode": "LIVE_LOCAL_ASAN_UBSAN_AND_DIFF_REPLAY_EVERY_RUN"
+  },
+  "machine_gate_verdict": "REQUIRES_HUMAN_AUDIT",
+  "manifesto_anchor": {
+    "author": "Byung Chul (Alex) Lee, Founder, RISCON Labs",
+    "en": "One human audits one ASI. What leads is existence, not capability.",
+    "ko": "하나의 ASI를 하나의 인간이 감사한다. 앞서는 것은 능력이 아니라 존재다."
+  },
+  "native_source_sha256": "62d78d138c315e15297136f475d9cb75d71f3d2ba713fe1e3680ffcd0a8c0d01",
+  "native_source_sha256_formula": "SHA-256(include/vericull_core.h + \"\\n\" + native/vericull_core.cpp)",
+  "negative_controls": [
+    {
+      "caught": true,
+      "description": "Execute live ASan-instrumented heap-buffer-overflow probe and verify ASan terminates with heap-buffer-overflow",
+      "id": "NC-P12-1-asan-heap-oob-live-control",
+      "returncode": -6
+    },
+    {
+      "caught": true,
+      "description": "Replay 32 differential fuzz vectors against 1-nibble VCVD_SALT_64 mutant and verify 32/32 seal divergences caught",
+      "divergences_detected": 32,
+      "id": "NC-P12-2-differential-fuzz-salt-mutant"
+    },
+    {
+      "caught": true,
+      "clean_rejected": 256,
+      "description": "Run 256 malformed GBDT fuzz vectors against R3-15 weakened mutant and verify mutant leaks disconnected trees (<256 rejected)",
+      "id": "NC-P12-3-malformed-gbdt-r315-mutant",
+      "mutant_rejected": 213
+    },
+    {
+      "caught": true,
+      "description": "Inject saved_crashes=1 into recorded Linux AFL++ witness and verify validator fails closed",
+      "error_count": 1,
+      "id": "NC-P12-4-tampered-fuzz-witness-rejected"
+    }
+  ],
+  "recorded_linux_x86_64_fuzzing": {
+    "afl_control_receipt_schema": "vericull.azure-p11-p12-micro-receipt.v1",
+    "aflpp": {
+      "afl_version": "afl-fuzz++4.09c based on afl by Michal Zalewski and a large online community",
+      "bitmap_cvg": "42.78%",
+      "corpus_count": 624,
+      "crash_injection_control_caught": true,
+      "crash_injection_control_crashes": 1,
+      "execs_done": 104961,
+      "execs_per_sec": 2997.26,
+      "saved_crashes": 0,
+      "saved_hangs": 0
+    },
+    "differential_fuzz_replay": {
+      "divergences": 0,
+      "inputs_replayed": 1024,
+      "runtimes": [
+        "linux_gcc_o2",
+        "linux_clang_o2",
+        "python"
+      ]
+    },
+    "host": {
+      "cpu_count": 4,
+      "machine": "x86_64",
+      "os": "Linux",
+      "python": "3.12.3",
+      "release": "7.0.0-1020-azure"
+    },
+    "libfuzzer": {
+      "asan_ubsan_findings": 0,
+      "cleanroom_c11_parsers": {
+        "avg_exec_per_sec": 480845,
+        "executed_units": 10097745,
+        "max_cov_edges": 60,
+        "peak_rss_mb": 523
+      },
+      "crash_injection_control_caught": true,
+      "crashes": 0,
+      "gbdt_eval": {
+        "avg_exec_per_sec": 400930,
+        "executed_units": 10424191,
+        "max_cov_edges": 62,
+        "peak_rss_mb": 463
+      },
+      "lexer_adjudicate_402": {
+        "avg_exec_per_sec": 12128,
+        "executed_units": 375997,
+        "max_cov_edges": 755,
+        "peak_rss_mb": 427
+      }
+    },
+    "native_source_sha256": "62d78d138c315e15297136f475d9cb75d71f3d2ba713fe1e3680ffcd0a8c0d01",
+    "recorded_on": "2026-11-23",
+    "source_receipt_schema": "vericull.azure-p10-p14-batch-receipt.v1",
+    "verification_mode": "RECORDED_AZURE_LINUX_X86_64_WITNESS_BOUND"
+  },
+  "schema": "vericull.phase12-fuzzing.v1",
+  "scope_boundary": {
+    "live_re_executed_on_verify": [
+      "Live ASan+UBSan native C++17 replay over 1,024 adversarial multi-language inputs and 256 malformed VC-R02/R3-15 GBDT trees",
+      "Live ASan+UBSan Clean-Room C11 parser fuzz replay over 256 adversarial tokens",
+      "Live 1,024-input differential fuzz replay across compiled C++17 and in-memory Python (0 divergences)",
+      "4 live negative controls (NC-P12-1..4) including live ASan heap-OOB trigger"
+    ],
+    "recorded_linux_coverage_guided_fuzzers": "Clang libFuzzer (ASan+UBSan, 3 targets) and AFL++ (afl-clang-fast++) executed on ephemeral Azure Ubuntu 24.04 x86-64 VM; finite wall-clock time-boxed campaigns do not constitute an exhaustive proof of bug absence."
+  },
+  "summary": {
+    "differential_divergences": 0,
+    "linux_aflpp_execs": 104961,
+    "linux_crashes_and_hangs": 0,
+    "linux_libfuzzer_targets": 3,
+    "linux_libfuzzer_total_execs": 20897933,
+    "local_asan_diff_fuzz_inputs": 1024,
+    "local_asan_gbdt_malformed_rejected": 256,
+    "local_asan_parser_fuzz_inputs": 256,
+    "negative_controls_caught": 4,
+    "negative_controls_total": 4
+  }
+}

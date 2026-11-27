@@ -1,0 +1,6 @@
+{
+  "schema": "vericull.publisher-pin.v1",
+  "purpose": "Independently configured production publisher key for tools/build_releases.py (N11). A bundle signed by any other key, or with key_scope public_rebuild_fixture, is refused at packaging time. Change this file only on a deliberate key rotation.",
+  "ed25519_public_key_hex": "418f3ba915d9efa93729d6db323f307b65ffdf476c7228247320542a2b17e03e",
+  "ed25519_public_key_fingerprint_sha256": "01805aa7bbb121f13be7eb03b5a541b9ce474a46c4ed73e88a38f9474c976c09"
+}

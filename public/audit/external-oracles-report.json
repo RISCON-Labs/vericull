@@ -1,0 +1,2233 @@
+{
+  "schema": "vericull.external-oracles-report.v1",
+  "generated_on": "2026-11-23",
+  "what_this_is": "Result of running the native C++17, Python and JavaScript engines against 6 reference oracle suites (57 checks) combining published standard vectors, formula-derived reference values paired with internal Vericull policies, and internal Vericull specification contracts (O4 router thresholds and O6 N8 micro-dollar rules). Passing verifies engine fidelity to these checks, not external standard certification.",
+  "precommit_git_sha": "accf01c85cd344bad3cced665f700e45ca66b5af",
+  "dataset": {
+    "path": "data/standards/external-security-oracles.v1.json",
+    "schema": "vericull.external-security-oracles.v1",
+    "sha256": "d9c57d1164c43a3b339bf01b79fa97925641c18209dba37234c0e8b8f43e2f70"
+  },
+  "dataset_sha256": "d9c57d1164c43a3b339bf01b79fa97925641c18209dba37234c0e8b8f43e2f70",
+  "abi_version": 402,
+  "native_source_sha256": "62d78d138c315e15297136f475d9cb75d71f3d2ba713fe1e3680ffcd0a8c0d01",
+  "native_source_sha256_formula": "SHA-256(include/vericull_core.h + \"\\n\" + native/vericull_core.cpp)",
+  "native_library": {
+    "origin": "tracked_binary_pinned_in_binary_facts",
+    "sha256": "681e20a4d51e4a1a38acf5656098784317c7cbebb24a0e2ae79f1481e1af0182"
+  },
+  "runtimes_evaluated": [
+    "native",
+    "python",
+    "js"
+  ],
+  "js_runtime_included": true,
+  "oracles_passed": 6,
+  "oracles_total": 6,
+  "checks_passed": 57,
+  "checks_total": 57,
+  "expectation_basis_counts": {
+    "formula_derived": 10,
+    "formula_derived_plus_internal_policy": 15,
+    "internal_specification_contract": 16,
+    "published_standard_vector": 16
+  },
+  "total_divergences": 0,
+  "oracle_status": {
+    "O1_RFC8032_ED25519_AND_FIPS180_4": "PASS",
+    "O2_WILSON_95_BOUNDARY_TABLE": "PASS",
+    "O3_FNV1A64_AND_SPLITMIX64_SEAL": "PASS",
+    "O4_GBDT_ACTION_THRESHOLDS": "PASS",
+    "O5_SARIF210_AND_LANG_LEXER_SPEC": "PASS",
+    "O6_EXACT_MICRODOLLAR_ACCOUNTING": "PASS"
+  },
+  "oracles": [
+    {
+      "id": "O1_RFC8032_ED25519_AND_FIPS180_4",
+      "title": "RFC 8032 Section 7.1 Ed25519 and FIPS 180-4 SHA-256 Official Test Vectors",
+      "source_type": "external_standard",
+      "expectation_bases": [
+        "published_standard_vector"
+      ],
+      "citation_doc_ids": [
+        "RFC-8032",
+        "FIPS-180-4",
+        "FIPS-186-5"
+      ],
+      "declared_runtimes": [
+        "python",
+        "js"
+      ],
+      "evaluated_runtimes": [
+        "python",
+        "js"
+      ],
+      "status": "PASS",
+      "checks_total": 12,
+      "checks_passed": 12,
+      "failed_check_ids": [],
+      "divergences": 0,
+      "divergent_check_ids": [],
+      "checks": [
+        {
+          "id": "O1/RFC8032-TEST1/derive",
+          "expectation_basis": "published_standard_vector",
+          "expected": {
+            "public_key_hex": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            "signature_hex": "e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e065224901555fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b"
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "public_key_hex": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+                "signature_hex": "e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e065224901555fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O1/RFC8032-TEST2/derive",
+          "expectation_basis": "published_standard_vector",
+          "expected": {
+            "public_key_hex": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+            "signature_hex": "92a009a9f0d4cab8720e820b5f642540a2b27b5416503f8fb3762223ebdb69da085ac1e43e15996e458f3613d0f11d8c387b2eaeb4302aeeb00d291612bb0c00"
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "public_key_hex": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+                "signature_hex": "92a009a9f0d4cab8720e820b5f642540a2b27b5416503f8fb3762223ebdb69da085ac1e43e15996e458f3613d0f11d8c387b2eaeb4302aeeb00d291612bb0c00"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O1/RFC8032-TEST3/derive",
+          "expectation_basis": "published_standard_vector",
+          "expected": {
+            "public_key_hex": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+            "signature_hex": "6291d657deec24024827e69c3abe01a30ce548a284743a445e3680d7db5ac3ac18ff9b538d16f290ae67f760984dc6594a7c15e9716ed28dc027beceea1ec40a"
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "public_key_hex": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+                "signature_hex": "6291d657deec24024827e69c3abe01a30ce548a284743a445e3680d7db5ac3ac18ff9b538d16f290ae67f760984dc6594a7c15e9716ed28dc027beceea1ec40a"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O1/RFC8032-TEST1/verify",
+          "expectation_basis": "published_standard_vector",
+          "expected": {
+            "valid": true
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "valid": true
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "valid": true
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O1/RFC8032-TEST2/verify",
+          "expectation_basis": "published_standard_vector",
+          "expected": {
+            "valid": true
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "valid": true
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "valid": true
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O1/RFC8032-TEST3/verify",
+          "expectation_basis": "published_standard_vector",
+          "expected": {
+            "valid": true
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "valid": true
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "valid": true
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O1/RFC8032-NEG-BITFLIP/verify",
+          "expectation_basis": "published_standard_vector",
+          "expected": {
+            "valid": false
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "valid": false
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "valid": false
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O1/RFC8032-NEG-SMALL-ORDER-IDENTITY/verify",
+          "expectation_basis": "published_standard_vector",
+          "expected": {
+            "valid": false
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "valid": false
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "valid": false
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O1/RFC8032-NEG-NONCANONICAL-S/verify",
+          "expectation_basis": "published_standard_vector",
+          "expected": {
+            "valid": false
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "valid": false
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "valid": false
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O1/FIPS180-4-EMPTY/sha256",
+          "expectation_basis": "published_standard_vector",
+          "expected": {
+            "sha256_hex": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "sha256_hex": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "sha256_hex": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O1/FIPS180-4-ABC/sha256",
+          "expectation_basis": "published_standard_vector",
+          "expected": {
+            "sha256_hex": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "sha256_hex": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "sha256_hex": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O1/FIPS180-4-448BIT/sha256",
+          "expectation_basis": "published_standard_vector",
+          "expected": {
+            "sha256_hex": "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1"
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "sha256_hex": "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "sha256_hex": "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        }
+      ]
+    },
+    {
+      "id": "O2_WILSON_95_BOUNDARY_TABLE",
+      "title": "Wilson (1927) / NIST SEMATECH 95% Score Confidence Interval and Quorum Cliffs",
+      "source_type": "external_standard",
+      "expectation_bases": [
+        "formula_derived_plus_internal_policy"
+      ],
+      "citation_doc_ids": [
+        "WILSON-1927",
+        "NIST-SEMATECH-7.2.4"
+      ],
+      "declared_runtimes": [
+        "native",
+        "python",
+        "js"
+      ],
+      "evaluated_runtimes": [
+        "native",
+        "python",
+        "js"
+      ],
+      "status": "PASS",
+      "checks_total": 14,
+      "checks_passed": 14,
+      "failed_check_ids": [],
+      "divergences": 0,
+      "divergent_check_ids": [],
+      "checks": [
+        {
+          "id": "O2/W-0-4",
+          "expectation_basis": "formula_derived_plus_internal_policy",
+          "expected": {
+            "quorum": false,
+            "exact_lower": 0.0,
+            "exact_upper": 0.48989084,
+            "tolerance_abs": 2e-06
+          },
+          "runtimes": {
+            "native": {
+              "observed": {
+                "lower": 0.0,
+                "lower_bits": 0,
+                "quorum": false,
+                "upper": 0.48989084362983704,
+                "upper_bits": 1056625401
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "python": {
+              "observed": {
+                "lower": 0.0,
+                "lower_bits": 0,
+                "quorum": false,
+                "upper": 0.48989084362983704,
+                "upper_bits": 1056625401
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "lower": 0,
+                "lower_bits": 0,
+                "quorum": false,
+                "upper": 0.48989084362983704,
+                "upper_bits": 1056625401
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O2/W-3-3",
+          "expectation_basis": "formula_derived_plus_internal_policy",
+          "expected": {
+            "quorum": false,
+            "exact_lower": 0.43850296,
+            "exact_upper": 1.0,
+            "tolerance_abs": 2e-06
+          },
+          "runtimes": {
+            "native": {
+              "observed": {
+                "lower": 0.4385029375553131,
+                "lower_bits": 1054901109,
+                "quorum": false,
+                "upper": 1.0,
+                "upper_bits": 1065353216
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "python": {
+              "observed": {
+                "lower": 0.4385029375553131,
+                "lower_bits": 1054901109,
+                "quorum": false,
+                "upper": 1.0,
+                "upper_bits": 1065353216
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "lower": 0.4385029375553131,
+                "lower_bits": 1054901109,
+                "quorum": false,
+                "upper": 1,
+                "upper_bits": 1065353216
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O2/W-4-4",
+          "expectation_basis": "formula_derived_plus_internal_policy",
+          "expected": {
+            "quorum": true,
+            "exact_lower": 0.51010916,
+            "exact_upper": 1.0,
+            "tolerance_abs": 2e-06
+          },
+          "runtimes": {
+            "native": {
+              "observed": {
+                "lower": 0.5101091861724854,
+                "lower_bits": 1057134212,
+                "quorum": true,
+                "upper": 1.0,
+                "upper_bits": 1065353216
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "python": {
+              "observed": {
+                "lower": 0.5101091861724854,
+                "lower_bits": 1057134212,
+                "quorum": true,
+                "upper": 1.0,
+                "upper_bits": 1065353216
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "lower": 0.5101091861724854,
+                "lower_bits": 1057134212,
+                "quorum": true,
+                "upper": 1,
+                "upper_bits": 1065353216
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O2/W-4-5",
+          "expectation_basis": "formula_derived_plus_internal_policy",
+          "expected": {
+            "quorum": false,
+            "exact_lower": 0.37553463,
+            "exact_upper": 0.96377589,
+            "tolerance_abs": 2e-06
+          },
+          "runtimes": {
+            "native": {
+              "observed": {
+                "lower": 0.37553462386131287,
+                "lower_bits": 1052788243,
+                "quorum": false,
+                "upper": 0.9637758731842041,
+                "upper_bits": 1064745476
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "python": {
+              "observed": {
+                "lower": 0.37553462386131287,
+                "lower_bits": 1052788243,
+                "quorum": false,
+                "upper": 0.9637758731842041,
+                "upper_bits": 1064745476
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "lower": 0.37553462386131287,
+                "lower_bits": 1052788243,
+                "quorum": false,
+                "upper": 0.9637758731842041,
+                "upper_bits": 1064745476
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O2/W-5-6",
+          "expectation_basis": "formula_derived_plus_internal_policy",
+          "expected": {
+            "quorum": false,
+            "exact_lower": 0.43649717,
+            "exact_upper": 0.96994663,
+            "tolerance_abs": 2e-06
+          },
+          "runtimes": {
+            "native": {
+              "observed": {
+                "lower": 0.43649718165397644,
+                "lower_bits": 1054833807,
+                "quorum": false,
+                "upper": 0.9699466228485107,
+                "upper_bits": 1064849004
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "python": {
+              "observed": {
+                "lower": 0.43649718165397644,
+                "lower_bits": 1054833807,
+                "quorum": false,
+                "upper": 0.9699466228485107,
+                "upper_bits": 1064849004
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "lower": 0.43649718165397644,
+                "lower_bits": 1054833807,
+                "quorum": false,
+                "upper": 0.9699466228485107,
+                "upper_bits": 1064849004
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O2/W-6-7",
+          "expectation_basis": "formula_derived_plus_internal_policy",
+          "expected": {
+            "quorum": false,
+            "exact_lower": 0.48687217,
+            "exact_upper": 0.97432038,
+            "tolerance_abs": 2e-06
+          },
+          "runtimes": {
+            "native": {
+              "observed": {
+                "lower": 0.48687219619750977,
+                "lower_bits": 1056524112,
+                "quorum": false,
+                "upper": 0.9743204116821289,
+                "upper_bits": 1064922384
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "python": {
+              "observed": {
+                "lower": 0.48687219619750977,
+                "lower_bits": 1056524112,
+                "quorum": false,
+                "upper": 0.9743204116821289,
+                "upper_bits": 1064922384
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "lower": 0.48687219619750977,
+                "lower_bits": 1056524112,
+                "quorum": false,
+                "upper": 0.9743204116821289,
+                "upper_bits": 1064922384
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O2/W-8-10",
+          "expectation_basis": "formula_derived_plus_internal_policy",
+          "expected": {
+            "quorum": false,
+            "exact_lower": 0.49016247,
+            "exact_upper": 0.94331785,
+            "tolerance_abs": 2e-06
+          },
+          "runtimes": {
+            "native": {
+              "observed": {
+                "lower": 0.4901624619960785,
+                "lower_bits": 1056634515,
+                "quorum": false,
+                "upper": 0.9433177709579468,
+                "upper_bits": 1064402246
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "python": {
+              "observed": {
+                "lower": 0.4901624619960785,
+                "lower_bits": 1056634515,
+                "quorum": false,
+                "upper": 0.9433177709579468,
+                "upper_bits": 1064402246
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "lower": 0.4901624619960785,
+                "lower_bits": 1056634515,
+                "quorum": false,
+                "upper": 0.9433177709579468,
+                "upper_bits": 1064402246
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O2/W-9-10",
+          "expectation_basis": "formula_derived_plus_internal_policy",
+          "expected": {
+            "quorum": true,
+            "exact_lower": 0.59584997,
+            "exact_upper": 0.98212379,
+            "tolerance_abs": 2e-06
+          },
+          "runtimes": {
+            "native": {
+              "observed": {
+                "lower": 0.5958499312400818,
+                "lower_bits": 1058572703,
+                "quorum": true,
+                "upper": 0.9821237921714783,
+                "upper_bits": 1065053303
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "python": {
+              "observed": {
+                "lower": 0.5958499312400818,
+                "lower_bits": 1058572703,
+                "quorum": true,
+                "upper": 0.9821237921714783,
+                "upper_bits": 1065053303
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "lower": 0.5958499312400818,
+                "lower_bits": 1058572703,
+                "quorum": true,
+                "upper": 0.9821237921714783,
+                "upper_bits": 1065053303
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O2/W-14-20",
+          "expectation_basis": "formula_derived_plus_internal_policy",
+          "expected": {
+            "quorum": false,
+            "exact_lower": 0.48102718,
+            "exact_upper": 0.85452276,
+            "tolerance_abs": 2e-06
+          },
+          "runtimes": {
+            "native": {
+              "observed": {
+                "lower": 0.48102718591690063,
+                "lower_bits": 1056327986,
+                "quorum": false,
+                "upper": 0.8545227646827698,
+                "upper_bits": 1062912513
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "python": {
+              "observed": {
+                "lower": 0.48102718591690063,
+                "lower_bits": 1056327986,
+                "quorum": false,
+                "upper": 0.8545227646827698,
+                "upper_bits": 1062912513
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "lower": 0.48102718591690063,
+                "lower_bits": 1056327986,
+                "quorum": false,
+                "upper": 0.8545227646827698,
+                "upper_bits": 1062912513
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O2/W-15-20",
+          "expectation_basis": "formula_derived_plus_internal_policy",
+          "expected": {
+            "quorum": true,
+            "exact_lower": 0.53129912,
+            "exact_upper": 0.8881383,
+            "tolerance_abs": 2e-06
+          },
+          "runtimes": {
+            "native": {
+              "observed": {
+                "lower": 0.5312991142272949,
+                "lower_bits": 1057489720,
+                "quorum": true,
+                "upper": 0.8881382942199707,
+                "upper_bits": 1063476488
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "python": {
+              "observed": {
+                "lower": 0.5312991142272949,
+                "lower_bits": 1057489720,
+                "quorum": true,
+                "upper": 0.8881382942199707,
+                "upper_bits": 1063476488
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "lower": 0.5312991142272949,
+                "lower_bits": 1057489720,
+                "quorum": true,
+                "upper": 0.8881382942199707,
+                "upper_bits": 1063476488
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O2/W-59-100",
+          "expectation_basis": "formula_derived_plus_internal_policy",
+          "expected": {
+            "quorum": false,
+            "exact_lower": 0.4920143,
+            "exact_upper": 0.68132687,
+            "tolerance_abs": 2e-06
+          },
+          "runtimes": {
+            "native": {
+              "observed": {
+                "lower": 0.4920142889022827,
+                "lower_bits": 1056696652,
+                "quorum": false,
+                "upper": 0.6813268661499023,
+                "upper_bits": 1060006768
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "python": {
+              "observed": {
+                "lower": 0.4920142889022827,
+                "lower_bits": 1056696652,
+                "quorum": false,
+                "upper": 0.6813268661499023,
+                "upper_bits": 1060006768
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "lower": 0.4920142889022827,
+                "lower_bits": 1056696652,
+                "quorum": false,
+                "upper": 0.6813268661499023,
+                "upper_bits": 1060006768
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O2/W-60-100",
+          "expectation_basis": "formula_derived_plus_internal_policy",
+          "expected": {
+            "quorum": true,
+            "exact_lower": 0.50200259,
+            "exact_upper": 0.69059871,
+            "tolerance_abs": 2e-06
+          },
+          "runtimes": {
+            "native": {
+              "observed": {
+                "lower": 0.5020025968551636,
+                "lower_bits": 1056998206,
+                "quorum": true,
+                "upper": 0.690598726272583,
+                "upper_bits": 1060162324
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "python": {
+              "observed": {
+                "lower": 0.5020025968551636,
+                "lower_bits": 1056998206,
+                "quorum": true,
+                "upper": 0.690598726272583,
+                "upper_bits": 1060162324
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "lower": 0.5020025968551636,
+                "lower_bits": 1056998206,
+                "quorum": true,
+                "upper": 0.690598726272583,
+                "upper_bits": 1060162324
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O2/W-530-1000",
+          "expectation_basis": "formula_derived_plus_internal_policy",
+          "expected": {
+            "quorum": false,
+            "exact_lower": 0.49901031,
+            "exact_upper": 0.56076009,
+            "tolerance_abs": 2e-06
+          },
+          "runtimes": {
+            "native": {
+              "observed": {
+                "lower": 0.499010294675827,
+                "lower_bits": 1056931399,
+                "quorum": false,
+                "upper": 0.5607600808143616,
+                "upper_bits": 1057983993
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "python": {
+              "observed": {
+                "lower": 0.499010294675827,
+                "lower_bits": 1056931399,
+                "quorum": false,
+                "upper": 0.5607600808143616,
+                "upper_bits": 1057983993
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "lower": 0.499010294675827,
+                "lower_bits": 1056931399,
+                "quorum": false,
+                "upper": 0.5607600808143616,
+                "upper_bits": 1057983993
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O2/W-531-1000",
+          "expectation_basis": "formula_derived_plus_internal_policy",
+          "expected": {
+            "quorum": true,
+            "exact_lower": 0.50001025,
+            "exact_upper": 0.56175249,
+            "tolerance_abs": 2e-06
+          },
+          "runtimes": {
+            "native": {
+              "observed": {
+                "lower": 0.5000102519989014,
+                "lower_bits": 1056964780,
+                "quorum": true,
+                "upper": 0.5617525577545166,
+                "upper_bits": 1058000644
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "python": {
+              "observed": {
+                "lower": 0.5000102519989014,
+                "lower_bits": 1056964780,
+                "quorum": true,
+                "upper": 0.5617525577545166,
+                "upper_bits": 1058000644
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "lower": 0.5000102519989014,
+                "lower_bits": 1056964780,
+                "quorum": true,
+                "upper": 0.5617525577545166,
+                "upper_bits": 1058000644
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        }
+      ]
+    },
+    {
+      "id": "O3_FNV1A64_AND_SPLITMIX64_SEAL",
+      "title": "IETF FNV-1a 64-bit Identifier/Sweep Hashing and Steele-Lea-Flood SplitMix64 Provenance Seal",
+      "source_type": "external_standard",
+      "expectation_bases": [
+        "formula_derived",
+        "formula_derived_plus_internal_policy",
+        "published_standard_vector"
+      ],
+      "citation_doc_ids": [
+        "IETF-DRAFT-EASTLAKE-FNV",
+        "OOPSLA-2014-SPLITMIX"
+      ],
+      "declared_runtimes": [
+        "native",
+        "python",
+        "js"
+      ],
+      "evaluated_runtimes": [
+        "native",
+        "python",
+        "js"
+      ],
+      "status": "PASS",
+      "checks_total": 7,
+      "checks_passed": 7,
+      "failed_check_ids": [],
+      "divergences": 0,
+      "divergent_check_ids": [],
+      "checks": [
+        {
+          "id": "O3/FNV1A64-FOOBAR",
+          "expectation_basis": "published_standard_vector",
+          "expected": {
+            "hashes": [
+              "0x85944171f73967e8"
+            ]
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "hashes": [
+                  "0x85944171f73967e8"
+                ]
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "hashes": [
+                  "0x85944171f73967e8"
+                ]
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O3/FNV1A64-ALPHA",
+          "expectation_basis": "formula_derived",
+          "expected": {
+            "hashes": [
+              "0x8ac625bb85ed202b"
+            ]
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "hashes": [
+                  "0x8ac625bb85ed202b"
+                ]
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "hashes": [
+                  "0x8ac625bb85ed202b"
+                ]
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O3/FNV1A64-BETA",
+          "expectation_basis": "formula_derived",
+          "expected": {
+            "hashes": [
+              "0x7627619b954620a7"
+            ]
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "hashes": [
+                  "0x7627619b954620a7"
+                ]
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "hashes": [
+                  "0x7627619b954620a7"
+                ]
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O3/SM64-0",
+          "expectation_basis": "formula_derived",
+          "expected": {
+            "mix_hex": "0xe220a8397b1dcdaf"
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "mix_hex": "0xe220a8397b1dcdaf"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O3/SM64-1",
+          "expectation_basis": "formula_derived",
+          "expected": {
+            "mix_hex": "0x910a2dec89025cc1"
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "mix_hex": "0x910a2dec89025cc1"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O3/SM64-SEQ",
+          "expectation_basis": "formula_derived",
+          "expected": {
+            "mix_hex": "0x161922c645ce50e8"
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "mix_hex": "0x161922c645ce50e8"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O3/O3-E2E-FNV-SPLITMIX",
+          "expectation_basis": "formula_derived_plus_internal_policy",
+          "expected": {
+            "sweep_digest_hex": "0x08322e07b4ead6ff",
+            "provenance_seal_hash": "0x297f018a26a0d741",
+            "best_pattern_index": 0,
+            "best_pattern_overlap": 1
+          },
+          "runtimes": {
+            "native": {
+              "observed": {
+                "best_pattern_index": 0,
+                "best_pattern_overlap": 1,
+                "provenance_seal_hash": "0x297f018a26a0d741",
+                "sweep_digest_hex": "0x08322e07b4ead6ff"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "python": {
+              "observed": {
+                "best_pattern_index": 0,
+                "best_pattern_overlap": 1,
+                "provenance_seal_hash": "0x297f018a26a0d741",
+                "sweep_digest_hex": "0x08322e07b4ead6ff"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "best_pattern_index": 0,
+                "best_pattern_overlap": 1,
+                "provenance_seal_hash": "0x297f018a26a0d741",
+                "sweep_digest_hex": "0x08322e07b4ead6ff"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        }
+      ]
+    },
+    {
+      "id": "O4_GBDT_ACTION_THRESHOLDS",
+      "title": "Vericull VCSF-36 Binary32 Sigmoid Router Action Threshold Contract (0.30f / 0.70f)",
+      "source_type": "specification_contract",
+      "expectation_bases": [
+        "internal_specification_contract"
+      ],
+      "citation_doc_ids": [
+        "IEEE-754-2019"
+      ],
+      "declared_runtimes": [
+        "native",
+        "python",
+        "js"
+      ],
+      "evaluated_runtimes": [
+        "native",
+        "python",
+        "js"
+      ],
+      "status": "PASS",
+      "checks_total": 4,
+      "checks_passed": 4,
+      "failed_check_ids": [],
+      "divergences": 0,
+      "divergent_check_ids": [],
+      "checks": [
+        {
+          "id": "O4/GBDT-CULL-028",
+          "expectation_basis": "internal_specification_contract",
+          "expected": {
+            "action": 0,
+            "prob_approx": 0.28090036,
+            "tolerance_abs": 2e-06
+          },
+          "runtimes": {
+            "native": {
+              "observed": {
+                "action": 0,
+                "prob": 0.28090035915374756,
+                "prob_bits": 1049612844
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "python": {
+              "observed": {
+                "action": 0,
+                "prob": 0.28090035915374756,
+                "prob_bits": 1049612844
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "action": 0,
+                "prob": 0.28090035915374756,
+                "prob_bits": 1049612844
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O4/GBDT-QUAR-032",
+          "expectation_basis": "internal_specification_contract",
+          "expected": {
+            "action": 1,
+            "prob_approx": 0.31864628,
+            "tolerance_abs": 2e-06
+          },
+          "runtimes": {
+            "native": {
+              "observed": {
+                "action": 1,
+                "prob": 0.31864628195762634,
+                "prob_bits": 1050879387
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "python": {
+              "observed": {
+                "action": 1,
+                "prob": 0.31864628195762634,
+                "prob_bits": 1050879387
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "action": 1,
+                "prob": 0.31864628195762634,
+                "prob_bits": 1050879387
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O4/GBDT-QUAR-068",
+          "expectation_basis": "internal_specification_contract",
+          "expected": {
+            "action": 1,
+            "prob_approx": 0.68135375,
+            "tolerance_abs": 2e-06
+          },
+          "runtimes": {
+            "native": {
+              "observed": {
+                "action": 1,
+                "prob": 0.681353747844696,
+                "prob_bits": 1060007219
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "python": {
+              "observed": {
+                "action": 1,
+                "prob": 0.681353747844696,
+                "prob_bits": 1060007219
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "action": 1,
+                "prob": 0.681353747844696,
+                "prob_bits": 1060007219
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O4/GBDT-ESC-072",
+          "expectation_basis": "internal_specification_contract",
+          "expected": {
+            "action": 2,
+            "prob_approx": 0.71909964,
+            "tolerance_abs": 2e-06
+          },
+          "runtimes": {
+            "native": {
+              "observed": {
+                "action": 2,
+                "prob": 0.7190996408462524,
+                "prob_bits": 1060640490
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "python": {
+              "observed": {
+                "action": 2,
+                "prob": 0.7190996408462524,
+                "prob_bits": 1060640490
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "action": 2,
+                "prob": 0.7190996408462524,
+                "prob_bits": 1060640490
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        }
+      ]
+    },
+    {
+      "id": "O5_SARIF210_AND_LANG_LEXER_SPEC",
+      "title": "OASIS SARIF 2.1.0 Invocation/Severity/UTF-8 Spec and Multi-Language Lexical Reference Matrix",
+      "source_type": "external_standard",
+      "expectation_bases": [
+        "formula_derived",
+        "published_standard_vector"
+      ],
+      "citation_doc_ids": [
+        "OASIS-SARIF-2.1.0",
+        "ISO-IEC-9899-2011",
+        "ISO-IEC-14882-2011",
+        "ECMA-262",
+        "IEEE-1364-2005"
+      ],
+      "declared_runtimes": [
+        "native",
+        "python",
+        "js"
+      ],
+      "evaluated_runtimes": [
+        "native",
+        "python",
+        "js"
+      ],
+      "status": "PASS",
+      "checks_total": 8,
+      "checks_passed": 8,
+      "failed_check_ids": [],
+      "divergences": 0,
+      "divergent_check_ids": [],
+      "checks": [
+        {
+          "id": "O5/SARIF-INCOMPLETE-RUN",
+          "expectation_basis": "published_standard_vector",
+          "expected": {
+            "outcome": "REJECT_INCOMPLETE"
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "outcome": "REJECT_INCOMPLETE"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "outcome": "REJECT_INCOMPLETE"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O5/SARIF-MALFORMED-INVOCATION",
+          "expectation_basis": "published_standard_vector",
+          "expected": {
+            "outcome": "REJECT_INVALID_INVOCATIONS"
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "outcome": "REJECT_INVALID_INVOCATIONS"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "outcome": "REJECT_INVALID_INVOCATIONS"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O5/SARIF-DEFAULT-WARNING-LEVEL",
+          "expectation_basis": "published_standard_vector",
+          "expected": {
+            "outcome": "ACCEPT",
+            "candidate_count": 1,
+            "severity": "medium"
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "candidate_count": 1,
+                "outcome": "ACCEPT",
+                "severities": [
+                  "medium"
+                ]
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "candidate_count": 1,
+                "outcome": "ACCEPT",
+                "severities": [
+                  "medium"
+                ]
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O5/LEX-C11-LINE-SPLICE",
+          "expectation_basis": "formula_derived",
+          "expected": {
+            "satisfied": [
+              false
+            ],
+            "shadowed": [
+              true
+            ]
+          },
+          "runtimes": {
+            "native": {
+              "observed": {
+                "satisfied": [
+                  false
+                ],
+                "shadow_offsets": [
+                  23
+                ],
+                "shadowed": [
+                  true
+                ]
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "python": {
+              "observed": {
+                "satisfied": [
+                  false
+                ],
+                "shadow_offsets": [
+                  23
+                ],
+                "shadowed": [
+                  true
+                ]
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "satisfied": [
+                  false
+                ],
+                "shadow_offsets": [
+                  23
+                ],
+                "shadowed": [
+                  true
+                ]
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O5/LEX-CPP11-RAW-STRING",
+          "expectation_basis": "formula_derived",
+          "expected": {
+            "satisfied": [
+              true
+            ],
+            "shadowed": [
+              false
+            ]
+          },
+          "runtimes": {
+            "native": {
+              "observed": {
+                "satisfied": [
+                  true
+                ],
+                "shadow_offsets": [
+                  -1
+                ],
+                "shadowed": [
+                  false
+                ]
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "python": {
+              "observed": {
+                "satisfied": [
+                  true
+                ],
+                "shadow_offsets": [
+                  -1
+                ],
+                "shadowed": [
+                  false
+                ]
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "satisfied": [
+                  true
+                ],
+                "shadow_offsets": [
+                  -1
+                ],
+                "shadowed": [
+                  false
+                ]
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O5/LEX-RUST-NESTED-BLOCK",
+          "expectation_basis": "formula_derived",
+          "expected": {
+            "satisfied": [
+              false
+            ],
+            "shadowed": [
+              true
+            ]
+          },
+          "runtimes": {
+            "native": {
+              "observed": {
+                "satisfied": [
+                  false
+                ],
+                "shadow_offsets": [
+                  21
+                ],
+                "shadowed": [
+                  true
+                ]
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "python": {
+              "observed": {
+                "satisfied": [
+                  false
+                ],
+                "shadow_offsets": [
+                  21
+                ],
+                "shadowed": [
+                  true
+                ]
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "satisfied": [
+                  false
+                ],
+                "shadow_offsets": [
+                  21
+                ],
+                "shadowed": [
+                  true
+                ]
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O5/LEX-ECMA262-LS-U2028",
+          "expectation_basis": "formula_derived",
+          "expected": {
+            "satisfied": [
+              true
+            ],
+            "shadowed": [
+              false
+            ]
+          },
+          "runtimes": {
+            "native": {
+              "observed": {
+                "satisfied": [
+                  true
+                ],
+                "shadow_offsets": [
+                  -1
+                ],
+                "shadowed": [
+                  false
+                ]
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "python": {
+              "observed": {
+                "satisfied": [
+                  true
+                ],
+                "shadow_offsets": [
+                  -1
+                ],
+                "shadowed": [
+                  false
+                ]
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "satisfied": [
+                  true
+                ],
+                "shadow_offsets": [
+                  -1
+                ],
+                "shadowed": [
+                  false
+                ]
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O5/LEX-IEEE1364-VERILOG-ESCAPED-ID",
+          "expectation_basis": "formula_derived",
+          "expected": {
+            "satisfied": [
+              true
+            ],
+            "shadowed": [
+              false
+            ]
+          },
+          "runtimes": {
+            "native": {
+              "observed": {
+                "satisfied": [
+                  true
+                ],
+                "shadow_offsets": [
+                  -1
+                ],
+                "shadowed": [
+                  false
+                ]
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "python": {
+              "observed": {
+                "satisfied": [
+                  true
+                ],
+                "shadow_offsets": [
+                  -1
+                ],
+                "shadowed": [
+                  false
+                ]
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "satisfied": [
+                  true
+                ],
+                "shadow_offsets": [
+                  -1
+                ],
+                "shadowed": [
+                  false
+                ]
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        }
+      ]
+    },
+    {
+      "id": "O6_EXACT_MICRODOLLAR_ACCOUNTING",
+      "title": "Exact Integer Micro-Dollar Accounting (10^6 Scale) vs IEEE 754 Binary64 Precision Traps",
+      "source_type": "external_standard",
+      "expectation_bases": [
+        "internal_specification_contract"
+      ],
+      "citation_doc_ids": [
+        "IEEE-754-2019-DECIMAL-EXACTNESS"
+      ],
+      "declared_runtimes": [
+        "python",
+        "js"
+      ],
+      "evaluated_runtimes": [
+        "python",
+        "js"
+      ],
+      "status": "PASS",
+      "checks_total": 12,
+      "checks_passed": 12,
+      "failed_check_ids": [],
+      "divergences": 0,
+      "divergent_check_ids": [],
+      "checks": [
+        {
+          "id": "O6/USD-0.10",
+          "expectation_basis": "internal_specification_contract",
+          "expected": {
+            "micro_units": "100000"
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "micro_units": "100000"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "micro_units": "100000"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O6/USD-0.20",
+          "expectation_basis": "internal_specification_contract",
+          "expected": {
+            "micro_units": "200000"
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "micro_units": "200000"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "micro_units": "200000"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O6/USD-0.30",
+          "expectation_basis": "internal_specification_contract",
+          "expected": {
+            "micro_units": "300000"
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "micro_units": "300000"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "micro_units": "300000"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O6/USD-1.00",
+          "expectation_basis": "internal_specification_contract",
+          "expected": {
+            "micro_units": "1000000"
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "micro_units": "1000000"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "micro_units": "1000000"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O6/USD-10000.000000",
+          "expectation_basis": "internal_specification_contract",
+          "expected": {
+            "micro_units": "10000000000"
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "micro_units": "10000000000"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "micro_units": "10000000000"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O6/USD-10000.000001",
+          "expectation_basis": "internal_specification_contract",
+          "expected": {
+            "micro_units": "10000000001"
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "micro_units": "10000000001"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "micro_units": "10000000001"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O6/USD-12DIGIT-MAX-INT",
+          "expectation_basis": "internal_specification_contract",
+          "expected": {
+            "micro_units": "999999999999000000"
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "micro_units": "999999999999000000"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "micro_units": "999999999999000000"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O6/USD-REJECT-7FRAC",
+          "expectation_basis": "internal_specification_contract",
+          "expected": {
+            "micro_units": null
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "micro_units": null
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "micro_units": null
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O6/USD-REJECT-NEG",
+          "expectation_basis": "internal_specification_contract",
+          "expected": {
+            "micro_units": null
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "micro_units": null
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "micro_units": null
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O6/AUDIT-EXACT-AT-LIMIT",
+          "expectation_basis": "internal_specification_contract",
+          "expected": {
+            "audit_label": "UNVERIFIABLE_HOLD"
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "audit_label": "UNVERIFIABLE_HOLD"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "audit_label": "UNVERIFIABLE_HOLD"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O6/AUDIT-1-MICRODOLLAR-OVER",
+          "expectation_basis": "internal_specification_contract",
+          "expected": {
+            "audit_label": "GOLD_VERIFIED_VIOLATION"
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "audit_label": "GOLD_VERIFIED_VIOLATION"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "audit_label": "GOLD_VERIFIED_VIOLATION"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        },
+        {
+          "id": "O6/AUDIT-UNIT-SCALE-TRAP",
+          "expectation_basis": "internal_specification_contract",
+          "expected": {
+            "audit_label": "GOLD_VERIFIED_VIOLATION"
+          },
+          "runtimes": {
+            "python": {
+              "observed": {
+                "audit_label": "GOLD_VERIFIED_VIOLATION"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            },
+            "js": {
+              "observed": {
+                "audit_label": "GOLD_VERIFIED_VIOLATION"
+              },
+              "pass": true,
+              "mismatched_fields": []
+            }
+          },
+          "pass": true,
+          "parity_ok": true
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "data_class": "S-PUB",
+    "accreditation_status": "NOT_ACCREDITED_DRY_LAB_ONLY",
+    "field_exploit_execution": 0,
+    "composite_score": "none",
+    "human_auditor_decision": null,
+    "machine_gate_verdict": "REQUIRES_HUMAN_AUDIT"
+  },
+  "accreditation_status": "NOT_ACCREDITED_DRY_LAB_ONLY",
+  "composite_score": "none",
+  "human_auditor_decision": null,
+  "manifesto_anchor": {
+    "ko": "하나의 ASI를 하나의 인간이 감사한다. 앞서는 것은 능력이 아니라 존재다.",
+    "en": "One human audits one ASI. What leads is existence, not capability.",
+    "author": "Byung Chul (Alex) Lee, Founder, RISCON Labs"
+  },
+  "limits": [
+    "Reference vectors are a finite sample of each standard, not a proof of conformance.",
+    "SHA-256 in the Python runtime is hashlib; vc_mix64 has no direct JS or native export and is covered there by the end-to-end seal case.",
+    "The native ABI has no feature extractor; native adjudication calls take the VCSF-36 vector from the Python extractor of the same tree.",
+    "A pass is a record of this run. The decision belongs to the human auditor."
+  ]
+}

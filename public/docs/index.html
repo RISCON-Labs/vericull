@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Technical Docs, VCSF-36 Classifier, 5-Service API &amp; C11 ABI — Vericull v4.0</title>
+  <meta name="description" content="Open-source specification for Vericull v4.0: 7-mode lexical Aho-Corasick claims, VCSF-36 64-tree GBDT, VCPC 4-scope catalog, VC-R04 Wilson gate, 14 Edge REST endpoints, and C11 ABI.">
+  <link rel="canonical" href="https://vericull.risconlabs.com/docs/">
+  <link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/docs/">
+  <link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/docs/">
+  <link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/docs/">
+  <meta property="og:title" content="Technical Docs, VCSF-36 Classifier, 5-Service API &amp; C11 ABI — Vericull v4.0">
+  <meta property="og:description" content="Open-source specification for Vericull v4.0: 7-mode lexical Aho-Corasick claims, VCSF-36 64-tree GBDT, VCPC 4-scope catalog, VC-R04 Wilson gate, 14 Edge REST endpoints, and C11 ABI.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vericull.risconlabs.com/docs/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://vericull.risconlabs.com/docs/","url":"https://vericull.risconlabs.com/docs/","name":"Technical Docs, VCSF-36 Classifier, 5-Service API \u0026 C11 ABI | Vericull v4.0","description":"Open-source specification for Vericull v4.0: 7-mode lexical Aho-Corasick claims, VCSF-36 64-tree GBDT, VCPC 4-scope catalog, VC-R04 Wilson gate, 14 Edge REST endpoints, and C11 ABI.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://vericull.risconlabs.com/#website","url":"https://vericull.risconlabs.com/","name":"Vericull"}}</script>
+  <link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/red-hat-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-nav has-domain">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-aperture" aria-hidden="true"></span>
+        <span>Vericull</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Workbench</a>
+        <a href="/security/">Cybersecurity</a>
+        <a href="/cases/">Security by business</a>
+        <a href="/suite/">5-Service Suite</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+      </nav>
+      <div class="nav-right has-domain">
+        <a class="ghost-link nav-ntsb nav-product" href="/ntsb/" aria-label="Vericull NTSB">NTSB</a>
+        <a class="ghost-link nav-ntsb nav-product" href="/domainre/" aria-label="Vericull Domain">DOMAIN</a>
+        <a class="ghost-link nav-release" href="/downloads/">OSS v4.0</a>
+        <a class="btn btn-primary btn-compact nav-cta" href="/pilot/">Free CI Key</a>
+        <details class="site-menu" id="site-menu">
+          <summary class="site-menu-toggle">Menu</summary>
+          <div class="site-menu-panel">
+            <div class="wrap site-menu-inner">
+              <div class="site-menu-grid">
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL</span> Evidence gate</h2>
+            <ul class="site-menu-list">
+              <li><a href="/"><strong>Workbench</strong><span>Check claims against the cited source. Sign the verdict, including cull and hold.</span></a></li>
+              <li><a href="/about/"><strong>About Vericull</strong><span>Our research group, implemented tools and verification scope.</span></a></li>
+              <li><a href="/suite/"><strong>5-Service Suite</strong><span>Audit gate, red-team arena, RTL checks, triage router and post-mortem memory.</span></a></li>
+              <li><a href="/security/"><strong>Cybersecurity</strong><span>The evidence behind security decisions, from asset inventory to incident recovery.</span></a></li>
+              <li><a href="/cases/"><strong>Security by business</strong><span>Law, defence, finance, medicine, design: what each RISCON business has to be able to prove.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL</span> Build it in</h2>
+            <ul class="site-menu-list">
+              <li><a href="/docs/" aria-current="page"><strong>Docs</strong><span>Record format, verdict rules, the Edge API and the C11 interface.</span></a></li>
+              <li><a href="/integrations/"><strong>Integrations</strong><span>Pull-request gates for GitHub Actions and GitLab CI.</span></a></li>
+              <li><a href="/downloads/"><strong>Downloads</strong><span>The CLI, the source SDK and the signed reference bundle.</span></a></li>
+              <li><a href="/pilot/"><strong>Keys &amp; Registry</strong><span>Get a free CI key, or register your own verifier key.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL NTSB</span> AI incident investigation</h2>
+            <ul class="site-menu-list">
+              <li><a href="/ntsb/"><strong>Investigation console</strong><span>Preserve incident logs, inspect the evidence and replay the analysis.</span></a></li>
+              <li><a href="/ntsb/#intake"><strong>Report an incident</strong><span>Hand in the logs of an incident for investigation.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL DOMAIN</span> Executable reverse engineering</h2>
+            <ul class="site-menu-list">
+              <li><a href="/domainre/"><strong>Reader</strong><span>Read a Mach-O arm64 program in this browser. The file does not leave it.</span></a></li>
+              <li><a href="/domainre/how/"><strong>How it reads</strong><span>Four readers, the grades they give, the seal, and what runs in your browser.</span></a></li>
+              <li><a href="/domainre/record/"><strong>Measured record</strong><span>How often each grade was right, on programs the engine had never seen.</span></a></li>
+              <li><a href="/domainre/limits/"><strong>Scope and limits</strong><span>What it reads, what it leaves open, and what it does not do.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">RECORDS</span> What runs, what was built</h2>
+            <ul class="site-menu-list">
+              <li><a href="/downloads/#pkg-running-worker"><strong>Running Worker</strong><span>The JavaScript that runs in production and the source files it is built from.</span></a></li>
+              <li><a href="/downloads/#pkg-binary-facts"><strong>Binary facts</strong><span>Facts read from the compiled native engines.</span></a></li>
+              <li><a href="/downloads/#pkg-manifest"><strong>Release manifest</strong><span>The hash of every release file, and the publisher key.</span></a></li>
+              <li><a href="/downloads/#pkg-verifier"><strong>Offline verifier</strong><span>Check a receipt without this site.</span></a></li>
+            </ul>
+          </section>
+              </div>
+              <div class="site-menu-side">
+                <p class="site-menu-kicker">LANGUAGE</p>
+                <p class="lang-toggle" role="group" aria-label="Language">
+                  <a href="/docs/" hreflang="en" lang="en" aria-current="true">EN</a>
+                  <a href="/ko/docs/" hreflang="ko" lang="ko">KR</a>
+                </p>
+                <p class="site-menu-kicker">START</p>
+                <p><a class="btn btn-primary btn-compact" href="/pilot/">Free CI Key</a></p>
+                <p><a class="ghost-link" href="/downloads/">OSS v4.0 · MIT OR Apache-2.0</a></p>
+                <p class="site-menu-kicker">RISCON LABS</p>
+                <p><a class="ghost-link" href="https://risconlabs.com/systems?lang=en" target="_blank" rel="noopener noreferrer">All research sites</a></p>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <div class="menu-scrim" aria-hidden="true"></div>
+  <script type="module" src="/scripts/menu.js"></script>
+
+  <main id="main-content">
+    <section class="subpage-hero" aria-labelledby="docs-title">
+      <div class="wrap">
+        <p class="eyebrow">OPEN-SOURCE SPECIFICATION · <span class="ember-inline">ENGINE PARITY v4.0.0 (MIT OR APACHE-2.0)</span></p>
+        <h1 class="subpage-title" id="docs-title">7-mode lexical wire formats, VCSF-36 64-tree classifier, and C11 native ABI.</h1>
+        <p class="serif-lead">
+          The C11/C++17, Python and JavaScript engines share the claim, model and verdict specifications. The CLI and WebCrypto implementations verify Ed25519 receipts.
+        </p>
+      </div>
+    </section>
+
+    <section class="docs-band" aria-label="Specification chapters">
+      <div class="wrap docs-layout">
+        <aside class="docs-toc" aria-label="Table of contents">
+          <span class="eyebrow">CONTENTS</span>
+          <a href="#sec-vcnd">01 · 7-Mode VCND Claims</a>
+          <a href="#sec-router">02 · VCSF-36 &amp; VCPC</a>
+          <a href="#sec-canary">03 · VC-R04 &amp; VCVD v4</a>
+          <a href="#sec-api">04 · 14 Edge REST Routes</a>
+          <a href="#sec-abi">05 · C11 ABI &amp; Lineage</a>
+        </aside>
+
+        <div class="docs-main">
+          <article class="docs-section" id="sec-vcnd" aria-labelledby="h-vcnd">
+            <p class="eyebrow">01 · 7-MODE LEXICAL-MASKED AUTOMATON · MAGIC 0x56434e44</p>
+            <h2 class="heading-lg" id="h-vcnd">Byte-exact 7-mode lexical classification up to VERICULL_MAX_CLAIMS = 32.</h2>
+            <p class="serif-prose">
+              Vericull classifies every UTF-8 byte across 7 lexical states: CODE, LINE_COMMENT (supporting backslash-newline splicing), BLOCK_COMMENT, DOUBLE_STRING, bounded SINGLE_CHAR (preserving Rust lifetime parameters like <'a, 'b> while masking '"' and '\\'), Rust r#*"..."#* raw strings, and C++11 R"delim(...)delim" raw strings.
+            </p>
+            <div class="mockup-stage">
+              <div class="macos-window">
+                <div class="macos-titlebar">
+                  <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+                  <div class="macos-title">vcnd-v4-claim-schema.json — SARIF 2.1.0 properties.claims</div>
+                  <button class="copy-btn" type="button" data-copy-target="code-vcnd" data-copied-label="Copied" data-copied-announce="Copied claim schema JSON" aria-label="Copy claim schema JSON">Copy</button>
+                </div>
+                <pre class="pre-code" id="code-vcnd" role="region" aria-label="claim schema JSON">{
+  "ruleId": "CWE-362",
+  "level": "error",
+  "locations": [{ "physicalLocation": { "artifactLocation": { "uri": "pkg/raft/lease_renew.go" } } }],
+  "properties": {
+    "has_static_invariant": 1,
+    "claims": [
+      { "needle": "lease := node.currentLeasePtr()", "span_start": 0, "span_end": 0, "must_be_absent": 0 },
+      { "needle": "lease.expiryUnixNano = proposedDeadline", "span_start": 0, "span_end": 0, "must_be_absent": 0 },
+      { "needle": "node.mu.TryLock()", "span_start": 96, "span_end": 310, "must_be_absent": 1 }
+    ]
+  }
+}</pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="docs-section" id="sec-router" aria-labelledby="h-router">
+            <p class="eyebrow">02 · VCSF-36 64-TREE GBDT &amp; VCPC 4-SCOPE CATALOG</p>
+            <h2 class="heading-lg" id="h-router">36 features (18 from the submitted source and claims, 18 from submitter-reported evidence), fixture-grouped 5-fold CV, and fail-closed float32 math.</h2>
+            <p class="serif-prose">
+              VCSF-36 uses four nine-feature groups covering lexical boundaries, claim spans, guards and catalog matches, and reported sanitizer outcomes. The grouped five-fold evaluation on 480 synthetic records from 48 fixture families yielded OOF AUROC 0.9946 and F1 0.9500.
+            </p>
+          </article>
+
+          <article class="docs-section" id="sec-canary" aria-labelledby="h-canary">
+            <p class="eyebrow">03 · VC-R04 WILSON LOWER-BOUND GATE &amp; VERICULL-VCVD-V4</p>
+            <h2 class="heading-lg" id="h-canary">Wilson quorum and the canonical receipt payload.</h2>
+            <p class="serif-prose">
+              The dynamic evidence gate requires at least four reported attempts and a Wilson 95% lower bound of 0.50. This signed reference example uses a synthetic fixture.
+            </p>
+            <div class="mockup-stage">
+              <div class="macos-window">
+                <div class="macos-titlebar">
+                  <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+                  <div class="macos-title">VERICULL-VCVD-V4 — Canonical UTF-8 preimage signed by RFC 8032 Ed25519</div>
+                  <button class="copy-btn" type="button" data-copy-target="code-vcvd" data-copied-label="Copied" data-copied-announce="Copied canonical receipt payload" aria-label="Copy canonical receipt payload">Copy</button>
+                </div>
+                <pre class="pre-code" id="code-vcvd" role="region" aria-label="canonical receipt payload">VERICULL-VCVD-V4
+{&quot;action_code&quot;:&quot;ACTION_CULL&quot;,&quot;best_pattern_id&quot;:&quot;VCPC-01-HPACK-SHADOW&quot;,&quot;best_pattern_overlap&quot;:8,&quot;case_id&quot;:&quot;VC-2026-401&quot;,&quot;claims&quot;:[{&quot;must_be_absent&quot;:0,&quot;needle&quot;:&quot;hdr_buf = kmalloc(cap_len, GFP_KERNEL);&quot;,&quot;span_end&quot;:0,&quot;span_start&quot;:0},{&quot;must_be_absent&quot;:0,&quot;needle&quot;:&quot;memcpy(hdr_buf + dst_off, wire_src, copy_len);&quot;,&quot;span_end&quot;:0,&quot;span_start&quot;:0}],&quot;claims_passed&quot;:1,&quot;claims_total&quot;:2,&quot;comment_shadow_offsets&quot;:[-1,288],&quot;failed_claim_index&quot;:1,&quot;file_path&quot;:&quot;src/http2/hpack_decoder.c&quot;,&quot;has_static_invariant&quot;:0,&quot;highest_stage&quot;:-1,&quot;matched_offsets&quot;:[124,-1],&quot;provenance_seal_hash&quot;:&quot;0xaf945cb54ebb13e9&quot;,&quot;repro_attempts&quot;:5,&quot;repro_passes&quot;:0,&quot;repro_quorum_met&quot;:false,&quot;router_action&quot;:0,&quot;source_snippet&quot;:&quot;int hpack_emit_literal(u8 *wire_src, size_t dst_off, size_t copy_len, size_t cap_len) {\n    char quote_delim = &#x27;\&quot;&#x27;;\n    u8 *hdr_buf = kmalloc(cap_len, GFP_KERNEL);\n    if (!hdr_buf || dst_off + copy_len &gt; cap_len)\n        return -EINVAL;\n    /* legacy unsafe path removed in v3.9:\n       memcpy(hdr_buf + dst_off, wire_src, copy_len); */\n    return hpack_checked_copy(hdr_buf, cap_len, dst_off, wire_src, copy_len, quote_delim);\n}\n&quot;,&quot;stage_code&quot;:&quot;NONE&quot;,&quot;stage_mask&quot;:0,&quot;sweep_digest_hex&quot;:&quot;0xdd916352cc9e4eb3&quot;,&quot;telemetry&quot;:{&quot;analysis_text&quot;:&quot;Scanner flagged unchecked memcpy in hpack_emit_literal header literal decoder.&quot;,&quot;confidence&quot;:0.94,&quot;sanitizer_log&quot;:&quot;&quot;,&quot;severity&quot;:&quot;critical&quot;,&quot;witness_log&quot;:&quot;&quot;},&quot;top_pattern_score&quot;:5.9388,&quot;tp_probability&quot;:0.0092,&quot;verdict_code&quot;:&quot;CULLED_UNANCHORED_CLAIM&quot;,&quot;verdict_state&quot;:0,&quot;vuln_class&quot;:&quot;CWE-787: Out-of-Bounds Write&quot;,&quot;wilson_ci95&quot;:[0,0.4345]}</pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="docs-section" id="sec-api" aria-labelledby="h-api">
+            <p class="eyebrow">04 · 14 EDGE REST ENDPOINTS</p>
+            <h2 class="heading-lg" id="h-api">Core adjudication, SARIF gating, KV keys, and all 5 Vericull Suite services.</h2>
+            <div class="ledger-scroll" role="region" aria-label="Edge REST endpoint table">
+              <table class="seal-ledger" aria-label="Vericull v4.0 Edge REST endpoints">
+                <thead>
+                  <tr>
+                    <th scope="col">Method &amp; Path</th>
+                    <th scope="col">Auth</th>
+                    <th scope="col">Contract</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>GET /api/v1/health</td><td>Public</td><td>Reports v4.0.0 engine, 64-tree hash, 5 suite services &amp; KV status</td></tr>
+                  <tr><td>POST /api/v1/tokens/issue</td><td>Public</td><td>Issues free 500-call <code>vc_oss_...</code> key (<code>ci-gate</code>, <code>kernel-lab</code>, <code>suite-api</code>)</td></tr>
+                  <tr><td>GET /api/v1/tokens/inspect</td><td>Bearer</td><td>Verifies <code>VERICULL-TOKEN-V4</code> &amp; live <code>quota_remaining</code></td></tr>
+                  <tr><td>POST /api/v1/adjudicate</td><td>Optional Bearer</td><td>Adjudicates &amp; signs 1 dossier under <code>VERICULL-VCVD-V4</code></td></tr>
+                  <tr><td>POST /api/v1/sarif-gate</td><td>Optional Bearer</td><td>Checks up to 50 SARIF 2.1.0 findings. Unresolved findings require review before CI can pass.</td></tr>
+                  <tr><td>POST /api/v1/suite/audit</td><td>Optional Bearer</td><td>Service 1: Mechanized Audit Gate (<code>VERICULL-SUITE-V4</code>)</td></tr>
+                  <tr><td>POST /api/v1/suite/arena</td><td>Optional Bearer</td><td>Checks submitted approval traces for guard markers</td></tr>
+                  <tr><td>POST /api/v1/suite/rtl-prove</td><td>Optional Bearer</td><td>Checks Verilog/SV source and evaluates reported regression quorum</td></tr>
+                  <tr><td>POST /api/v1/suite/route-budget</td><td>Optional Bearer</td><td>Estimates panel review costs from supplied token budgets and rates</td></tr>
+                  <tr><td>POST /api/v1/suite/memory-promote</td><td>Optional Bearer</td><td>Service 5: Post-Mortem Memory Promoter</td></tr>
+                  <tr><td>POST /api/v1/verify</td><td>Public</td><td>Verifies signed dossiers, bundles, attestations and suite receipts with the configured reference key</td></tr>
+                  <tr><td>GET /api/v1/receipts/:id</td><td>Issuing Bearer for workspace receipts</td><td>Fetches a stored receipt. Receipts issued without a token are accessible by ID.</td></tr>
+                  <tr><td>POST /api/v1/attestations</td><td>Public</td><td>Signs a self-declared deployment profile under <code>VERICULL-ATTEST-V4</code>. The declared fields are not measured.</td></tr>
+                  <tr><td>GET /api/v1/attestations/:id</td><td>Public ID</td><td>Fetches the signed <code>VC-OSS-...</code> registration, including the contact email</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="docs-section" id="sec-abi" aria-labelledby="h-abi">
+            <p class="eyebrow">05 · C11 NATIVE ABI (VERICULL_ABI_VERSION = 401) &amp; LINEAGE</p>
+            <h2 class="heading-lg" id="h-abi">Cross-platform include/vericull_core.h (.dylib & .so) under MIT OR Apache-2.0.</h2>
+            <div class="mockup-stage">
+              <div class="macos-window">
+                <div class="macos-titlebar">
+                  <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+                  <div class="macos-title">include/vericull_core.h — ABI v401 excerpt</div>
+                  <button class="copy-btn" type="button" data-copy-target="code-abi" data-copied-label="Copied" data-copied-announce="Copied C11 ABI header excerpt" aria-label="Copy C11 ABI header excerpt">Copy</button>
+                </div>
+                <pre class="pre-code" id="code-abi" role="region" aria-label="C11 ABI header excerpt">#define VERICULL_ABI_VERSION    401u
+/* ABI 402 adds trusted lexer-mode selection, per-stage S3/S4 evidence with presence flags
+ * (issuance semantics &quot;vericull.stage-evidence.v2&quot;), buffer-level lexer ambiguity reporting,
+ * status-returning pattern recall and documented length caps. `vericull_abi_version()` returns
+ * this value. */
+#define VERICULL_ABI_VERSION_402 402u
+#define VERICULL_NEEDLE_MAGIC   0x56434E44u /* &quot;VCND&quot;: Vericull Claim Needle Descriptor */
+#define VERICULL_VERDICT_MAGIC  0x56435644u /* &quot;VCVD&quot;: Vericull Cryptographic Verdict Digest */
+#define VERICULL_MAX_CLAIMS     32
+#define VERICULL_MAX_NODES      32
+#define VERICULL_NUM_FEATURES   36
+
+int32_t vericull_adjudicate(
+    const uint8_t* haystack,
+    uint32_t haystack_len,
+    const VericullClaim* claims,
+    uint32_t num_claims,
+    const VericullGBDTTree* trees,
+    uint32_t num_trees,
+    float base_score_logit,
+    const float* features,
+    uint32_t num_features,
+    const uint8_t* query_bytes,
+    uint32_t query_len,
+    uint32_t query_cwe_id,
+    const VericullPatternItem* patterns,
+    uint32_t num_patterns,
+    uint32_t repro_passes,
+    uint32_t repro_attempts,
+    int32_t  has_static_invariant,
+    int32_t  stage_mask,
+    VericullReport* out_report
+);</pre>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  <p class="visually-hidden" id="copy-status" role="status" data-copy-failed="Could not copy automatically. The text is selected; copy it manually."></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav class="footer-grid" aria-label="Site map">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <span class="brand-aperture" aria-hidden="true"></span>
+            <span>Vericull</span>
+          </a>
+          <p class="body-sm mt-12">Vericull is the cybersecurity R&amp;D group within RISCON Labs. We develop open-source engines and browser, CLI and API tools for checking security claims against submitted evidence.</p>
+          <a class="footer-about-link" href="/about/">About Vericull<span aria-hidden="true">→</span></a>
+        </div>
+        <div>
+          <p class="footer-col-title">Open-Source Suite</p>
+          <ul class="footer-links">
+            <li><a href="/">Workbench (3-Pane Triage + RTL Tab)</a></li>
+            <li><a href="/security/">Cybersecurity</a></li>
+            <li>
+              <a href="/suite/">Vericull 5-Service Suite</a>
+              <ul class="footer-links footer-suite-links">
+                <li><a href="/suite/#audit">Mechanized Audit Gate</a></li>
+                <li><a href="/suite/#arena">1-Person ASI Red-Team Arena</a></li>
+                <li><a href="/suite/#rtl-prove">Dry-Lab RTL Checks</a></li>
+                <li><a href="/suite/#route-budget">Cost-Aware Triage Router</a></li>
+                <li><a href="/suite/#memory-promote">Post-Mortem Memory Promoter</a></li>
+              </ul>
+            </li>
+            <li><a href="/docs/">Technical Docs & C11 ABI</a></li>
+            <li><a href="/integrations/">CI & Sandbox Integrations</a></li>
+            <li><a href="/downloads/">OSS SDK v4.0 & Releases</a></li>
+            <li><a href="/pilot/">Free CI Keys & Key Registry</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Vericull NTSB</p>
+          <ul class="footer-links">
+            <li><a href="/ntsb/">Overview</a></li>
+            <li><a href="/ntsb/#console">Investigation console</a></li>
+            <li><a href="/ntsb/#highlights">Why Vericull NTSB</a></li>
+            <li><a href="/ntsb/#technology">Technology</a></li>
+            <li><a href="/ntsb/#principles">Research principles</a></li>
+            <li><a href="/ntsb/#intake">Report incident</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Pipeline & Licenses</p>
+          <ul class="footer-links">
+            <li><a href="/#byte-span">7-Mode VCND Byte Sweep</a></li>
+            <li><a href="/#router">VCSF-36 64-Tree Classifier</a></li>
+            <li><a href="/LICENSE.txt">License (MIT OR Apache-2.0)</a></li>
+            <li><a href="/THIRD_PARTY_NOTICES.txt">0 Labs Lineage &amp; Notices</a></li>
+            <li><a href="/fonts/OFL.txt">Font licenses (OFL 1.1)</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">RISCON Ecosystem</p>
+          <ul class="footer-links">
+            <li><a href="https://simul.risconlabs.com/?lang=en" target="_blank" rel="noopener noreferrer">SIMUL</a></li>
+            <li><a href="https://corvel.risconlabs.com/en/" target="_blank" rel="noopener noreferrer">Corvel</a></li>
+            <li><a href="https://risconlabs.com/?lang=en" target="_blank" rel="noopener noreferrer">RISCON Labs</a></li>
+            <li><a href="https://risconlabs.com/systems?lang=en" target="_blank" rel="noopener noreferrer">All research sites</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="footer-bottom">
+        <span>© 2026 RISCON Co., Ltd. · Licensed under MIT OR Apache-2.0 · Conceptual lineage attribution: Copyright (c) 2026 0 Labs (github.com/0sec-labs/0)</span>
+        <span><a href="/docs/" hreflang="en" lang="en">EN</a> / <a href="/ko/docs/" hreflang="ko" lang="ko">KR</a> · <a href="mailto:hello@risconlabs.com">hello@risconlabs.com</a></span>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="/scripts/subpages.js"></script>
+</body>
+</html>

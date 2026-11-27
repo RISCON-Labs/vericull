@@ -1,0 +1,74 @@
+{
+  "schema": "riscon.integration-contract.v2.1",
+  "domain": "vericull",
+  "display_name": "Vericull Cybersecurity Research & Audit Gate",
+  "archetype": "A",
+  "escalation_range": {
+    "start_phase": 5,
+    "target_phase": 16,
+    "baseline_commit": "67720cfde5f51f38333711277e0db108e640c8f5"
+  },
+  "branch": "phase/vericull-p5-p16-20261123",
+  "in_place_evolution_policy": {
+    "annex_split_forbidden": true,
+    "island_dirs_forbidden": [
+      "phase_kernel",
+      "v2"
+    ],
+    "live_main_modules": [
+      "include/vericull_core.h",
+      "native/vericull_core.cpp",
+      "vericull/core.py",
+      "public/scripts/verifier-core.js",
+      "src/worker.js",
+      "src/sarif.js"
+    ],
+    "protected_paths": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT",
+      "wrangler.example.json"
+    ]
+  },
+  "native_verdict_enum": [
+    "PASS",
+    "HOLD",
+    "BLOCK",
+    "FAIL"
+  ],
+  "kit_unification_mode": "unified",
+  "mutual_sha256_pins": {
+    "public/releases/vericull-witness-kit-v4.tar.gz": "b32fb4d782a80098cc6d83e9e6df3042368ce436c85227e21f953e6358f084a9",
+    "public/releases/vericull-refutation-kit-20261123-20674f12.tar.gz": "15670d6aecf109f131136c4b51db3f6953a157eea0ea6ec2e0620d8eda7c5c8c"
+  },
+  "guardrails": {
+    "SEC-GR-01": "No live unauthorized network scanning or exploitation; no weaponized 0-day/malware distribution; offline isolated sandbox verification only",
+    "SEC-GR-02": "Fail-closed parsing on malformed bytes, recursion bombs, integer overflows, and invalid SARIF/SBOM/policy schemas",
+    "SEC-GR-03": "Human circuit breaker for destructive remediation/containment (auto_executed=0); cryptographic Ed25519 receipts required",
+    "SEC-GR-04": "Honest false-pass upper bounds, zero unverified claims, composite_score='none', offline reproducible verification"
+  },
+  "provenance": {
+    "accreditation_status": "NOT_ACCREDITED_DRY_LAB_ONLY",
+    "composite_score": "none",
+    "human_auditor_decision": null,
+    "field_exploit_execution": 0
+  },
+  "manifesto_anchor": {
+    "ko": "하나의 ASI를 하나의 인간이 감사한다. 앞서는 것은 능력이 아니라 존재다.",
+    "en": "One human audits one ASI. What leads is existence, not capability.",
+    "author": "Byung Chul (Alex) Lee, Founder, RISCON Labs"
+  },
+  "audit_models": {
+    "author_draft": "[REDACTED: internal routing]",
+    "hostile_auditor_primary": "[REDACTED: internal routing]",
+    "uncensored_alpha_model": "[REDACTED: internal routing]",
+    "budget_cap_usd": "[REDACTED: internal spend]",
+    "prior_cumulative_spend_usd": "[REDACTED: internal spend]",
+    "redaction_note": "Unpublished internal gateway routing identifiers and spend figures redacted for v4.0.1 public release. Among the 37 signed assurance artifacts, 5 resealed for this redaction (integration-contract.json, merkle-dossier.json, phase9-cleanroom-merkle-report.json, attestation-chain.json, h00-audit-report.json) while 32 (all engine, corpus, model, oracle, formal, benchmark, defect ledger, SBOM, WASM, cloud witness, SDK, witness kit, refutation kit, and Darwin dylib artifacts) remain byte-identical to v4.0.0 commit 7182e37; unsigned public packaging, verifier hardening, and tests also changed (listed in CHANGELOG.md). Supersedes v4.0.0 assurance-manifest.json SHA-256 ef92491e98021de996f77761545c5ddd4c02af2b8720cd71c84efc218919dc21."
+  },
+  "checkpoints": [
+    "P6",
+    "P9",
+    "P12",
+    "P16"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "vericull",
+  "version": "4.0.0",
+  "description": "Deterministic evidence triage, VCSF-36 classification, SARIF gating, and Ed25519 receipt verification",
+  "license": "MIT OR Apache-2.0",
+  "type": "module",
+  "author": "RISCON Co., Ltd. and Vericull Contributors",
+  "homepage": "https://vericull.risconlabs.com",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build:native": "make -C native all smoke",
+    "build:ntsb": "python3 -B tools/build_ntsb.py",
+    "build:pages": "python3 -B tools/render_pages.py && python3 -B tools/render_security.py",
+    "build:security-package": "python3 -B tools/build_security_package.py",
+    "build:releases": "python3 -I tools/build_releases.py",
+    "test": "node --test tests/verifier.test.mjs tests/counterexamples.test.mjs tests/ntsb.test.mjs tests/security-evidence.test.mjs tests/security-case.test.mjs tests/core-astra.test.mjs tests/engine-r2.test.mjs tests/worker-astra.test.mjs tests/frontend-astra.test.mjs tests/tools-r2.test.mjs tests/worker-r2.test.mjs tests/cli-r2.test.mjs tests/r3.test.mjs tests/r4.test.mjs tests/r5.test.mjs tests/r6.test.mjs tests/negative-controls.test.mjs",
+    "check": "node tools/check_site.mjs --python",
+    "e2e": "node tools/e2e_cdp_check.mjs"
+  }
+}

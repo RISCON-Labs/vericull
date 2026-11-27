@@ -1,0 +1,176 @@
+{
+  "accreditation_status": "NOT_ACCREDITED_DRY_LAB_ONLY",
+  "artifacts": {
+    "corpus/adversarial-redteam-512.v1.json": {
+      "bytes": 494792,
+      "sha256": "97173f83b146d22acb06717d45437aa3d3d50254224986244840c928103d4df9"
+    },
+    "corpus/spub-cwe-owasp-juliet-cve.v1.json": {
+      "bytes": 129492,
+      "sha256": "97b2b2c6a8d064f61c28d66e8669519a91b932b577b9dd8ced81aa0b1b23659c"
+    },
+    "data/standards/external-security-oracles.v1.json": {
+      "bytes": 22763,
+      "sha256": "d9c57d1164c43a3b339bf01b79fa97925641c18209dba37234c0e8b8f43e2f70"
+    },
+    "docs/audit/ASSURANCE-DOSSIER.md": {
+      "bytes": 28254,
+      "sha256": "1f02bc3587417cce68cd76178dfbabf9edf5e6bf8496cfb2418b30bd8a60fdb9"
+    },
+    "docs/audit/VERICULL-AUDIT-PROTOCOL-v1.md": {
+      "bytes": 15403,
+      "sha256": "5232b66f751ee34ceaad464aa9c140442295fc02ddbe98eb53857e0ad3cc7deb"
+    },
+    "docs/audit/VVA-REPORT.md": {
+      "bytes": 8964,
+      "sha256": "04db031e71bfbc62b1f3aae6f6180585f3a6f60f5cf7837e59be0a168d45784d"
+    },
+    "docs/audit/integration-contract.json": {
+      "bytes": 3415,
+      "sha256": "0a2940014e8262d3251c15a9a1c468e2650764ae403718cab9cc3da530647fac"
+    },
+    "public/audit/adversarial-benchmark-report.json": {
+      "bytes": 134374,
+      "sha256": "d49ff31dc0884592d4fa8d5c884c6b8bc031f324de9931838f30c2540c35c78a"
+    },
+    "public/audit/assurance-matrix.json": {
+      "bytes": 5959,
+      "sha256": "334ca0d27fb277292032c285d93c6c652c092a79a2ceb224374bab8707096138"
+    },
+    "public/audit/attestation-chain.json": {
+      "bytes": 19555,
+      "sha256": "5f0d280658c73da2836842176d5ca39184c0999b287508a80d0c2f239355adf1"
+    },
+    "public/audit/audit-defect-ledger.json": {
+      "bytes": 16292,
+      "sha256": "53da6359a83aa154673d7292867f7e0198eb64b00ff0bf5ee81df05465b799fd"
+    },
+    "public/audit/binary-facts.json": {
+      "bytes": 21899,
+      "sha256": "b005d6f88d03a323df4aa3f7c84264b2ecced0010705dfe52389e785ab3072d8"
+    },
+    "public/audit/cloud-runs.json": {
+      "bytes": 4940,
+      "sha256": "7ae4adf808dfe9a2d7ce4e3693df4f360baa0374ad80d0ee2528e83b258b9a16"
+    },
+    "public/audit/external-oracles-report.json": {
+      "bytes": 64462,
+      "sha256": "2542502a960251b5f1dca516a441b294d1849712a64180ea24cf171a3987895f"
+    },
+    "public/audit/formal-verification-report.json": {
+      "bytes": 20256,
+      "sha256": "ebd8b2466bde49903fb11f7940c5a0ba7eb27216a4690f3bff1ff363a5ce5916"
+    },
+    "public/audit/h00-audit-report.json": {
+      "bytes": 19695,
+      "sha256": "a2a7b26d3a2defecb1714d34a6a22d44c65b6f757a377038080d3f8c88996913"
+    },
+    "public/audit/merkle-dossier.json": {
+      "bytes": 46025,
+      "sha256": "4253bd6aa065b8633759256923496284653eaae805a84778d8fd30f2aec833cd"
+    },
+    "public/audit/oracle-neg-controls.json": {
+      "bytes": 29011,
+      "sha256": "b250c26b1a1aad254c1381c50a23c82ed5b61ab0feb94677709acbbe72c89859"
+    },
+    "public/audit/phase10-diversity-sbom-report.json": {
+      "bytes": 15003,
+      "sha256": "e6fc7da9e09a42f63fc794be6a569ad3841559b6e0a524471829adfdf44f2929"
+    },
+    "public/audit/phase11-binary-formal-report.json": {
+      "bytes": 8561,
+      "sha256": "ac0d58755c938c55fcea225a6d10af7c3a2260a668afa4dbf274d9fee9deecc6"
+    },
+    "public/audit/phase12-fuzzing-report.json": {
+      "bytes": 5458,
+      "sha256": "b40f9a4a7bc7913fcbc95d29566b83ec0b56815a074636fd1d07bc7e6849dd0f"
+    },
+    "public/audit/phase13-containment-report.json": {
+      "bytes": 6148,
+      "sha256": "ec199ca636885bf0be019090f26201b0026613a3e4a2d84436222ecad9c55c5f"
+    },
+    "public/audit/phase14-capability-report.json": {
+      "bytes": 8764,
+      "sha256": "2a1429214be556a5626d7b601f4fe4dd66226122cd0dfd2d2cc83fad9521017d"
+    },
+    "public/audit/phase5-calibration-report.json": {
+      "bytes": 346188,
+      "sha256": "be4226f070276f147f1c0ad704fe193162865cba9e55b0a5135870f8c5dbc03b"
+    },
+    "public/audit/phase6-formal-vva-report.json": {
+      "bytes": 10345,
+      "sha256": "729ef61c3cc2f71797f6688b48341cee962ad592cf443d4ead5e087dba60fccf"
+    },
+    "public/audit/phase7-spub-report.json": {
+      "bytes": 56377,
+      "sha256": "4bdc91ac1a1cd7b225c213f40e3d1250cc5883806cca13b9c1ecf3fd5d89c1fd"
+    },
+    "public/audit/phase8-minimax-report.json": {
+      "bytes": 39514,
+      "sha256": "596a2018359752ee83b2921a5a1ab69cd533f8276fa0aad222f118895d985fda"
+    },
+    "public/audit/phase9-cleanroom-merkle-report.json": {
+      "bytes": 82098,
+      "sha256": "fb08431b20d48cfa6a369cefcb522d62f601894b83b417b95bc876080ccdfbb4"
+    },
+    "public/audit/running-worker.json": {
+      "bytes": 8141,
+      "sha256": "f8d3c22c42b96ae2a3cca7df069ac5415250ebe7e674266147cfb5bb8101ab81"
+    },
+    "public/audit/sbom-cyclonedx.json": {
+      "bytes": 20195,
+      "sha256": "3fbda6943e6a8222f8c595b2746acf73a4f87a9c4a5b42a0b768c861b530e082"
+    },
+    "public/audit/sbom-spdx.json": {
+      "bytes": 21356,
+      "sha256": "d6ed943fb3489441ce000ee438b666bd472debac5daf71a3bda79f5d9eeaa31c"
+    },
+    "public/audit/vericull-zero-cap.wasm": {
+      "bytes": 5017,
+      "sha256": "d6238ced3868d7d0fab9de72fc71a170abf92075ccdd3147747083ad645ef36e"
+    },
+    "public/data/forensic-dossiers.json": {
+      "bytes": 142330,
+      "sha256": "ba7a934322897c40ea441fb17c9c1592d64c0dd9a9eaa53322739c5416298c3e"
+    },
+    "public/releases/manifest.json": {
+      "bytes": 3794,
+      "sha256": "9a38ea2e128c5745e7f19338d6cce8acf9fadd6549bfe4c929192d819c78d6c4"
+    },
+    "public/releases/vericull-oss-sdk-v4.tar.gz": {
+      "bytes": 459851,
+      "sha256": "16783e2847568e20ace5d1498e212cf146b6cbf469dadf65e29052cc300712f0"
+    },
+    "public/releases/vericull-refutation-kit-20261123-20674f12.tar.gz": {
+      "bytes": 270692,
+      "sha256": "15670d6aecf109f131136c4b51db3f6953a157eea0ea6ec2e0620d8eda7c5c8c"
+    },
+    "public/releases/vericull-witness-kit-v4.tar.gz": {
+      "bytes": 531963,
+      "sha256": "b32fb4d782a80098cc6d83e9e6df3042368ce436c85227e21f953e6358f084a9"
+    }
+  },
+  "composite_score": "none",
+  "field_exploit_execution": 0,
+  "generated_on": "2026-11-26",
+  "human_auditor_decision": null,
+  "machine_gate_verdict": "REQUIRES_HUMAN_AUDIT",
+  "manifesto_anchor": {
+    "author": "Byung Chul (Alex) Lee, Founder, RISCON Labs",
+    "en": "One human audits one ASI. What leads is existence, not capability.",
+    "ko": "하나의 ASI를 하나의 인간이 감사한다. 앞서는 것은 능력이 아니라 존재다."
+  },
+  "native_source_sha256": "62d78d138c315e15297136f475d9cb75d71f3d2ba713fe1e3680ffcd0a8c0d01",
+  "native_source_sha256_formula": "SHA-256(include/vericull_core.h + \"\\n\" + native/vericull_core.cpp)",
+  "schema": "vericull.assurance-manifest.v1",
+  "signing": {
+    "algorithm": "Ed25519 (RFC 8032)",
+    "domain": "VERICULL-ASSURANCE-MANIFEST-V1",
+    "ed25519_signature_hex": "c456ad1fe11b67a692b37167e262152563c82cb14bf71a89786f57d4e22842c3aa87a3bd228dab1c8605885339218560f7bc79c4b02f9d1fae5eeb232ceb590f",
+    "key_scope": "configured_signer",
+    "payload_sha256": "6b2ca2262ed1b9ec8390752b89365703e70178ada35bd6efa7ce2cab87e0ace4",
+    "public_key_fingerprint_sha256": "01805aa7bbb121f13be7eb03b5a541b9ce474a46c4ed73e88a38f9474c976c09",
+    "public_key_hex": "418f3ba915d9efa93729d6db323f307b65ffdf476c7228247320542a2b17e03e",
+    "signature_tier": "SIGNED_RELEASE_KEY"
+  }
+}

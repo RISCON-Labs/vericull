@@ -1,0 +1,28 @@
+{
+  "name": "vericull",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/cdn-cgi/rum*"]
+  },
+  "kv_namespaces": [
+    {
+      "binding": "VERICULL_STORE",
+      "id": "REPLACE_WITH_YOUR_CLOUDFLARE_KV_NAMESPACE_ID"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "VERICULL_TOKENS", "class_name": "VericullTokenStore" }
+    ]
+  },
+  "migrations": [
+    { "tag": "vericull-token-store-v1", "new_sqlite_classes": ["VericullTokenStore"] }
+  ],
+  "routes": [
+    { "pattern": "vericull.example.com", "custom_domain": true }
+  ]
+}

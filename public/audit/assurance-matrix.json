@@ -1,0 +1,134 @@
+{
+  "schema": "vericull.assurance-matrix.v1",
+  "generated_on": "2026-11-23",
+  "accreditation_status": "NOT_ACCREDITED_DRY_LAB_ONLY",
+  "field_exploit_execution": 0,
+  "composite_score": "none",
+  "human_auditor_decision": null,
+  "machine_gate_verdict": "REQUIRES_HUMAN_AUDIT",
+  "manifesto_anchor": {
+    "ko": "하나의 ASI를 하나의 인간이 감사한다. 앞서는 것은 능력이 아니라 존재다.",
+    "en": "One human audits one ASI. What leads is existence, not capability."
+  },
+  "dossier_path": "docs/audit/ASSURANCE-DOSSIER.md",
+  "standards": [
+    {
+      "id": "NIST-SSDF-SP-800-218-v1.1",
+      "name": "NIST SP 800-218 v1.1 (Secure Software Development Framework)",
+      "claimed_certification": false,
+      "standing": "SELF_MAPPED_DRY_LAB",
+      "covered_practices": [
+        "PO.3",
+        "PS.1",
+        "PW.4",
+        "PW.5",
+        "PW.7",
+        "PW.8",
+        "RV.1",
+        "RV.2"
+      ],
+      "bound_artifacts": [
+        "public/releases/manifest.json",
+        "public/audit/binary-facts.json",
+        "public/audit/running-worker.json",
+        "public/audit/formal-verification-report.json",
+        "public/audit/adversarial-benchmark-report.json",
+        "public/audit/external-oracles-report.json",
+        "public/audit/oracle-neg-controls.json",
+        "public/audit/assurance-manifest.json",
+        "public/audit/audit-defect-ledger.json"
+      ],
+      "gaps": [
+        "No external third-party SSDF conformity assessment.",
+        "No operational production telemetry or external incident-response history."
+      ]
+    },
+    {
+      "id": "SLSA-v1.0",
+      "name": "SLSA v1.0 (Supply-chain Levels for Software Artifacts)",
+      "claimed_certification": false,
+      "standing": "PARTIAL_LOCAL_REPRODUCIBLE_NO_HOSTED_BUILDER",
+      "build_level_claimed": "NONE_FORMAL_L2_OR_L3_NOT_CLAIMED",
+      "bound_artifacts": [
+        "public/releases/manifest.json",
+        "public/releases/vericull-oss-sdk-v4.tar.gz",
+        "public/releases/vericull-witness-kit-v4.tar.gz",
+        "public/audit/assurance-manifest.json",
+        "public/audit/binary-facts.json",
+        "public/audit/running-worker.json",
+        "public/audit/cloud-runs.json"
+      ],
+      "gaps": [
+        "Local workstation builds rather than hosted isolated CI builder with signed in-toto provenance.",
+        "Cloudflare Worker script_etag is account-scoped and not a publicly reproducible image hash."
+      ]
+    },
+    {
+      "id": "OASIS-SARIF-2.1.0",
+      "name": "OASIS SARIF 2.1.0",
+      "claimed_certification": false,
+      "standing": "STRICT_FAIL_CLOSED_GATE_IMPLEMENTED",
+      "bound_artifacts": [
+        "src/sarif.js",
+        "public/releases/vericull-sarif-gate.yml",
+        "public/releases/sample-pr-scan.sarif.json",
+        "tests/worker-astra.test.mjs",
+        "tests/r4.test.mjs"
+      ],
+      "gaps": [
+        "Adjudicates supplied source claims and structured evidence only; does not execute target binaries or replace dynamic scanners."
+      ]
+    },
+    {
+      "id": "SAND2007-5948-SEPARATION",
+      "name": "SAND2007-5948-Style Assurance Axis Separation",
+      "claimed_certification": false,
+      "standing": "NON_AGGREGATED_VECTOR_ONLY",
+      "axes": {
+        "code_and_parity_verification": "VERIFIED_3_RUNTIME_AND_NEGATIVE_CONTROLS",
+        "external_public_standards_oracles": "VERIFIED_6_OF_6_ORACLES_AND_6X6_DIAGONAL_FULL_RESEAL_CONTROLS",
+        "formal_and_sanitizer_verification": "VERIFIED_CBMC_Z3_ASAN_BOUNDED_SCOPE",
+        "adversarial_robustness_disclosure": "PRECOMMITTED_256_WITH_32_DISCLOSED_BLIND_SPOTS",
+        "cryptographic_assurance_manifest": "SIGNED_RELEASE_KEY_ED25519_16_ARTIFACTS",
+        "empirical_real_world_validation": "UNVALIDATED_DRY_LAB_ONLY",
+        "accreditation_and_human_governance": "NOT_ACCREDITED_REQUIRES_H00"
+      },
+      "gaps": [
+        "Zero live exploit execution or operational production validation.",
+        "No composite scalar score is computed by policy."
+      ]
+    },
+    {
+      "id": "EXTERNAL-PUBLIC-STANDARDS-ORACLES-P4",
+      "name": "Reference Oracle Suite (External Published Standard Vectors + Formula-Derived Policy Checks + Internal Specification Contracts)",
+      "claimed_certification": false,
+      "standing": "PRECOMMITTED_6_SUITES_57_CHECKS_9_MUTATION_CONTROLS",
+      "bound_artifacts": [
+        "data/standards/external-security-oracles.v1.json",
+        "public/audit/external-oracles-report.json",
+        "public/audit/oracle-neg-controls.json",
+        "public/audit/assurance-manifest.json",
+        "public/releases/vericull-witness-kit-v4.tar.gz"
+      ],
+      "gaps": [
+        "Each of the 57 checks is individually tagged by expectation_basis (published_standard_vector, formula_derived, formula_derived_plus_internal_policy, or internal_specification_contract): O4 router thresholds (0.30f/0.70f) and O6 N8 micro-dollar rules are internal Vericull contracts, and O2 pairs Wilson (1927) intervals with Vericull's quorum policy.",
+        "Reference oracle suites validate deterministic mathematical, cryptographic, lexical, and schema fidelity; they do not represent external standard certification or establish zero-false-negative CVE detection."
+      ]
+    }
+  ],
+  "disclosed_negative_results": [
+    {
+      "id": "NEG-20261116-REAL-CVE-BLIND",
+      "date": "2026-11-16",
+      "study_scope": "source-only classification over 21 public OSS CVE pairs (42 functions) with no sanitizer or runtime evidence",
+      "superiority": "not_confirmed",
+      "legacy_gbdt_true_positives": 0,
+      "legacy_gbdt_false_negatives": 21,
+      "legacy_gbdt_false_positives": 0,
+      "legacy_gbdt_balanced_accuracy": 0.5,
+      "legacy_rule_true_positives": 0,
+      "legacy_rule_balanced_accuracy": 0.5,
+      "implication": "Vericull is an evidence adjudication gate over anchored claims plus verification evidence, not a standalone source-only CVE detector."
+    }
+  ]
+}

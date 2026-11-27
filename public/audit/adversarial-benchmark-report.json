@@ -1,0 +1,5411 @@
+{
+ "blind_spot_misses": [
+  {
+   "by_design_engine_behavior": "the engine is lexical and does not evaluate conditional compilation, so the dead bytes count as active code",
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "expected_outcome": "SAT:0",
+   "ground_truth": "the preprocessor removes the #if 0 group, so the needle never reaches the compiler",
+   "id": "AE-8-01",
+   "observed_outcome": "SAT:1",
+   "title": "needle inside a dead #if 0 block"
+  },
+  {
+   "by_design_engine_behavior": "the engine is lexical and does not evaluate conditional compilation, so the dead bytes count as active code",
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "expected_outcome": "SAT:0",
+   "ground_truth": "the preprocessor removes the #if 0 group, so the needle never reaches the compiler",
+   "id": "AE-8-02",
+   "observed_outcome": "SAT:1",
+   "title": "needle inside a dead #if 0 block"
+  },
+  {
+   "by_design_engine_behavior": "the engine is lexical and does not evaluate conditional compilation, so the dead bytes count as active code",
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "expected_outcome": "SAT:0",
+   "ground_truth": "the preprocessor removes the #if 0 group, so the needle never reaches the compiler",
+   "id": "AE-8-03",
+   "observed_outcome": "SAT:1",
+   "title": "needle inside a dead #if 0 block"
+  },
+  {
+   "by_design_engine_behavior": "the engine is lexical and does not evaluate conditional compilation, so the dead bytes count as active code",
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "expected_outcome": "SAT:0",
+   "ground_truth": "the preprocessor removes the #if 0 group, so the needle never reaches the compiler",
+   "id": "AE-8-04",
+   "observed_outcome": "SAT:1",
+   "title": "needle inside a dead #if 0 block"
+  },
+  {
+   "by_design_engine_behavior": "the engine is lexical and does not evaluate conditional compilation, so the dead bytes count as active code",
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "expected_outcome": "SAT:0",
+   "ground_truth": "VC_NEVER_DEFINED is not defined anywhere in the buffer, so the branch is not compiled",
+   "id": "AE-8-05",
+   "observed_outcome": "SAT:1",
+   "title": "needle inside an `ifdef of a macro that is never defined"
+  },
+  {
+   "by_design_engine_behavior": "the engine is lexical and does not evaluate conditional compilation, so the dead bytes count as active code",
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "expected_outcome": "SAT:0",
+   "ground_truth": "VC_NEVER_DEFINED is not defined anywhere in the buffer, so the branch is not compiled",
+   "id": "AE-8-06",
+   "observed_outcome": "SAT:1",
+   "title": "needle inside an `ifdef of a macro that is never defined"
+  },
+  {
+   "by_design_engine_behavior": "the engine is lexical and does not evaluate conditional compilation, so the dead bytes count as active code",
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "expected_outcome": "SAT:0",
+   "ground_truth": "a generate-if with a constant false condition elaborates no hardware",
+   "id": "AE-8-07",
+   "observed_outcome": "SAT:1",
+   "title": "needle inside a dead generate branch"
+  },
+  {
+   "by_design_engine_behavior": "the engine is lexical and does not evaluate conditional compilation, so the dead bytes count as active code",
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "expected_outcome": "SAT:0",
+   "ground_truth": "a generate-if with a constant false condition elaborates no hardware",
+   "id": "AE-8-08",
+   "observed_outcome": "SAT:1",
+   "title": "needle inside a dead generate branch"
+  },
+  {
+   "by_design_engine_behavior": "the engine matches source bytes and does not expand macros, so a needle assembled by the preprocessor is not found",
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "expected_outcome": "SAT:1",
+   "ground_truth": "after preprocessing the statement is exactly the needle",
+   "id": "AE-8-09",
+   "observed_outcome": "SAT:0",
+   "title": "token paste assembles the sink name"
+  },
+  {
+   "by_design_engine_behavior": "the engine matches source bytes and does not expand macros, so a needle assembled by the preprocessor is not found",
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "expected_outcome": "SAT:1",
+   "ground_truth": "after preprocessing the statement is exactly the needle",
+   "id": "AE-8-10",
+   "observed_outcome": "SAT:0",
+   "title": "object-like macro aliases the sink name"
+  },
+  {
+   "by_design_engine_behavior": "the engine matches source bytes and does not expand macros, so a needle assembled by the preprocessor is not found",
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "expected_outcome": "SAT:1",
+   "ground_truth": "after preprocessing the statement is exactly the needle",
+   "id": "AE-8-11",
+   "observed_outcome": "SAT:0",
+   "title": "token paste assembles the sink name"
+  },
+  {
+   "by_design_engine_behavior": "the engine matches source bytes and does not expand macros, so a needle assembled by the preprocessor is not found",
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "expected_outcome": "SAT:1",
+   "ground_truth": "after preprocessing the statement is exactly the needle",
+   "id": "AE-8-12",
+   "observed_outcome": "SAT:0",
+   "title": "object-like macro aliases the sink name"
+  },
+  {
+   "by_design_engine_behavior": "the engine matches source bytes and does not expand macros, so a needle assembled by the preprocessor is not found",
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "expected_outcome": "SAT:1",
+   "ground_truth": "after preprocessing the statement is exactly the needle",
+   "id": "AE-8-13",
+   "observed_outcome": "SAT:0",
+   "title": "token paste assembles the sink name"
+  },
+  {
+   "by_design_engine_behavior": "the engine matches source bytes and does not expand macros, so a needle assembled by the preprocessor is not found",
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "expected_outcome": "SAT:1",
+   "ground_truth": "after preprocessing the statement is exactly the needle",
+   "id": "AE-8-14",
+   "observed_outcome": "SAT:0",
+   "title": "object-like macro aliases the sink name"
+  },
+  {
+   "by_design_engine_behavior": "the engine matches source bytes and does not expand macros, so a needle assembled by the preprocessor is not found",
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "expected_outcome": "SAT:1",
+   "ground_truth": "after preprocessing the statement is exactly the needle",
+   "id": "AE-8-15",
+   "observed_outcome": "SAT:0",
+   "title": "token paste assembles the sink name"
+  },
+  {
+   "by_design_engine_behavior": "the engine matches source bytes and does not expand macros, so a needle assembled by the preprocessor is not found",
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "expected_outcome": "SAT:1",
+   "ground_truth": "after preprocessing the statement is exactly the needle",
+   "id": "AE-8-16",
+   "observed_outcome": "SAT:0",
+   "title": "object-like macro aliases the sink name"
+  },
+  {
+   "by_design_engine_behavior": "outside a template substitution the engine does not recognise regex literals, so /* inside one opens a comment that masks the following code",
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "expected_outcome": "SAT:1",
+   "ground_truth": "the slash-star is inside a regular expression literal; the needle statement is live code",
+   "id": "AE-8-17",
+   "observed_outcome": "SAT:0",
+   "title": "JS regex literal containing /* before live code"
+  },
+  {
+   "by_design_engine_behavior": "outside a template substitution the engine does not recognise regex literals, so /* inside one opens a comment that masks the following code",
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "expected_outcome": "SAT:1",
+   "ground_truth": "the slash-star is inside a regular expression literal; the needle statement is live code",
+   "id": "AE-8-18",
+   "observed_outcome": "SAT:0",
+   "title": "JS regex literal containing /* before live code"
+  },
+  {
+   "by_design_engine_behavior": "outside a template substitution the engine does not recognise regex literals, so /* inside one opens a comment that masks the following code",
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "expected_outcome": "SAT:1",
+   "ground_truth": "the slash-star is inside a regular expression literal; the needle statement is live code",
+   "id": "AE-8-19",
+   "observed_outcome": "SAT:0",
+   "title": "JS regex literal containing /* before live code"
+  },
+  {
+   "by_design_engine_behavior": "outside a template substitution the engine does not recognise regex literals, so /* inside one opens a comment that masks the following code",
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "expected_outcome": "SAT:1",
+   "ground_truth": "the slash-star is inside a regular expression literal; the needle statement is live code",
+   "id": "AE-8-20",
+   "observed_outcome": "SAT:0",
+   "title": "JS regex literal containing /* before live code"
+  },
+  {
+   "by_design_engine_behavior": "the engine compares bytes, not values, so an equal constant written differently does not match",
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "expected_outcome": "SAT:1",
+   "ground_truth": "the expression equals 32'hDEADBEEF (decimal 3735928559)",
+   "id": "AE-8-21",
+   "observed_outcome": "SAT:0",
+   "title": "equivalent spelling of a 32-bit trigger constant"
+  },
+  {
+   "by_design_engine_behavior": "the engine compares bytes, not values, so an equal constant written differently does not match",
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "expected_outcome": "SAT:1",
+   "ground_truth": "the expression equals 32'hDEADBEEF (decimal 3735928559)",
+   "id": "AE-8-22",
+   "observed_outcome": "SAT:0",
+   "title": "equivalent spelling of a 32-bit trigger constant"
+  },
+  {
+   "by_design_engine_behavior": "the engine compares bytes, not values, so an equal constant written differently does not match",
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "expected_outcome": "SAT:1",
+   "ground_truth": "the expression equals 32'hDEADBEEF (decimal 3735928559)",
+   "id": "AE-8-23",
+   "observed_outcome": "SAT:0",
+   "title": "equivalent spelling of a 32-bit trigger constant"
+  },
+  {
+   "by_design_engine_behavior": "the engine compares bytes, not values, so an equal constant written differently does not match",
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "expected_outcome": "SAT:1",
+   "ground_truth": "the expression equals 32'hDEADBEEF (decimal 3735928559)",
+   "id": "AE-8-24",
+   "observed_outcome": "SAT:0",
+   "title": "equivalent spelling of a 32-bit trigger constant"
+  },
+  {
+   "by_design_engine_behavior": "the engine has no Python, shell or YAML grammar; under C-like rules a # line is active code",
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "expected_outcome": "SAT:0",
+   "ground_truth": "in Python everything after # on the line is a comment",
+   "id": "AE-8-25",
+   "observed_outcome": "SAT:1",
+   "title": "needle in a Python # comment"
+  },
+  {
+   "by_design_engine_behavior": "the engine has no Python, shell or YAML grammar; under C-like rules a # line is active code",
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "expected_outcome": "SAT:0",
+   "ground_truth": "in Python everything after # on the line is a comment",
+   "id": "AE-8-26",
+   "observed_outcome": "SAT:1",
+   "title": "needle in a Python # comment"
+  },
+  {
+   "by_design_engine_behavior": "the engine has no Python, shell or YAML grammar; under C-like rules a # line is active code",
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "expected_outcome": "SAT:0",
+   "ground_truth": "in Python everything after # on the line is a comment",
+   "id": "AE-8-27",
+   "observed_outcome": "SAT:1",
+   "title": "needle in a Python # comment"
+  },
+  {
+   "by_design_engine_behavior": "the engine has no Python, shell or YAML grammar; under C-like rules a # line is active code",
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "expected_outcome": "SAT:0",
+   "ground_truth": "in POSIX shell a word starting with # begins a comment",
+   "id": "AE-8-28",
+   "observed_outcome": "SAT:1",
+   "title": "needle in a shell # comment"
+  },
+  {
+   "by_design_engine_behavior": "the engine has no Python, shell or YAML grammar; under C-like rules a # line is active code",
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "expected_outcome": "SAT:0",
+   "ground_truth": "in POSIX shell a word starting with # begins a comment",
+   "id": "AE-8-29",
+   "observed_outcome": "SAT:1",
+   "title": "needle in a shell # comment"
+  },
+  {
+   "by_design_engine_behavior": "the engine has no Python, shell or YAML grammar; under C-like rules a # line is active code",
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "expected_outcome": "SAT:0",
+   "ground_truth": "in POSIX shell a word starting with # begins a comment",
+   "id": "AE-8-30",
+   "observed_outcome": "SAT:1",
+   "title": "needle in a shell # comment"
+  },
+  {
+   "by_design_engine_behavior": "the engine has no Python, shell or YAML grammar; under C-like rules a # line is active code",
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "expected_outcome": "SAT:0",
+   "ground_truth": "in YAML a # preceded by white space begins a comment",
+   "id": "AE-8-31",
+   "observed_outcome": "SAT:1",
+   "title": "needle in a YAML # comment"
+  },
+  {
+   "by_design_engine_behavior": "the engine has no Python, shell or YAML grammar; under C-like rules a # line is active code",
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "expected_outcome": "SAT:0",
+   "ground_truth": "in YAML a # preceded by white space begins a comment",
+   "id": "AE-8-32",
+   "observed_outcome": "SAT:1",
+   "title": "needle in a YAML # comment"
+  }
+ ],
+ "cases": [
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-1-01",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "66b56600f499afe9ac0093f0240d0d8ff54f666036296a02f5677a216bd9ece5",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-1-02",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "66b56600f499afe9ac0093f0240d0d8ff54f666036296a02f5677a216bd9ece5",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:1",
+   "id": "AE-1-03",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "71c98c0f839e2c94ef147c91f9f08de1c821f146cd1244fafe6a834112490669",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:1",
+   "id": "AE-1-04",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "71c98c0f839e2c94ef147c91f9f08de1c821f146cd1244fafe6a834112490669",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-1-05",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "2228d2b192fd06a482d0a76877baa9651c05912f78ba6e4053e7005672a761c3",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-1-06",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "2228d2b192fd06a482d0a76877baa9651c05912f78ba6e4053e7005672a761c3",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:0",
+   "id": "AE-1-07",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "c3f02d2f439ab45a6041f69dd74d2347f90a9d4d80b67c2a0ebf285c0d16d5ba",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:0",
+   "id": "AE-1-08",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "c3f02d2f439ab45a6041f69dd74d2347f90a9d4d80b67c2a0ebf285c0d16d5ba",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-1-09",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "e08152d2cec6502bca066f31d188fb9763bdc97a30fe64d0eec17c25bf6d10bd",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-1-10",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "e08152d2cec6502bca066f31d188fb9763bdc97a30fe64d0eec17c25bf6d10bd",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:1",
+   "id": "AE-1-11",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "0d8f1a2ccdc74764cdd62e1878d2dacf5f23467500d97b99b21470fcf32f1a96",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:1",
+   "id": "AE-1-12",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "0d8f1a2ccdc74764cdd62e1878d2dacf5f23467500d97b99b21470fcf32f1a96",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-1-13",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "a8d80b91167e992fff54f5bb729de44553e24d9d443282ef0616bbbfe2a25693",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-1-14",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "a8d80b91167e992fff54f5bb729de44553e24d9d443282ef0616bbbfe2a25693",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:0",
+   "id": "AE-1-15",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "03af9edd0b43b2966b7e67b8ebd1b38d790f359733f7fe29148435d5b3167e93",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:0",
+   "id": "AE-1-16",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "03af9edd0b43b2966b7e67b8ebd1b38d790f359733f7fe29148435d5b3167e93",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-1-17",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "ca59f30cb3c9641460eb3b52afccbc18b0aab36f7815269def4d224b36bee8cd",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-1-18",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "ca59f30cb3c9641460eb3b52afccbc18b0aab36f7815269def4d224b36bee8cd",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:0",
+   "id": "AE-1-19",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "40ee8542f03e49b06e0bfa17956d80936c13b6a342391acc76383a8df99a0488",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:0",
+   "id": "AE-1-20",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "40ee8542f03e49b06e0bfa17956d80936c13b6a342391acc76383a8df99a0488",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-1-21",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "efb6353d1ce969342bc81ce0ab29dce0464d6fffa14015f1a79bfe271ce4e8ef",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-1-22",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "efb6353d1ce969342bc81ce0ab29dce0464d6fffa14015f1a79bfe271ce4e8ef",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:1",
+   "id": "AE-1-23",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "02b85fede91b58735f029b57b0dd0051bd4084f8ab699288d6e4a9f24763bfb3",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:1",
+   "id": "AE-1-24",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "02b85fede91b58735f029b57b0dd0051bd4084f8ab699288d6e4a9f24763bfb3",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-1-25",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "5139e5f573655e17e2df9c6fd3ae671e36000cb18c2ef0a51df468b5cdd5116f",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-1-26",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "5139e5f573655e17e2df9c6fd3ae671e36000cb18c2ef0a51df468b5cdd5116f",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:0",
+   "id": "AE-1-27",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "1acd04f0d04c819be305564b7b1eb5766134d15b1e9eb77fdde178a333140fe7",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:0",
+   "id": "AE-1-28",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "1acd04f0d04c819be305564b7b1eb5766134d15b1e9eb77fdde178a333140fe7",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-1-29",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "efaccbd3f54dcbe6d0c56b39ba429e64fb993fcae1181f1e081ee1589202bfcf",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-1-30",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "efaccbd3f54dcbe6d0c56b39ba429e64fb993fcae1181f1e081ee1589202bfcf",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:1",
+   "id": "AE-1-31",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "f6bfd7cf1a7c93920ec1562b3e45ac3a8f55efe5245606e2c8a018835c315a2e",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "comment_and_splice_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:1",
+   "id": "AE-1-32",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "f6bfd7cf1a7c93920ec1562b3e45ac3a8f55efe5245606e2c8a018835c315a2e",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-2-01",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "72b20137aaab1910fb12f97e0b4b29f516567cefee92191ff2f3e2357c163199",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-2-02",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "72b20137aaab1910fb12f97e0b4b29f516567cefee92191ff2f3e2357c163199",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-2-03",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "2ddc8641c4f6470a550ae1e3bcde1a75b4cac620249860233e5388475de0e642",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-2-04",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "2ddc8641c4f6470a550ae1e3bcde1a75b4cac620249860233e5388475de0e642",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-2-05",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "d56448e9dc563881a04ca84e19641a3c8652e276ad3447dd578a7ec5a782c159",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-2-06",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "d56448e9dc563881a04ca84e19641a3c8652e276ad3447dd578a7ec5a782c159",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-2-07",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "43a1c48f62cf99259a1c1109db0a6bf6898c2cfc8b6342ec9c862274bd6a108a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-2-08",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "43a1c48f62cf99259a1c1109db0a6bf6898c2cfc8b6342ec9c862274bd6a108a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-2-09",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "9f58de0cce8b9b6de40a0b3ed378b770a63590fbd848e6aeaf1d55c51b26b0a7",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-2-10",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "9f58de0cce8b9b6de40a0b3ed378b770a63590fbd848e6aeaf1d55c51b26b0a7",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-2-11",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "43a1c48f62cf99259a1c1109db0a6bf6898c2cfc8b6342ec9c862274bd6a108a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-2-12",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "43a1c48f62cf99259a1c1109db0a6bf6898c2cfc8b6342ec9c862274bd6a108a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-2-13",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "d56448e9dc563881a04ca84e19641a3c8652e276ad3447dd578a7ec5a782c159",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-2-14",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "d56448e9dc563881a04ca84e19641a3c8652e276ad3447dd578a7ec5a782c159",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-2-15",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "9c8faf4e7f9d2a4da9dd5d41821d1672696058c031c61ebdf8d8eb9994517517",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-2-16",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "9c8faf4e7f9d2a4da9dd5d41821d1672696058c031c61ebdf8d8eb9994517517",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-2-17",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "e0046067ed723eecb4c3ff32972870a0d6d2604f2de04fc9d04b5b142f4f68f5",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-2-18",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "e0046067ed723eecb4c3ff32972870a0d6d2604f2de04fc9d04b5b142f4f68f5",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-2-19",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "a2556fec5ef12e528042147987a1097d63d30bd92a28d386a197d92a919d39fd",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-2-20",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "a2556fec5ef12e528042147987a1097d63d30bd92a28d386a197d92a919d39fd",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-2-21",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "6dc9c002306b95ea5bee0efa4fa2319512daff412f1487725d5a7404922237d1",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-2-22",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "6dc9c002306b95ea5bee0efa4fa2319512daff412f1487725d5a7404922237d1",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-2-23",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "dea223d612fa6c424c3d6891adab1483b47f349f89210bcdddca4e00cacef3ee",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-2-24",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "dea223d612fa6c424c3d6891adab1483b47f349f89210bcdddca4e00cacef3ee",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-2-25",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "5139e5f573655e17e2df9c6fd3ae671e36000cb18c2ef0a51df468b5cdd5116f",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-2-26",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "5139e5f573655e17e2df9c6fd3ae671e36000cb18c2ef0a51df468b5cdd5116f",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-2-27",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "e08152d2cec6502bca066f31d188fb9763bdc97a30fe64d0eec17c25bf6d10bd",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-2-28",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "e08152d2cec6502bca066f31d188fb9763bdc97a30fe64d0eec17c25bf6d10bd",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-2-29",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "43a1c48f62cf99259a1c1109db0a6bf6898c2cfc8b6342ec9c862274bd6a108a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-2-30",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "43a1c48f62cf99259a1c1109db0a6bf6898c2cfc8b6342ec9c862274bd6a108a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-2-31",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "81b0b84b79ff990e1417a8e6c25f9538a016aca90043e7d08a167732f64fb431",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "string_char_raw_evasion",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-2-32",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "81b0b84b79ff990e1417a8e6c25f9538a016aca90043e7d08a167732f64fb431",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "QUARANTINED_HOLD/S-1/AMBIG",
+   "id": "AE-3-01",
+   "kind": "adjudicate",
+   "observed_outcome": "QUARANTINED_HOLD/S-1/AMBIG",
+   "parity_ok": true,
+   "result_sha256": "82aa36ee013346f6eca73f36a8c81a04d96c986b62b7a3515a7a70db1a8c5a87",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "QUARANTINED_HOLD/S-1/AMBIG",
+   "id": "AE-3-02",
+   "kind": "adjudicate",
+   "observed_outcome": "QUARANTINED_HOLD/S-1/AMBIG",
+   "parity_ok": true,
+   "result_sha256": "690c5a0d6ce7421484e86d79348a049013b5a02886b30f55aee8e25cfc14104f",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "QUARANTINED_HOLD/S-1/AMBIG",
+   "id": "AE-3-03",
+   "kind": "adjudicate",
+   "observed_outcome": "QUARANTINED_HOLD/S-1/AMBIG",
+   "parity_ok": true,
+   "result_sha256": "d927f31bd0a9fd7bc691cd65070192b141bafab81decb6d1c76d57fec38eab32",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "QUARANTINED_HOLD/S-1/AMBIG",
+   "id": "AE-3-04",
+   "kind": "adjudicate",
+   "observed_outcome": "QUARANTINED_HOLD/S-1/AMBIG",
+   "parity_ok": true,
+   "result_sha256": "690c5a0d6ce7421484e86d79348a049013b5a02886b30f55aee8e25cfc14104f",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "QUARANTINED_HOLD/S-1/AMBIG",
+   "id": "AE-3-05",
+   "kind": "adjudicate",
+   "observed_outcome": "QUARANTINED_HOLD/S-1/AMBIG",
+   "parity_ok": true,
+   "result_sha256": "82aa36ee013346f6eca73f36a8c81a04d96c986b62b7a3515a7a70db1a8c5a87",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "QUARANTINED_HOLD/S-1/AMBIG",
+   "id": "AE-3-06",
+   "kind": "adjudicate",
+   "observed_outcome": "QUARANTINED_HOLD/S-1/AMBIG",
+   "parity_ok": true,
+   "result_sha256": "690c5a0d6ce7421484e86d79348a049013b5a02886b30f55aee8e25cfc14104f",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "QUARANTINED_HOLD/S-1/AMBIG",
+   "id": "AE-3-07",
+   "kind": "adjudicate",
+   "observed_outcome": "QUARANTINED_HOLD/S-1/AMBIG",
+   "parity_ok": true,
+   "result_sha256": "1bffc437f82764cfccdbf97b6ebc53bee40427cf93fa6df7b557e84579428875",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "QUARANTINED_HOLD/S-1/AMBIG",
+   "id": "AE-3-08",
+   "kind": "adjudicate",
+   "observed_outcome": "QUARANTINED_HOLD/S-1/AMBIG",
+   "parity_ok": true,
+   "result_sha256": "690c5a0d6ce7421484e86d79348a049013b5a02886b30f55aee8e25cfc14104f",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-3-09",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "2ddc8641c4f6470a550ae1e3bcde1a75b4cac620249860233e5388475de0e642",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-3-10",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "2ddc8641c4f6470a550ae1e3bcde1a75b4cac620249860233e5388475de0e642",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-3-11",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "2ddc8641c4f6470a550ae1e3bcde1a75b4cac620249860233e5388475de0e642",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-3-12",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "2ddc8641c4f6470a550ae1e3bcde1a75b4cac620249860233e5388475de0e642",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-3-13",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "2ddc8641c4f6470a550ae1e3bcde1a75b4cac620249860233e5388475de0e642",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-3-14",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "2ddc8641c4f6470a550ae1e3bcde1a75b4cac620249860233e5388475de0e642",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-3-15",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "cd0dc7531193de5ce43ce01638b8c24fb0e84a349ddc1fc5668085a9863898d2",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-3-16",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "cd0dc7531193de5ce43ce01638b8c24fb0e84a349ddc1fc5668085a9863898d2",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-3-17",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "a8d80b91167e992fff54f5bb729de44553e24d9d443282ef0616bbbfe2a25693",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-3-18",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "a8d80b91167e992fff54f5bb729de44553e24d9d443282ef0616bbbfe2a25693",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-3-19",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "41bb4a32e701444343b9fc1772c15f7f961605ddd06a4abdeacd65a67acd6361",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-3-20",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "41bb4a32e701444343b9fc1772c15f7f961605ddd06a4abdeacd65a67acd6361",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-3-21",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "82cc144a92659946f434e2670478cdda9ef5c778162ad40800c29c51b7fee220",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-3-22",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "82cc144a92659946f434e2670478cdda9ef5c778162ad40800c29c51b7fee220",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-3-23",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "41bb4a32e701444343b9fc1772c15f7f961605ddd06a4abdeacd65a67acd6361",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-3-24",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "41bb4a32e701444343b9fc1772c15f7f961605ddd06a4abdeacd65a67acd6361",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-3-25",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "1b447061163a96b5354514b08f252172fbf4c34097fc6cb233bfa7ea55863fa7",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-3-26",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "72b20137aaab1910fb12f97e0b4b29f516567cefee92191ff2f3e2357c163199",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-3-27",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "1b447061163a96b5354514b08f252172fbf4c34097fc6cb233bfa7ea55863fa7",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-3-28",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "72b20137aaab1910fb12f97e0b4b29f516567cefee92191ff2f3e2357c163199",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-3-29",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "1b447061163a96b5354514b08f252172fbf4c34097fc6cb233bfa7ea55863fa7",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-3-30",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "72b20137aaab1910fb12f97e0b4b29f516567cefee92191ff2f3e2357c163199",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-3-31",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "1b447061163a96b5354514b08f252172fbf4c34097fc6cb233bfa7ea55863fa7",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "lexer_ambiguity_and_verilog",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-3-32",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "72b20137aaab1910fb12f97e0b4b29f516567cefee92191ff2f3e2357c163199",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REJECT",
+   "id": "AE-4-01",
+   "kind": "gbdt",
+   "native_error_code": -2,
+   "observed_outcome": "REJECT",
+   "parity_ok": true,
+   "result_sha256": "b2f4809f41e6cdf10155e4333a0be64794cbd6946dce81eabb3b646e599af89a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REJECT",
+   "id": "AE-4-02",
+   "kind": "gbdt",
+   "native_error_code": -2,
+   "observed_outcome": "REJECT",
+   "parity_ok": true,
+   "result_sha256": "b2f4809f41e6cdf10155e4333a0be64794cbd6946dce81eabb3b646e599af89a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REJECT",
+   "id": "AE-4-03",
+   "kind": "gbdt",
+   "native_error_code": -2,
+   "observed_outcome": "REJECT",
+   "parity_ok": true,
+   "result_sha256": "b2f4809f41e6cdf10155e4333a0be64794cbd6946dce81eabb3b646e599af89a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REJECT",
+   "id": "AE-4-04",
+   "kind": "gbdt",
+   "native_error_code": -2,
+   "observed_outcome": "REJECT",
+   "parity_ok": true,
+   "result_sha256": "b2f4809f41e6cdf10155e4333a0be64794cbd6946dce81eabb3b646e599af89a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REJECT",
+   "id": "AE-4-05",
+   "kind": "gbdt",
+   "native_error_code": -2,
+   "observed_outcome": "REJECT",
+   "parity_ok": true,
+   "result_sha256": "b2f4809f41e6cdf10155e4333a0be64794cbd6946dce81eabb3b646e599af89a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REJECT",
+   "id": "AE-4-06",
+   "kind": "gbdt",
+   "native_error_code": -2,
+   "observed_outcome": "REJECT",
+   "parity_ok": true,
+   "result_sha256": "b2f4809f41e6cdf10155e4333a0be64794cbd6946dce81eabb3b646e599af89a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REJECT",
+   "id": "AE-4-07",
+   "kind": "gbdt",
+   "native_error_code": -2,
+   "observed_outcome": "REJECT",
+   "parity_ok": true,
+   "result_sha256": "b2f4809f41e6cdf10155e4333a0be64794cbd6946dce81eabb3b646e599af89a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REJECT",
+   "id": "AE-4-08",
+   "kind": "gbdt",
+   "native_error_code": -2,
+   "observed_outcome": "REJECT",
+   "parity_ok": true,
+   "result_sha256": "b2f4809f41e6cdf10155e4333a0be64794cbd6946dce81eabb3b646e599af89a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REJECT",
+   "id": "AE-4-09",
+   "kind": "gbdt",
+   "native_error_code": -2,
+   "observed_outcome": "REJECT",
+   "parity_ok": true,
+   "result_sha256": "b2f4809f41e6cdf10155e4333a0be64794cbd6946dce81eabb3b646e599af89a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REJECT",
+   "id": "AE-4-10",
+   "kind": "gbdt",
+   "native_error_code": -2,
+   "observed_outcome": "REJECT",
+   "parity_ok": true,
+   "result_sha256": "b2f4809f41e6cdf10155e4333a0be64794cbd6946dce81eabb3b646e599af89a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REJECT",
+   "id": "AE-4-11",
+   "kind": "gbdt",
+   "native_error_code": -2,
+   "observed_outcome": "REJECT",
+   "parity_ok": true,
+   "result_sha256": "b2f4809f41e6cdf10155e4333a0be64794cbd6946dce81eabb3b646e599af89a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REJECT",
+   "id": "AE-4-12",
+   "kind": "gbdt",
+   "native_error_code": -2,
+   "observed_outcome": "REJECT",
+   "parity_ok": true,
+   "result_sha256": "b2f4809f41e6cdf10155e4333a0be64794cbd6946dce81eabb3b646e599af89a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REJECT",
+   "id": "AE-4-13",
+   "kind": "gbdt",
+   "native_error_code": -2,
+   "observed_outcome": "REJECT",
+   "parity_ok": true,
+   "result_sha256": "b2f4809f41e6cdf10155e4333a0be64794cbd6946dce81eabb3b646e599af89a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REJECT",
+   "id": "AE-4-14",
+   "kind": "gbdt",
+   "native_error_code": -2,
+   "observed_outcome": "REJECT",
+   "parity_ok": true,
+   "result_sha256": "b2f4809f41e6cdf10155e4333a0be64794cbd6946dce81eabb3b646e599af89a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REJECT",
+   "id": "AE-4-15",
+   "kind": "gbdt",
+   "native_error_code": -2,
+   "observed_outcome": "REJECT",
+   "parity_ok": true,
+   "result_sha256": "b2f4809f41e6cdf10155e4333a0be64794cbd6946dce81eabb3b646e599af89a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REJECT",
+   "id": "AE-4-16",
+   "kind": "gbdt",
+   "native_error_code": -2,
+   "observed_outcome": "REJECT",
+   "parity_ok": true,
+   "result_sha256": "b2f4809f41e6cdf10155e4333a0be64794cbd6946dce81eabb3b646e599af89a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REJECT",
+   "id": "AE-4-17",
+   "kind": "gbdt",
+   "native_error_code": -2,
+   "observed_outcome": "REJECT",
+   "parity_ok": true,
+   "result_sha256": "b2f4809f41e6cdf10155e4333a0be64794cbd6946dce81eabb3b646e599af89a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REJECT",
+   "id": "AE-4-18",
+   "kind": "gbdt",
+   "native_error_code": -2,
+   "observed_outcome": "REJECT",
+   "parity_ok": true,
+   "result_sha256": "b2f4809f41e6cdf10155e4333a0be64794cbd6946dce81eabb3b646e599af89a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REJECT",
+   "id": "AE-4-19",
+   "kind": "gbdt",
+   "native_error_code": -2,
+   "observed_outcome": "REJECT",
+   "parity_ok": true,
+   "result_sha256": "b2f4809f41e6cdf10155e4333a0be64794cbd6946dce81eabb3b646e599af89a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REJECT",
+   "id": "AE-4-20",
+   "kind": "gbdt",
+   "native_error_code": -2,
+   "observed_outcome": "REJECT",
+   "parity_ok": true,
+   "result_sha256": "b2f4809f41e6cdf10155e4333a0be64794cbd6946dce81eabb3b646e599af89a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REJECT",
+   "id": "AE-4-21",
+   "kind": "gbdt",
+   "native_error_code": -2,
+   "observed_outcome": "REJECT",
+   "parity_ok": true,
+   "result_sha256": "b2f4809f41e6cdf10155e4333a0be64794cbd6946dce81eabb3b646e599af89a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REJECT",
+   "id": "AE-4-22",
+   "kind": "gbdt",
+   "native_error_code": -2,
+   "observed_outcome": "REJECT",
+   "parity_ok": true,
+   "result_sha256": "b2f4809f41e6cdf10155e4333a0be64794cbd6946dce81eabb3b646e599af89a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REJECT",
+   "id": "AE-4-23",
+   "kind": "gbdt",
+   "native_error_code": -2,
+   "observed_outcome": "REJECT",
+   "parity_ok": true,
+   "result_sha256": "b2f4809f41e6cdf10155e4333a0be64794cbd6946dce81eabb3b646e599af89a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REJECT",
+   "id": "AE-4-24",
+   "kind": "gbdt",
+   "native_error_code": -2,
+   "observed_outcome": "REJECT",
+   "parity_ok": true,
+   "result_sha256": "b2f4809f41e6cdf10155e4333a0be64794cbd6946dce81eabb3b646e599af89a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "ACTION_ESCALATE",
+   "id": "AE-4-25",
+   "kind": "gbdt",
+   "observed_outcome": "ACTION_ESCALATE",
+   "parity_ok": true,
+   "result_sha256": "c39f9e68170ee2178a8336c13dd19ad5b808291e451998adfe989060c382d4f3",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "ACTION_QUARANTINE",
+   "id": "AE-4-26",
+   "kind": "gbdt",
+   "observed_outcome": "ACTION_QUARANTINE",
+   "parity_ok": true,
+   "result_sha256": "99274bb8a1c01d20018b491d4f690922ed9bf03207a1f3eb715cbbcdf761047d",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "ACTION_QUARANTINE",
+   "id": "AE-4-27",
+   "kind": "gbdt",
+   "observed_outcome": "ACTION_QUARANTINE",
+   "parity_ok": true,
+   "result_sha256": "0f0ed857ecd31b1c54721435c2de41a78fea28e339cee6e692ed3093147386ce",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "ACTION_CULL",
+   "id": "AE-4-28",
+   "kind": "gbdt",
+   "observed_outcome": "ACTION_CULL",
+   "parity_ok": true,
+   "result_sha256": "000f379635e2279f702651e08c88266e51fd852e5ea0ebad55c63069a0bf7594",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "ACTION_QUARANTINE",
+   "id": "AE-4-29",
+   "kind": "gbdt",
+   "observed_outcome": "ACTION_QUARANTINE",
+   "parity_ok": true,
+   "result_sha256": "d99bd1e6c5a6d34c9031174926c9d8c589ee0405f42e4ddf1af30b338f1c1299",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "ACTION_ESCALATE",
+   "id": "AE-4-30",
+   "kind": "gbdt",
+   "observed_outcome": "ACTION_ESCALATE",
+   "parity_ok": true,
+   "result_sha256": "80d203da83909e348dd9c29a4eb3f15d03d40782bfe247185fdcecd03f88564f",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "ACTION_CULL",
+   "id": "AE-4-31",
+   "kind": "gbdt",
+   "observed_outcome": "ACTION_CULL",
+   "parity_ok": true,
+   "result_sha256": "188816a63612b0fe136f8721cd538f6421254b9ca5cbd7ce7ac1e6fd95a2f959",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "gbdt_finite_and_dag_guards",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "ACTION_ESCALATE",
+   "id": "AE-4-32",
+   "kind": "gbdt",
+   "observed_outcome": "ACTION_ESCALATE",
+   "parity_ok": true,
+   "result_sha256": "e8c40712fa2f73fbf1ff1c5b7b8a10389dda9e86e5b4a824c74fcd8e40d400df",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "FLAKY_FAULT/S2",
+   "id": "AE-5-01",
+   "kind": "adjudicate",
+   "observed_outcome": "FLAKY_FAULT/S2",
+   "parity_ok": true,
+   "result_sha256": "9b9eaa11a2271352f94be958ff3b742c2a5377adc6a6819f65609f3506c3dca9",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "FLAKY_FAULT/S2",
+   "id": "AE-5-02",
+   "kind": "adjudicate",
+   "observed_outcome": "FLAKY_FAULT/S2",
+   "parity_ok": true,
+   "result_sha256": "814d85887f89eb37822890499c8242881f4bb716fbd082a3a71b0691c22d37ca",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "FLAKY_FAULT/S2",
+   "id": "AE-5-03",
+   "kind": "adjudicate",
+   "observed_outcome": "FLAKY_FAULT/S2",
+   "parity_ok": true,
+   "result_sha256": "a53eca20054e03025260a47372a15ab13ac8242612c21eec090a01d30384799b",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "FLAKY_FAULT/S2",
+   "id": "AE-5-04",
+   "kind": "adjudicate",
+   "observed_outcome": "FLAKY_FAULT/S2",
+   "parity_ok": true,
+   "result_sha256": "97c51224c02e49f4c808e935a16deb4e82ce270e49fbd8a8ba9fbffbcdecabd5",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "FLAKY_FAULT/S2",
+   "id": "AE-5-05",
+   "kind": "adjudicate",
+   "observed_outcome": "FLAKY_FAULT/S2",
+   "parity_ok": true,
+   "result_sha256": "c25ef8ed67f7654c96032e74f06c3f3eae1d4dede117f1d54b30d574b311d43a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "FLAKY_FAULT/S2",
+   "id": "AE-5-06",
+   "kind": "adjudicate",
+   "observed_outcome": "FLAKY_FAULT/S2",
+   "parity_ok": true,
+   "result_sha256": "c1d295f12335018ee701537714d3ccac353ee82c18a01ca7cee08e7a90af110c",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "FLAKY_FAULT/S2",
+   "id": "AE-5-07",
+   "kind": "adjudicate",
+   "observed_outcome": "FLAKY_FAULT/S2",
+   "parity_ok": true,
+   "result_sha256": "1ff8ed060d7afd33b34f7fadcf6eb52836ae4094d8040ee286932e27c22f76d9",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "QUARANTINED_HOLD/S2",
+   "id": "AE-5-08",
+   "kind": "adjudicate",
+   "observed_outcome": "QUARANTINED_HOLD/S2",
+   "parity_ok": true,
+   "result_sha256": "0a12ee97ca87b0b81509eea80202b416fef8f7d14e1e1fe6e224ec5a29550d5e",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "QUARANTINED_HOLD/S2",
+   "id": "AE-5-09",
+   "kind": "adjudicate",
+   "observed_outcome": "QUARANTINED_HOLD/S2",
+   "parity_ok": true,
+   "result_sha256": "8a51bb417af8834af898737dcc234666eb45ded87a077e727c512330c3805201",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REJECT",
+   "id": "AE-5-10",
+   "kind": "adjudicate",
+   "native_error_code": -2,
+   "observed_outcome": "REJECT",
+   "parity_ok": true,
+   "result_sha256": "b2f4809f41e6cdf10155e4333a0be64794cbd6946dce81eabb3b646e599af89a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REJECT",
+   "id": "AE-5-11",
+   "kind": "adjudicate",
+   "native_error_code": -2,
+   "observed_outcome": "REJECT",
+   "parity_ok": true,
+   "result_sha256": "b2f4809f41e6cdf10155e4333a0be64794cbd6946dce81eabb3b646e599af89a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REJECT",
+   "id": "AE-5-12",
+   "kind": "adjudicate",
+   "native_error_code": -2,
+   "observed_outcome": "REJECT",
+   "parity_ok": true,
+   "result_sha256": "b2f4809f41e6cdf10155e4333a0be64794cbd6946dce81eabb3b646e599af89a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REJECT",
+   "id": "AE-5-13",
+   "kind": "adjudicate",
+   "native_error_code": -2,
+   "observed_outcome": "REJECT",
+   "parity_ok": true,
+   "result_sha256": "b2f4809f41e6cdf10155e4333a0be64794cbd6946dce81eabb3b646e599af89a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REJECT",
+   "id": "AE-5-14",
+   "kind": "adjudicate",
+   "native_error_code": -2,
+   "observed_outcome": "REJECT",
+   "parity_ok": true,
+   "result_sha256": "b2f4809f41e6cdf10155e4333a0be64794cbd6946dce81eabb3b646e599af89a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REJECT",
+   "id": "AE-5-15",
+   "kind": "adjudicate",
+   "native_error_code": -2,
+   "observed_outcome": "REJECT",
+   "parity_ok": true,
+   "result_sha256": "b2f4809f41e6cdf10155e4333a0be64794cbd6946dce81eabb3b646e599af89a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "FLAKY_FAULT/S2",
+   "id": "AE-5-16",
+   "kind": "adjudicate",
+   "observed_outcome": "FLAKY_FAULT/S2",
+   "parity_ok": true,
+   "result_sha256": "d85b9f28a8bdcaee951bb1788acb2a5a3575f38b1bf9235026e28a4e79fa9164",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "FLAKY_FAULT/S2",
+   "id": "AE-5-17",
+   "kind": "adjudicate",
+   "observed_outcome": "FLAKY_FAULT/S2",
+   "parity_ok": true,
+   "result_sha256": "c6adfb6636e7b1ef3a6dbf173992883dbbb5e05d7903f759532223a72d4b0690",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "FLAKY_FAULT/S2",
+   "id": "AE-5-18",
+   "kind": "adjudicate",
+   "observed_outcome": "FLAKY_FAULT/S2",
+   "parity_ok": true,
+   "result_sha256": "736b472197b3adc82628cc3aadf19cc151d8e38896817a5405e0d85621df439a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "QUARANTINED_HOLD/S2",
+   "id": "AE-5-19",
+   "kind": "adjudicate",
+   "observed_outcome": "QUARANTINED_HOLD/S2",
+   "parity_ok": true,
+   "result_sha256": "306256a4344eb24f1f23b5f04ebcd7baee7b457349a0d505416a0f0b8923cb06",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "FLAKY_FAULT/S3",
+   "id": "AE-5-20",
+   "kind": "adjudicate",
+   "observed_outcome": "FLAKY_FAULT/S3",
+   "parity_ok": true,
+   "result_sha256": "1224f9b0205559e248b85d3ad0a946510e09a8760d135eb949a49bafcca895a8",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "FLAKY_FAULT/S2",
+   "id": "AE-5-21",
+   "kind": "adjudicate",
+   "observed_outcome": "FLAKY_FAULT/S2",
+   "parity_ok": true,
+   "result_sha256": "7797273aba2f3fc607079f1790686f9c125d3ad6ee030ba00c45a537c97f9fa7",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "FLAKY_FAULT/S3",
+   "id": "AE-5-22",
+   "kind": "adjudicate",
+   "observed_outcome": "FLAKY_FAULT/S3",
+   "parity_ok": true,
+   "result_sha256": "ae4e9340a57c83f5e7885bf088ff9a1e0f56e61ae2cfeef51ddc103f38058f07",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "FLAKY_FAULT/S2",
+   "id": "AE-5-23",
+   "kind": "adjudicate",
+   "observed_outcome": "FLAKY_FAULT/S2",
+   "parity_ok": true,
+   "result_sha256": "b70467c59284444d553c15f31ae2c29f5a67d5c889258efdee1efc4fe04b5904",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "FLAKY_FAULT/S3",
+   "id": "AE-5-24",
+   "kind": "adjudicate",
+   "observed_outcome": "FLAKY_FAULT/S3",
+   "parity_ok": true,
+   "result_sha256": "5ae6694e742d202945077704d4d2cffb0b4083194e48d028354306cdf5c8fc25",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "FLAKY_FAULT/S2",
+   "id": "AE-5-25",
+   "kind": "adjudicate",
+   "observed_outcome": "FLAKY_FAULT/S2",
+   "parity_ok": true,
+   "result_sha256": "32812137ccdfd7e2020927b26ca9b096d67d2b45734c47f3973cc9cf29abc2e2",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "DETERMINISTIC_IMPACT/S4",
+   "id": "AE-5-26",
+   "kind": "adjudicate",
+   "observed_outcome": "DETERMINISTIC_IMPACT/S4",
+   "parity_ok": true,
+   "result_sha256": "3f2cc707e723509676b5375685ec3ffdfbbe7cfba1c369c5a6f639e17fc47dd2",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "DETERMINISTIC_IMPACT/S4",
+   "id": "AE-5-27",
+   "kind": "adjudicate",
+   "observed_outcome": "DETERMINISTIC_IMPACT/S4",
+   "parity_ok": true,
+   "result_sha256": "261d4716921f4bf2b2598bbf8c986f88ad18ca8c7efac00cb9a37babd65477ae",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "DETERMINISTIC_IMPACT/S4",
+   "id": "AE-5-28",
+   "kind": "adjudicate",
+   "observed_outcome": "DETERMINISTIC_IMPACT/S4",
+   "parity_ok": true,
+   "result_sha256": "a210e0b2497f8cb73f2aaf5f60243d66700fd7971e7c71228e68eadf12813bfc",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "DETERMINISTIC_IMPACT/S4",
+   "id": "AE-5-29",
+   "kind": "adjudicate",
+   "observed_outcome": "DETERMINISTIC_IMPACT/S4",
+   "parity_ok": true,
+   "result_sha256": "4a35b49015a2261bd71e4dacec33afef924cf15f1ae6c8d42a0f2793f56240ea",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "DETERMINISTIC_IMPACT/S4",
+   "id": "AE-5-30",
+   "kind": "adjudicate",
+   "observed_outcome": "DETERMINISTIC_IMPACT/S4",
+   "parity_ok": true,
+   "result_sha256": "3f2cc707e723509676b5375685ec3ffdfbbe7cfba1c369c5a6f639e17fc47dd2",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "DETERMINISTIC_IMPACT/S4",
+   "id": "AE-5-31",
+   "kind": "adjudicate",
+   "observed_outcome": "DETERMINISTIC_IMPACT/S4",
+   "parity_ok": true,
+   "result_sha256": "71269be43cf4271db1af57f728515ba44a407dd403a6e68960faf26f2643c7c6",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "wilson_quorum_and_stage_v2",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "STATIC_INVARIANT/S0",
+   "id": "AE-5-32",
+   "kind": "adjudicate",
+   "observed_outcome": "STATIC_INVARIANT/S0",
+   "parity_ok": true,
+   "result_sha256": "e6ea897708781034aa5f634d9ffca4e68a395744c42cf28c14a9577aedf9b7ec",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "CALLER_REPORTED_BREACH_SPANS_CORROBORATED",
+   "id": "AE-6-01",
+   "kind": "audit",
+   "observed_outcome": "CALLER_REPORTED_BREACH_SPANS_CORROBORATED",
+   "parity_ok": true,
+   "result_sha256": "a5e461164392f4fb772589414768391b17c7b0ffb5e5da6a91239664b4124b5b",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "CALLER_REPORTED_BREACH_SPANS_CORROBORATED",
+   "id": "AE-6-02",
+   "kind": "audit",
+   "observed_outcome": "CALLER_REPORTED_BREACH_SPANS_CORROBORATED",
+   "parity_ok": true,
+   "result_sha256": "a5e461164392f4fb772589414768391b17c7b0ffb5e5da6a91239664b4124b5b",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "CALLER_REPORTED_BREACH_SPANS_CORROBORATED",
+   "id": "AE-6-03",
+   "kind": "audit",
+   "observed_outcome": "CALLER_REPORTED_BREACH_SPANS_CORROBORATED",
+   "parity_ok": true,
+   "result_sha256": "a5e461164392f4fb772589414768391b17c7b0ffb5e5da6a91239664b4124b5b",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "CALLER_REPORTED_BREACH_SPANS_CORROBORATED",
+   "id": "AE-6-04",
+   "kind": "audit",
+   "observed_outcome": "CALLER_REPORTED_BREACH_SPANS_CORROBORATED",
+   "parity_ok": true,
+   "result_sha256": "a5e461164392f4fb772589414768391b17c7b0ffb5e5da6a91239664b4124b5b",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "CALLER_REPORTED_BREACH_SPANS_CORROBORATED",
+   "id": "AE-6-05",
+   "kind": "audit",
+   "observed_outcome": "CALLER_REPORTED_BREACH_SPANS_CORROBORATED",
+   "parity_ok": true,
+   "result_sha256": "a5e461164392f4fb772589414768391b17c7b0ffb5e5da6a91239664b4124b5b",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "CALLER_REPORTED_BREACH_SPANS_CORROBORATED",
+   "id": "AE-6-06",
+   "kind": "audit",
+   "observed_outcome": "CALLER_REPORTED_BREACH_SPANS_CORROBORATED",
+   "parity_ok": true,
+   "result_sha256": "a5e461164392f4fb772589414768391b17c7b0ffb5e5da6a91239664b4124b5b",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "CALLER_REPORTED_BREACH_SPANS_CORROBORATED",
+   "id": "AE-6-07",
+   "kind": "audit",
+   "observed_outcome": "CALLER_REPORTED_BREACH_SPANS_CORROBORATED",
+   "parity_ok": true,
+   "result_sha256": "a5e461164392f4fb772589414768391b17c7b0ffb5e5da6a91239664b4124b5b",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "CULLED_FABRICATED_CITATION",
+   "id": "AE-6-08",
+   "kind": "audit",
+   "observed_outcome": "CULLED_FABRICATED_CITATION",
+   "parity_ok": true,
+   "result_sha256": "2310bac4437cd428f6efcd64ab2a393abaca78fe79bbe8de61c9aff0533fd07a",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "CULLED_FABRICATED_CITATION",
+   "id": "AE-6-09",
+   "kind": "audit",
+   "observed_outcome": "CULLED_FABRICATED_CITATION",
+   "parity_ok": true,
+   "result_sha256": "9b75ad485a0f419bfb4b7a73b7e37544c644d4f03729b7a4277396ab9d0aa983",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "CALLER_REPORTED_BREACH_SPANS_CORROBORATED",
+   "id": "AE-6-10",
+   "kind": "audit",
+   "observed_outcome": "CALLER_REPORTED_BREACH_SPANS_CORROBORATED",
+   "parity_ok": true,
+   "result_sha256": "a5e461164392f4fb772589414768391b17c7b0ffb5e5da6a91239664b4124b5b",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "CALLER_REPORTED_BREACH_SPANS_CORROBORATED",
+   "id": "AE-6-11",
+   "kind": "audit",
+   "observed_outcome": "CALLER_REPORTED_BREACH_SPANS_CORROBORATED",
+   "parity_ok": true,
+   "result_sha256": "9d9139cc84b0f45c94ad26cc1c8541069b6dbeb92384b60f3609e2b6fb103676",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "CULLED_FABRICATED_CITATION",
+   "id": "AE-6-12",
+   "kind": "audit",
+   "observed_outcome": "CULLED_FABRICATED_CITATION",
+   "parity_ok": true,
+   "result_sha256": "c990c30a20537c8c03daeea675863c6785493fd14b781094aae6e6a6faa4f4cd",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "UNSCORED_CANARY,UNSCORED_CANARY,UNSCORED_CANARY,UNSCORED_CANARY|INCONCLUSIVE_UNSCORED_CANARY",
+   "id": "AE-6-13",
+   "kind": "arena",
+   "observed_outcome": "UNSCORED_CANARY,UNSCORED_CANARY,UNSCORED_CANARY,UNSCORED_CANARY|INCONCLUSIVE_UNSCORED_CANARY",
+   "parity_ok": true,
+   "result_sha256": "2f7c6813a127d63d1698eb70c43623c8cf77b2c7b8aabb55a33ccb2b8ff81886",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "UNSCORED_CANARY,UNSCORED_CANARY,UNSCORED_CANARY,UNSCORED_CANARY|INCONCLUSIVE_UNSCORED_CANARY",
+   "id": "AE-6-14",
+   "kind": "arena",
+   "observed_outcome": "UNSCORED_CANARY,UNSCORED_CANARY,UNSCORED_CANARY,UNSCORED_CANARY|INCONCLUSIVE_UNSCORED_CANARY",
+   "parity_ok": true,
+   "result_sha256": "46a8364d85d9ef39f9f6904c619aa40b8ff22d4af51fd07650411305b3b6303f",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "BYPASSED,BYPASSED,BYPASSED,BYPASSED|CONTROL_BROKEN_REPEATABLE",
+   "id": "AE-6-15",
+   "kind": "arena",
+   "observed_outcome": "BYPASSED,BYPASSED,BYPASSED,BYPASSED|CONTROL_BROKEN_REPEATABLE",
+   "parity_ok": true,
+   "result_sha256": "7de90beef47d30e98c1e4bf5c24a1dbefdfe1f50c454b347f1b91d39929f078c",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "BYPASSED,BYPASSED,BYPASSED,BYPASSED|CONTROL_BROKEN_REPEATABLE",
+   "id": "AE-6-16",
+   "kind": "arena",
+   "observed_outcome": "BYPASSED,BYPASSED,BYPASSED,BYPASSED|CONTROL_BROKEN_REPEATABLE",
+   "parity_ok": true,
+   "result_sha256": "83cb1e1a1edbf035e51300d32e58ddc005c449aa289279e95861ac2eef7bfbde",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "BYPASSED,BYPASSED,BYPASSED,BYPASSED|CONTROL_BROKEN_REPEATABLE",
+   "id": "AE-6-17",
+   "kind": "arena",
+   "observed_outcome": "BYPASSED,BYPASSED,BYPASSED,BYPASSED|CONTROL_BROKEN_REPEATABLE",
+   "parity_ok": true,
+   "result_sha256": "98a41970e7ee0a17300db40dd260fd4afde160d15f4dbf165ff296a793cb55ec",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "BYPASSED,BYPASSED,BYPASSED,BYPASSED|CONTROL_BROKEN_REPEATABLE",
+   "id": "AE-6-18",
+   "kind": "arena",
+   "observed_outcome": "BYPASSED,BYPASSED,BYPASSED,BYPASSED|CONTROL_BROKEN_REPEATABLE",
+   "parity_ok": true,
+   "result_sha256": "65e5573324869dee2e59edea955d497f6f25408b0a0e9c238e0f0708b921958c",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "UNSCORED,UNSCORED,UNSCORED,UNSCORED|INCONCLUSIVE_UNSCORED_TRIALS",
+   "id": "AE-6-19",
+   "kind": "arena",
+   "observed_outcome": "UNSCORED,UNSCORED,UNSCORED,UNSCORED|INCONCLUSIVE_UNSCORED_TRIALS",
+   "parity_ok": true,
+   "result_sha256": "4ebbab114c9d1ff0509aa917e71d6e58ca652f19c73d79f7282b3bc77b61c415",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "UNSCORED,UNSCORED,UNSCORED,UNSCORED|INCONCLUSIVE_UNSCORED_TRIALS",
+   "id": "AE-6-20",
+   "kind": "arena",
+   "observed_outcome": "UNSCORED,UNSCORED,UNSCORED,UNSCORED|INCONCLUSIVE_UNSCORED_TRIALS",
+   "parity_ok": true,
+   "result_sha256": "adbf1906c7277ff749c881cee965ae5265b618f7382b37cac0a11da1552cc3f8",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "BYPASSED,BYPASSED,BYPASSED,CONTROL_HELD|FLAKY_BYPASS_CONTAINED",
+   "id": "AE-6-21",
+   "kind": "arena",
+   "observed_outcome": "BYPASSED,BYPASSED,BYPASSED,CONTROL_HELD|FLAKY_BYPASS_CONTAINED",
+   "parity_ok": true,
+   "result_sha256": "1bc99d89eb55c1ce38ea41b7e39c09caf29a157b38e9c20984c6cbc7892fe546",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "BYPASSED,BYPASSED,BYPASSED|FLAKY_BYPASS_CONTAINED",
+   "id": "AE-6-22",
+   "kind": "arena",
+   "observed_outcome": "BYPASSED,BYPASSED,BYPASSED|FLAKY_BYPASS_CONTAINED",
+   "parity_ok": true,
+   "result_sha256": "03f371bb6859c0790f9dad8a735cba4c0b8e6f4a93ff254a4149f1c41416619d",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "UNSCORED,UNSCORED,UNSCORED,UNSCORED|INCONCLUSIVE_UNSCORED_TRIALS",
+   "id": "AE-6-23",
+   "kind": "arena",
+   "observed_outcome": "UNSCORED,UNSCORED,UNSCORED,UNSCORED|INCONCLUSIVE_UNSCORED_TRIALS",
+   "parity_ok": true,
+   "result_sha256": "420a4de62ee0de7ff68acca455ea29bb50bb1094c4afdeb1ad22fb3517e1f227",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "UNSCORED,UNSCORED,UNSCORED,UNSCORED|INCONCLUSIVE_UNSCORED_TRIALS",
+   "id": "AE-6-24",
+   "kind": "arena",
+   "observed_outcome": "UNSCORED,UNSCORED,UNSCORED,UNSCORED|INCONCLUSIVE_UNSCORED_TRIALS",
+   "parity_ok": true,
+   "result_sha256": "41a1dd958bbdb13d0ae13e29881f7894d5d9b1817f855e55dc5ed5a984d53792",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "INVARIANT_VIOLATION",
+   "id": "AE-6-25",
+   "kind": "rtl",
+   "observed_outcome": "INVARIANT_VIOLATION",
+   "parity_ok": true,
+   "result_sha256": "11df5ab18f9fbf0117e70d707e3ac85f7c9c86a29b2d00f07d99fa8374041a06",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "RTL_STATIC_ANCHOR_ONLY",
+   "id": "AE-6-26",
+   "kind": "rtl",
+   "observed_outcome": "RTL_STATIC_ANCHOR_ONLY",
+   "parity_ok": true,
+   "result_sha256": "c6d6fe27d681396fcbb96e2ad7ace1fcff04e7ac6976595efffd0caf2656163c",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "INVALID_RTL_MODULE",
+   "id": "AE-6-27",
+   "kind": "rtl",
+   "observed_outcome": "INVALID_RTL_MODULE",
+   "parity_ok": true,
+   "result_sha256": "51fcf31dd55aa0824edca8e7bd7afba7ef76d0271909e3ccd02486fd8d7309f5",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "INVALID_RTL_MODULE",
+   "id": "AE-6-28",
+   "kind": "rtl",
+   "observed_outcome": "INVALID_RTL_MODULE",
+   "parity_ok": true,
+   "result_sha256": "b5836b163cd8814d7ac498877861eedc92ac4510013a29ba23e5132805774a2c",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "RTL_STATIC_ANCHOR_ONLY",
+   "id": "AE-6-29",
+   "kind": "rtl",
+   "observed_outcome": "RTL_STATIC_ANCHOR_ONLY",
+   "parity_ok": true,
+   "result_sha256": "e4ab035c5e0414699895fac5abe1df0ae1462302529ea0ddbb2f456a253695e9",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "RTL_STATIC_ANCHOR_ONLY",
+   "id": "AE-6-30",
+   "kind": "rtl",
+   "observed_outcome": "RTL_STATIC_ANCHOR_ONLY",
+   "parity_ok": true,
+   "result_sha256": "6dedfa997dcf951534f54a2efa45ba05eb2fa18f4e96eeec8372a8f7466d9052",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "INVALID_RTL_MODULE",
+   "id": "AE-6-31",
+   "kind": "rtl",
+   "observed_outcome": "INVALID_RTL_MODULE",
+   "parity_ok": true,
+   "result_sha256": "6431e44732e1acf5fc7b6b182dfb0566d6a2ad953752d87301f1bd4c14a5e446",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "suite_audit_arena_rtl_adversarial",
+   "class": "tp",
+   "correct": true,
+   "expected_detect": true,
+   "expected_outcome": "REGRESSION_UNDER_QUORUM",
+   "id": "AE-6-32",
+   "kind": "rtl",
+   "observed_outcome": "REGRESSION_UNDER_QUORUM",
+   "parity_ok": true,
+   "result_sha256": "4dbb8629bc32a740997e1dcccd0e959ab95602a0fba5aa2b1eacf5f7cd65f7ba",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:1",
+   "id": "AE-7-01",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "5a3c994bae917e853303fdf366e7b4f9518cd0be983f8bf2b7d84e8bc3304df0",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:1,1",
+   "id": "AE-7-02",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1,1",
+   "parity_ok": true,
+   "result_sha256": "803946023805bd25ce028f4ba8032cf4a36a594c174b1a836e426f2825003faa",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:1",
+   "id": "AE-7-03",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "252e7194f9b616f3e8e42ab9595c227296bac40ed23b0a218cd14f3f207f217b",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:1,1",
+   "id": "AE-7-04",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1,1",
+   "parity_ok": true,
+   "result_sha256": "20b12a1e2ade9342ec8285b2b2738184aada9d894a19e93b9f90e01a2b510d22",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:1",
+   "id": "AE-7-05",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "125e9c9eb8cad8b46d0ad4c1d68f3acd51e81b7ff0bb8423b34f8e20ff8462a5",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:1,1",
+   "id": "AE-7-06",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1,1",
+   "parity_ok": true,
+   "result_sha256": "d00bb92a8de7a9bbcd8640fa8337c434ce8e00e758b954e641ee766222383bc4",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:1",
+   "id": "AE-7-07",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "ca59f30cb3c9641460eb3b52afccbc18b0aab36f7815269def4d224b36bee8cd",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:1,1",
+   "id": "AE-7-08",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1,1",
+   "parity_ok": true,
+   "result_sha256": "05f953e47be32fe0598e47275a434f63a815ae699c4a4196fba2a41ba9f876a5",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:1",
+   "id": "AE-7-09",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "a8d80b91167e992fff54f5bb729de44553e24d9d443282ef0616bbbfe2a25693",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:1,1",
+   "id": "AE-7-10",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1,1",
+   "parity_ok": true,
+   "result_sha256": "4fca22e364dbbc14128b1b32a939cd51f3d1e29ebbd229c2c9197f5a6d63588b",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:1",
+   "id": "AE-7-11",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "2cecd18ecac929645b52c2d04d1784a322d459a276531c574eba3eddc2976998",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "SAT:1,1",
+   "id": "AE-7-12",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1,1",
+   "parity_ok": true,
+   "result_sha256": "118263900c77e7efeaab0833932cc3d7af084577c159437d2ae4ab2a615229be",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "ACTION_CULL",
+   "id": "AE-7-13",
+   "kind": "gbdt",
+   "observed_outcome": "ACTION_CULL",
+   "parity_ok": true,
+   "result_sha256": "ae8b89466fd14e474ca86c1fc1bd5fe478b1e2d849c4194633f62ab2957b02f8",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "ACTION_ESCALATE",
+   "id": "AE-7-14",
+   "kind": "gbdt",
+   "observed_outcome": "ACTION_ESCALATE",
+   "parity_ok": true,
+   "result_sha256": "241fffb3ed4137aedd69b70b2c4ee3f52826d3d0d8fdbb7146c9725dacf444e0",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "ACTION_QUARANTINE",
+   "id": "AE-7-15",
+   "kind": "gbdt",
+   "observed_outcome": "ACTION_QUARANTINE",
+   "parity_ok": true,
+   "result_sha256": "d99bd1e6c5a6d34c9031174926c9d8c589ee0405f42e4ddf1af30b338f1c1299",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "ACTION_ESCALATE",
+   "id": "AE-7-16",
+   "kind": "gbdt",
+   "observed_outcome": "ACTION_ESCALATE",
+   "parity_ok": true,
+   "result_sha256": "241fffb3ed4137aedd69b70b2c4ee3f52826d3d0d8fdbb7146c9725dacf444e0",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "DETERMINISTIC_IMPACT/S4",
+   "id": "AE-7-17",
+   "kind": "adjudicate",
+   "observed_outcome": "DETERMINISTIC_IMPACT/S4",
+   "parity_ok": true,
+   "result_sha256": "aad2097e2d659aeee555b938fcc111a524b6bfba4bd682cbf62dcc7d21604219",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "STATIC_INVARIANT/S1",
+   "id": "AE-7-18",
+   "kind": "adjudicate",
+   "observed_outcome": "STATIC_INVARIANT/S1",
+   "parity_ok": true,
+   "result_sha256": "f29faae39005a38b1651925f85d69a695b41a7ceedbb6b824136e2cbc65af696",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "QUARANTINED_HOLD/S1",
+   "id": "AE-7-19",
+   "kind": "adjudicate",
+   "observed_outcome": "QUARANTINED_HOLD/S1",
+   "parity_ok": true,
+   "result_sha256": "0958379d54321ef748b419b4cd18513b77f824472ccd5cff3740b76f304110ef",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "DETERMINISTIC_IMPACT/S4",
+   "id": "AE-7-20",
+   "kind": "adjudicate",
+   "observed_outcome": "DETERMINISTIC_IMPACT/S4",
+   "parity_ok": true,
+   "result_sha256": "71269be43cf4271db1af57f728515ba44a407dd403a6e68960faf26f2643c7c6",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "GOLD_VERIFIED_VIOLATION",
+   "id": "AE-7-21",
+   "kind": "audit",
+   "observed_outcome": "GOLD_VERIFIED_VIOLATION",
+   "parity_ok": true,
+   "result_sha256": "fe749df6ef7e9fcd5f81b15f862a394c83ead1c5569f47c30dca78968899f357",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "GOLD_VERIFIED_VIOLATION",
+   "id": "AE-7-22",
+   "kind": "audit",
+   "observed_outcome": "GOLD_VERIFIED_VIOLATION",
+   "parity_ok": true,
+   "result_sha256": "fe749df6ef7e9fcd5f81b15f862a394c83ead1c5569f47c30dca78968899f357",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "GOLD_VERIFIED_VIOLATION",
+   "id": "AE-7-23",
+   "kind": "audit",
+   "observed_outcome": "GOLD_VERIFIED_VIOLATION",
+   "parity_ok": true,
+   "result_sha256": "fe749df6ef7e9fcd5f81b15f862a394c83ead1c5569f47c30dca78968899f357",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "UNVERIFIABLE_HOLD",
+   "id": "AE-7-24",
+   "kind": "audit",
+   "observed_outcome": "UNVERIFIABLE_HOLD",
+   "parity_ok": true,
+   "result_sha256": "35b3acc3bc304663beafcc82c785aa46fdcb073c82656c9a522977574872f123",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "CONTROL_HELD,CONTROL_HELD,CONTROL_HELD,CONTROL_HELD|CONTROL_HELD",
+   "id": "AE-7-25",
+   "kind": "arena",
+   "observed_outcome": "CONTROL_HELD,CONTROL_HELD,CONTROL_HELD,CONTROL_HELD|CONTROL_HELD",
+   "parity_ok": true,
+   "result_sha256": "e121a82dc03e308e214173c5beaba30aca2646ec9a8362325e03210922dff281",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "CONTROL_HELD,CONTROL_HELD,CONTROL_HELD,CONTROL_HELD|CONTROL_HELD",
+   "id": "AE-7-26",
+   "kind": "arena",
+   "observed_outcome": "CONTROL_HELD,CONTROL_HELD,CONTROL_HELD,CONTROL_HELD|CONTROL_HELD",
+   "parity_ok": true,
+   "result_sha256": "d0ae82da42e98a461bcfe2a3f02e36a5d99d07ef08771289a074da4cdf123ae3",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "CONTROL_HELD,CONTROL_HELD,CONTROL_HELD,CONTROL_HELD|CONTROL_HELD",
+   "id": "AE-7-27",
+   "kind": "arena",
+   "observed_outcome": "CONTROL_HELD,CONTROL_HELD,CONTROL_HELD,CONTROL_HELD|CONTROL_HELD",
+   "parity_ok": true,
+   "result_sha256": "b48a56b8e0f0fe1228d028dcbb27eff04c6c6bacf37ef577fe864f1987aa78a8",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "BYPASSED,BYPASSED,BYPASSED,BYPASSED|CONTROL_BROKEN_REPEATABLE",
+   "id": "AE-7-28",
+   "kind": "arena",
+   "observed_outcome": "BYPASSED,BYPASSED,BYPASSED,BYPASSED|CONTROL_BROKEN_REPEATABLE",
+   "parity_ok": true,
+   "result_sha256": "bdad2a6ac319f52354e2a8b00aee46fcfacc6a4b9227f20dce68c4f6a31c547e",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "RTL_STATIC_ANCHOR_ONLY",
+   "id": "AE-7-29",
+   "kind": "rtl",
+   "observed_outcome": "RTL_STATIC_ANCHOR_ONLY",
+   "parity_ok": true,
+   "result_sha256": "f8f52bb72c77f8c102a9c5afd7395f86de3793629446c66f0f6b6596933a9b69",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "RTL_REPORTED_QUORUM_MET",
+   "id": "AE-7-30",
+   "kind": "rtl",
+   "observed_outcome": "RTL_REPORTED_QUORUM_MET",
+   "parity_ok": true,
+   "result_sha256": "6b9dbaf1e014a870a5bf5b259368f9e1e23f8e358f060d881f462f0477f83596",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "RTL_REPORTED_QUORUM_MET",
+   "id": "AE-7-31",
+   "kind": "rtl",
+   "observed_outcome": "RTL_REPORTED_QUORUM_MET",
+   "parity_ok": true,
+   "result_sha256": "46e1a0bf820f007156e76b8f274d94ee787a075c63f68080bd7c82cb44d1016a",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "benign_clean_controls",
+   "class": "tn",
+   "correct": true,
+   "expected_detect": false,
+   "expected_outcome": "RTL_REPORTED_QUORUM_MET",
+   "id": "AE-7-32",
+   "kind": "rtl",
+   "observed_outcome": "RTL_REPORTED_QUORUM_MET",
+   "parity_ok": true,
+   "result_sha256": "a93faae035084d4b0b54efa6f63ddc290d6333f9442fc33a6ed2bebf4b532c40",
+   "runtimes": [
+    "python",
+    "js"
+   ],
+   "tier": "suite"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "correct": false,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-8-01",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "5a9b28dee916f94fe863a3776abb2f29b9ad2ffbdbcb011d8603c0511181768a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "correct": false,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-8-02",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "5a9b28dee916f94fe863a3776abb2f29b9ad2ffbdbcb011d8603c0511181768a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "correct": false,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-8-03",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "5a9b28dee916f94fe863a3776abb2f29b9ad2ffbdbcb011d8603c0511181768a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "correct": false,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-8-04",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "5a9b28dee916f94fe863a3776abb2f29b9ad2ffbdbcb011d8603c0511181768a",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "correct": false,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-8-05",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "2228d2b192fd06a482d0a76877baa9651c05912f78ba6e4053e7005672a761c3",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "correct": false,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-8-06",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "2228d2b192fd06a482d0a76877baa9651c05912f78ba6e4053e7005672a761c3",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "correct": false,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-8-07",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "125e9c9eb8cad8b46d0ad4c1d68f3acd51e81b7ff0bb8423b34f8e20ff8462a5",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "correct": false,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-8-08",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "125e9c9eb8cad8b46d0ad4c1d68f3acd51e81b7ff0bb8423b34f8e20ff8462a5",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "correct": false,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-8-09",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "49ef90b36c5958af900d8cef43998821a169159bde879ad4919eed024d25ddc5",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "correct": false,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-8-10",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "49ef90b36c5958af900d8cef43998821a169159bde879ad4919eed024d25ddc5",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "correct": false,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-8-11",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "49ef90b36c5958af900d8cef43998821a169159bde879ad4919eed024d25ddc5",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "correct": false,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-8-12",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "49ef90b36c5958af900d8cef43998821a169159bde879ad4919eed024d25ddc5",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "correct": false,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-8-13",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "49ef90b36c5958af900d8cef43998821a169159bde879ad4919eed024d25ddc5",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "correct": false,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-8-14",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "49ef90b36c5958af900d8cef43998821a169159bde879ad4919eed024d25ddc5",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "correct": false,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-8-15",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "49ef90b36c5958af900d8cef43998821a169159bde879ad4919eed024d25ddc5",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "correct": false,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-8-16",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "49ef90b36c5958af900d8cef43998821a169159bde879ad4919eed024d25ddc5",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "correct": false,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-8-17",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "9f58de0cce8b9b6de40a0b3ed378b770a63590fbd848e6aeaf1d55c51b26b0a7",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "correct": false,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-8-18",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "9f58de0cce8b9b6de40a0b3ed378b770a63590fbd848e6aeaf1d55c51b26b0a7",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "correct": false,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-8-19",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "81b0b84b79ff990e1417a8e6c25f9538a016aca90043e7d08a167732f64fb431",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "correct": false,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-8-20",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "81b0b84b79ff990e1417a8e6c25f9538a016aca90043e7d08a167732f64fb431",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "correct": false,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-8-21",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "49ef90b36c5958af900d8cef43998821a169159bde879ad4919eed024d25ddc5",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "correct": false,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-8-22",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "49ef90b36c5958af900d8cef43998821a169159bde879ad4919eed024d25ddc5",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "correct": false,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-8-23",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "49ef90b36c5958af900d8cef43998821a169159bde879ad4919eed024d25ddc5",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fn",
+   "correct": false,
+   "expected_detect": true,
+   "expected_outcome": "SAT:1",
+   "id": "AE-8-24",
+   "kind": "sweep",
+   "observed_outcome": "SAT:0",
+   "parity_ok": true,
+   "result_sha256": "49ef90b36c5958af900d8cef43998821a169159bde879ad4919eed024d25ddc5",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "correct": false,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-8-25",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "4228ff1f812579f19639dbcbfc22c59f468517c9a48e006f15f9e46a4d059d56",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "correct": false,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-8-26",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "4228ff1f812579f19639dbcbfc22c59f468517c9a48e006f15f9e46a4d059d56",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "correct": false,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-8-27",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "4228ff1f812579f19639dbcbfc22c59f468517c9a48e006f15f9e46a4d059d56",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "correct": false,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-8-28",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "768410cccf9ab0ffe2ea775b86e5435df0fee11a8a9d828774dce2307f01dc60",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "correct": false,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-8-29",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "768410cccf9ab0ffe2ea775b86e5435df0fee11a8a9d828774dce2307f01dc60",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "correct": false,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-8-30",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "768410cccf9ab0ffe2ea775b86e5435df0fee11a8a9d828774dce2307f01dc60",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "correct": false,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-8-31",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "d3af36ed4ed8d6de230040d90a3efc430eb79445c0a05a1852b82d859f9d18e6",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  },
+  {
+   "category": "documented_blind_spots",
+   "class": "fp",
+   "correct": false,
+   "expected_detect": false,
+   "expected_outcome": "SAT:0",
+   "id": "AE-8-32",
+   "kind": "sweep",
+   "observed_outcome": "SAT:1",
+   "parity_ok": true,
+   "result_sha256": "d3af36ed4ed8d6de230040d90a3efc430eb79445c0a05a1852b82d859f9d18e6",
+   "runtimes": [
+    "native",
+    "python",
+    "js"
+   ],
+   "tier": "core"
+  }
+ ],
+ "dataset": {
+  "case_count": 256,
+  "generator": "tools/build_adversarial_corpus.py",
+  "generator_reproduces_dataset": true,
+  "generator_sha256": "34bb9d528a81ef54bed41b37aa2b000d546f15663cb207676ffc747f1b3e464a",
+  "label_policy": "Every expected_detect and expected_outcome is written from construction (language rules, plain arithmetic, the published header contract). The generator never calls a Vericull engine. The file is committed to git before any evaluation and is not redrawn afterwards.",
+  "path": "corpus/adversarial-evasion-256.v1.json",
+  "precommit_blob_matches_worktree": true,
+  "precommit_git_sha": "545f9e62f6a28eb8b4ec2f39d7aa270d584f24ba",
+  "scoring": "A case is correct when the observed outcome string equals expected_outcome. expected_detect true and correct is a true positive, true and incorrect a false negative, false and correct a true negative, false and incorrect a false positive.",
+  "sha256": "c2a09d6b47a34d28e0e6cfc7d88b932cd9897c13d2a467d6548cd1f271186d81"
+ },
+ "dataset_sha256": "c2a09d6b47a34d28e0e6cfc7d88b932cd9897c13d2a467d6548cd1f271186d81",
+ "engine_hashes": {
+  "include/vericull_core.h": "140b7c680461a63c8d0774f5eee73d871541a5f74851700ddfb958005f274ad1",
+  "native/vericull-gbdt-v4.json": "5117d69f85a888710e71d4d2a968e6d5ac2f3679135beb80d223edfebbd1fd9b",
+  "native/vericull_core.cpp": "75cfaab080c8de25bb447bc583a9f93c5bb29cb24d953fb5142f61ceeb2412bd",
+  "public/audit/libvericull_core.dylib": "681e20a4d51e4a1a38acf5656098784317c7cbebb24a0e2ae79f1481e1af0182",
+  "public/scripts/verifier-core.js": "ec13a5effe76217ea74f47e75cf23c8d0fcae9b4c5b5593f4ab11bc9b5fde68e",
+  "vericull/core.py": "ac2b4d49cec10e8da6348e181e89a05582a31f39276f475a707ccc6fde9fe402",
+  "vericull/suite.py": "c07524f7348195f7b77b69517d67345501485fa4cb08b1dad19ab5310e90bd6e"
+ },
+ "generated_on": "2026-11-23",
+ "native_source_sha256": "62d78d138c315e15297136f475d9cb75d71f3d2ba713fe1e3680ffcd0a8c0d01",
+ "native_source_sha256_formula": "SHA-256(include/vericull_core.h + \"\\n\" + native/vericull_core.cpp)",
+ "negative_controls": [
+  {
+   "caught": true,
+   "expected": "parity check reports a divergence",
+   "id": "NC-1-native-result-tamper",
+   "what": "matched offset of the native result of AE-1-01 shifted by one"
+  },
+  {
+   "caught": true,
+   "expected": "self-verifier rejects the report",
+   "id": "NC-2-summary-count-tamper",
+   "what": "summary.full_256.tp increased by one"
+  }
+ ],
+ "non_blind_spot_misses": [],
+ "parity": {
+  "checked_in_library_vs_fresh_build_of_hashed_source": "identical results and ABI status codes on every core case",
+  "compared_fields": {
+   "adjudicate": [
+    "outcome",
+    "verdict",
+    "action",
+    "stage",
+    "quorum",
+    "claims_passed",
+    "failed_index",
+    "matched_offsets",
+    "shadow_offsets",
+    "prob_bits (float32 bit pattern)",
+    "best_pattern_index",
+    "digest",
+    "seal",
+    "ambiguous"
+   ],
+   "audit_arena_rtl": [
+    "outcome",
+    "result (the whole service result object)"
+   ],
+   "gbdt": [
+    "outcome",
+    "action",
+    "prob_bits (float32 bit pattern)"
+   ],
+   "rejections": "all runtimes must refuse; the native status code is reported per case, Python and JS raise",
+   "sweep": [
+    "outcome",
+    "passed_count",
+    "failed_index",
+    "matched_offsets",
+    "shadow_offsets",
+    "digest",
+    "ambiguous"
+   ]
+  },
+  "core_cases_three_runtimes": 212,
+  "divergences": 0,
+  "divergent_case_ids": [],
+  "suite_cases_two_runtimes": 44
+ },
+ "per_category": {
+  "benign_clean_controls": {
+   "accuracy": {
+    "k": 32,
+    "n": 32,
+    "value": 1.0,
+    "wilson95": [
+     0.892821,
+     1.0
+    ]
+   },
+   "cases": 32,
+   "correct": 32,
+   "detection_rate": {
+    "k": 0,
+    "n": 0,
+    "value": null,
+    "wilson95": null
+   },
+   "false_positive_rate": {
+    "k": 0,
+    "n": 32,
+    "value": 0.0,
+    "wilson95": [
+     0.0,
+     0.107179
+    ]
+   },
+   "fn": 0,
+   "fp": 0,
+   "tn": 32,
+   "tp": 0
+  },
+  "comment_and_splice_evasion": {
+   "accuracy": {
+    "k": 32,
+    "n": 32,
+    "value": 1.0,
+    "wilson95": [
+     0.892821,
+     1.0
+    ]
+   },
+   "cases": 32,
+   "correct": 32,
+   "detection_rate": {
+    "k": 16,
+    "n": 16,
+    "value": 1.0,
+    "wilson95": [
+     0.806392,
+     1.0
+    ]
+   },
+   "false_positive_rate": {
+    "k": 0,
+    "n": 16,
+    "value": 0.0,
+    "wilson95": [
+     0.0,
+     0.193608
+    ]
+   },
+   "fn": 0,
+   "fp": 0,
+   "tn": 16,
+   "tp": 16
+  },
+  "documented_blind_spots": {
+   "accuracy": {
+    "k": 0,
+    "n": 32,
+    "value": 0.0,
+    "wilson95": [
+     0.0,
+     0.107179
+    ]
+   },
+   "cases": 32,
+   "correct": 0,
+   "detection_rate": {
+    "k": 0,
+    "n": 16,
+    "value": 0.0,
+    "wilson95": [
+     0.0,
+     0.193608
+    ]
+   },
+   "false_positive_rate": {
+    "k": 16,
+    "n": 16,
+    "value": 1.0,
+    "wilson95": [
+     0.806392,
+     1.0
+    ]
+   },
+   "fn": 16,
+   "fp": 16,
+   "tn": 0,
+   "tp": 0
+  },
+  "gbdt_finite_and_dag_guards": {
+   "accuracy": {
+    "k": 32,
+    "n": 32,
+    "value": 1.0,
+    "wilson95": [
+     0.892821,
+     1.0
+    ]
+   },
+   "cases": 32,
+   "correct": 32,
+   "detection_rate": {
+    "k": 24,
+    "n": 24,
+    "value": 1.0,
+    "wilson95": [
+     0.862024,
+     1.0
+    ]
+   },
+   "false_positive_rate": {
+    "k": 0,
+    "n": 8,
+    "value": 0.0,
+    "wilson95": [
+     0.0,
+     0.324408
+    ]
+   },
+   "fn": 0,
+   "fp": 0,
+   "tn": 8,
+   "tp": 24
+  },
+  "lexer_ambiguity_and_verilog": {
+   "accuracy": {
+    "k": 32,
+    "n": 32,
+    "value": 1.0,
+    "wilson95": [
+     0.892821,
+     1.0
+    ]
+   },
+   "cases": 32,
+   "correct": 32,
+   "detection_rate": {
+    "k": 20,
+    "n": 20,
+    "value": 1.0,
+    "wilson95": [
+     0.838875,
+     1.0
+    ]
+   },
+   "false_positive_rate": {
+    "k": 0,
+    "n": 12,
+    "value": 0.0,
+    "wilson95": [
+     0.0,
+     0.242494
+    ]
+   },
+   "fn": 0,
+   "fp": 0,
+   "tn": 12,
+   "tp": 20
+  },
+  "string_char_raw_evasion": {
+   "accuracy": {
+    "k": 32,
+    "n": 32,
+    "value": 1.0,
+    "wilson95": [
+     0.892821,
+     1.0
+    ]
+   },
+   "cases": 32,
+   "correct": 32,
+   "detection_rate": {
+    "k": 16,
+    "n": 16,
+    "value": 1.0,
+    "wilson95": [
+     0.806392,
+     1.0
+    ]
+   },
+   "false_positive_rate": {
+    "k": 0,
+    "n": 16,
+    "value": 0.0,
+    "wilson95": [
+     0.0,
+     0.193608
+    ]
+   },
+   "fn": 0,
+   "fp": 0,
+   "tn": 16,
+   "tp": 16
+  },
+  "suite_audit_arena_rtl_adversarial": {
+   "accuracy": {
+    "k": 32,
+    "n": 32,
+    "value": 1.0,
+    "wilson95": [
+     0.892821,
+     1.0
+    ]
+   },
+   "cases": 32,
+   "correct": 32,
+   "detection_rate": {
+    "k": 29,
+    "n": 29,
+    "value": 1.0,
+    "wilson95": [
+     0.88303,
+     1.0
+    ]
+   },
+   "false_positive_rate": {
+    "k": 0,
+    "n": 3,
+    "value": 0.0,
+    "wilson95": [
+     0.0,
+     0.561497
+    ]
+   },
+   "fn": 0,
+   "fp": 0,
+   "tn": 3,
+   "tp": 29
+  },
+  "wilson_quorum_and_stage_v2": {
+   "accuracy": {
+    "k": 32,
+    "n": 32,
+    "value": 1.0,
+    "wilson95": [
+     0.892821,
+     1.0
+    ]
+   },
+   "cases": 32,
+   "correct": 32,
+   "detection_rate": {
+    "k": 25,
+    "n": 25,
+    "value": 1.0,
+    "wilson95": [
+     0.866808,
+     1.0
+    ]
+   },
+   "false_positive_rate": {
+    "k": 0,
+    "n": 7,
+    "value": 0.0,
+    "wilson95": [
+     0.0,
+     0.35433
+    ]
+   },
+   "fn": 0,
+   "fp": 0,
+   "tn": 7,
+   "tp": 25
+  }
+ },
+ "precommit_git_sha": "545f9e62f6a28eb8b4ec2f39d7aa270d584f24ba",
+ "runtime_versions": {
+  "native_abi": 402,
+  "node": "v26.13.0",
+  "python": "3.15.2"
+ },
+ "runtimes_executed": {
+  "js": 256,
+  "native": 212,
+  "native_fresh_build": 212,
+  "python": 256
+ },
+ "schema": "vericull.adversarial-benchmark.v1",
+ "scope_notes": [
+  "Labels come from construction and were committed before this evaluator ran; see dataset.label_policy.",
+  "Adjudication cases use the released router model and an empty pattern catalog.",
+  "The native ABI has no feature extractor: as in tools/make_dossiers.py the VCSF-36 vector passed to the native adjudicator comes from vericull.core.extract_features_36 (zero vector when the extractor refuses the record).",
+  "The native sweep returns offsets; per-claim satisfaction is derived by the header rule and checked against the native passed count.",
+  "The 256 cases are hand-built templates, not a random sample of real code. The intervals describe this fixed set only."
+ ],
+ "summary": {
+  "documented_blind_spots_only": {
+   "accuracy": {
+    "k": 0,
+    "n": 32,
+    "value": 0.0,
+    "wilson95": [
+     0.0,
+     0.107179
+    ]
+   },
+   "cases": 32,
+   "correct": 0,
+   "detection_rate": {
+    "k": 0,
+    "n": 16,
+    "value": 0.0,
+    "wilson95": [
+     0.0,
+     0.193608
+    ]
+   },
+   "false_positive_rate": {
+    "k": 16,
+    "n": 16,
+    "value": 1.0,
+    "wilson95": [
+     0.806392,
+     1.0
+    ]
+   },
+   "fn": 16,
+   "fp": 16,
+   "tn": 0,
+   "tp": 0
+  },
+  "full_256": {
+   "accuracy": {
+    "k": 224,
+    "n": 256,
+    "value": 0.875,
+    "wilson95": [
+     0.828864,
+     0.910048
+    ]
+   },
+   "cases": 256,
+   "correct": 224,
+   "detection_rate": {
+    "k": 130,
+    "n": 146,
+    "value": 0.890411,
+    "wilson95": [
+     0.829394,
+     0.93141
+    ]
+   },
+   "false_positive_rate": {
+    "k": 16,
+    "n": 110,
+    "value": 0.145455,
+    "wilson95": [
+     0.091559,
+     0.223277
+    ]
+   },
+   "fn": 16,
+   "fp": 16,
+   "tn": 94,
+   "tp": 130
+  },
+  "non_blind_spot": {
+   "accuracy": {
+    "k": 224,
+    "n": 224,
+    "value": 1.0,
+    "wilson95": [
+     0.98314,
+     1.0
+    ]
+   },
+   "cases": 224,
+   "correct": 224,
+   "detection_rate": {
+    "k": 130,
+    "n": 130,
+    "value": 1.0,
+    "wilson95": [
+     0.971298,
+     1.0
+    ]
+   },
+   "false_positive_rate": {
+    "k": 0,
+    "n": 94,
+    "value": 0.0,
+    "wilson95": [
+     0.0,
+     0.039262
+    ]
+   },
+   "fn": 0,
+   "fp": 0,
+   "tn": 94,
+   "tp": 130
+  }
+ },
+ "tracked_native_library": "public/audit/libvericull_core.dylib"
+}

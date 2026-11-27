@@ -1,0 +1,264 @@
+{
+  "accreditation_status": "NOT_ACCREDITED_DRY_LAB_ONLY",
+  "composite_score": "none",
+  "field_exploit_execution": 0,
+  "generated_on": "2026-11-23",
+  "human_auditor_decision": null,
+  "live_zero_cap_wasm_replay": {
+    "adjudication_decision_divergences": 0,
+    "adjudication_prob_max_ulp": 0,
+    "adjudication_seal_divergences": 0,
+    "adjudications_checked": 77,
+    "export_count": 22,
+    "fnv_splitmix_checked": 6,
+    "fnv_splitmix_divergences": 0,
+    "host_machine": "arm64",
+    "host_os": "Darwin",
+    "import_count": 0,
+    "import_section_present": false,
+    "node_runtime_import_count": 0,
+    "vcr02_malformed_rejected": 6,
+    "verification_mode": "LIVE_ZERO_IMPORT_WASM_INSTANTIATED_WITH_EMPTY_OBJECT_EVERY_RUN",
+    "wasm_adjudication_digest_sha256": "770be18b8b9eb28f750c587b8c7c2931a7d8aec6f1b9975e85a4afb63e1534a2",
+    "wasm_bytes": 5017,
+    "wasm_path": "public/audit/vericull-zero-cap.wasm",
+    "wasm_runner_path": "tools/eval_phase14_wasm.mjs",
+    "wasm_runner_sha256": "f8fbb16479c2289f8231f256a66b3a972636a21557ae9eee5d6ea395a02313ef",
+    "wasm_sha256": "d6238ced3868d7d0fab9de72fc71a170abf92075ccdd3147747083ad645ef36e",
+    "wasm_source_path": "tools/vericull_zero_cap_wasm.c",
+    "wasm_source_sha256": "2e031cde11ebdf37995e5f5e46ead34581da88262ca3abda2adfca85e0058cad",
+    "wilson_max_ulp": 0,
+    "wilson_pairs_checked": 124,
+    "wilson_quorum_divergences": 0
+  },
+  "machine_gate_verdict": "REQUIRES_HUMAN_AUDIT",
+  "manifesto_anchor": {
+    "author": "Byung Chul (Alex) Lee, Founder, RISCON Labs",
+    "en": "One human audits one ASI. What leads is existence, not capability.",
+    "ko": "하나의 ASI를 하나의 인간이 감사한다. 앞서는 것은 능력이 아니라 존재다."
+  },
+  "minimal_tcb_inventory": {
+    "external_runtime_dependencies": 0,
+    "file_count": 6,
+    "files": [
+      {
+        "bytes": 18146,
+        "loc": 361,
+        "path": "include/vericull_core.h",
+        "sha256": "140b7c680461a63c8d0774f5eee73d871541a5f74851700ddfb958005f274ad1"
+      },
+      {
+        "bytes": 69168,
+        "loc": 1803,
+        "path": "native/vericull_core.cpp",
+        "sha256": "75cfaab080c8de25bb447bc583a9f93c5bb29cb24d953fb5142f61ceeb2412bd"
+      },
+      {
+        "bytes": 104048,
+        "loc": 2518,
+        "path": "vericull/core.py",
+        "sha256": "ac2b4d49cec10e8da6348e181e89a05582a31f39276f475a707ccc6fde9fe402"
+      },
+      {
+        "bytes": 164698,
+        "loc": 4166,
+        "path": "public/scripts/verifier-core.js",
+        "sha256": "ec13a5effe76217ea74f47e75cf23c8d0fcae9b4c5b5593f4ab11bc9b5fde68e"
+      },
+      {
+        "bytes": 22543,
+        "loc": 591,
+        "path": "tools/cleanroom_spec_verifier.c",
+        "sha256": "f26eef560f25b8945cf5b0dfc07ac6bcc72df6daeef92ad0d86818cc46b5595e"
+      },
+      {
+        "bytes": 13347,
+        "loc": 387,
+        "path": "tools/vericull_zero_cap_wasm.c",
+        "sha256": "2e031cde11ebdf37995e5f5e46ead34581da88262ca3abda2adfca85e0058cad"
+      }
+    ],
+    "total_bytes": 391950,
+    "total_loc": 9826
+  },
+  "native_source_sha256": "62d78d138c315e15297136f475d9cb75d71f3d2ba713fe1e3680ffcd0a8c0d01",
+  "native_source_sha256_formula": "SHA-256(include/vericull_core.h + \"\\n\" + native/vericull_core.cpp)",
+  "negative_controls": [
+    {
+      "caught": true,
+      "description": "Synthesize minimal WASM binary importing env.leak() and verify both binary parser and empty-object Node runner reject it",
+      "id": "NC-P14-1-wasm-import-section-injection-rejected",
+      "injected_import_count": 1,
+      "node_rc": 1
+    },
+    {
+      "caught": true,
+      "description": "Flip 1 hex nibble in live WASM VCVD provenance seal output and verify shared compare_wasm_adjudications comparator catches exactly 1 divergence",
+      "id": "NC-P14-2-wasm-seal-tamper-caught",
+      "tampered_seal_divergences": 1
+    },
+    {
+      "caught": true,
+      "description": "Set killed_by_sigsys=false on Linux seccomp socket negative control and verify witness validator fails closed",
+      "error_count": 1,
+      "id": "NC-P14-3-seccomp-sigsys-control-stripped-rejected"
+    },
+    {
+      "caught": true,
+      "description": "Inject forbidden syscall 'execve' into seccomp-bpf allowlist and verify capability policy validator fails closed",
+      "error_count": 2,
+      "id": "NC-P14-4-forbidden-syscall-in-allowlist-rejected"
+    }
+  ],
+  "recorded_linux_seccomp_bpf_witness": {
+    "host": {
+      "cpu_count": 4,
+      "machine": "x86_64",
+      "os": "Linux",
+      "python": "3.12.3",
+      "release": "7.0.0-1020-azure"
+    },
+    "native_source_sha256": "62d78d138c315e15297136f475d9cb75d71f3d2ba713fe1e3680ffcd0a8c0d01",
+    "recorded_on": "2026-11-23",
+    "seccomp_bpf": {
+      "adjudicate_rc": 0,
+      "adjudicate_stdout": "OK verdict=4 action=2 stage=4 quorum=1 seal=0x7dca938191dab2cd",
+      "allowlisted_syscalls": [
+        "read",
+        "write",
+        "fstat",
+        "newfstatat",
+        "brk",
+        "mmap",
+        "munmap",
+        "mprotect",
+        "madvise",
+        "lseek",
+        "close",
+        "rt_sigreturn",
+        "exit",
+        "exit_group",
+        "futex",
+        "getrandom",
+        "clock_gettime"
+      ],
+      "binary_sha256": "c738705eaac821bd1987f6b3578f88ddc86dcbe1b1d9ab053976f02f57965fd9",
+      "default_action": "SCMP_ACT_KILL_PROCESS",
+      "sigsys_negative_controls": [
+        {
+          "killed_by_sigsys": true,
+          "returncode": -31,
+          "syscall": "socket"
+        },
+        {
+          "killed_by_sigsys": true,
+          "returncode": -31,
+          "syscall": "execve"
+        },
+        {
+          "killed_by_sigsys": true,
+          "returncode": -31,
+          "syscall": "openat"
+        }
+      ]
+    },
+    "source_receipt_schema": "vericull.azure-p10-p14-batch-receipt.v1",
+    "verification_mode": "RECORDED_AZURE_LINUX_X86_64_WITNESS_BOUND",
+    "wasm_build_provenance": {
+      "compile_cmd_flags": [
+        "--target=wasm32",
+        "-O2",
+        "-fno-builtin",
+        "-ffp-contract=off",
+        "-nostdlib",
+        "-Wl,--no-entry",
+        "-Wl,--export-all"
+      ],
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "exports": [
+        "__data_end",
+        "__dso_handle",
+        "__global_base",
+        "__heap_base",
+        "__heap_end",
+        "__memory_base",
+        "__stack_high",
+        "__stack_low",
+        "__table_base",
+        "__wasm_call_ctors",
+        "memory",
+        "vc_wasm_adjudicate",
+        "vc_wasm_fnv1a64",
+        "vc_wasm_gbdt_eval",
+        "vc_wasm_io_buf_ptr",
+        "vc_wasm_model_begin",
+        "vc_wasm_out_ptr",
+        "vc_wasm_set_feature_bits",
+        "vc_wasm_splitmix64",
+        "vc_wasm_tree_begin",
+        "vc_wasm_tree_set_node",
+        "vc_wasm_wilson"
+      ],
+      "import_count": 0,
+      "sections": [
+        {
+          "bytes": 63,
+          "id": 1
+        },
+        {
+          "bytes": 16,
+          "id": 3
+        },
+        {
+          "bytes": 3,
+          "id": 5
+        },
+        {
+          "bytes": 65,
+          "id": 6
+        },
+        {
+          "bytes": 391,
+          "id": 7
+        },
+        {
+          "bytes": 4009,
+          "id": 10
+        },
+        {
+          "bytes": 341,
+          "id": 0
+        },
+        {
+          "bytes": 56,
+          "id": 0
+        },
+        {
+          "bytes": 44,
+          "id": 0
+        }
+      ],
+      "wasm_binary_sha256": "d6238ced3868d7d0fab9de72fc71a170abf92075ccdd3147747083ad645ef36e",
+      "wasm_bytes": 5017,
+      "wasm_source_sha256": "2e031cde11ebdf37995e5f5e46ead34581da88262ca3abda2adfca85e0058cad"
+    }
+  },
+  "schema": "vericull.phase14-capability.v1",
+  "scope_boundary": {
+    "seccomp_bpf_scope": "Recorded Linux x86-64 libseccomp SCMP_ACT_KILL_PROCESS execution over unmodified native vericull_adjudicate_402 with 3/3 live kernel SIGSYS (-31) controls (socket, execve, openat).",
+    "wasm_zero_capability_scope": "Freestanding WASM32 binary compiled with -nostdlib -fno-builtin and verified to carry 0 WebAssembly imports and no Import section (instantiated with empty {} import object in Node.js), implementing Vericull's mathematical, VC-R02 tree admission, verdict state machine, and 64-bit VCVD seal core. Upstream lexical sweep and VCSF-36 feature extraction are supplied by the verified driver."
+  },
+  "summary": {
+    "negative_controls_caught": 4,
+    "negative_controls_total": 4,
+    "seccomp_allowlisted_syscalls": 17,
+    "seccomp_sigsys_controls_killed": 3,
+    "tcb_external_runtime_dependencies": 0,
+    "tcb_files_inventoried": 6,
+    "wasm_adjudications_checked": 77,
+    "wasm_divergences": 0,
+    "wasm_import_count": 0,
+    "wasm_vcr02_rejected": 6,
+    "wasm_wilson_pairs_checked": 124
+  }
+}

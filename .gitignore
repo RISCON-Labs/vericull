@@ -1,0 +1,40 @@
+# OS & Editor
+.DS_Store
+*.swp
+*~
+
+# Cloudflare Wrangler & Local Deployment / Secret Hygiene
+.wrangler/
+wrangler.json
+.dev.vars
+.env
+.env.*
+*.pem
+*.key
+*signing_key*.json
+*.tmp
+*.tmp.*
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Compiled Native Artifacts (rebuilt deterministically via `make native`)
+native/*.dylib
+native/*.so
+native/*.o
+native/example_c_smoke
+native/example_c_smoke_asan
+native/*.dSYM/
+
+# Python Packaging & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+build/
+dist/
+*.egg-info/
+.eggs/
+.venv/
+venv/
+uv.lock

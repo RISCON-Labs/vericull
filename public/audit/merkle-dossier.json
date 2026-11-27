@@ -1,0 +1,1355 @@
+{
+  "accreditation_status": "NOT_ACCREDITED_DRY_LAB_ONLY",
+  "algorithm": "RFC 6962 Section 2.1 binary SHA-256 Merkle tree",
+  "composite_score": "none",
+  "cve_2012_2459_odd_leaf_duplication_prevented": true,
+  "field_exploit_execution": 0,
+  "generated_on": "2026-11-26",
+  "human_auditor_decision": null,
+  "leaf_count": 42,
+  "leaf_domain_formula": "SHA-256(0x00 || UTF8(rel_path) || 0x00 || raw_file_bytes)",
+  "leaves": [
+    {
+      "audit_path": [
+        {
+          "hash": "d340bb1549065f2ceb89ccbfbc1830155e1246324270af845c05a32c7726f061",
+          "side": "right"
+        },
+        {
+          "hash": "4f141f9249ae484c72763598b4367c977fbb4e3fc2ec78c7a12f505bbb4fc38d",
+          "side": "right"
+        },
+        {
+          "hash": "4b713958d39fad12b2881441bc7d2cc1661352f9ef16501ec87c5eecadad7909",
+          "side": "right"
+        },
+        {
+          "hash": "f61dd211a57195c872dd6969701a8df850069d2f1b5675f26881aa1a0dfc4978",
+          "side": "right"
+        },
+        {
+          "hash": "0bc420fe0daf3bb297ed6700ca43c7db71d8af3550a8c84a4dca78e4929d6727",
+          "side": "right"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 494792,
+      "file_sha256": "97173f83b146d22acb06717d45437aa3d3d50254224986244840c928103d4df9",
+      "index": 0,
+      "leaf_sha256": "2dcbe6234ebc2626e9fa70c4235771ca37d4fcac2f862d6b9a0ff35b0edeac32",
+      "path": "corpus/adversarial-redteam-512.v1.json"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "2dcbe6234ebc2626e9fa70c4235771ca37d4fcac2f862d6b9a0ff35b0edeac32",
+          "side": "left"
+        },
+        {
+          "hash": "4f141f9249ae484c72763598b4367c977fbb4e3fc2ec78c7a12f505bbb4fc38d",
+          "side": "right"
+        },
+        {
+          "hash": "4b713958d39fad12b2881441bc7d2cc1661352f9ef16501ec87c5eecadad7909",
+          "side": "right"
+        },
+        {
+          "hash": "f61dd211a57195c872dd6969701a8df850069d2f1b5675f26881aa1a0dfc4978",
+          "side": "right"
+        },
+        {
+          "hash": "0bc420fe0daf3bb297ed6700ca43c7db71d8af3550a8c84a4dca78e4929d6727",
+          "side": "right"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 129492,
+      "file_sha256": "97b2b2c6a8d064f61c28d66e8669519a91b932b577b9dd8ced81aa0b1b23659c",
+      "index": 1,
+      "leaf_sha256": "d340bb1549065f2ceb89ccbfbc1830155e1246324270af845c05a32c7726f061",
+      "path": "corpus/spub-cwe-owasp-juliet-cve.v1.json"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "10fe7e99eac307d598609dd6bb0eec4ddb8578baebb24b99dcc0dd37ff2c0191",
+          "side": "right"
+        },
+        {
+          "hash": "c3cf0489f972982343d388e5ddabc2cc3d62225469f91dc7c0d723dbfa4e8b1a",
+          "side": "left"
+        },
+        {
+          "hash": "4b713958d39fad12b2881441bc7d2cc1661352f9ef16501ec87c5eecadad7909",
+          "side": "right"
+        },
+        {
+          "hash": "f61dd211a57195c872dd6969701a8df850069d2f1b5675f26881aa1a0dfc4978",
+          "side": "right"
+        },
+        {
+          "hash": "0bc420fe0daf3bb297ed6700ca43c7db71d8af3550a8c84a4dca78e4929d6727",
+          "side": "right"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 22763,
+      "file_sha256": "d9c57d1164c43a3b339bf01b79fa97925641c18209dba37234c0e8b8f43e2f70",
+      "index": 2,
+      "leaf_sha256": "eff19de24e090517dab6f27569778cd1acf6159c4caba611b964bbe8ba039c1d",
+      "path": "data/standards/external-security-oracles.v1.json"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "eff19de24e090517dab6f27569778cd1acf6159c4caba611b964bbe8ba039c1d",
+          "side": "left"
+        },
+        {
+          "hash": "c3cf0489f972982343d388e5ddabc2cc3d62225469f91dc7c0d723dbfa4e8b1a",
+          "side": "left"
+        },
+        {
+          "hash": "4b713958d39fad12b2881441bc7d2cc1661352f9ef16501ec87c5eecadad7909",
+          "side": "right"
+        },
+        {
+          "hash": "f61dd211a57195c872dd6969701a8df850069d2f1b5675f26881aa1a0dfc4978",
+          "side": "right"
+        },
+        {
+          "hash": "0bc420fe0daf3bb297ed6700ca43c7db71d8af3550a8c84a4dca78e4929d6727",
+          "side": "right"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 28254,
+      "file_sha256": "1f02bc3587417cce68cd76178dfbabf9edf5e6bf8496cfb2418b30bd8a60fdb9",
+      "index": 3,
+      "leaf_sha256": "10fe7e99eac307d598609dd6bb0eec4ddb8578baebb24b99dcc0dd37ff2c0191",
+      "path": "docs/audit/ASSURANCE-DOSSIER.md"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "176fdf7803d48110fcef2cdd566f6a923df6a0f12b0142c14148fba5cdd72b17",
+          "side": "right"
+        },
+        {
+          "hash": "6d028eb5ecdc97058fbf4f2d1fcc08a3e5c2c25ff32124617526d2eb733fef82",
+          "side": "right"
+        },
+        {
+          "hash": "d454dae648f34ccd7c4b178f9200e9a84150baf24f052b1ea6360dcd609a0e3d",
+          "side": "left"
+        },
+        {
+          "hash": "f61dd211a57195c872dd6969701a8df850069d2f1b5675f26881aa1a0dfc4978",
+          "side": "right"
+        },
+        {
+          "hash": "0bc420fe0daf3bb297ed6700ca43c7db71d8af3550a8c84a4dca78e4929d6727",
+          "side": "right"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 15403,
+      "file_sha256": "5232b66f751ee34ceaad464aa9c140442295fc02ddbe98eb53857e0ad3cc7deb",
+      "index": 4,
+      "leaf_sha256": "1cbd53e3c2197b1cae91579164d47e7d8ae3e3819c1620c67a487cd6194bd8d2",
+      "path": "docs/audit/VERICULL-AUDIT-PROTOCOL-v1.md"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "1cbd53e3c2197b1cae91579164d47e7d8ae3e3819c1620c67a487cd6194bd8d2",
+          "side": "left"
+        },
+        {
+          "hash": "6d028eb5ecdc97058fbf4f2d1fcc08a3e5c2c25ff32124617526d2eb733fef82",
+          "side": "right"
+        },
+        {
+          "hash": "d454dae648f34ccd7c4b178f9200e9a84150baf24f052b1ea6360dcd609a0e3d",
+          "side": "left"
+        },
+        {
+          "hash": "f61dd211a57195c872dd6969701a8df850069d2f1b5675f26881aa1a0dfc4978",
+          "side": "right"
+        },
+        {
+          "hash": "0bc420fe0daf3bb297ed6700ca43c7db71d8af3550a8c84a4dca78e4929d6727",
+          "side": "right"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 8964,
+      "file_sha256": "04db031e71bfbc62b1f3aae6f6180585f3a6f60f5cf7837e59be0a168d45784d",
+      "index": 5,
+      "leaf_sha256": "176fdf7803d48110fcef2cdd566f6a923df6a0f12b0142c14148fba5cdd72b17",
+      "path": "docs/audit/VVA-REPORT.md"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "a7b4cfbecae478ddc7bd0a15f38b90262a39dda7b90eea6c756506662eb27000",
+          "side": "right"
+        },
+        {
+          "hash": "ca4a5e00d815b261c63911ed62369ccc3282d21019c370c0c77a6eeb78d8548c",
+          "side": "left"
+        },
+        {
+          "hash": "d454dae648f34ccd7c4b178f9200e9a84150baf24f052b1ea6360dcd609a0e3d",
+          "side": "left"
+        },
+        {
+          "hash": "f61dd211a57195c872dd6969701a8df850069d2f1b5675f26881aa1a0dfc4978",
+          "side": "right"
+        },
+        {
+          "hash": "0bc420fe0daf3bb297ed6700ca43c7db71d8af3550a8c84a4dca78e4929d6727",
+          "side": "right"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 3415,
+      "file_sha256": "0a2940014e8262d3251c15a9a1c468e2650764ae403718cab9cc3da530647fac",
+      "index": 6,
+      "leaf_sha256": "b7a4eef282566875278f31a4534e77cb0d866747f5f85e1933edcaac558d3970",
+      "path": "docs/audit/integration-contract.json"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "b7a4eef282566875278f31a4534e77cb0d866747f5f85e1933edcaac558d3970",
+          "side": "left"
+        },
+        {
+          "hash": "ca4a5e00d815b261c63911ed62369ccc3282d21019c370c0c77a6eeb78d8548c",
+          "side": "left"
+        },
+        {
+          "hash": "d454dae648f34ccd7c4b178f9200e9a84150baf24f052b1ea6360dcd609a0e3d",
+          "side": "left"
+        },
+        {
+          "hash": "f61dd211a57195c872dd6969701a8df850069d2f1b5675f26881aa1a0dfc4978",
+          "side": "right"
+        },
+        {
+          "hash": "0bc420fe0daf3bb297ed6700ca43c7db71d8af3550a8c84a4dca78e4929d6727",
+          "side": "right"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 18146,
+      "file_sha256": "140b7c680461a63c8d0774f5eee73d871541a5f74851700ddfb958005f274ad1",
+      "index": 7,
+      "leaf_sha256": "a7b4cfbecae478ddc7bd0a15f38b90262a39dda7b90eea6c756506662eb27000",
+      "path": "include/vericull_core.h"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "30731fc07c24556fcd9f713741b44ef9182d195647b7d3cd09e96bc64442037d",
+          "side": "right"
+        },
+        {
+          "hash": "c7b78627256a23459693c016b3b2e42278bc8dfed557ee1a8f5ad2c24f8566a3",
+          "side": "right"
+        },
+        {
+          "hash": "b557eed5083ac348f892f5f23efa5ab160759da5c089185d509010764fedea08",
+          "side": "right"
+        },
+        {
+          "hash": "3be6f3e151b1e8916dc97a89c3bee0c78003f238c7fc73f8338aaef841f1b60e",
+          "side": "left"
+        },
+        {
+          "hash": "0bc420fe0daf3bb297ed6700ca43c7db71d8af3550a8c84a4dca78e4929d6727",
+          "side": "right"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 55991,
+      "file_sha256": "5117d69f85a888710e71d4d2a968e6d5ac2f3679135beb80d223edfebbd1fd9b",
+      "index": 8,
+      "leaf_sha256": "ac4ac5c30dc45a1f52d3c9c872f56ae8d3315a82b8d31214b8e48e7cecf40ae1",
+      "path": "native/vericull-gbdt-v4.json"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "ac4ac5c30dc45a1f52d3c9c872f56ae8d3315a82b8d31214b8e48e7cecf40ae1",
+          "side": "left"
+        },
+        {
+          "hash": "c7b78627256a23459693c016b3b2e42278bc8dfed557ee1a8f5ad2c24f8566a3",
+          "side": "right"
+        },
+        {
+          "hash": "b557eed5083ac348f892f5f23efa5ab160759da5c089185d509010764fedea08",
+          "side": "right"
+        },
+        {
+          "hash": "3be6f3e151b1e8916dc97a89c3bee0c78003f238c7fc73f8338aaef841f1b60e",
+          "side": "left"
+        },
+        {
+          "hash": "0bc420fe0daf3bb297ed6700ca43c7db71d8af3550a8c84a4dca78e4929d6727",
+          "side": "right"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 69168,
+      "file_sha256": "75cfaab080c8de25bb447bc583a9f93c5bb29cb24d953fb5142f61ceeb2412bd",
+      "index": 9,
+      "leaf_sha256": "30731fc07c24556fcd9f713741b44ef9182d195647b7d3cd09e96bc64442037d",
+      "path": "native/vericull_core.cpp"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "a9a817ce9328124175b2cedf8e9c74b9028beced4b63a63d4fd509a5350f5d54",
+          "side": "right"
+        },
+        {
+          "hash": "c17a296c6ee8b41c59fff695f4fcba4b8993f30e8d1e28655ecda86082b14c14",
+          "side": "left"
+        },
+        {
+          "hash": "b557eed5083ac348f892f5f23efa5ab160759da5c089185d509010764fedea08",
+          "side": "right"
+        },
+        {
+          "hash": "3be6f3e151b1e8916dc97a89c3bee0c78003f238c7fc73f8338aaef841f1b60e",
+          "side": "left"
+        },
+        {
+          "hash": "0bc420fe0daf3bb297ed6700ca43c7db71d8af3550a8c84a4dca78e4929d6727",
+          "side": "right"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 134374,
+      "file_sha256": "d49ff31dc0884592d4fa8d5c884c6b8bc031f324de9931838f30c2540c35c78a",
+      "index": 10,
+      "leaf_sha256": "6099b74b6230a8ab2197c92d1186ec5955d3401f2f7ef4b42415231c5e07e4d6",
+      "path": "public/audit/adversarial-benchmark-report.json"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "6099b74b6230a8ab2197c92d1186ec5955d3401f2f7ef4b42415231c5e07e4d6",
+          "side": "left"
+        },
+        {
+          "hash": "c17a296c6ee8b41c59fff695f4fcba4b8993f30e8d1e28655ecda86082b14c14",
+          "side": "left"
+        },
+        {
+          "hash": "b557eed5083ac348f892f5f23efa5ab160759da5c089185d509010764fedea08",
+          "side": "right"
+        },
+        {
+          "hash": "3be6f3e151b1e8916dc97a89c3bee0c78003f238c7fc73f8338aaef841f1b60e",
+          "side": "left"
+        },
+        {
+          "hash": "0bc420fe0daf3bb297ed6700ca43c7db71d8af3550a8c84a4dca78e4929d6727",
+          "side": "right"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 5959,
+      "file_sha256": "334ca0d27fb277292032c285d93c6c652c092a79a2ceb224374bab8707096138",
+      "index": 11,
+      "leaf_sha256": "a9a817ce9328124175b2cedf8e9c74b9028beced4b63a63d4fd509a5350f5d54",
+      "path": "public/audit/assurance-matrix.json"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "25c234c0f1635e7c77dea0166a04f360cbf94eaa6afc66de6d1ab9138f387776",
+          "side": "right"
+        },
+        {
+          "hash": "ecd6433b6556fa8e45db45704332d9a2cb4f06da813a758f62196a8078639ed4",
+          "side": "right"
+        },
+        {
+          "hash": "50148c3f47735d16733995eea4a0ee1a9a37cb3e30aaaf4d82d3734667a7ff43",
+          "side": "left"
+        },
+        {
+          "hash": "3be6f3e151b1e8916dc97a89c3bee0c78003f238c7fc73f8338aaef841f1b60e",
+          "side": "left"
+        },
+        {
+          "hash": "0bc420fe0daf3bb297ed6700ca43c7db71d8af3550a8c84a4dca78e4929d6727",
+          "side": "right"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 16292,
+      "file_sha256": "53da6359a83aa154673d7292867f7e0198eb64b00ff0bf5ee81df05465b799fd",
+      "index": 12,
+      "leaf_sha256": "6f4a598fa8d04d789245281c164c0f7cb0f92767d3f9af73e2e12207e10c467a",
+      "path": "public/audit/audit-defect-ledger.json"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "6f4a598fa8d04d789245281c164c0f7cb0f92767d3f9af73e2e12207e10c467a",
+          "side": "left"
+        },
+        {
+          "hash": "ecd6433b6556fa8e45db45704332d9a2cb4f06da813a758f62196a8078639ed4",
+          "side": "right"
+        },
+        {
+          "hash": "50148c3f47735d16733995eea4a0ee1a9a37cb3e30aaaf4d82d3734667a7ff43",
+          "side": "left"
+        },
+        {
+          "hash": "3be6f3e151b1e8916dc97a89c3bee0c78003f238c7fc73f8338aaef841f1b60e",
+          "side": "left"
+        },
+        {
+          "hash": "0bc420fe0daf3bb297ed6700ca43c7db71d8af3550a8c84a4dca78e4929d6727",
+          "side": "right"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 21899,
+      "file_sha256": "b005d6f88d03a323df4aa3f7c84264b2ecced0010705dfe52389e785ab3072d8",
+      "index": 13,
+      "leaf_sha256": "25c234c0f1635e7c77dea0166a04f360cbf94eaa6afc66de6d1ab9138f387776",
+      "path": "public/audit/binary-facts.json"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "05c19a0b47c1604c277aedfebb11bf9caedb9a592f292f2f2d067664e67f935c",
+          "side": "right"
+        },
+        {
+          "hash": "3ca0a21129c0c1ae781be569075982239c34a9717aff2fc375e32d04c1243254",
+          "side": "left"
+        },
+        {
+          "hash": "50148c3f47735d16733995eea4a0ee1a9a37cb3e30aaaf4d82d3734667a7ff43",
+          "side": "left"
+        },
+        {
+          "hash": "3be6f3e151b1e8916dc97a89c3bee0c78003f238c7fc73f8338aaef841f1b60e",
+          "side": "left"
+        },
+        {
+          "hash": "0bc420fe0daf3bb297ed6700ca43c7db71d8af3550a8c84a4dca78e4929d6727",
+          "side": "right"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 4940,
+      "file_sha256": "7ae4adf808dfe9a2d7ce4e3693df4f360baa0374ad80d0ee2528e83b258b9a16",
+      "index": 14,
+      "leaf_sha256": "40bad7da26872ef9305a5a0b892c3c3707e57571da862f24e6d35486907d7c73",
+      "path": "public/audit/cloud-runs.json"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "40bad7da26872ef9305a5a0b892c3c3707e57571da862f24e6d35486907d7c73",
+          "side": "left"
+        },
+        {
+          "hash": "3ca0a21129c0c1ae781be569075982239c34a9717aff2fc375e32d04c1243254",
+          "side": "left"
+        },
+        {
+          "hash": "50148c3f47735d16733995eea4a0ee1a9a37cb3e30aaaf4d82d3734667a7ff43",
+          "side": "left"
+        },
+        {
+          "hash": "3be6f3e151b1e8916dc97a89c3bee0c78003f238c7fc73f8338aaef841f1b60e",
+          "side": "left"
+        },
+        {
+          "hash": "0bc420fe0daf3bb297ed6700ca43c7db71d8af3550a8c84a4dca78e4929d6727",
+          "side": "right"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 64462,
+      "file_sha256": "2542502a960251b5f1dca516a441b294d1849712a64180ea24cf171a3987895f",
+      "index": 15,
+      "leaf_sha256": "05c19a0b47c1604c277aedfebb11bf9caedb9a592f292f2f2d067664e67f935c",
+      "path": "public/audit/external-oracles-report.json"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "f98d851d11846a58dc9a8a58cde7109545405189ab617851215a32bd8c2536c6",
+          "side": "right"
+        },
+        {
+          "hash": "350bbcd3eddf3833d57b93c2693e9c6a761230583b1fec2b53ff44069c0fdc8d",
+          "side": "right"
+        },
+        {
+          "hash": "0715a013f1f8ce3c2ea4c8e1c7cd991822b1c22d6bd24a7db1e69785dbda074a",
+          "side": "right"
+        },
+        {
+          "hash": "d7752a0fea05c7a72731940c1487616dfc820b286bb32886b569403749579cca",
+          "side": "right"
+        },
+        {
+          "hash": "0805c0832a2028f0ed3d5d57406c201a8ae131cbd32c6c5fba9e7fa77b11b86a",
+          "side": "left"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 20256,
+      "file_sha256": "ebd8b2466bde49903fb11f7940c5a0ba7eb27216a4690f3bff1ff363a5ce5916",
+      "index": 16,
+      "leaf_sha256": "9791664887fc67544b1fac1f40f0e38951adad5562218c03d81509bcff0d0e27",
+      "path": "public/audit/formal-verification-report.json"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "9791664887fc67544b1fac1f40f0e38951adad5562218c03d81509bcff0d0e27",
+          "side": "left"
+        },
+        {
+          "hash": "350bbcd3eddf3833d57b93c2693e9c6a761230583b1fec2b53ff44069c0fdc8d",
+          "side": "right"
+        },
+        {
+          "hash": "0715a013f1f8ce3c2ea4c8e1c7cd991822b1c22d6bd24a7db1e69785dbda074a",
+          "side": "right"
+        },
+        {
+          "hash": "d7752a0fea05c7a72731940c1487616dfc820b286bb32886b569403749579cca",
+          "side": "right"
+        },
+        {
+          "hash": "0805c0832a2028f0ed3d5d57406c201a8ae131cbd32c6c5fba9e7fa77b11b86a",
+          "side": "left"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 29011,
+      "file_sha256": "b250c26b1a1aad254c1381c50a23c82ed5b61ab0feb94677709acbbe72c89859",
+      "index": 17,
+      "leaf_sha256": "f98d851d11846a58dc9a8a58cde7109545405189ab617851215a32bd8c2536c6",
+      "path": "public/audit/oracle-neg-controls.json"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "44d42cf7b1beb44366f0ce6bd5f3f0b72f5f9e41f24fcd557c9d4688a913a13b",
+          "side": "right"
+        },
+        {
+          "hash": "b68e04dab9406702864e01e37f6d058159776a3f2db52ca3680688d1cd0c16ba",
+          "side": "left"
+        },
+        {
+          "hash": "0715a013f1f8ce3c2ea4c8e1c7cd991822b1c22d6bd24a7db1e69785dbda074a",
+          "side": "right"
+        },
+        {
+          "hash": "d7752a0fea05c7a72731940c1487616dfc820b286bb32886b569403749579cca",
+          "side": "right"
+        },
+        {
+          "hash": "0805c0832a2028f0ed3d5d57406c201a8ae131cbd32c6c5fba9e7fa77b11b86a",
+          "side": "left"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 15003,
+      "file_sha256": "e6fc7da9e09a42f63fc794be6a569ad3841559b6e0a524471829adfdf44f2929",
+      "index": 18,
+      "leaf_sha256": "cd566ebf5c14cd2e8331c0c8aff745ca804d097db3ac174a9af84e232e2dc631",
+      "path": "public/audit/phase10-diversity-sbom-report.json"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "cd566ebf5c14cd2e8331c0c8aff745ca804d097db3ac174a9af84e232e2dc631",
+          "side": "left"
+        },
+        {
+          "hash": "b68e04dab9406702864e01e37f6d058159776a3f2db52ca3680688d1cd0c16ba",
+          "side": "left"
+        },
+        {
+          "hash": "0715a013f1f8ce3c2ea4c8e1c7cd991822b1c22d6bd24a7db1e69785dbda074a",
+          "side": "right"
+        },
+        {
+          "hash": "d7752a0fea05c7a72731940c1487616dfc820b286bb32886b569403749579cca",
+          "side": "right"
+        },
+        {
+          "hash": "0805c0832a2028f0ed3d5d57406c201a8ae131cbd32c6c5fba9e7fa77b11b86a",
+          "side": "left"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 8561,
+      "file_sha256": "ac0d58755c938c55fcea225a6d10af7c3a2260a668afa4dbf274d9fee9deecc6",
+      "index": 19,
+      "leaf_sha256": "44d42cf7b1beb44366f0ce6bd5f3f0b72f5f9e41f24fcd557c9d4688a913a13b",
+      "path": "public/audit/phase11-binary-formal-report.json"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "f2d51bb6860744043e2a96ce0afb52ae83820db17b151d43f7c3ecf0c94165ce",
+          "side": "right"
+        },
+        {
+          "hash": "43056086f3a9399076016425fcee6a457adfa7bbf32368c5b18eebe3aff4ef27",
+          "side": "right"
+        },
+        {
+          "hash": "412dfe9a141af8367d5312c8b1333e676b968799964953d2fd9dbeac07886950",
+          "side": "left"
+        },
+        {
+          "hash": "d7752a0fea05c7a72731940c1487616dfc820b286bb32886b569403749579cca",
+          "side": "right"
+        },
+        {
+          "hash": "0805c0832a2028f0ed3d5d57406c201a8ae131cbd32c6c5fba9e7fa77b11b86a",
+          "side": "left"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 5458,
+      "file_sha256": "b40f9a4a7bc7913fcbc95d29566b83ec0b56815a074636fd1d07bc7e6849dd0f",
+      "index": 20,
+      "leaf_sha256": "c240aa4faef3c8c855d551625ebf97c367764ad7cf3e118c5d04bdcb5b6f6fb7",
+      "path": "public/audit/phase12-fuzzing-report.json"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "c240aa4faef3c8c855d551625ebf97c367764ad7cf3e118c5d04bdcb5b6f6fb7",
+          "side": "left"
+        },
+        {
+          "hash": "43056086f3a9399076016425fcee6a457adfa7bbf32368c5b18eebe3aff4ef27",
+          "side": "right"
+        },
+        {
+          "hash": "412dfe9a141af8367d5312c8b1333e676b968799964953d2fd9dbeac07886950",
+          "side": "left"
+        },
+        {
+          "hash": "d7752a0fea05c7a72731940c1487616dfc820b286bb32886b569403749579cca",
+          "side": "right"
+        },
+        {
+          "hash": "0805c0832a2028f0ed3d5d57406c201a8ae131cbd32c6c5fba9e7fa77b11b86a",
+          "side": "left"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 6148,
+      "file_sha256": "ec199ca636885bf0be019090f26201b0026613a3e4a2d84436222ecad9c55c5f",
+      "index": 21,
+      "leaf_sha256": "f2d51bb6860744043e2a96ce0afb52ae83820db17b151d43f7c3ecf0c94165ce",
+      "path": "public/audit/phase13-containment-report.json"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "f3fd00cf7958044965ce960cb0cc89eef9b096fb4f153966d706cd5a78613489",
+          "side": "right"
+        },
+        {
+          "hash": "8fbc88c27691118a5c12633627b6a2cdad14766f6c1a2d5e514838287acc0295",
+          "side": "left"
+        },
+        {
+          "hash": "412dfe9a141af8367d5312c8b1333e676b968799964953d2fd9dbeac07886950",
+          "side": "left"
+        },
+        {
+          "hash": "d7752a0fea05c7a72731940c1487616dfc820b286bb32886b569403749579cca",
+          "side": "right"
+        },
+        {
+          "hash": "0805c0832a2028f0ed3d5d57406c201a8ae131cbd32c6c5fba9e7fa77b11b86a",
+          "side": "left"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 8764,
+      "file_sha256": "2a1429214be556a5626d7b601f4fe4dd66226122cd0dfd2d2cc83fad9521017d",
+      "index": 22,
+      "leaf_sha256": "cb31ffcc0ada5f0e29dbd135e69be4ea6b981a47171a02f1d3eeba8fe2e1829c",
+      "path": "public/audit/phase14-capability-report.json"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "cb31ffcc0ada5f0e29dbd135e69be4ea6b981a47171a02f1d3eeba8fe2e1829c",
+          "side": "left"
+        },
+        {
+          "hash": "8fbc88c27691118a5c12633627b6a2cdad14766f6c1a2d5e514838287acc0295",
+          "side": "left"
+        },
+        {
+          "hash": "412dfe9a141af8367d5312c8b1333e676b968799964953d2fd9dbeac07886950",
+          "side": "left"
+        },
+        {
+          "hash": "d7752a0fea05c7a72731940c1487616dfc820b286bb32886b569403749579cca",
+          "side": "right"
+        },
+        {
+          "hash": "0805c0832a2028f0ed3d5d57406c201a8ae131cbd32c6c5fba9e7fa77b11b86a",
+          "side": "left"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 346188,
+      "file_sha256": "be4226f070276f147f1c0ad704fe193162865cba9e55b0a5135870f8c5dbc03b",
+      "index": 23,
+      "leaf_sha256": "f3fd00cf7958044965ce960cb0cc89eef9b096fb4f153966d706cd5a78613489",
+      "path": "public/audit/phase5-calibration-report.json"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "aafc804b74d32a1de3f7d3c418f9a932fd07b7dddcb1eae0e300a19c1e9167cd",
+          "side": "right"
+        },
+        {
+          "hash": "a8984eb09972acb0d6e8f353dc0b68fbb2c779524288e3a10f0cf91a5a9788f1",
+          "side": "right"
+        },
+        {
+          "hash": "5ac0f1a0f961280705165dfa571e894e15b178d697fa338fba5dc8a274d53485",
+          "side": "right"
+        },
+        {
+          "hash": "d8efc6b629fb61ffb4186d2020c826b1d0600fef03e09fc08e4d1aa62f9cdc2b",
+          "side": "left"
+        },
+        {
+          "hash": "0805c0832a2028f0ed3d5d57406c201a8ae131cbd32c6c5fba9e7fa77b11b86a",
+          "side": "left"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 10345,
+      "file_sha256": "729ef61c3cc2f71797f6688b48341cee962ad592cf443d4ead5e087dba60fccf",
+      "index": 24,
+      "leaf_sha256": "ef981d0f8233c44c3bf425e2d356d450186f5fe1ec604953447ea2aada668a22",
+      "path": "public/audit/phase6-formal-vva-report.json"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "ef981d0f8233c44c3bf425e2d356d450186f5fe1ec604953447ea2aada668a22",
+          "side": "left"
+        },
+        {
+          "hash": "a8984eb09972acb0d6e8f353dc0b68fbb2c779524288e3a10f0cf91a5a9788f1",
+          "side": "right"
+        },
+        {
+          "hash": "5ac0f1a0f961280705165dfa571e894e15b178d697fa338fba5dc8a274d53485",
+          "side": "right"
+        },
+        {
+          "hash": "d8efc6b629fb61ffb4186d2020c826b1d0600fef03e09fc08e4d1aa62f9cdc2b",
+          "side": "left"
+        },
+        {
+          "hash": "0805c0832a2028f0ed3d5d57406c201a8ae131cbd32c6c5fba9e7fa77b11b86a",
+          "side": "left"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 56377,
+      "file_sha256": "4bdc91ac1a1cd7b225c213f40e3d1250cc5883806cca13b9c1ecf3fd5d89c1fd",
+      "index": 25,
+      "leaf_sha256": "aafc804b74d32a1de3f7d3c418f9a932fd07b7dddcb1eae0e300a19c1e9167cd",
+      "path": "public/audit/phase7-spub-report.json"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "50086141c3be8f76afe8ebf1865dcbef479ed7542e91b293a03f64cfdf6274a4",
+          "side": "right"
+        },
+        {
+          "hash": "a2394fa496d7d36d341edb809fc180fb87f3700288ae27bdc18962e2e9543563",
+          "side": "left"
+        },
+        {
+          "hash": "5ac0f1a0f961280705165dfa571e894e15b178d697fa338fba5dc8a274d53485",
+          "side": "right"
+        },
+        {
+          "hash": "d8efc6b629fb61ffb4186d2020c826b1d0600fef03e09fc08e4d1aa62f9cdc2b",
+          "side": "left"
+        },
+        {
+          "hash": "0805c0832a2028f0ed3d5d57406c201a8ae131cbd32c6c5fba9e7fa77b11b86a",
+          "side": "left"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 39514,
+      "file_sha256": "596a2018359752ee83b2921a5a1ab69cd533f8276fa0aad222f118895d985fda",
+      "index": 26,
+      "leaf_sha256": "ff1791c74a0123288a609458882a9adcaa0302cc90b511947d69735335592e02",
+      "path": "public/audit/phase8-minimax-report.json"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "ff1791c74a0123288a609458882a9adcaa0302cc90b511947d69735335592e02",
+          "side": "left"
+        },
+        {
+          "hash": "a2394fa496d7d36d341edb809fc180fb87f3700288ae27bdc18962e2e9543563",
+          "side": "left"
+        },
+        {
+          "hash": "5ac0f1a0f961280705165dfa571e894e15b178d697fa338fba5dc8a274d53485",
+          "side": "right"
+        },
+        {
+          "hash": "d8efc6b629fb61ffb4186d2020c826b1d0600fef03e09fc08e4d1aa62f9cdc2b",
+          "side": "left"
+        },
+        {
+          "hash": "0805c0832a2028f0ed3d5d57406c201a8ae131cbd32c6c5fba9e7fa77b11b86a",
+          "side": "left"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 8141,
+      "file_sha256": "f8d3c22c42b96ae2a3cca7df069ac5415250ebe7e674266147cfb5bb8101ab81",
+      "index": 27,
+      "leaf_sha256": "50086141c3be8f76afe8ebf1865dcbef479ed7542e91b293a03f64cfdf6274a4",
+      "path": "public/audit/running-worker.json"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "bc02deed732cf1ea33837255c92303b1dda4b7603dddd5c7ada373ee82ed9c2e",
+          "side": "right"
+        },
+        {
+          "hash": "049465671e89c4c9fdbf914746ae854bce24d6ec89b23cc9255e990aa563aef1",
+          "side": "right"
+        },
+        {
+          "hash": "60080adece51220501cf4156e4d9a652d11ffa6d9a917d838b29a98ae2d6993a",
+          "side": "left"
+        },
+        {
+          "hash": "d8efc6b629fb61ffb4186d2020c826b1d0600fef03e09fc08e4d1aa62f9cdc2b",
+          "side": "left"
+        },
+        {
+          "hash": "0805c0832a2028f0ed3d5d57406c201a8ae131cbd32c6c5fba9e7fa77b11b86a",
+          "side": "left"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 20195,
+      "file_sha256": "3fbda6943e6a8222f8c595b2746acf73a4f87a9c4a5b42a0b768c861b530e082",
+      "index": 28,
+      "leaf_sha256": "fd7377e4e631ae4d8f5b4d39a4ccdb91b0e853ea348f782921416bcc79347fb5",
+      "path": "public/audit/sbom-cyclonedx.json"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "fd7377e4e631ae4d8f5b4d39a4ccdb91b0e853ea348f782921416bcc79347fb5",
+          "side": "left"
+        },
+        {
+          "hash": "049465671e89c4c9fdbf914746ae854bce24d6ec89b23cc9255e990aa563aef1",
+          "side": "right"
+        },
+        {
+          "hash": "60080adece51220501cf4156e4d9a652d11ffa6d9a917d838b29a98ae2d6993a",
+          "side": "left"
+        },
+        {
+          "hash": "d8efc6b629fb61ffb4186d2020c826b1d0600fef03e09fc08e4d1aa62f9cdc2b",
+          "side": "left"
+        },
+        {
+          "hash": "0805c0832a2028f0ed3d5d57406c201a8ae131cbd32c6c5fba9e7fa77b11b86a",
+          "side": "left"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 21356,
+      "file_sha256": "d6ed943fb3489441ce000ee438b666bd472debac5daf71a3bda79f5d9eeaa31c",
+      "index": 29,
+      "leaf_sha256": "bc02deed732cf1ea33837255c92303b1dda4b7603dddd5c7ada373ee82ed9c2e",
+      "path": "public/audit/sbom-spdx.json"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "a170a4819916f8ac42b6e33cf0245cbfa50a00e05ee945ce1fc7ccfa6f0781df",
+          "side": "right"
+        },
+        {
+          "hash": "b7f3fa035e1ff2876c07cc49112e4e0a1266d5beff0bc28daae5c5748479844e",
+          "side": "left"
+        },
+        {
+          "hash": "60080adece51220501cf4156e4d9a652d11ffa6d9a917d838b29a98ae2d6993a",
+          "side": "left"
+        },
+        {
+          "hash": "d8efc6b629fb61ffb4186d2020c826b1d0600fef03e09fc08e4d1aa62f9cdc2b",
+          "side": "left"
+        },
+        {
+          "hash": "0805c0832a2028f0ed3d5d57406c201a8ae131cbd32c6c5fba9e7fa77b11b86a",
+          "side": "left"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 5017,
+      "file_sha256": "d6238ced3868d7d0fab9de72fc71a170abf92075ccdd3147747083ad645ef36e",
+      "index": 30,
+      "leaf_sha256": "f01509a3f47da3e4dedf52ff170c5cd48d6c61684ad54dc3ab007dd03449f46a",
+      "path": "public/audit/vericull-zero-cap.wasm"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "f01509a3f47da3e4dedf52ff170c5cd48d6c61684ad54dc3ab007dd03449f46a",
+          "side": "left"
+        },
+        {
+          "hash": "b7f3fa035e1ff2876c07cc49112e4e0a1266d5beff0bc28daae5c5748479844e",
+          "side": "left"
+        },
+        {
+          "hash": "60080adece51220501cf4156e4d9a652d11ffa6d9a917d838b29a98ae2d6993a",
+          "side": "left"
+        },
+        {
+          "hash": "d8efc6b629fb61ffb4186d2020c826b1d0600fef03e09fc08e4d1aa62f9cdc2b",
+          "side": "left"
+        },
+        {
+          "hash": "0805c0832a2028f0ed3d5d57406c201a8ae131cbd32c6c5fba9e7fa77b11b86a",
+          "side": "left"
+        },
+        {
+          "hash": "59338607e3ef302017ef95e47cf211e045824044842780a34dfe1ac970a0e7fe",
+          "side": "right"
+        }
+      ],
+      "bytes": 142330,
+      "file_sha256": "ba7a934322897c40ea441fb17c9c1592d64c0dd9a9eaa53322739c5416298c3e",
+      "index": 31,
+      "leaf_sha256": "a170a4819916f8ac42b6e33cf0245cbfa50a00e05ee945ce1fc7ccfa6f0781df",
+      "path": "public/data/forensic-dossiers.json"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "726b9d1bfdc224823cb6e75b1478299768e48d94f9f71d3d9a1fbfe732ab693a",
+          "side": "right"
+        },
+        {
+          "hash": "af680816439fd3e27689d1bb12dcddc4b92e801ebd2c776339855ee69d76cf55",
+          "side": "right"
+        },
+        {
+          "hash": "0f41ebd70a4a680d2f76b09430a25df23f58c5bed2afeafa066456de71fe3d75",
+          "side": "right"
+        },
+        {
+          "hash": "8e5372e0fadf6aa6f35396404dc110207967b27bf6642bdd30be8f58aabe62e2",
+          "side": "right"
+        },
+        {
+          "hash": "9c42400927ad85eb69872ac7921e5916aac7fe2c8fc9cc9f88d919c3a7fd3005",
+          "side": "left"
+        }
+      ],
+      "bytes": 3794,
+      "file_sha256": "9a38ea2e128c5745e7f19338d6cce8acf9fadd6549bfe4c929192d819c78d6c4",
+      "index": 32,
+      "leaf_sha256": "936cca476943b3e89a37bbb9d2b3b416714a44a429b203d401bd0c63b0df6d76",
+      "path": "public/releases/manifest.json"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "936cca476943b3e89a37bbb9d2b3b416714a44a429b203d401bd0c63b0df6d76",
+          "side": "left"
+        },
+        {
+          "hash": "af680816439fd3e27689d1bb12dcddc4b92e801ebd2c776339855ee69d76cf55",
+          "side": "right"
+        },
+        {
+          "hash": "0f41ebd70a4a680d2f76b09430a25df23f58c5bed2afeafa066456de71fe3d75",
+          "side": "right"
+        },
+        {
+          "hash": "8e5372e0fadf6aa6f35396404dc110207967b27bf6642bdd30be8f58aabe62e2",
+          "side": "right"
+        },
+        {
+          "hash": "9c42400927ad85eb69872ac7921e5916aac7fe2c8fc9cc9f88d919c3a7fd3005",
+          "side": "left"
+        }
+      ],
+      "bytes": 459851,
+      "file_sha256": "16783e2847568e20ace5d1498e212cf146b6cbf469dadf65e29052cc300712f0",
+      "index": 33,
+      "leaf_sha256": "726b9d1bfdc224823cb6e75b1478299768e48d94f9f71d3d9a1fbfe732ab693a",
+      "path": "public/releases/vericull-oss-sdk-v4.tar.gz"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "533fb05fd61f51fe66c179ea9e784bd3be014de483fc9f4f6b29ddd4b35a35b5",
+          "side": "right"
+        },
+        {
+          "hash": "64b076b6aa4882c98e41be403694b5c3b0cc0904f0cecd9566a405d03c72b953",
+          "side": "left"
+        },
+        {
+          "hash": "0f41ebd70a4a680d2f76b09430a25df23f58c5bed2afeafa066456de71fe3d75",
+          "side": "right"
+        },
+        {
+          "hash": "8e5372e0fadf6aa6f35396404dc110207967b27bf6642bdd30be8f58aabe62e2",
+          "side": "right"
+        },
+        {
+          "hash": "9c42400927ad85eb69872ac7921e5916aac7fe2c8fc9cc9f88d919c3a7fd3005",
+          "side": "left"
+        }
+      ],
+      "bytes": 270692,
+      "file_sha256": "15670d6aecf109f131136c4b51db3f6953a157eea0ea6ec2e0620d8eda7c5c8c",
+      "index": 34,
+      "leaf_sha256": "0cbb21f0d108240ce27218fd9e4ff5f2d545fa4e7533e982ecf1e389c7c703f4",
+      "path": "public/releases/vericull-refutation-kit-20261123-20674f12.tar.gz"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "0cbb21f0d108240ce27218fd9e4ff5f2d545fa4e7533e982ecf1e389c7c703f4",
+          "side": "left"
+        },
+        {
+          "hash": "64b076b6aa4882c98e41be403694b5c3b0cc0904f0cecd9566a405d03c72b953",
+          "side": "left"
+        },
+        {
+          "hash": "0f41ebd70a4a680d2f76b09430a25df23f58c5bed2afeafa066456de71fe3d75",
+          "side": "right"
+        },
+        {
+          "hash": "8e5372e0fadf6aa6f35396404dc110207967b27bf6642bdd30be8f58aabe62e2",
+          "side": "right"
+        },
+        {
+          "hash": "9c42400927ad85eb69872ac7921e5916aac7fe2c8fc9cc9f88d919c3a7fd3005",
+          "side": "left"
+        }
+      ],
+      "bytes": 531963,
+      "file_sha256": "b32fb4d782a80098cc6d83e9e6df3042368ce436c85227e21f953e6358f084a9",
+      "index": 35,
+      "leaf_sha256": "533fb05fd61f51fe66c179ea9e784bd3be014de483fc9f4f6b29ddd4b35a35b5",
+      "path": "public/releases/vericull-witness-kit-v4.tar.gz"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "598d3144b3bb23629e0f2a21b524de05c1424b304090b4f05224da58a41bfa43",
+          "side": "right"
+        },
+        {
+          "hash": "0b09a7fecc61e44828ff80579fe7e7f45ab1f33cb571db0a0285062a8895c037",
+          "side": "right"
+        },
+        {
+          "hash": "fab94a5fba28dc033addd72ee780962b4717693ce53b4e287dbe13994b4de083",
+          "side": "left"
+        },
+        {
+          "hash": "8e5372e0fadf6aa6f35396404dc110207967b27bf6642bdd30be8f58aabe62e2",
+          "side": "right"
+        },
+        {
+          "hash": "9c42400927ad85eb69872ac7921e5916aac7fe2c8fc9cc9f88d919c3a7fd3005",
+          "side": "left"
+        }
+      ],
+      "bytes": 164698,
+      "file_sha256": "ec13a5effe76217ea74f47e75cf23c8d0fcae9b4c5b5593f4ab11bc9b5fde68e",
+      "index": 36,
+      "leaf_sha256": "eb10ca50f11ccd2c36a0d44f682377f4be9f0be4b0e88d88c6b69ab9b028d816",
+      "path": "public/scripts/verifier-core.js"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "eb10ca50f11ccd2c36a0d44f682377f4be9f0be4b0e88d88c6b69ab9b028d816",
+          "side": "left"
+        },
+        {
+          "hash": "0b09a7fecc61e44828ff80579fe7e7f45ab1f33cb571db0a0285062a8895c037",
+          "side": "right"
+        },
+        {
+          "hash": "fab94a5fba28dc033addd72ee780962b4717693ce53b4e287dbe13994b4de083",
+          "side": "left"
+        },
+        {
+          "hash": "8e5372e0fadf6aa6f35396404dc110207967b27bf6642bdd30be8f58aabe62e2",
+          "side": "right"
+        },
+        {
+          "hash": "9c42400927ad85eb69872ac7921e5916aac7fe2c8fc9cc9f88d919c3a7fd3005",
+          "side": "left"
+        }
+      ],
+      "bytes": 22543,
+      "file_sha256": "f26eef560f25b8945cf5b0dfc07ac6bcc72df6daeef92ad0d86818cc46b5595e",
+      "index": 37,
+      "leaf_sha256": "598d3144b3bb23629e0f2a21b524de05c1424b304090b4f05224da58a41bfa43",
+      "path": "tools/cleanroom_spec_verifier.c"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "bfba1655dbb9e7300d10d8a591d9605b83101eedcd871e363da6be7d1b8ea37e",
+          "side": "right"
+        },
+        {
+          "hash": "cedd0023c037263293d4c7c90033e8ade11ae9428624ff00e2f2a0296df9918b",
+          "side": "left"
+        },
+        {
+          "hash": "fab94a5fba28dc033addd72ee780962b4717693ce53b4e287dbe13994b4de083",
+          "side": "left"
+        },
+        {
+          "hash": "8e5372e0fadf6aa6f35396404dc110207967b27bf6642bdd30be8f58aabe62e2",
+          "side": "right"
+        },
+        {
+          "hash": "9c42400927ad85eb69872ac7921e5916aac7fe2c8fc9cc9f88d919c3a7fd3005",
+          "side": "left"
+        }
+      ],
+      "bytes": 6681,
+      "file_sha256": "f8fbb16479c2289f8231f256a66b3a972636a21557ae9eee5d6ea395a02313ef",
+      "index": 38,
+      "leaf_sha256": "89fe6846eb38daaa377630f0e9f5d08e46b72a36fe444d6e0779847de03361f5",
+      "path": "tools/eval_phase14_wasm.mjs"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "89fe6846eb38daaa377630f0e9f5d08e46b72a36fe444d6e0779847de03361f5",
+          "side": "left"
+        },
+        {
+          "hash": "cedd0023c037263293d4c7c90033e8ade11ae9428624ff00e2f2a0296df9918b",
+          "side": "left"
+        },
+        {
+          "hash": "fab94a5fba28dc033addd72ee780962b4717693ce53b4e287dbe13994b4de083",
+          "side": "left"
+        },
+        {
+          "hash": "8e5372e0fadf6aa6f35396404dc110207967b27bf6642bdd30be8f58aabe62e2",
+          "side": "right"
+        },
+        {
+          "hash": "9c42400927ad85eb69872ac7921e5916aac7fe2c8fc9cc9f88d919c3a7fd3005",
+          "side": "left"
+        }
+      ],
+      "bytes": 510,
+      "file_sha256": "79075e773b6c9dde3bc245b4882dae1e41a1e0b3871c149168597145d2ccb6fa",
+      "index": 39,
+      "leaf_sha256": "bfba1655dbb9e7300d10d8a591d9605b83101eedcd871e363da6be7d1b8ea37e",
+      "path": "tools/release-publisher-pin.json"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "a69e8af0c0265f1d44c654038fe99b4f812255c5616e0aaa4841c66eacae1d6f",
+          "side": "right"
+        },
+        {
+          "hash": "38beca45143072473586632e36d905c72968105734ddf73b51ff9abac820288b",
+          "side": "left"
+        },
+        {
+          "hash": "9c42400927ad85eb69872ac7921e5916aac7fe2c8fc9cc9f88d919c3a7fd3005",
+          "side": "left"
+        }
+      ],
+      "bytes": 13347,
+      "file_sha256": "2e031cde11ebdf37995e5f5e46ead34581da88262ca3abda2adfca85e0058cad",
+      "index": 40,
+      "leaf_sha256": "29b8056d86ac417b10c4ef71047a7932e2296c4d9cf8bc255192749a06bf059e",
+      "path": "tools/vericull_zero_cap_wasm.c"
+    },
+    {
+      "audit_path": [
+        {
+          "hash": "29b8056d86ac417b10c4ef71047a7932e2296c4d9cf8bc255192749a06bf059e",
+          "side": "left"
+        },
+        {
+          "hash": "38beca45143072473586632e36d905c72968105734ddf73b51ff9abac820288b",
+          "side": "left"
+        },
+        {
+          "hash": "9c42400927ad85eb69872ac7921e5916aac7fe2c8fc9cc9f88d919c3a7fd3005",
+          "side": "left"
+        }
+      ],
+      "bytes": 104048,
+      "file_sha256": "ac2b4d49cec10e8da6348e181e89a05582a31f39276f475a707ccc6fde9fe402",
+      "index": 41,
+      "leaf_sha256": "a69e8af0c0265f1d44c654038fe99b4f812255c5616e0aaa4841c66eacae1d6f",
+      "path": "vericull/core.py"
+    }
+  ],
+  "machine_gate_verdict": "REQUIRES_HUMAN_AUDIT",
+  "manifesto_anchor": {
+    "author": "Byung Chul (Alex) Lee, Founder, RISCON Labs",
+    "en": "One human audits one ASI. What leads is existence, not capability.",
+    "ko": "하나의 ASI를 하나의 인간이 감사한다. 앞서는 것은 능력이 아니라 존재다."
+  },
+  "merkle_root_sha256": "f661034f76964a17d534b67038d4b103a4f102aeff9009fb66a2c24b2de6bb62",
+  "native_source_sha256": "62d78d138c315e15297136f475d9cb75d71f3d2ba713fe1e3680ffcd0a8c0d01",
+  "native_source_sha256_formula": "SHA-256(include/vericull_core.h + \"\\n\" + native/vericull_core.cpp)",
+  "node_domain_formula": "SHA-256(0x01 || left_32B || right_32B)",
+  "schema": "vericull.merkle-dossier.v1",
+  "split_rule": "k = largest power of 2 strictly less than n (no odd-leaf duplication)"
+}

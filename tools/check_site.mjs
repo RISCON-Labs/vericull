@@ -1,0 +1,2273 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+// Copyright (c) 2026 RISCON Co., Ltd. and Vericull Contributors
+// Pre-deploy verification gate for Vericull v4.0.0 Open-Source Release (vericull.risconlabs.com).
+// Verifies the bilingual pages, scripts, Worker, Python package, C++17 core, and release SDK:
+//   1. Exact SHA-256 & Ed25519 parity across forensic-dossiers.json, manifest.json, native C++17 source, GBDT v4, and 480-record corpus
+//   2. Standard open-source packaging (LICENSE-MIT, verbatim LICENSE-APACHE, THIRD_PARTY_NOTICES.txt, pyproject.toml, CI workflow)
+//   3. Configured upstream and private-corpus fingerprint scans, plus commercial-pricing and dependency checks
+//   4. Refero warm-paper design-system invariants, strict CSP, font preloads, and 100% EN/KO DOM ID parity across all 6 page pairs
+//   5. Node unit/CLI/Worker/Suite tests + isolated stdlib Python (`python3 -I`) verifiers and 5-service Suite presets.
+
+import { readFileSync, existsSync, readdirSync, statSync, mkdtempSync, rmSync } from "node:fs";
+import { createHash, createPrivateKey, createPublicKey, verify as cryptoVerify } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { inflateSync } from "node:zlib";
+import { join, dirname, extname } from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  BUNDLE_MANIFEST_V4_1,
+  RELEASE_MODEL_TREES_SHA256,
+  RELEASE_PATTERN_CATALOG_SHA256,
+  canonicalJsonValue,
+  modelTreesSha256,
+  patternCatalogSha256,
+  verifySuiteReceiptWeb,
+} from "../public/scripts/verifier-core.js";
+
+const SITE = join(dirname(fileURLToPath(import.meta.url)), "..");
+const PUB = join(SITE, "public");
+const problems = [];
+const ok = [];
+const check = (cond, what) => (cond ? ok.push(what) : problems.push(what));
+const read = (p) => readFileSync(join(PUB, p), "utf8");
+const sha256 = (buf) => createHash("sha256").update(buf).digest("hex");
+
+const block = (html, id) => {
+  const m = html.match(new RegExp(`<script type="application/json" id="${id}">([\\s\\S]*?)</script>`));
+  return m ? JSON.parse(m[1]) : null;
+};
+
+// <astra-pure name="parseNodeTestTap">
+// P3-N11: the counts the node:test runner itself reports (TAP reporter), not a source estimate.
+function parseNodeTestTap(text) {
+  const out = { tests: null, pass: null, fail: null, cancelled: null, skipped: null, todo: null, skippedNames: [], todoNames: [] };
+  for (const line of String(text).split(/\r?\n/)) {
+    const total = /^# (tests|pass|fail|cancelled|skipped|todo) (\d+)$/.exec(line);
+    if (total) {
+      out[total[1]] = Number(total[2]);
+      continue;
+    }
+    const point = /^\s*ok \d+ - (.*?) # (SKIP|TODO)\b/i.exec(line);
+    if (point) (point[2].toUpperCase() === "SKIP" ? out.skippedNames : out.todoNames).push(point[1]);
+  }
+  return out;
+}
+// </astra-pure>
+
+// <astra-pure name="testRunProblems">
+// Every test of the release suite is critical: any failed, cancelled, skipped or todo test fails the
+// gate, except a skip listed for the current platform (the POSIX-only special-file tests on win32).
+function testRunProblems(summary, platform, platformSkips = {}) {
+  const problems = [];
+  const keys = ["tests", "pass", "fail", "cancelled", "skipped", "todo"];
+  if (keys.some((key) => !Number.isInteger(summary[key]))) return ["the test runner printed no complete TAP summary"];
+  if (summary.tests === 0 || summary.pass === 0) problems.push("the test runner reported no passing tests");
+  if (summary.tests !== summary.pass + summary.fail + summary.cancelled + summary.skipped + summary.todo) {
+    problems.push(`runner counts do not add up: tests ${summary.tests}`);
+  }
+  if (summary.fail) problems.push(`${summary.fail} test(s) failed`);
+  if (summary.cancelled) problems.push(`${summary.cancelled} test(s) cancelled`);
+  const allowed = new Set(platformSkips[platform] || []);
+  const unexpected = summary.skippedNames.filter((name) => !allowed.has(name));
+  if (summary.skipped !== summary.skippedNames.length) problems.push(`${summary.skipped} skipped test(s), ${summary.skippedNames.length} named`);
+  if (unexpected.length) problems.push(`critical test(s) skipped: ${unexpected.join("; ")}`);
+  if (summary.todo) problems.push(`${summary.todo} todo test(s): ${summary.todoNames.join("; ")}`);
+  return problems;
+}
+// </astra-pure>
+
+// <astra-pure name="disclosureStringProblems">
+// V3-2: the bilingual seal-scope disclosure must exist in each generated page's vc-strings block.
+function disclosureStringProblems(strings) {
+  if (!strings || typeof strings !== "object") return ["vc-strings block missing"];
+  return ["editorialScope", "claimNoteLabel", "sealScope"]
+    .filter((key) => typeof strings[key] !== "string" || strings[key].trim() === "" || /\bundefined\b/.test(strings[key]))
+    .map((key) => `vc-strings.${key} is missing or empty`);
+}
+// </astra-pure>
+
+// <astra-pure name="suiteEnvelopeDigest">
+// V3-12: SHA-256 of "VERICULL-SUITE-V4\n" + JCS({schema, service, result}), computed here and not
+// taken from the receipt.
+function suiteEnvelopeMessage(receipt, canonical) {
+  if (receipt.schema === "vericull.suite-receipt.v4.1") {
+    // N6: a v4.1 receipt also signs the digest of the request it answers.
+    return `VERICULL-SUITE-V4.1\n${canonical({
+      input_sha256: receipt.input_sha256,
+      result: receipt.result,
+      schema: receipt.schema,
+      service: receipt.service,
+    })}`;
+  }
+  return `VERICULL-SUITE-V4\n${canonical({ schema: receipt.schema, service: receipt.service, result: receipt.result })}`;
+}
+function suiteEnvelopeDigest(receipt, canonical, sha256Hex) {
+  return sha256Hex(Buffer.from(suiteEnvelopeMessage(receipt, canonical), "utf8"));
+}
+// </astra-pure>
+
+// <astra-pure name="expectedPresetReceiptDigest">
+// R5-8: the digest a publisher-signed preset receipt must carry, rebuilt from the preset's own
+// declared schema, the service, the CLI result and (for v4.1) the digest of the preset payload
+// hashed here. Returns "" for a schema this gate does not know.
+function expectedPresetReceiptDigest(schema, svc, payload, result, canonical, sha256Hex) {
+  if (schema === "vericull.suite-receipt.v4") {
+    return sha256Hex(Buffer.from(`VERICULL-SUITE-V4\n${canonical({ schema, service: svc, result })}`, "utf8"));
+  }
+  if (schema === "vericull.suite-receipt.v4.1") {
+    const inputDigest = sha256Hex(
+      Buffer.from(`VERICULL-SUITE-INPUT-V4.1\n${canonical({ payload, service: svc })}`, "utf8")
+    );
+    return sha256Hex(
+      Buffer.from(`VERICULL-SUITE-V4.1\n${canonical({ input_sha256: inputDigest, result, schema, service: svc })}`, "utf8")
+    );
+  }
+  return "";
+}
+// </astra-pure>
+
+// <astra-pure name="suitePresetEnvelopeProblem">
+// R3-11 / N6: why a CLI receipt is not the envelope expected for one preset iteration, or "".
+// The expected service, schema, result and request digest all come from the reference bundle and
+// from hashing the preset payload here, never from the receipt under test.
+function suitePresetEnvelopeProblem(receipt, svc, preset, doc, canonical, sha256Hex) {
+  const entry = svc === "rtl-prove" ? (doc.rtl_presets || []).find((r) => r.preset_id === preset) : doc.suite_presets?.[svc];
+  if (!entry || !entry.payload || !entry.expected_receipt) return "the reference bundle has no such preset";
+  if (!receipt || receipt.schema !== "vericull.suite-receipt.v4.1") return `schema is ${receipt?.schema}, expected vericull.suite-receipt.v4.1`;
+  if (receipt.service !== svc) return `service is ${receipt.service}, expected ${svc}`;
+  if (canonical(receipt.result) !== canonical(entry.expected_receipt.result)) return "result differs from the expected preset result";
+  const inputDigest = sha256Hex(
+    Buffer.from(`VERICULL-SUITE-INPUT-V4.1\n${canonical({ payload: entry.payload, service: svc })}`, "utf8")
+  );
+  if (receipt.input_sha256 !== inputDigest) return "input_sha256 is not the digest of the preset payload";
+  return "";
+}
+// </astra-pure>
+
+// <astra-pure name="emittedSuiteSignatureProblems">
+// V3-12: verify the signature a CLI run EMITTED with a temporary test key. The public key is derived
+// here from the key file's seed (RFC 8032 via PKCS#8), never read from the receipt or the key file.
+function emittedSuiteSignatureProblems(receipt, seedHex, canonical, sha256Hex, nodeCrypto) {
+  const problems = [];
+  if (!/^[0-9a-f]{64}$/.test(String(seedHex))) return ["test key seed is not 32 bytes of hex"];
+  const pkcs8 = Buffer.concat([Buffer.from("302e020100300506032b657004220420", "hex"), Buffer.from(seedHex, "hex")]);
+  const privateKey = nodeCrypto.createPrivateKey({ key: pkcs8, format: "der", type: "pkcs8" });
+  const publicKey = nodeCrypto.createPublicKey(privateKey);
+  const derivedHex = publicKey.export({ format: "der", type: "spki" }).subarray(-32).toString("hex");
+  const message = Buffer.from(suiteEnvelopeMessage(receipt, canonical), "utf8");
+  if (receipt.receipt_sha256 !== sha256Hex(message)) problems.push("receipt_sha256 differs from the independently hashed envelope");
+  if (receipt.signer_pubkey_hex !== derivedHex) problems.push("signer_pubkey_hex differs from the key derived from the test seed");
+  const sig = String(receipt.ed25519_signature_hex || "");
+  if (!/^[0-9a-f]{128}$/.test(sig)) {
+    problems.push("no 64-byte ed25519_signature_hex emitted");
+  } else if (!nodeCrypto.verify(null, message, publicKey, Buffer.from(sig, "hex"))) {
+    problems.push("emitted Ed25519 signature does not verify under the derived public key");
+  }
+  return problems;
+}
+// </astra-pure>
+
+// <astra-pure name="scanHtmlTags">
+// L5: an HTML tokenizer for the inline-script gate. It walks the text one character at a time through
+// the WHATWG tokenizer states that decide where a tag starts, what its attributes are called and where
+// a raw-text element ends: data, tag name, attribute name, attribute value (double-quoted, single-quoted,
+// unquoted), self-closing, comment, bogus comment, the RCDATA and RAWTEXT elements, and script data with
+// its escaped and double-escaped states. Attribute names are whole names, so data-type is not type.
+// No regular expression takes part. Where a browser could read the text two ways, the scan takes the
+// reading that finds more tags: noscript content is tokenized, and inside svg or math only script keeps
+// its raw text.
+function scanHtmlTags(html) {
+  const n = html.length;
+  const isSpace = (ch) => ch === " " || ch === "\t" || ch === "\n" || ch === "\f" || ch === "\r";
+  const isAlpha = (ch) => ch !== undefined && ((ch >= "a" && ch <= "z") || (ch >= "A" && ch <= "Z"));
+  const lower = (text) => {
+    let out = "";
+    for (const ch of text) out += ch >= "A" && ch <= "Z" ? String.fromCharCode(ch.charCodeAt(0) + 32) : ch;
+    return out;
+  };
+  const tags = [];
+  const problems = [];
+
+  // Reads a tag from the first character of its name. Returns the name, the attributes in source order
+  // (first occurrence of a name wins, as in a browser), the names that were repeated, and the index after ">".
+  const readTag = (from) => {
+    let i = from;
+    while (i < n && !isSpace(html[i]) && html[i] !== "/" && html[i] !== ">") i += 1;
+    const tag = { name: lower(html.slice(from, i)), attrs: [], repeated: [], selfClosing: false, terminated: false, end: n };
+    const add = (name, value) => {
+      if (tag.attrs.some(([known]) => known === name)) tag.repeated.push(name);
+      else tag.attrs.push([name, value]);
+    };
+    for (;;) {
+      while (i < n && isSpace(html[i])) i += 1;
+      if (i >= n) return tag;
+      if (html[i] === ">") {
+        tag.terminated = true;
+        tag.end = i + 1;
+        return tag;
+      }
+      if (html[i] === "/") {
+        if (html[i + 1] === ">") {
+          tag.selfClosing = true;
+          tag.terminated = true;
+          tag.end = i + 2;
+          return tag;
+        }
+        i += 1;
+        continue;
+      }
+      // Attribute name. A "=" in first position belongs to the name.
+      const nameStart = i;
+      i += 1;
+      while (i < n && !isSpace(html[i]) && html[i] !== "/" && html[i] !== ">" && html[i] !== "=") i += 1;
+      const name = lower(html.slice(nameStart, i));
+      while (i < n && isSpace(html[i])) i += 1;
+      if (html[i] !== "=") {
+        add(name, "");
+        continue;
+      }
+      i += 1;
+      while (i < n && isSpace(html[i])) i += 1;
+      if (i >= n) {
+        add(name, "");
+        return tag;
+      }
+      if (html[i] === '"' || html[i] === "'") {
+        const close = html.indexOf(html[i], i + 1);
+        if (close === -1) {
+          add(name, html.slice(i + 1));
+          return tag;
+        }
+        add(name, html.slice(i + 1, close));
+        i = close + 1;
+        continue;
+      }
+      if (html[i] === ">") {
+        add(name, "");
+        continue;
+      }
+      const valueStart = i;
+      while (i < n && !isSpace(html[i]) && html[i] !== ">") i += 1;
+      add(name, html.slice(valueStart, i));
+    }
+  };
+
+  // True when "<" + slash + name, or "<" + name, stands at `at` and is followed by white space, "/" or ">".
+  const tagAt = (at, name, closing) => {
+    const start = at + (closing ? 2 : 1);
+    if (html[at] !== "<" || (closing && html[at + 1] !== "/")) return false;
+    if (lower(html.slice(start, start + name.length)) !== name) return false;
+    const after = html[start + name.length];
+    return isSpace(after) || after === "/" || after === ">";
+  };
+  // Index of the end tag that closes an RCDATA or RAWTEXT element, or -1.
+  const rawTextEnd = (from, name) => {
+    for (let i = html.indexOf("<", from); i !== -1; i = html.indexOf("<", i + 1)) if (tagAt(i, name, true)) return i;
+    return -1;
+  };
+  // Index of the end tag that closes a script element, or -1. mode 0 is script data, 1 is escaped
+  // (after "<!--"), 2 is double-escaped (after "<script" inside the escaped part).
+  const scriptEnd = (from) => {
+    let mode = 0;
+    let i = from;
+    while (i < n) {
+      if (mode !== 0 && html.startsWith("-->", i)) {
+        mode = 0;
+        i += 3;
+      } else if (html[i] !== "<") {
+        i += 1;
+      } else if (mode === 0 && html.startsWith("<!--", i)) {
+        mode = 1;
+        i += 2;
+      } else if (mode !== 2 && tagAt(i, "script", true)) {
+        return i;
+      } else if (mode === 1 && tagAt(i, "script", false)) {
+        mode = 2;
+        i += 7;
+      } else if (mode === 2 && tagAt(i, "script", true)) {
+        mode = 1;
+        i += 8;
+      } else {
+        i += 1;
+      }
+    }
+    return -1;
+  };
+
+  const RAW_TEXT = ["style", "xmp", "iframe", "noembed", "noframes", "textarea", "title"];
+  let foreign = 0;
+  // Open HTML <template> elements. What stands inside one is inert, so a tag read there carries inTemplate.
+  // An end tag </template> closes the innermost one together with any svg or math opened inside it.
+  let templates = 0;
+  let i = 0;
+  while (i < n) {
+    const lt = html.indexOf("<", i);
+    if (lt === -1) break;
+    const next = html[lt + 1];
+    if (next === "!" && html.startsWith("<!--", lt)) {
+      const body = lt + 4;
+      if (html[body] === ">") {
+        i = body + 1;
+      } else if (html.startsWith("->", body)) {
+        i = body + 2;
+      } else {
+        const ends = [[html.indexOf("-->", body), 3], [html.indexOf("--!>", body), 4]].filter(([at]) => at !== -1).sort((a, b) => a[0] - b[0]);
+        if (!ends.length) problems.push("a comment is not closed");
+        i = ends.length ? ends[0][0] + ends[0][1] : n;
+      }
+    } else if (next === "!" || next === "?" || (next === "/" && !isAlpha(html[lt + 2]) && html[lt + 2] !== ">")) {
+      // Doctype or bogus comment: it ends at the first ">".
+      const gt = html.indexOf(">", lt + 2);
+      i = gt === -1 ? n : gt + 1;
+    } else if (next === "/" && html[lt + 2] === ">") {
+      i = lt + 3;
+    } else if (next === "/") {
+      const tag = readTag(lt + 2);
+      if (!tag.terminated) problems.push(`the end tag </${tag.name} is not closed`);
+      if (tag.name === "template" && templates > 0) {
+        templates -= 1;
+        foreign = 0;
+      } else if ((tag.name === "svg" || tag.name === "math") && foreign > 0) foreign -= 1;
+      i = tag.end;
+    } else if (isAlpha(next)) {
+      const tag = readTag(lt + 1);
+      tag.start = lt;
+      if (templates > 0) tag.inTemplate = true;
+      tags.push(tag);
+      i = tag.end;
+      if (!tag.terminated) {
+        problems.push(`the start tag <${tag.name} is not closed`);
+      } else if (tag.name === "script") {
+        const close = scriptEnd(tag.end);
+        tag.body = html.slice(tag.end, close === -1 ? n : close);
+        if (close === -1) problems.push("a script element is not closed");
+        i = close === -1 ? n : close;
+      } else if (foreign === 0 && tag.name === "plaintext") {
+        i = n;
+      } else if (foreign === 0 && RAW_TEXT.includes(tag.name)) {
+        const close = rawTextEnd(tag.end, tag.name);
+        i = close === -1 ? n : close;
+      } else if (foreign === 0 && tag.name === "template") {
+        templates += 1;
+      } else if ((tag.name === "svg" || tag.name === "math") && !tag.selfClosing) {
+        foreign += 1;
+      }
+    } else {
+      i = lt + 1;
+    }
+  }
+  return { tags, problems };
+}
+// </astra-pure>
+
+// <astra-pure name="scriptGateProblems">
+// L5: the inline-script gate, on the tags scanHtmlTags reports. A script element passes in two cases only.
+// A data block has a type attribute that is exactly application/json or application/ld+json and no src
+// attribute. A loaded script has a src attribute that starts with "/" and resolves, against the page
+// address or the page's <base href> (one outside any <template>), to the site origin, has only white space as its content, and is not
+// typed as a data block. Everything else counts as an executable inline script, including an element whose
+// only "type" is data-type. `handlers` lists attributes whose name starts with "on", and `scriptCount`
+// is the number of script elements seen.
+function scriptGateProblems(html, pageUrl, origin) {
+  const DATA_TYPES = ["application/json", "application/ld+json"];
+  const NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
+  const isHex = (ch) => (ch >= "0" && ch <= "9") || (ch >= "a" && ch <= "f") || (ch >= "A" && ch <= "F");
+  const isDigit = (ch) => ch >= "0" && ch <= "9";
+  const isAlnum = (ch) => ch !== undefined && (isDigit(ch) || (ch >= "a" && ch <= "z") || (ch >= "A" && ch <= "Z"));
+  // Character references in an attribute value. "&" starts one in two cases only: "&#" followed by digits,
+  // which a browser reads with or without the closing ";", and "&" followed by letters or digits and ";".
+  // Any other "&" is literal text, as in /a.js?x=1&y=2. Returns null when a reference cannot be resolved here.
+  const decode = (value) => {
+    let out = "";
+    let i = 0;
+    while (i < value.length) {
+      if (value[i] !== "&") {
+        out += value[i];
+        i += 1;
+        continue;
+      }
+      let j = i + 1;
+      if (value[j] === "#") {
+        j += 1;
+        const hex = value[j] === "x" || value[j] === "X";
+        if (hex) j += 1;
+        const first = j;
+        while (j < value.length && (hex ? isHex(value[j]) : isDigit(value[j]))) j += 1;
+        const digits = value.slice(first, j);
+        if (!digits.length) {
+          out += "&";
+          i += 1;
+          continue;
+        }
+        if (digits.length > 6) return null;
+        const code = parseInt(digits, hex ? 16 : 10);
+        if (code === 0 || code > 0x10ffff || (code >= 0xd800 && code <= 0xdfff)) return null;
+        out += String.fromCodePoint(code);
+        i = value[j] === ";" ? j + 1 : j;
+        continue;
+      }
+      while (j < value.length && isAlnum(value[j])) j += 1;
+      if (j === i + 1 || value[j] !== ";") {
+        out += "&";
+        i += 1;
+        continue;
+      }
+      const ref = value.slice(i + 1, j);
+      if (!Object.prototype.hasOwnProperty.call(NAMED, ref)) return null;
+      out += NAMED[ref];
+      i = j + 1;
+    }
+    return out;
+  };
+  const attr = (tag, name) => {
+    const found = tag.attrs.find(([known]) => known === name);
+    return found ? found[1] : undefined;
+  };
+  const blank = (text) => [...text].every((ch) => ch === " " || ch === "\t" || ch === "\n" || ch === "\f" || ch === "\r");
+  const scan = scanHtmlTags(html);
+  const scripts = scan.problems.slice();
+  const handlers = [];
+  let scriptCount = 0;
+  let base = pageUrl;
+  // A <base> inside a <template> is inert and does not set the document base address.
+  const baseTag = scan.tags.find((tag) => tag.name === "base" && !tag.inTemplate && attr(tag, "href") !== undefined);
+  if (baseTag) {
+    const href = decode(attr(baseTag, "href"));
+    if (href === null) {
+      scripts.push("<base href> carries a character reference this gate does not resolve");
+    } else {
+      try {
+        base = new URL(href, pageUrl).href;
+      } catch {
+        scripts.push("<base href> does not resolve");
+      }
+    }
+  }
+  for (const tag of scan.tags) {
+    for (const [name] of tag.attrs) if (name.length > 2 && name.startsWith("on")) handlers.push(`<${tag.name} ${name}>`);
+    if (tag.name !== "script") continue;
+    scriptCount += 1;
+    const shown = `<script${tag.attrs.map(([name, value]) => ` ${name}="${value}"`).join("")}>`;
+    const rawType = attr(tag, "type");
+    const rawSrc = attr(tag, "src");
+    const type = rawType === undefined ? undefined : decode(rawType);
+    const src = rawSrc === undefined ? undefined : decode(rawSrc);
+    const body = tag.body === undefined ? "" : tag.body;
+    let reason = "";
+    if (tag.repeated.includes("type") || tag.repeated.includes("src")) reason = "type or src is given twice";
+    else if (type === null || src === null) reason = "type or src carries a character reference this gate does not resolve";
+    else if (src === undefined) {
+      if (!DATA_TYPES.includes(type)) reason = type === undefined ? "inline script without a type attribute" : `inline script of type "${type}"`;
+    } else if (DATA_TYPES.includes(type)) reason = "a data block may not have src";
+    else if (!blank(body)) reason = "a script with src may not have content";
+    else if (!src.startsWith("/")) reason = "src is not a path from the site root";
+    else {
+      let resolved = null;
+      try {
+        resolved = new URL(src, base);
+      } catch {
+        resolved = null;
+      }
+      if (!resolved || resolved.origin !== origin) reason = `src resolves to ${resolved ? resolved.origin : "no address"}, not to ${origin}`;
+    }
+    if (reason) scripts.push(`${shown}: ${reason}`);
+  }
+  return { scripts, handlers, scriptCount };
+}
+// </astra-pure>
+
+const pagePairs = [
+  { slug: "home", en: "index.html", ko: "ko/index.html" },
+  { slug: "about", en: "about/index.html", ko: "ko/about/index.html" },
+  { slug: "suite", en: "suite/index.html", ko: "ko/suite/index.html" },
+  { slug: "docs", en: "docs/index.html", ko: "ko/docs/index.html" },
+  { slug: "integrations", en: "integrations/index.html", ko: "ko/integrations/index.html" },
+  { slug: "downloads", en: "downloads/index.html", ko: "ko/downloads/index.html" },
+  { slug: "pilot", en: "pilot/index.html", ko: "ko/pilot/index.html" },
+  { slug: "security", en: "security/index.html", ko: "ko/security/index.html" },
+];
+// Vericull Domain exists only while its engine bundle is installed (tools/install_domain_engine.py).
+const domainEngine = existsSync(join(PUB, "domainre/engine/manifest.json"));
+pagePairs.push({ slug: "cases", en: "cases/index.html", ko: "ko/cases/index.html" });
+const domainDocs = ["how", "record", "limits"];
+if (domainEngine) {
+  pagePairs.push({ slug: "domainre", en: "domainre/index.html", ko: "ko/domainre/index.html" });
+  for (const doc of domainDocs) pagePairs.push({ slug: `domainre-${doc}`, en: `domainre/${doc}/index.html`, ko: `ko/domainre/${doc}/index.html` });
+}
+
+const pages = { en: read("index.html"), ko: read("ko/index.html") };
+const suitePages = { en: read("suite/index.html"), ko: read("ko/suite/index.html") };
+const dlPages = { en: read("downloads/index.html"), ko: read("ko/downloads/index.html") };
+const pilotPages = { en: read("pilot/index.html"), ko: read("ko/pilot/index.html") };
+const css = read("styles/site.css");
+const headers = read("_headers");
+const doc = JSON.parse(read("data/forensic-dossiers.json"));
+const manifest = JSON.parse(read("releases/manifest.json"));
+const packageBundlePath = join(SITE, "vericull", "data", "forensic-dossiers.json");
+
+const verifierSha = sha256(readFileSync(join(PUB, "verify/vericull_verify.py")));
+const nativeHeader = readFileSync(join(SITE, "include/vericull_core.h"));
+const nativeSourceSha = sha256(
+  Buffer.concat([
+    nativeHeader,
+    Buffer.from("\n"),
+    readFileSync(join(SITE, "native/vericull_core.cpp")),
+  ])
+);
+const gbdtModelSha = sha256(readFileSync(join(SITE, "native/vericull-gbdt-v4.json")));
+const corpusSha = sha256(readFileSync(join(SITE, "corpus/vericull_benchmark_v4.jsonl")));
+
+// 1. Trust hashes, Ed25519 keys, GBDT v4 model, 480-record corpus & JSON blocks match real files on disk.
+check(
+  existsSync(packageBundlePath) && sha256(readFileSync(packageBundlePath)) === sha256(read("data/forensic-dossiers.json")),
+  "Python package data matches the published forensic-dossiers.json byte for byte"
+);
+const abiDefine = nativeHeader.toString("utf8").match(/^#define\s+VERICULL_ABI_VERSION\s+(\d+)u?\s*$/m);
+check(
+  abiDefine && Number(abiDefine[1]) === doc.native_core.abi_version &&
+    nativeHeader.equals(readFileSync(join(PUB, "releases/vericull_core.h"))),
+  "Dossier ABI version and downloadable header match the native source header"
+);
+check(
+  nativeSourceSha === doc.native_core.native_source_sha256 &&
+    nativeSourceSha === manifest.native_source_sha256,
+  "C11/C++17 native_source_sha256 matches forensic-dossiers.json & manifest.json"
+);
+check(
+  manifest.native_source_sha256_formula === 'SHA-256(include/vericull_core.h + "\\n" + native/vericull_core.cpp)' &&
+    manifest.native_source_files !== null && typeof manifest.native_source_files === "object" &&
+    JSON.stringify(Object.keys(manifest.native_source_files).sort()) ===
+      JSON.stringify(["include/vericull_core.h", "native/vericull_core.cpp"]) &&
+    manifest.native_source_files["include/vericull_core.h"] === sha256(nativeHeader) &&
+    manifest.native_source_files["native/vericull_core.cpp"] === sha256(readFileSync(join(SITE, "native/vericull_core.cpp"))),
+  "manifest.json states the native_source_sha256 formula and the per-file SHA-256 of the header and the source on disk"
+);
+const nativeGbdtDoc = JSON.parse(readFileSync(join(SITE, "native/vericull-gbdt-v4.json"), "utf8"));
+const embeddedTreesSha = await modelTreesSha256(doc.router_model);
+const nativeTreesSha = await modelTreesSha256(nativeGbdtDoc);
+const embeddedCatalogSha = await patternCatalogSha256(doc.pattern_catalog);
+const isV41Manifest = doc.signing?.bundle_manifest === BUNDLE_MANIFEST_V4_1;
+const expectedTreesSha = isV41Manifest ? doc.signing?.model_trees_sha256 : RELEASE_MODEL_TREES_SHA256;
+const expectedCatalogSha = isV41Manifest ? doc.signing?.pattern_catalog_sha256 : RELEASE_PATTERN_CATALOG_SHA256;
+check(
+  embeddedTreesSha === expectedTreesSha &&
+    embeddedCatalogSha === expectedCatalogSha,
+  "V1-2: recomputed SHA-256 of embedded router_model trees & pattern_catalog match pinned/signed digests"
+);
+check(
+  gbdtModelSha === manifest.gbdt_model_sha256 &&
+    /^[0-9a-f]{64}$/.test(nativeTreesSha) &&
+    nativeGbdtDoc.trees.length === 64,
+  "native/vericull-gbdt-v4.json SHA-256 and canonical tree digest match manifest.json"
+);
+check(
+  gbdtModelSha === doc.router_model.model_sha256 && nativeTreesSha === embeddedTreesSha,
+  "native/vericull-gbdt-v4.json file & tree digests match forensic-dossiers.json embedded router_model"
+);
+check(
+  corpusSha === manifest.benchmark_corpus_sha256,
+  "corpus/vericull_benchmark_v4.jsonl SHA-256 matches manifest.json"
+);
+check(
+  doc.router_model.version === "vericull-gbdt-v4-64t" &&
+    doc.router_model.trees.length === 64 &&
+    doc.router_model.num_features === 36,
+  "forensic-dossiers.json embeds untruncated VCSF-36 64-tree GBDT v4 model"
+);
+
+for (const [lang, html] of Object.entries(pages)) {
+  const trust = block(html, "vc-trust");
+  check(trust && trust.bundleSha256 === doc.bundle_sha256, `${lang}: pinned bundleSha256 matches forensic-dossiers.json`);
+  check(trust && trust.verifierSha256 === verifierSha, `${lang}: pinned verifierSha256 matches vericull_verify.py`);
+  check(trust && trust.nativeSourceSha256 === nativeSourceSha, `${lang}: pinned nativeSourceSha256 matches C++17 source`);
+  check(trust && trust.gbdtModelSha256 === gbdtModelSha, `${lang}: pinned gbdtModelSha256 matches vericull-gbdt-v4.json`);
+  check(trust && trust.corpusSha256 === corpusSha, `${lang}: pinned corpusSha256 matches vericull_benchmark_v4.jsonl`);
+  check(trust && trust.pubKeyHex === doc.signing.public_key_hex, `${lang}: pinned pubKeyHex matches signing.public_key_hex`);
+  check(trust && trust.pubKeyFingerprint === doc.signing.public_key_fingerprint_sha256, `${lang}: pinned pubKeyFingerprint matches signing.public_key_fingerprint_sha256`);
+  check(html.includes(doc.bundle_sha256), `${lang}: bundle SHA-256 printed in colophon`);
+  check(html.includes(verifierSha), `${lang}: vericull_verify.py SHA-256 printed in colophon`);
+  check(html.includes(nativeSourceSha), `${lang}: native source SHA-256 printed in colophon`);
+  check(html.includes(gbdtModelSha), `${lang}: GBDT v4 model SHA-256 printed in colophon`);
+  check(html.includes(doc.signing.public_key_hex), `${lang}: Ed25519 public key printed on page`);
+  check(block(html, "vc-strings") !== null, `${lang}: #vc-strings JSON parses cleanly`);
+  const disclosure = disclosureStringProblems(block(html, "vc-strings"));
+  check(
+    disclosure.length === 0,
+    `${lang}: #vc-strings carries nonempty editorialScope, claimNoteLabel and sealScope${disclosure.length ? ` (${disclosure.join("; ")})` : ""}`
+  );
+}
+
+for (const [lang, html] of Object.entries(suitePages)) {
+  const meta = block(html, "vc-suite-meta");
+  check(
+    meta !== null &&
+      meta.pubKeyHex === doc.signing.public_key_hex &&
+      Object.keys(meta.services || {}).length === 5,
+    `${lang}/suite: #vc-suite-meta JSON embeds all 5 services and pinned Ed25519 public key`
+  );
+}
+
+for (const [lang, html] of Object.entries(pilotPages)) {
+  const regStr = block(html, "vc-registry-strings");
+  check(
+    regStr !== null && typeof regStr.attestRecordedOk === "string",
+    `${lang}/pilot: #vc-registry-strings JSON parses cleanly`
+  );
+}
+
+// 2. Release manifest & /downloads/ SHA-256 parity against real bytes on disk.
+for (const [name, entry] of Object.entries(manifest.artifacts)) {
+  const diskBuf = readFileSync(join(PUB, entry.path));
+  const diskSha = sha256(diskBuf);
+  check(
+    diskBuf.length === entry.bytes && diskSha === entry.sha256,
+    `manifest.json ${name}: disk size (${diskBuf.length} B) and SHA-256 match`
+  );
+  check(
+    dlPages.en.includes(entry.sha256) && dlPages.ko.includes(entry.sha256),
+    `/downloads/ & /ko/downloads/ print exact SHA-256 for ${name}`
+  );
+}
+
+// 2b. Binary facts: the record names the published source and file, adds up, and the page prints it as written.
+{
+  const raw = read("audit/binary-facts.json");
+  const facts = JSON.parse(raw);
+  const byId = Object.fromEntries(facts.targets.map((t) => [t.id, t]));
+  const core = byId["vericull-core"];
+  const hex64 = (v) => typeof v === "string" && /^[0-9a-f]{64}$/.test(v);
+  check(
+    facts.schema === "vericull.binary-facts.v1" && facts.targets.length === 3 && facts.signature.vericull_publisher_key === false,
+    "binary-facts.json: v1 schema, three targets, and it does not claim the publisher key"
+  );
+  check(!/\/(Volumes|Users|private|tmp)\//.test(raw), "binary-facts.json holds no path from the build machine");
+  check(
+    core.source.native_source_sha256 === nativeSourceSha && nativeSourceSha === manifest.native_source_sha256,
+    "binary-facts.json: the Vericull core was built from the native source the manifest publishes"
+  );
+  const published = readFileSync(join(PUB, "audit", core.binary.file));
+  check(
+    core.binary.path === `/audit/${core.binary.file}` && published.length === core.binary.bytes && sha256(published) === core.binary.sha256,
+    "binary-facts.json: the published libvericull_core.dylib is the file the facts describe"
+  );
+  check(
+    core.build.rebuilt_here.length >= 2 && core.build.rebuilt_here.every((h) => h === core.binary.sha256),
+    "binary-facts.json: every recorded rebuild gave the published file"
+  );
+  const declared = [...nativeHeader.toString("utf8").replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/\b(vericull_\w+)\s*\(/g)].map((m) => m[1]);
+  check(
+    JSON.stringify([...new Set(declared)].sort()) === JSON.stringify(core.exports),
+    "binary-facts.json: exported functions are exactly the functions vericull_core.h declares"
+  );
+  for (const target of facts.targets) {
+    check(hex64(target.binary.sha256) && target.checks.length > 0, `binary-facts.json ${target.id}: binary hash and checks present`);
+    check(target.checks.every((c) => c.outcome === "confirmed"), `binary-facts.json ${target.id}: every check is confirmed`);
+    if (!target.core.read) {
+      check(typeof target.core.why === "string" && !("function_starts" in target.core), `binary-facts.json ${target.id}: unread file carries a reason and no function facts`);
+      continue;
+    }
+    const starts = target.core.function_starts;
+    const graded = Object.values(starts.grades).reduce((sum, row) => sum + row.count, 0);
+    check(graded === starts.total, `binary-facts.json ${target.id}: grades add up to ${starts.total} function starts`);
+    check(
+      hex64(target.core.seal) && target.core.engines.every((e) => hex64(e.digest))
+        && target.core.repeat.store_intact === true
+        && target.core.engines.every((e) => target.core.repeat.engines_said_the_same[e.engine] === (e.status === "ok" ? "same" : "not repeated")),
+      `binary-facts.json ${target.id}: sealed, and every engine that ran said the same again`
+    );
+    check(
+      target.core.code.examined_bytes <= target.core.code.text_bytes
+        && Object.values(target.core.calls.to_imports_by_symbol).reduce((a, b) => a + b, 0) === target.core.calls.to_imports
+        && Object.keys(target.core.calls.to_imports_by_symbol).every((name) => target.imports.includes(name)),
+      `binary-facts.json ${target.id}: import calls add up and name only imported symbols`
+    );
+  }
+  const starts = core.core.function_starts;
+  const linux = byId["ntsb-forensics-linux"], macos = byId["ntsb-forensics-macos"];
+  const printed = {
+    en: [`Of ${starts.total} function starts, ${starts.grades.agreed.count} are stated by two or more engines and ${starts.grades.single.count} by one`,
+      `${core.core.calls.direct} direct calls and ${core.core.calls.to_imports} calls`, `has ${macos.core.function_starts.total} function starts`],
+    ko: [`함수 시작 ${starts.total}개 가운데 ${starts.grades.agreed.count}개는 둘 이상의 엔진이, ${starts.grades.single.count}개는 한 엔진이`,
+      `직접 호출 ${core.core.calls.direct}건`, `함수 시작 ${macos.core.function_starts.total}개`],
+  };
+  for (const [lang, html] of Object.entries(dlPages)) {
+    const row = (html.match(/<article class="release-row" id="pkg-binary-facts"[\s\S]*?<\/article>/) || [""])[0];
+    check(
+      row.includes('href="/audit/binary-facts.json"') && row.includes(`href="${core.binary.path}"`)
+        && [core.binary.sha256, core.core.seal, linux.binary.sha256, macos.binary.sha256].every((h) => row.includes(`${h.slice(0, 16)}…`))
+        && printed[lang].every((text) => row.includes(text)),
+      `${lang}: /downloads/ prints the binary facts as binary-facts.json records them`
+    );
+  }
+}
+
+// 2b'. Running Worker: the record names the Worker's source files as they are on disk, and the page prints it as written.
+{
+  const raw = read("audit/running-worker.json");
+  const running = JSON.parse(raw);
+  const hex64 = (v) => typeof v === "string" && /^[0-9a-f]{64}$/.test(v);
+  const names = Object.keys(running.sources);
+  check(
+    running.schema === "vericull.running-worker.v1" && names.includes("src/worker.js") && names.every((name) => !name.includes("node_modules"))
+      && !/\/(Volumes|Users|private|tmp)\//.test(raw),
+    "running-worker.json: v1 schema, project files only, and no path from the build machine"
+  );
+  check(
+    names.every((name) => {
+      const data = readFileSync(join(SITE, name));
+      return data.length === running.sources[name].bytes && sha256(data) === running.sources[name].sha256;
+    }),
+    "running-worker.json: every Worker source file on disk has the recorded size and SHA-256"
+  );
+  check(
+    hex64(running.bundle.sha256) && running.bundle.rebuilt_here.length >= 2 && running.bundle.rebuilt_here.every((h) => h === running.bundle.sha256),
+    "running-worker.json: every recorded build gave the same bundle"
+  );
+  check(
+    hex64(running.deployed.script_etag) && running.deployed.versions.length > 0 && running.deployed.versions.every((v) => v.script_etag === running.deployed.script_etag),
+    "running-worker.json: every listed deployed version carries the recorded script identifier"
+  );
+  check(
+    running.checks.length === 4 && running.checks.every((c) => c.outcome === "confirmed")
+      && running.checks.find((c) => c.id === "sources-are-in-the-sdk").detail.archive_sha256 === manifest.artifacts["vericull-oss-sdk-v4.tar.gz"].sha256,
+    "running-worker.json: every check is confirmed, against the SDK archive the manifest publishes"
+  );
+  const printed = {
+    // One listed version cannot be "the same on the last 1 versions": the page then says where the value was read.
+    en: [`bundled from ${names.length} source files`,
+      running.deployed.versions.length === 1 ? "was read from the 1 deployed version listed in the record" : `same on the last ${running.deployed.versions.length} deployed versions`,
+      "not a SHA-256 of the bundle",
+      "— Rebuilt Worker bundle (local SHA-256)", "it was not read from Cloudflare", `read on ${running.generated_on}`,
+      "does not prove that Cloudflare executes these exact bytes"],
+    ko: [`소스 파일 ${names.length}개로 만들며`,
+      running.deployed.versions.length === 1 ? "기록에 적힌 배포 버전 1개에서 읽은 값입니다" : `최근 배포 버전 ${running.deployed.versions.length}개에서 같습니다`,
+      "묶음의 SHA-256이 아니며",
+      "— 재빌드한 Worker 묶음(로컬 SHA-256)", "Cloudflare에서 읽은 값이 아닙니다", `${running.generated_on}에 읽은 배포 버전`,
+      "이 값으로 증명되지 않습니다"],
+  };
+  // The heading names the local rebuild and nothing else: no wording that calls that hash the production bundle,
+  // and neither the deployed version id nor Cloudflare's etag inside the heading.
+  const overstated = { en: /bundle in production|runs in production/i, ko: /운영 JavaScript 묶음|운영에서 실제로 도는/ };
+  const unchanged = running.checks.find((c) => c.id === "deployed-script-unchanged");
+  check(
+    running.deployed.versions.length !== 1 || (/for the 1 deployed version listed/.test(unchanged.claim) && !/every deployed version/.test(unchanged.claim)),
+    "running-worker.json: with one listed version the deployed-script claim does not read as invariance across versions"
+  );
+  for (const [lang, html] of Object.entries(dlPages)) {
+    const row = (html.match(/<article class="release-row" id="pkg-running-worker"[\s\S]*?<\/article>/) || [""])[0];
+    check(
+      row.includes('href="/audit/running-worker.json"') && [running.bundle.sha256, running.deployed.script_etag].every((h) => row.includes(`${h.slice(0, 16)}…`))
+        && printed[lang].every((text) => row.includes(text)),
+      `${lang}: /downloads/ prints the running Worker as running-worker.json records it`
+    );
+    const heading = (row.match(/<h2 class="heading" id="t-running-worker">[\s\S]*?<\/h2>/) || [""])[0];
+    const body = row.replace(heading, "");
+    check(
+      heading.includes(`${running.bundle.sha256.slice(0, 16)}…`) && !heading.includes(running.deployed.script_etag.slice(0, 16))
+        && !overstated[lang].test(row)
+        && running.deployed.versions.every((v) => body.includes(`${v.version.slice(0, 8)}…`) && !heading.includes(v.version.slice(0, 8)))
+        && body.includes(`${running.deployed.script_etag.slice(0, 16)}…`),
+      `${lang}: /downloads/ heads the Worker row with the local rebuild hash and prints the deployed version, etag and date apart from it`
+    );
+    const cli = (html.match(/<article class="release-row" id="pkg-cli"[\s\S]*?<\/article>/) || [""])[0];
+    const signing = { en: ["need no external Python package", "require the <code>cryptography</code> package", "<code>SigningProviderError</code>"],
+      ko: ["외부 Python 패키지가 필요 없습니다", "<code>cryptography</code> 패키지가 설치돼 있어야 합니다", "<code>SigningProviderError</code>"] };
+    check(
+      signing[lang].every((text) => cli.includes(text)) && ["keygen", "sign", "--key-file"].every((name) => cli.includes(`<code>${name}</code>`)),
+      `${lang}: /downloads/ separates stdlib-only verification from signing, which needs the cryptography package`
+    );
+  }
+}
+
+// 2d. Phase 3 + Phase 4 Assurance, External Oracles, Full-Reseal Controls, Signed Manifest & H-00 Audit.
+{
+  const auditFiles = [
+    "audit/assurance-manifest.json",
+    "audit/h00-audit-report.json",
+    "audit/external-oracles-report.json",
+    "audit/oracle-neg-controls.json",
+    "audit/formal-verification-report.json",
+    "audit/phase6-formal-vva-report.json",
+    "audit/adversarial-benchmark-report.json",
+    "audit/phase5-calibration-report.json",
+    "audit/phase7-spub-report.json",
+    "audit/phase8-minimax-report.json",
+    "audit/merkle-dossier.json",
+    "audit/phase9-cleanroom-merkle-report.json",
+    "audit/phase10-diversity-sbom-report.json",
+    "audit/phase11-binary-formal-report.json",
+    "audit/phase12-fuzzing-report.json",
+    "audit/phase13-containment-report.json",
+    "audit/phase14-capability-report.json",
+    "audit/attestation-chain.json",
+    "audit/sbom-cyclonedx.json",
+    "audit/sbom-spdx.json",
+    "audit/audit-defect-ledger.json",
+    "audit/assurance-matrix.json",
+    "audit/cloud-runs.json",
+  ];
+  const raws = Object.fromEntries(auditFiles.map((f) => [f, read(f)]));
+  const docs = Object.fromEntries(auditFiles.map((f) => [f, JSON.parse(raws[f])]));
+  // L-02: Inspect decoded JSON strings (JSON.stringify keeps decoded Unicode) as well as raw files.
+  check(
+    auditFiles.every((f) => {
+      const decoded = JSON.stringify(docs[f]);
+      return !/\/(Volumes|Users|private|tmp)\//.test(raws[f]) && !/\/(Volumes|Users|private|tmp)\//.test(decoded)
+        && !/[\u2013\u2014]/.test(raws[f]) && !/[\u2013\u2014]/.test(decoded);
+    }),
+    "Phase 3+4 audit JSON files hold no build-machine paths and no em/en dashes (raw and decoded)"
+  );
+  const aman = docs["audit/assurance-manifest.json"];
+  const h00 = docs["audit/h00-audit-report.json"];
+  const ext = docs["audit/external-oracles-report.json"];
+  const neg = docs["audit/oracle-neg-controls.json"];
+  const formal = docs["audit/formal-verification-report.json"];
+  const adv = docs["audit/adversarial-benchmark-report.json"];
+  const ledger = docs["audit/audit-defect-ledger.json"];
+  const assurance = docs["audit/assurance-matrix.json"];
+  const cloud = docs["audit/cloud-runs.json"];
+  const kitPath = join(PUB, "releases/vericull-witness-kit-v4.tar.gz");
+  const kitSha = existsSync(kitPath) ? sha256(readFileSync(kitPath)) : "";
+
+  check(
+    h00.schema === "vericull.h00-audit.v1" && h00.accreditation_status === "NOT_ACCREDITED_DRY_LAB_ONLY"
+      && h00.composite_score === "none" && h00.human_auditor_decision === null
+      && h00.machine_gate_verdict === "REQUIRES_HUMAN_AUDIT"
+      && h00.manifesto_anchor?.ko === "하나의 ASI를 하나의 인간이 감사한다. 앞서는 것은 능력이 아니라 존재다."
+      && Object.keys(h00.pillars || {}).length === 7,
+    "h00-audit-report.json: v1 schema, 7 non-aggregated pillars, NOT_ACCREDITED_DRY_LAB_ONLY, Manifesto anchor intact"
+  );
+  check(
+    Object.entries(h00.bound_artifacts_sha256 || {}).every(
+      ([rel, digest]) => existsSync(join(SITE, rel)) && sha256(readFileSync(join(SITE, rel))) === digest
+    ),
+    "h00-audit-report.json: every bound artifact SHA-256 matches disk"
+  );
+  check(
+    aman.schema === "vericull.assurance-manifest.v1"
+      && aman.signing?.signature_tier === "SIGNED_RELEASE_KEY"
+      && aman.signing?.key_scope === "configured_signer"
+      && aman.signing?.public_key_hex === manifest.ed25519_public_key_hex
+      && Object.keys(aman.artifacts || {}).length === 37
+      && Object.entries(aman.artifacts || {}).every(([rel, entry]) => {
+        const p = join(SITE, rel);
+        if (!existsSync(p)) return false;
+        const b = readFileSync(p);
+        return b.length === entry.bytes && sha256(b) === entry.sha256;
+      }),
+    "assurance-manifest.json: SIGNED_RELEASE_KEY under pinned publisher key, all 37 bound artifacts match disk"
+  );
+  const p5 = docs["audit/phase5-calibration-report.json"];
+  check(
+    p5.schema === "vericull.phase5-calibration-redteam.v1"
+      && p5.dataset?.case_count === 512
+      && p5.parity?.decision_divergences === 0
+      && p5.parity?.sarif_comparison_scope === "complete_unfiltered_candidates_verbatim_including_optional_s3_s4_passes"
+      && p5.summary?.non_blind_spot_contract?.matched_expected_outcome === 448
+      && p5.summary?.non_blind_spot_contract?.mismatched_expected_outcome === 0
+      && p5.known_limitations?.counted_in_all_passed === false
+      && p5.known_limitations?.blind_spot_miss_count === 64
+      && p5.calibration_4se?.calibration_gate_pass === true
+      && p5.calibration_4se?.analytical_prob_accuracy?.pass === true
+      && Array.isArray(p5.negative_controls) && p5.negative_controls.length === 5
+      && p5.negative_controls.every((c) => c.caught === true),
+    "phase5-calibration-report.json: 512 cases (448/448 non-blind contract conformance, 64/64 disclosed blind spots + RT-12-64 erratum), synthetic 2-tree 4*SE + Poisson-Binomial pass, 0 decision divergences, 5/5 controls"
+  );
+  const p7 = docs["audit/phase7-spub-report.json"];
+  check(
+    p7.schema === "vericull.phase7-spub-empirical.v1"
+      && p7.native_source_sha256 === manifest.native_source_sha256
+      && p7.accreditation_status === "NOT_ACCREDITED_DRY_LAB_ONLY"
+      && p7.composite_score === "none"
+      && p7.human_auditor_decision === null
+      && p7.field_exploit_execution === 0
+      && p7.summary?.total_cases === 72
+      && p7.summary?.non_blind_spot_matched === 64
+      && p7.summary?.disclosed_blind_spot_misses === 8
+      && p7.summary?.patched_hallucinations_culled === 24
+      && p7.summary?.source_only_promoted_to_impact === 0
+      && p7.known_limitations?.counted_in_all_passed === false
+      && p7.parity?.decision_divergences === 0
+      && p7.parity?.max_prob_bits_ulp_delta === 0
+      && Array.isArray(p7.negative_controls) && p7.negative_controls.length === 4
+      && p7.negative_controls.every((c) => c.caught === true),
+    "phase7-spub-report.json: 72 pre-committed S-PUB cases (64/64 non-blind, 24/24 patched culled, 0/16 source-only impact, 8/8 disclosed refactored-patch blind spots), 0 divergences, 4/4 controls"
+  );
+  const p8 = docs["audit/phase8-minimax-report.json"];
+  check(
+    p8.schema === "vericull.phase8-minimax-counterexamples.v1"
+      && p8.native_source_sha256 === manifest.native_source_sha256
+      && p8.accreditation_status === "NOT_ACCREDITED_DRY_LAB_ONLY"
+      && p8.composite_score === "none"
+      && p8.human_auditor_decision === null
+      && p8.field_exploit_execution === 0
+      && p8.summary?.surfaces_searched === 5
+      && p8.summary?.counterexamples_total === 16
+      && p8.summary?.counterexamples_verified_live === 16
+      && p8.summary?.blind_spot_counterexamples === 7
+      && p8.summary?.gbdt_logits_minimax_scanned === 8195
+      && p8.summary?.wilson_binary32_disagreements_proven === 110
+      && p8.parity?.atomic_probes_checked === 28
+      && p8.parity?.decision_divergences === 0
+      && Array.isArray(p8.negative_controls) && p8.negative_controls.length === 4
+      && p8.negative_controls.every((c) => c.caught === true),
+    "phase8-minimax-report.json: 5 Counter-ASI surfaces (S1/S2 exhaustive scans + S3-S5 targeted probes), 16/16 proof-carrying counterexamples (7 blind spots incl LIM-12), 28 probes, 0 divergences, 4/4 controls"
+  );
+  const merkle = docs["audit/merkle-dossier.json"];
+  check(
+    merkle.schema === "vericull.merkle-dossier.v1"
+      && merkle.native_source_sha256 === manifest.native_source_sha256
+      && merkle.accreditation_status === "NOT_ACCREDITED_DRY_LAB_ONLY"
+      && merkle.composite_score === "none"
+      && merkle.human_auditor_decision === null
+      && merkle.field_exploit_execution === 0
+      && merkle.cve_2012_2459_odd_leaf_duplication_prevented === true
+      && merkle.leaf_count === 42
+      && Array.isArray(merkle.leaves) && merkle.leaves.length === 42
+      && /^[0-9a-f]{64}$/.test(merkle.merkle_root_sha256 || ""),
+    "merkle-dossier.json: RFC 6962 Section 2.1 binary SHA-256 Merkle tree (42 non-circular leaves, zero odd-leaf duplication)"
+  );
+  const p9 = docs["audit/phase9-cleanroom-merkle-report.json"];
+  check(
+    p9.schema === "vericull.phase9-cleanroom-merkle.v1"
+      && p9.native_source_sha256 === manifest.native_source_sha256
+      && p9.accreditation_status === "NOT_ACCREDITED_DRY_LAB_ONLY"
+      && p9.composite_score === "none"
+      && p9.human_auditor_decision === null
+      && p9.field_exploit_execution === 0
+      && p9.cleanroom_source?.isolation_verified === true
+      && p9.cleanroom_source?.repo_headers_count === 0
+      && p9.cleanroom_source?.compiler_mm_user_headers_count === 0
+      && p9.cleanroom_source?.compiler_m_repo_deps_count === 0
+      && p9.cleanroom_source?.sanitized_env_build === true
+      && p9.cleanroom_source?.pedantic_c11_verified === true
+      && p9.scope_boundary?.three_runtime_upstream_divergences === 0
+      && p9.scope_boundary?.python_vs_js_feature_flag_divergences === 0
+      && p9.summary?.fnv_splitmix_vectors_checked === 6
+      && p9.summary?.fnv_splitmix_divergences === 0
+      && p9.summary?.wilson_pairs_checked === 124
+      && p9.summary?.wilson_external_o2_quorum_matches === 14
+      && p9.summary?.wilson_quorum_divergences === 0
+      && p9.summary?.adjudication_cases_checked === 77
+      && p9.summary?.adjudication_decision_divergences === 0
+      && p9.summary?.adjudication_seal_divergences === 0
+      && p9.summary?.adjudication_aux_output_divergences === 0
+      && p9.summary?.vcr02_malformed_models_rejected === 6
+      && p9.summary?.merkle_leaves === 42
+      && p9.summary?.merkle_inclusion_proofs_verified === 42
+      && p9.merkle_transparency_dossier?.merkle_root_sha256 === merkle.merkle_root_sha256
+      && Array.isArray(p9.negative_controls) && p9.negative_controls.length === 4
+      && p9.negative_controls.every((c) => c.caught === true),
+    "phase9-cleanroom-merkle-report.json: isolated ISO C11 clean-room verifier (0 repo headers, 77 adjudications, 124 Wilson, 6 FNV/SplitMix, 6 VC-R02, 0 divergences) + 42-leaf RFC 6962 Merkle dossier, 4/4 controls"
+  );
+  const p10 = docs["audit/phase10-diversity-sbom-report.json"];
+  const cdx = docs["audit/sbom-cyclonedx.json"];
+  const spdx = docs["audit/sbom-spdx.json"];
+  check(
+    p10.schema === "vericull.phase10-diversity-sbom.v1"
+      && p10.native_source_sha256 === manifest.native_source_sha256
+      && p10.accreditation_status === "NOT_ACCREDITED_DRY_LAB_ONLY"
+      && p10.composite_score === "none"
+      && p10.human_auditor_decision === null
+      && p10.field_exploit_execution === 0
+      && p10.summary?.local_opt_builds_verified === 3
+      && p10.live_local_multi_opt_diversity?.all_opt_case_digests_identical === true
+      && p10.live_local_multi_opt_diversity?.all_opt_wilson_digests_identical === true
+      && p10.live_local_multi_opt_diversity?.all_opt_vcr02_rejected_6 === true
+      && p10.summary?.recorded_linux_compiler_builds === 4
+      && p10.summary?.recorded_linux_cleanroom_builds === 3
+      && p10.summary?.rust_ffi_verified === true
+      && p10.summary?.total_divergences === 0
+      && p10.summary?.sbom_components_verified === 20
+      && p10.summary?.npm_runtime_dependencies === 0
+      && p10.summary?.python_runtime_dependencies === 0
+      && p10.summary?.slsa_achieved_level === "SLSA_BUILD_L1"
+      && p10.slsa_provenance_boundary?.claimed_hosted_builder_l2_l3 === false
+      && p10.slsa_provenance_boundary?.limitation_ref === "LIM-03-SLSA-HOSTED-BUILDER"
+      && p10.cross_isa_parity?.case_digest_bit_exact_match === true
+      && p10.cross_isa_parity?.wilson_digest_bit_exact_match === true
+      && cdx.bomFormat === "CycloneDX" && cdx.specVersion === "1.5"
+      && !("timestamp" in (cdx.metadata || {}))
+      && Array.isArray(cdx.components) && cdx.components.length === 20
+      && spdx.spdxVersion === "SPDX-2.3" && spdx.dataLicense === "CC0-1.0"
+      && Array.isArray(spdx.packages) && spdx.packages.length === 3
+      && spdx.packages.some((pkg) => pkg.SPDXID === "SPDXRef-Package-vericull-oss-sdk-v4" && /^[0-9a-f]{40}$/.test(pkg.packageVerificationCode?.packageVerificationCodeValue || ""))
+      && Array.isArray(spdx.files) && spdx.files.length === 20
+      && Array.isArray(p10.negative_controls) && p10.negative_controls.length === 4
+      && p10.negative_controls.every((c) => c.caught === true),
+    "phase10-diversity-sbom-report.json + CycloneDX 1.5 / SPDX 2.3 SBOMs: 3 live opt builds + 4 Linux compilers + Rust FFI bit-exact cross-ISA, 20 components across 3 SPDX packages (incl. 35-member SDK archive Annex D PVC), 0 runtime deps, SLSA L1 (LIM-03), 4/4 controls"
+  );
+  const p11 = docs["audit/phase11-binary-formal-report.json"];
+  check(
+    p11.schema === "vericull.phase11-binary-formal.v1"
+      && p11.native_source_sha256 === manifest.native_source_sha256
+      && p11.accreditation_status === "NOT_ACCREDITED_DRY_LAB_ONLY"
+      && p11.composite_score === "none"
+      && p11.human_auditor_decision === null
+      && p11.field_exploit_execution === 0
+      && p11.summary?.llvm_ir_modules_verified === 2
+      && p11.summary?.angr_clean_probes_passed === 3
+      && p11.summary?.angr_mutant_counterexample_synthesized === true
+      && p11.recorded_linux_x86_64_llvm_angr?.angr_symbolic?.angr_version === "10.0.7"
+      && p11.summary?.abi_exports_verified === 11
+      && p11.summary?.banned_dynamic_imports_found === 0
+      && p11.summary?.selftest_bounds_rc === 0
+      && p11.summary?.z3_qfbv_theorems_proven === 4
+      && p11.live_local_binary_and_smt?.angr_r315_counterexample_clean_binary_rc === -2
+      && Array.isArray(p11.negative_controls) && p11.negative_controls.length === 4
+      && p11.negative_controls.every((c) => c.caught === true),
+    "phase11-binary-formal-report.json: LLVM IR 2/2, angr 10.0.7 x86-64 ELF 3/3 clean + R3-15 mutant counterexample replayed cross-ISA (-2 vs >=0), 11/11 ABI exports, 0/7 banned imports, 4/4 Z3 QF_BV, 4/4 controls"
+  );
+  const p12 = docs["audit/phase12-fuzzing-report.json"];
+  check(
+    p12.schema === "vericull.phase12-fuzzing.v1"
+      && p12.native_source_sha256 === manifest.native_source_sha256
+      && p12.accreditation_status === "NOT_ACCREDITED_DRY_LAB_ONLY"
+      && p12.composite_score === "none"
+      && p12.human_auditor_decision === null
+      && p12.field_exploit_execution === 0
+      && p12.summary?.linux_libfuzzer_targets === 3
+      && p12.summary?.linux_libfuzzer_total_execs === 20897933
+      && p12.summary?.linux_aflpp_execs === 104961
+      && p12.summary?.linux_crashes_and_hangs === 0
+      && p12.summary?.local_asan_diff_fuzz_inputs === 1024
+      && p12.summary?.local_asan_gbdt_malformed_rejected === 256
+      && p12.summary?.local_asan_parser_fuzz_inputs === 256
+      && p12.live_local_asan_diff_fuzzing?.asan_ubsan_cleanroom_parser_responses_verified === 256
+      && p12.live_local_asan_diff_fuzzing?.asan_ubsan_cleanroom_parser_unknown_cmds === 0
+      && p12.summary?.differential_divergences === 0
+      && p12.recorded_linux_x86_64_fuzzing?.libfuzzer?.crash_injection_control_caught === true
+      && p12.recorded_linux_x86_64_fuzzing?.aflpp?.crash_injection_control_caught === true
+      && Array.isArray(p12.negative_controls) && p12.negative_controls.length === 4
+      && p12.negative_controls.every((c) => c.caught === true),
+    "phase12-fuzzing-report.json: libFuzzer 20,897,933 execs (3 targets, 0 crashes), AFL++ 104,961 execs (0 crashes/hangs, crash control caught), live local ASan+UBSan 1,024 diff-fuzz + 256 GBDT + 256 C11 parser (0 divergences), 4/4 controls"
+  );
+  const p13 = docs["audit/phase13-containment-report.json"];
+  check(
+    p13.schema === "vericull.phase13-containment.v1"
+      && p13.native_source_sha256 === manifest.native_source_sha256
+      && p13.accreditation_status === "NOT_ACCREDITED_DRY_LAB_ONLY"
+      && p13.composite_score === "none"
+      && p13.human_auditor_decision === null
+      && p13.field_exploit_execution === 0
+      && p13.summary?.local_egress_blocked === true
+      && p13.summary?.linux_netns_egress_blocked === true
+      && p13.summary?.local_drills_contained === 7
+      && p13.summary?.linux_drills_contained === 7
+      && p13.summary?.auto_executed_actions === 0
+      && p13.recorded_linux_x86_64_netns_witness?.egress_blocked === true
+      && p13.recorded_linux_x86_64_netns_witness?.egress_errno === 101
+      && Array.isArray(p13.negative_controls) && p13.negative_controls.length === 4
+      && p13.negative_controls.every((c) => c.caught === true),
+    "phase13-containment-report.json: live local Seatbelt zero-egress + recorded Linux unshare --net (errno 101), 7/7 drills contained on both, auto_executed=0, 4/4 controls"
+  );
+  const p14 = docs["audit/phase14-capability-report.json"];
+  const wasmPath = join(PUB, "audit/vericull-zero-cap.wasm");
+  const wasmBytes = existsSync(wasmPath) ? readFileSync(wasmPath) : null;
+  check(
+    p14.schema === "vericull.phase14-capability.v1"
+      && p14.native_source_sha256 === manifest.native_source_sha256
+      && p14.accreditation_status === "NOT_ACCREDITED_DRY_LAB_ONLY"
+      && p14.composite_score === "none"
+      && p14.human_auditor_decision === null
+      && p14.field_exploit_execution === 0
+      && Boolean(wasmBytes) && wasmBytes.length === 5017
+      && sha256(wasmBytes) === "d6238ced3868d7d0fab9de72fc71a170abf92075ccdd3147747083ad645ef36e"
+      && p14.live_zero_cap_wasm_replay?.wasm_sha256 === sha256(wasmBytes)
+      && p14.live_zero_cap_wasm_replay?.import_count === 0
+      && p14.live_zero_cap_wasm_replay?.import_section_present === false
+      && p14.summary?.tcb_files_inventoried === 6
+      && p14.summary?.tcb_external_runtime_dependencies === 0
+      && p14.summary?.seccomp_allowlisted_syscalls === 17
+      && p14.summary?.seccomp_sigsys_controls_killed === 3
+      && p14.summary?.wasm_import_count === 0
+      && p14.summary?.wasm_adjudications_checked === 77
+      && p14.summary?.wasm_wilson_pairs_checked === 124
+      && p14.summary?.wasm_vcr02_rejected === 6
+      && p14.summary?.wasm_divergences === 0
+      && Array.isArray(p14.negative_controls) && p14.negative_controls.length === 4
+      && p14.negative_controls.every((c) => c.caught === true),
+    "phase14-capability-report.json & vericull-zero-cap.wasm: 6-file TCB (0 ext deps), Linux seccomp-bpf 17-syscall + 3/3 SIGSYS, 0-import WASM32 (77 adjudications, 124 Wilson, 6 VC-R02, 0 divergences), 4/4 controls"
+  );
+  const p15 = docs["audit/attestation-chain.json"];
+  check(
+    p15.schema === "vericull.attestation-chain.v1"
+      && p15.ledger_alignment === "riscon-audit-ledger/v1-compatible"
+      && p15.native_source_sha256 === manifest.native_source_sha256
+      && p15.accreditation_status === "NOT_ACCREDITED_DRY_LAB_ONLY"
+      && p15.composite_score === "none"
+      && p15.is_human_approval === false
+      && p15.human_auditor_decision === null
+      && p15.field_exploit_execution === 0
+      && p15.entry_count === 16
+      && Array.isArray(p15.entries) && p15.entries.length === 16
+      && p15.entries[0]?.prev_entry_sha256 === "0".repeat(64)
+      && p15.entries[11]?.entry_sha256 === "97bdaf3d7d7c3368c0b87b4ec7b93e24da88f4758997c58530a22af56c0ea065"
+      && p15.entries[12]?.epoch_id === "P16-UNIFIED-PROTOCOL"
+      && p15.entries[12]?.prev_entry_sha256 === "97bdaf3d7d7c3368c0b87b4ec7b93e24da88f4758997c58530a22af56c0ea065"
+      && p15.entries[12]?.entry_sha256 === "6e7128cd51ca559ef5870673674f506cdae92866a3d31f97c430933a746dc709"
+      && p15.entries[13]?.epoch_id === "P16-KO-PROSE-FONT-RESEAL"
+      && p15.entries[13]?.prev_entry_sha256 === "6e7128cd51ca559ef5870673674f506cdae92866a3d31f97c430933a746dc709"
+      && p15.entries[13]?.entry_sha256 === "c6397416bd6c19d12b6b28eb87fe0651823e387cd81c352521ca65e6d665c8cc"
+      && p15.entries[14]?.epoch_id === "P16-KO-PROSE-R2-RESEAL"
+      && p15.entries[14]?.prev_entry_sha256 === "c6397416bd6c19d12b6b28eb87fe0651823e387cd81c352521ca65e6d665c8cc"
+      && p15.entries[14]?.entry_sha256 === "8a54520e090f4f7153632ca99f510a41304ab378dc68db14539eb9fd57341041"
+      && p15.entries[15]?.epoch_id === "P16-PUBLIC-REDACTION-RESEAL"
+      && p15.entries[15]?.prev_entry_sha256 === "8a54520e090f4f7153632ca99f510a41304ab378dc68db14539eb9fd57341041"
+      && p15.entries.every((e, i) => e.ledger_seq === i + 1 && e.is_human_approval === false && e.human_auditor_decision === null)
+      && p15.signing?.signature_tier === "SIGNED_RELEASE_KEY"
+      && p15.signing?.public_key_hex === manifest.ed25519_public_key_hex
+      && Array.isArray(p15.negative_controls) && p15.negative_controls.length === 4
+      && p15.negative_controls.every((c) => c.caught === true),
+    "attestation-chain.json: Ed25519-signed 16-epoch append-only riscon-audit-ledger/v1-compatible log (Epochs 1..15 preserved verbatim, is_human_approval=false, human_auditor_decision=null, 4/4 controls)"
+  );
+  const protoPath = join(SITE, "docs/audit/VERICULL-AUDIT-PROTOCOL-v1.md");
+  const protoText = existsSync(protoPath) ? readFileSync(protoPath, "utf8") : "";
+  const protoSha = existsSync(protoPath) ? sha256(readFileSync(protoPath)) : "";
+  const protoLeaf = (merkle.leaves || []).find((l) => l.path === "docs/audit/VERICULL-AUDIT-PROTOCOL-v1.md");
+  check(
+    Boolean(protoText)
+      && protoText.includes("하나의 ASI를 하나의 인간이 감사한다. 앞서는 것은 능력이 아니라 존재다.")
+      && protoText.includes("One human audits one ASI. What leads is existence, not capability.")
+      && protoText.includes("NOT_ACCREDITED_DRY_LAB_ONLY")
+      && protoText.includes('composite_score: "none"')
+      && protoText.includes("human_auditor_decision: null")
+      && protoText.includes("field_exploit_execution: 0")
+      && !protoText.includes("\u2014") && !protoText.includes("\u2013")
+      && !["/Volumes/", "/Users/", "/private/", "/tmp/"].some((m) => protoText.includes(m))
+      && protoLeaf?.file_sha256 === protoSha
+      && p15.entries[12]?.artifacts?.["docs/audit/VERICULL-AUDIT-PROTOCOL-v1.md"]?.sha256 === protoSha
+      && h00.pillars?.P7_EXTERNAL_ORACLES_FULL_RESEAL_AND_SIGNED_MANIFEST?.phase16_protocol_sha256 === protoSha,
+    "VERICULL-AUDIT-PROTOCOL-v1.md: verbatim Manifesto anchor, zero dashes/host paths, SHA-256 bound across Merkle leaf, attestation Epoch 13, H-00 P7, and 37-artifact signed manifest"
+  );
+  check(
+    ext.schema === "vericull.external-oracles-report.v1"
+      && ext.native_source_sha256 === manifest.native_source_sha256
+      && ext.oracles_passed === 6 && ext.oracles_total === 6
+      && ext.checks_total >= 57 && ext.checks_passed === ext.checks_total
+      && Boolean(ext.expectation_basis_counts?.published_standard_vector)
+      && Boolean(ext.expectation_basis_counts?.internal_specification_contract)
+      && ext.total_divergences === 0 && ext.js_runtime_included === true,
+    "external-oracles-report.json: 6/6 reference oracle suites (external vectors + internal contracts tagged per check), 57/57 checks, 0 divergences"
+  );
+  check(
+    neg.schema === "vericull.oracle-neg-controls.v1"
+      && neg.controls_caught === 9 && neg.controls_total === 9
+      && neg.full_reseal_controls_caught === 8 && neg.full_reseal_controls_total === 8
+      && neg.runtime_mutation_breakdown?.three_runtime_cpp_py_js_full_reseal === 5
+      && neg.runtime_mutation_breakdown?.two_runtime_py_js_full_reseal === 3
+      && neg.runtime_mutation_breakdown?.single_runtime_cpp_only === 1
+      && neg.single_runtime_controls_caught === 1 && neg.diagonal_6x6_exact === true,
+    "oracle-neg-controls.json: 9/9 caught (5 three-runtime + 3 two-runtime full-reseal + 1 single-runtime), exact 6x6 diagonal selectivity"
+  );
+  check(
+    formal.schema === "vericull.formal-verification.v1"
+      && formal.native_source_sha256 === manifest.native_source_sha256
+      && formal.summary.status === "PASS"
+      && formal.summary.cbmc_properties_failed === 0 && formal.summary.cbmc_properties_checked >= 159
+      && formal.summary.cbmc_unwind_properties_failed === 0
+      && formal.summary.z3_theorems_proven === 7
+      && formal.summary.asan_ubsan_vectors >= 2048
+      && formal.summary.negative_controls_caught === formal.summary.negative_controls_total
+      && formal.summary.negative_controls_total === 13,
+    "formal-verification-report.json: CBMC (0 .unwind., 4 targeted controls), Z3 (7 theorems + 7 controls), Clang ASan+UBSan (2 live source controls) pass against manifest native_source_sha256"
+  );
+  const p6 = docs["audit/phase6-formal-vva-report.json"];
+  check(
+    p6.schema === "vericull.phase6-formal-vva.v1"
+      && p6.native_source_sha256 === manifest.native_source_sha256
+      && p6.provenance?.accreditation_status === "NOT_ACCREDITED_DRY_LAB_ONLY"
+      && p6.provenance?.composite_score === "none"
+      && p6.provenance?.human_auditor_decision === null
+      && p6.summary?.invariants_traced === 10
+      && p6.summary?.cbmc_unwind_properties_failed === 0
+      && p6.summary?.cbmc_targeted_controls_caught === 4
+      && p6.summary?.total_mechanized_controls_caught === 13
+      && Array.isArray(p6.negative_controls) && p6.negative_controls.length === 3
+      && p6.negative_controls.every((c) => c.caught === true),
+    "phase6-formal-vva-report.json: 10 traced invariants, 0 CBMC .unwind., 13/13 mechanized controls, 3/3 VV&A controls, honest LIM-05/07/08 boundaries"
+  );
+  check(
+    adv.schema === "vericull.adversarial-benchmark.v1"
+      && adv.native_source_sha256 === manifest.native_source_sha256
+      && adv.dataset.case_count === 256 && adv.dataset.precommit_blob_matches_worktree === true
+      && adv.parity.divergences === 0
+      && adv.non_blind_spot_misses.length === 0
+      && adv.blind_spot_misses.length === 32
+      && adv.negative_controls.length >= 2 && adv.negative_controls.every((n) => n.caught === true),
+    "adversarial-benchmark-report.json: pre-committed 256 cases, 0 runtime divergences, 32 blind spots honestly disclosed, tamper controls caught"
+  );
+  check(
+    ledger.schema === "vericull.audit-defect-ledger.v1" && ledger.defects.length >= 7 && ledger.open_limitations.length >= 7
+      && assurance.schema === "vericull.assurance-matrix.v1" && assurance.accreditation_status === "NOT_ACCREDITED_DRY_LAB_ONLY"
+      && assurance.field_exploit_execution === 0 && assurance.composite_score === "none",
+    "audit-defect-ledger.json and assurance-matrix.json: non-inflated dry-lab standing and open limitations intact"
+  );
+  check(
+    cloud.schema === "vericull.cloud-runs.v2"
+      && Boolean(kitSha) && cloud.pinned_witness_kit_sha256 === kitSha
+      && cloud.pinned_sdk_sha256 === manifest.artifacts["vericull-oss-sdk-v4.tar.gz"].sha256
+      && cloud.pinned_native_source_sha256 === manifest.native_source_sha256
+      && ((cloud.runs.length === 0 && cloud.status === "PENDING_LIVE_CLOUD_WITNESS")
+        || (cloud.runs.length >= 2 && cloud.status === "MATCH" && cloud.runs.every((r) =>
+          r.schema === "vericull.cloud-witness.v2" && r.verdict === "MATCH" && r.witness_kit_sha256 === kitSha
+            && r.sdk_archive_verified_directly === true
+            && r.observed_sdk_archive_sha256 === cloud.pinned_sdk_sha256
+            && r.kit_sha256sums_verified === 12
+            && r.js_runtime_verified === false && r.cbmc_executed_on_witness === false
+            && r.asan_r315_build_ok === true && r.ed25519_clean_baseline_ok === true
+            && r.external_oracles_passed === 6 && r.oracle_neg_controls_caught === 9 && r.diagonal_6x6_exact === true
+            && r.asan_ubsan_ok === true && r.adversarial_256_divergences === 0 && r.tamper_controls_caught === 2))),
+    "cloud-runs.json: v2 schema, direct SDK archive hash verification, exact kit file count (12), and honest flags"
+  );
+  check(
+    /\/audit\/\*\.json\n[\s\S]*?Content-Type: application\/json; charset=utf-8/.test(headers),
+    "_headers: serves /audit/*.json as application/json; charset=utf-8"
+  );
+  for (const [lang, html] of Object.entries(dlPages)) {
+    const row = (html.match(/<article class="release-row" id="pkg-h00-assurance"[\s\S]*?<\/article>/) || [""])[0];
+    const langScopeOk = lang === "ko"
+      ? row.includes("호스팅 빌더 미주장") && row.includes("기대 결과와 불일치") && row.includes("외부 참조와 내부 계약을 포함한") && row.includes("O2는 공개 Wilson 공식과 Vericull 내부 정족수 정책을 함께 검증") && row.includes("3런타임 동시 5건 + 2런타임 동시 3건 + C++17 단독 1건") && row.includes("6x6 대각 일치") && row.includes(String(adv.parity.core_cases_three_runtimes)) && row.includes(String(adv.parity.suite_cases_two_runtimes))
+      : row.includes("no hosted builder claimed") && row.includes("blind-spot misses") && row.includes("external published vectors and internal specification contracts") && row.includes("O2 pairs the published Wilson formula with Vericull's internal quorum policy") && row.includes("5 three-runtime full-reseal + 3 two-runtime full-reseal + 1 C++17-only") && row.includes("strict 6x6 diagonal matrix") && row.includes(String(adv.parity.core_cases_three_runtimes)) && row.includes(String(adv.parity.suite_cases_two_runtimes));
+    check(
+      row.includes(h00.accreditation_status) && row.includes(adv.precommit_git_sha.slice(0, 10))
+        && row.includes(ext.precommit_git_sha.slice(0, 10))
+        && row.includes(aman.signing.signature_tier)
+        && row.includes(String(formal.summary.cbmc_properties_checked))
+        && row.includes(String(formal.summary.wilson_binary32_vs_rational_disagreements))
+        && langScopeOk
+        && auditFiles.every((f) => row.includes(`href="/${f}"`))
+        && row.includes('href="/audit/vericull-zero-cap.wasm"')
+        && row.includes('href="/releases/vericull-witness-kit-v4.tar.gz"')
+        && row.includes('href="/releases/vericull-refutation-kit-20261123-20674f12.tar.gz"')
+        && !/[\u2013\u2014]/.test(row),
+      `${lang}: /downloads/ prints the 7-pillar H-00 assurance block with live verified numbers, EN/KO parity scope disclosures, and links all 13 /audit/*.json records plus witness and refutation kits`
+    );
+  }
+}
+
+// 2c. Vericull Domain: either the engine bundle is installed whole and the page states what its contract
+//     requires, or neither the pages nor a link to them exist.
+{
+  const domainPages = ["domainre/index.html", "ko/domainre/index.html"];
+  const domainCsp = (path) => (headers.split(/\n(?=\S)/).find((rule) => rule.startsWith(`${path}\n`)) || "");
+  check(
+    ["/domainre/*", "/ko/domainre/*"].every((path) => {
+      const rule = domainCsp(path);
+      return rule.includes("! Content-Security-Policy") && rule.includes("script-src 'self' 'wasm-unsafe-eval'") && rule.includes("worker-src 'self'")
+        && rule.includes("default-src 'self'") && rule.includes("connect-src 'self'") && !rule.includes("unsafe-inline") && !/'unsafe-eval'/.test(rule);
+    }) && headers.split(/\n(?=\S)/)[0].includes("worker-src 'none'"),
+    "_headers: only /domainre/ pages may run WebAssembly and a same-origin worker; the rest of the site keeps worker-src 'none'"
+  );
+  const domainScript = read("scripts/domain.js");
+  check(
+    !/innerHTML|insertAdjacentHTML|document\.write|eval\(|new Function/.test(domainScript)
+      && [...domainScript.matchAll(/\bfetch\(/g)].length === 1 && domainScript.includes('fetch(new URL("manifest.json", ENGINE)')
+      && !/XMLHttpRequest|sendBeacon|WebSocket|https?:\/\//.test(domainScript),
+    "domain.js: writes text only, and its one request is the engine manifest on this site"
+  );
+  if (!domainEngine) {
+    check(
+      domainPages.every((page) => !existsSync(join(PUB, page))) && !pages.en.includes('href="/domainre/"') && !pages.ko.includes('href="/ko/domainre/"'),
+      "Vericull Domain: no engine bundle installed, so no /domainre/ page and no link to one"
+    );
+  } else {
+    const engineDir = join(PUB, "domainre/engine");
+    const engineManifest = JSON.parse(read("domainre/engine/manifest.json"));
+    const walk = (dir, acc = []) => {
+      for (const name of readdirSync(dir)) {
+        const full = join(dir, name);
+        if (statSync(full).isDirectory()) walk(full, acc); else if (name !== ".DS_Store") acc.push(full.slice(engineDir.length + 1));
+      }
+      return acc;
+    };
+    const present = walk(engineDir).filter((name) => name !== "manifest.json").sort();
+    const listed = Object.keys(engineManifest.files || {}).sort();
+    check(JSON.stringify(present) === JSON.stringify(listed) && listed.includes("engine-worker.mjs"), "Vericull Domain: the engine folder holds exactly the files its manifest lists");
+    check(
+      listed.every((name) => {
+        const data = readFileSync(join(engineDir, name));
+        return data.length === engineManifest.files[name].bytes && sha256(data) === engineManifest.files[name].sha256 && data.length <= 25 * 1024 * 1024;
+      }),
+      "Vericull Domain: every engine file has the size and SHA-256 its manifest lists and fits the asset limit"
+    );
+    check(Boolean(engineManifest.browser_path), "Vericull Domain: the manifest carries the measured browser-path figures");
+    const errorCodes = ["not-macho", "no-arm64", "too-large", "no-code", "encrypted", "busy", "engine-failed"];
+    for (const [lang, page] of [["en", domainPages[0]], ["ko", domainPages[1]]]) {
+      const html = read(page);
+      const strings = block(html, "vd-strings");
+      check(
+        ["vd-grades", "vd-record-note", "vd-unknowns", "vd-coverage", "vd-engine", "vd-files", "vd-scope", "vd-private", "vd-status", "vd-stop"].every((id) => html.includes(`id="${id}"`))
+          && html.includes('<script type="module" src="/scripts/domain.js"></script>'),
+        `${lang}: /domainre/ has the grades, unknowns, engine identity, scope and privacy statement the engine contract requires`
+      );
+      check(
+        strings && errorCodes.every((code) => typeof strings.errors[code] === "string") && ["agreed", "single", "tentative", "contested"].every((tier) => strings.tiers[tier])
+          && ["read", "flow", "grade"].every((stage) => strings.stages[stage]),
+        `${lang}: /domainre/ has a message for every error code, grade and stage of the engine contract`
+      );
+      check(
+        html.indexOf("never used in development") < html.indexOf("development set") || html.indexOf("개발에 쓰지 않은 프로그램") < html.indexOf("개발 자료에서의 기록"),
+        `${lang}: /domainre/ lists the held-out record before the development record`
+      );
+      check(read(lang === "en" ? "index.html" : "ko/index.html").includes(`href="${lang === "en" ? "" : "/ko"}/domainre/"`), `${lang}: the nav links to Vericull Domain`);
+    }
+  }
+}
+
+// 2e. Menu panel, security-by-business page and the Vericull Domain explanatory pages.
+{
+  const local = (href) => href.startsWith("/") && !href.startsWith("//");
+  const target = (href) => {
+    const path = href.split("#")[0].split("?")[0];
+    return join(PUB, path.endsWith("/") ? `${path}index.html` : path);
+  };
+  for (const pair of pagePairs) {
+    for (const [lang, page] of [["en", pair.en], ["ko", pair.ko]]) {
+      const html = read(page);
+      const panel = (html.match(/<details class="site-menu" id="site-menu">[\s\S]*?<\/details>/) || [""])[0];
+      const links = [...panel.matchAll(/<a ([^>]*)>/g)].filter((m) => !m[1].includes("hreflang")).map((m) => (m[1].match(/href="([^"]+)"/) || [])[1]).filter(Boolean);   // the language switch aside
+      check(
+        panel.includes("<summary") && html.includes('<script type="module" src="/scripts/menu.js"></script>') && links.length >= 12
+          && links.filter(local).every((href) => existsSync(target(href))),
+        `${page}: has the Menu panel and every page it lists exists`
+      );
+      check(
+        links.filter(local).filter((href) => /^\/(ko\/)?[a-z]/.test(href) && !/^\/(audit|releases|verify)\//.test(href)).every((href) => (lang === "ko") === href.startsWith("/ko/")),
+        `${page}: the Menu panel links to pages of its own language`
+      );
+    }
+  }
+  const menuScript = read("scripts/menu.js");
+  check(!/innerHTML|fetch\(|eval\(/.test(menuScript) && menuScript.includes('"Escape"'), "menu.js: closes on Escape and requests nothing");
+  check(
+    !pages.en.includes("site-nav--glass") || (css.includes(".site-nav.site-nav--glass {") && /\.site-nav\.site-nav--glass \{[^}]*position: sticky/.test(css)
+      && !css.split("/* Glass pill bar")[1].split("/* end glass pill bar */")[0].split("\n}\n").some((rule) => rule.includes("{") && !rule.includes("@") && !rule.split("{")[0].includes("site-nav--glass"))),
+    "Glass pill bar: the bar is sticky, and every one of its rules is scoped to .site-nav--glass so it can be switched off"
+  );
+  check(
+    menuScript.includes("part.inert = menu.open") && css.includes(".menu-open .menu-scrim") && css.includes("body:has(.site-menu[open]) .menu-scrim")
+      && /\.menu-scrim \{[^}]*position: fixed[^}]*backdrop-filter: blur\(/.test(css) && pages.en.includes('<div class="menu-scrim" aria-hidden="true"></div>'),
+    "Menu panel: a window-sized veil blurs and fades the page behind it, and the page is inert while the panel is open"
+  );
+  for (const [lang, page] of [["en", "cases/index.html"], ["ko", "ko/cases/index.html"]]) {
+    const html = read(page);
+    const cards = [...html.matchAll(/<article class="case-card" id="case-([a-z-]+)">([\s\S]*?)<\/article>/g)];
+    const states = cards.map((m) => (m[2].match(/case-state case-state-([a-z]+)/) || [])[1]);
+    const count = (state) => states.filter((s) => s === state).length;
+    const line = (html.match(/id="cases-count">([^<]*)</) || [])[1] || "";
+    check(
+      cards.length >= 9 && states.every((s) => ["published", "suite", "defined"].includes(s))
+        && cards.every((m) => (m[2].match(/<dt>/g) || []).length === 4 && (m[2].match(/<li>/g) || []).length >= 3)
+        && [cards.length, count("published"), count("suite"), count("defined")].every((n) => line.includes(String(n))),
+      `${page}: every business has its promise, what must be provable, its cover and a state, and the counts in the lead match the cards`
+    );
+    check(
+      cards.filter((m) => m[1].startsWith("vericull")).every((m) => /case-state-published/.test(m[2]))
+        && cards.filter((m) => !/^(vericull|corvel)/.test(m[1])).every((m) => /case-state-defined/.test(m[2])),
+      `${page}: only Vericull's own lines are marked as having a published record`
+    );
+  }
+  if (domainEngine) {
+    const zipped = readFileSync(join(PUB, "domainre/engine/engine.zip"));
+    check(zipped.length > 0, "Vericull Domain: engine.zip is present for the measured-record page");
+    for (const lang of ["en", "ko"]) {
+      const prefix = lang === "ko" ? "ko/" : "";
+      for (const doc of domainDocs) {
+        const html = read(`${prefix}domainre/${doc}/index.html`);
+        check(
+          (html.match(/<nav class="dom-tabs"[\s\S]*?<\/nav>/) || [""])[0].split("<a ").length - 1 === 4 && html.includes('aria-current="page"'),
+          `${prefix}domainre/${doc}/: has the four Vericull Domain tabs with the current one marked`
+        );
+      }
+      const record = read(`${prefix}domainre/record/index.html`);
+      const bp = JSON.parse(read("domainre/engine/manifest.json")).browser_path;
+      check(
+        ["agreed", "single", "tentative", "contested"].every((tier) => record.includes(`<code>${tier}</code>`))
+          && record.includes(bp.analysis.functions.toLocaleString("en-US")) && record.includes(bp.decoder_text.real_programs.words_read_by_either_decoder.toLocaleString("en-US"))
+          && (record.includes("measured with the command-line engine") || record.includes("명령줄 엔진으로 잰 것")),
+        `${prefix}domainre/record/: prints the grade records, the bundle-against-command-line figures from the manifest, and says which engine was measured`
+      );
+      const limits = read(`${prefix}domainre/limits/index.html`);
+      check(
+        ["indirect-jump", "unresolved-jump", "possible-tail-jump", "runs-into", "opaque-bytes", "traps-outside-functions"].every((kind) => limits.includes(`<code>${kind}</code>`)),
+        `${prefix}domainre/limits/: lists all six kinds of unknown the engine reports`
+      );
+    }
+  }
+}
+
+// 2d. Korean pages draw Hangul from a subset font: every syllable a page uses has to be in the subset.
+{
+  const subset = new Set(readFileSync(join(SITE, "tools/fonts/subset-chars.txt"), "utf8"));
+  for (const pair of pagePairs) {
+    if (pair.slug === "security") continue;   // rendered by tools/render_security.py with its own text
+    const missing = [...new Set(read(pair.ko).match(/[\uac00-\ud7a3]/g) || [])].filter((ch) => !subset.has(ch));
+    check(missing.length === 0, `${pair.ko}: every Hangul syllable is in the Korean font subset${missing.length ? ` (missing ${missing.join("")}; run tools/subset_font.py)` : ""}`);
+  }
+}
+
+// 3. Every dossier's VCVD 64-bit seal & router 5-fold OOF CV metrics match forensic-dossiers.json.
+for (const rec of doc.dossiers) {
+  for (const [lang, html] of Object.entries(pages)) {
+    check(html.includes(rec.provenance_seal_hash), `${lang}: prints ${rec.short_id} VCVD seal ${rec.provenance_seal_hash}`);
+  }
+}
+const cv = doc.router_model.cv_metrics_5fold_oof;
+const aurocStr = cv.auroc.toFixed(4);
+const f1Str = cv.f1.toFixed(4);
+const brierStr = cv.brier_score.toFixed(4);
+for (const [lang, html] of Object.entries(pages)) {
+  check(
+    html.includes(aurocStr) && html.includes(f1Str) && html.includes(brierStr),
+    `${lang}: router 5-fold OOF metrics (AUROC=${aurocStr}, F1=${f1Str}, Brier=${brierStr}) match JSON`
+  );
+}
+
+// 4. Standard Open-Source Packaging, Verbatim Licenses, 0 Labs Attribution & Zero Leaks Audit.
+const rootMit = readFileSync(join(SITE, "LICENSE-MIT"), "utf8");
+const rootApache = readFileSync(join(SITE, "LICENSE-APACHE"), "utf8");
+const pubLicense = read("LICENSE.txt");
+const rootNotices = readFileSync(join(SITE, "THIRD_PARTY_NOTICES.txt"), "utf8");
+const pubNotices = read("THIRD_PARTY_NOTICES.txt");
+const officialApacheSha256 = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30";
+const oflPath = join(PUB, "fonts", "OFL.txt");
+const fontLicense = existsSync(oflPath) ? read("fonts/OFL.txt") : "";
+const oflSource = readFileSync(join(SITE, "tools", "fonts", "EB-Garamond-OFL.txt"), "utf8");
+const oflText = oflSource.slice(oflSource.indexOf("SIL OPEN FONT LICENSE Version 1.1")).trimEnd();
+
+check(
+  rootMit.includes("Permission is hereby granted, free of charge") &&
+    sha256(rootApache) === officialApacheSha256 &&
+    pubLicense.includes(rootMit) &&
+    pubLicense.includes(rootApache),
+  "public/LICENSE.txt includes LICENSE-MIT and the byte-exact Apache-2.0 text"
+);
+check(
+  rootNotices === pubNotices &&
+    pubNotices.includes("Copyright (c) 2026 0 Labs") &&
+    pubNotices.includes("https://github.com/0sec-labs/0") &&
+    pubNotices.includes("Apache License, Version 2.0, Section 4(b)"),
+  "THIRD_PARTY_NOTICES.txt matches the public copy and includes the 0 Labs notice and Apache-2.0 §4(b) attribution"
+);
+check(
+  oflText.startsWith("SIL OPEN FONT LICENSE Version 1.1") &&
+    fontLicense.includes(oflText) &&
+    pubNotices.includes(fontLicense.trimEnd()) &&
+    ["The Public Sans Project Authors", "The EB Garamond Project Authors", "The Red Hat Project Authors", "Kil Hyung-jin"]
+      .every((author) => fontLicense.includes(author)),
+  "Public font notices include the four copyright notices and the complete SIL Open Font License"
+);
+for (const reqFile of [
+  "pyproject.toml",
+  "README.md",
+  "CONTRIBUTING.md",
+  "Makefile",
+  "package.json",
+  "wrangler.example.json",
+  ".gitignore",
+  ".github/workflows/ci.yml",
+  "public/404.html",
+]) {
+  check(existsSync(join(SITE, reqFile)), `Open-source repository file exists: ${reqFile}`);
+}
+
+const bannedPricingRe =
+  /₩|\$390|\$1,490|49만|190만|490,000|1,900,000|\bVAT\b|부가세|견적|vc_eval_|pilot-requests/;
+
+for (const pair of pagePairs) {
+  for (const rel of [pair.en, pair.ko]) {
+    const html = read(rel);
+    check(!bannedPricingRe.test(html), `${rel}: zero commercial pricing tokens`);
+    check(html.includes("MIT OR Apache-2.0"), `${rel}: states MIT OR Apache-2.0 open-source license`);
+    check(html.includes("0 Labs") && html.includes("0sec-labs/0"), `${rel}: attributes 0 Labs (0sec-labs/0)`);
+  }
+}
+
+function walkTextFiles(dir, acc = []) {
+  for (const name of readdirSync(dir)) {
+    if (
+      name === "node_modules" ||
+      name === ".wrangler" ||
+      name === ".git" ||
+      name === ".venv" ||
+      name === "venv" ||
+      name === "__pycache__" ||
+      name === "build" ||
+      name === "dist" ||
+      name.endsWith(".egg-info")
+    ) {
+      continue;
+    }
+    const p = join(dir, name);
+    const st = statSync(p);
+    if (st.isDirectory()) walkTextFiles(p, acc);
+    else if (
+      [".js", ".mjs", ".py", ".h", ".cpp", ".c", ".html", ".md", ".txt", ".yml", ".json", ".jsonl", ".toml"].includes(
+        extname(name)
+      )
+    ) {
+      if (p !== join(SITE, "wrangler.json")) {
+        acc.push(p);
+      }
+    }
+  }
+  return acc;
+}
+
+const repoTextFiles = walkTextFiles(SITE);
+
+// Hash-sealed token audit (scans ALL files including check_site.mjs itself without storing banned tokens in plain text)
+const BANNED_COPY_HASHES = new Set([
+  "04a4376524717b34",
+  "f1481054564dff25",
+  "d8df003126e7fffd",
+  "66ae0a4b72f245f3",
+  "9947946bb0a57970",
+]);
+const BANNED_CONF_HASHES = new Set([
+  "017b22e0dcaedc37",
+  "87ada2a11715e6dc",
+  "a2ce467800e31830",
+  "56f2982c25cc30b5",
+  "35081d93c84d1ca6",
+  "290790bec07560fe",
+]);
+
+function scanTokenHashes(text, hashSet) {
+  const low = text.toLowerCase();
+  const tokens = low.match(/[a-z0-9_,.-]{3,36}/g) || [];
+  for (let i = 0; i < tokens.length; i++) {
+    const h1 = sha256(tokens[i]).slice(0, 16);
+    if (hashSet.has(h1)) return true;
+    if (i + 1 < tokens.length) {
+      const h2 = sha256(tokens[i] + " " + tokens[i + 1]).slice(0, 16);
+      if (hashSet.has(h2)) return true;
+    }
+  }
+  return false;
+}
+
+const copyHits = [];
+const confHits = [];
+const depHits = [];
+const selfPath = fileURLToPath(import.meta.url);
+
+for (const p of repoTextFiles) {
+  const s = readFileSync(p, "utf8");
+  const relP = p.slice(SITE.length + 1);
+  if (p !== selfPath && (s.includes("0sec" + "_rea") || s.includes("from crypto" + "graphy") || s.includes("import crypto" + "graphy"))) {
+    depHits.push(relP);
+  }
+  if (
+    scanTokenHashes(s, BANNED_COPY_HASHES) ||
+    /\b55\s*\+\s*9\b|flag\{|ctf\{|50\s*→\s*1/.test(s)
+  ) {
+    if (p !== selfPath) copyHits.push(relP);
+  }
+  if (scanTokenHashes(s, BANNED_CONF_HASHES)) {
+    confHits.push(relP);
+  }
+}
+
+check(
+  depHits.length === 0,
+  `zero external repo or pip cryptography dependencies across ${repoTextFiles.length} files${depHits.length ? ": " + depHits.join(", ") : ""}`
+);
+check(
+  copyHits.length === 0,
+  `configured upstream fingerprints absent across ${repoTextFiles.length} files${copyHits.length ? ": " + copyHits.join(", ") : ""}`
+);
+check(
+  confHits.length === 0,
+  `configured private corpus/RTL fingerprints absent across ${repoTextFiles.length} files${confHits.length ? ": " + confHits.join(", ") : ""}`
+);
+
+// 5. Strict Refero warm-paper design-system & CSP checks across ALL 12 pages.
+check(!/#fff(?:fff)?\b/i.test(css) && !/#000(?:000)?\b/i.test(css), "CSS contains zero pure #ffffff or #000000 hex values");
+check(!/linear-gradient|radial-gradient/i.test(css), "CSS contains zero gradients (flat warm paper aesthetic)");
+{
+  // Pill shapes are kept few: the glass pill bar and its controls, nothing else.
+  const [beforeGlass, rest = ""] = css.split("/* Glass pill bar");
+  const afterGlass = rest.split("/* end glass pill bar */")[1] || "";
+  check(!/9999?px/.test((beforeGlass + afterGlass).replace(/-9999px/g, "")), "CSS keeps 999px pill radii to the glass pill bar block");
+}
+check(
+  css.includes("#f7f7f4") &&
+    css.includes("#f2f1ed") &&
+    css.includes("#e6e5e0") &&
+    css.includes("#26251e") &&
+    css.includes("#f54e00"),
+  "CSS defines Parchment, Bone, Linen, Ink, and Ember tokens"
+);
+check(
+  headers.includes("script-src 'self'") &&
+    headers.includes("style-src 'self'") &&
+    headers.includes("font-src 'self'"),
+  "_headers enforces strict self-only CSP"
+);
+{
+  // Strict response headers on every page, and on every Worker (API) response.
+  const siteBlock = headers.split(/\n\s*\n/)[0];
+  check(
+    siteBlock.startsWith("/*") &&
+      /^\s+Content-Security-Policy: .*frame-ancestors 'none'/m.test(siteBlock) &&
+      /^\s+X-Content-Type-Options: nosniff$/m.test(siteBlock) &&
+      /^\s+X-Frame-Options: DENY$/m.test(siteBlock) &&
+      /^\s+Referrer-Policy: strict-origin-when-cross-origin$/m.test(siteBlock),
+    "_headers: every page gets CSP, X-Content-Type-Options nosniff, X-Frame-Options DENY and Referrer-Policy strict-origin-when-cross-origin"
+  );
+  const workerSrc = readFileSync(join(SITE, "src/worker.js"), "utf8");
+  check(
+    /"x-content-type-options": "nosniff"/.test(workerSrc) &&
+      /"x-frame-options": "DENY"/.test(workerSrc) &&
+      /"referrer-policy": "strict-origin-when-cross-origin"/.test(workerSrc) &&
+      /"content-security-policy": "default-src 'none'; frame-ancestors 'none'/.test(workerSrc),
+    "Worker: every API response carries nosniff, X-Frame-Options DENY, Referrer-Policy and a deny-all CSP"
+  );
+  // R3-10: a release promotion that did not finish leaves its journal; such a tree is never deployed.
+  check(
+    !existsSync(join(SITE, "build/release-stage/PROMOTION-IN-PROGRESS.json")),
+    "release promotion is complete (no PROMOTION-IN-PROGRESS journal)"
+  );
+}
+
+const ids = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+
+for (const pair of pagePairs) {
+  const enHtml = read(pair.en);
+  const koHtml = read(pair.ko);
+
+  for (const [label, html] of [
+    [pair.en, enHtml],
+    [pair.ko, koHtml],
+  ]) {
+    const prefix = label.startsWith("ko/") ? "/ko" : "";
+    const header = html.match(/<header\b[\s\S]*?<\/header>/)?.[0] || "";
+    const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] || "";
+    check(
+      ["ntsb", "security"].every((slug) => [header, footer].every((section) => section.includes(`href="${prefix}/${slug}/"`))),
+      `${label}: same-language security and NTSB links in header and footer`
+    );
+    check(!/\sstyle="/i.test(html), `${label}: zero inline style="..." attributes`);
+    const preloads = [...html.matchAll(/<link[^>]+rel="preload"[^>]+href="([^"]+)"/g)].map((m) => m[1]);
+    check(
+      preloads.length > 0 && preloads.every((p) => existsSync(join(PUB, p))),
+      `${label}: all ${preloads.length} preloaded font files exist`
+    );
+    const links = html.match(/<a\s[^>]*href="https?:\/\/[^"]*"[^>]*>/g) || [];
+    check(
+      links.every((a) => a.includes('target="_blank"') && a.includes("noopener")),
+      `${label}: all ${links.length} external links have target="_blank" rel="noopener"`
+    );
+  }
+
+  const [enIds, koIds] = [ids(enHtml), ids(koHtml)];
+  const diff = [...enIds].filter((i) => !koIds.has(i)).concat([...koIds].filter((i) => !enIds.has(i)));
+  check(
+    diff.length === 0,
+    `${pair.slug}: EN and KO pages have identical element IDs (${enIds.size})${diff.length ? ": " + diff.join(", ") : ""}`
+  );
+}
+
+for (const [language, prefix] of [["en", ""], ["ko", "ko/"]]) {
+  const shell = read(`${prefix}ntsb/index.html`);
+  const script = shell.match(/\bsrc="(\/ntsb\/assets\/[^"/]+\.js)"/)?.[1];
+  const style = shell.match(/\bhref="(\/ntsb\/assets\/[^"/]+\.css)"/)?.[1];
+  check(
+    shell.includes(`<html lang="${language}">`) && shell.includes(`rel="canonical" href="https://vericull.risconlabs.com/${prefix}ntsb/"`)
+      && [script, style].every((asset) => asset && existsSync(join(PUB, asset))),
+    `${language}: Vericull NTSB canonical shell and its shared static assets exist`
+  );
+}
+
+const securityVersion = JSON.parse(readFileSync(join(SITE, "tools/security-package/package.json"), "utf8")).version;
+const securityRelease = `vericull-security-v${securityVersion}`;
+const securityArchiveName = `${securityRelease}.tar.gz`;
+const securityArchive = `downloads/${securityArchiveName}`;
+const securityChecksum = `downloads/${securityRelease}.sha256`;
+check(
+  existsSync(join(PUB, securityArchive)) && existsSync(join(PUB, securityChecksum))
+    && read(securityChecksum) === `${sha256(readFileSync(join(PUB, securityArchive)))}  ${securityArchiveName}\n`,
+  "The portable security package matches its published SHA-256"
+);
+for (const prefix of ["", "ko/"]) {
+  const securityPage = read(`${prefix}security/index.html`);
+  check(
+    securityPage.includes(`href="/${securityArchive}" download`) && securityPage.includes(`href="/${securityChecksum}"`),
+    `${prefix ? "KO" : "EN"} security page links to package v${securityVersion} and its SHA-256`
+  );
+}
+
+// 5b. Crawler-facing files, structured data and the static NTSB body (written by tools/render_pages.py
+//     and tools/build_ntsb.py). No page may carry an executable inline script; JSON data blocks are allowed.
+{
+  const ORIGIN = "https://vericull.risconlabs.com";
+  const LONG_DASH = /[\u2013\u2014]/;
+  const htmlFiles = [];
+  const walkHtml = (dir) => {
+    for (const name of readdirSync(dir)) {
+      const full = join(dir, name);
+      if (statSync(full).isDirectory()) walkHtml(full);
+      else if (name.endsWith(".html")) htmlFiles.push(full.slice(PUB.length + 1));
+    }
+  };
+  walkHtml(PUB);
+  const routeOf = (rel) => "/" + rel.slice(0, -"index.html".length);
+  const indexPages = htmlFiles.filter((rel) => rel === "index.html" || rel.endsWith("/index.html")).sort();
+
+  // Scripts: an element either loads a same-origin file and has no body, or is a JSON data block
+  // (application/json, application/ld+json) and has no src. Anything else would be an inline script.
+  // The tags and their attribute names come from the tokenizer in scanHtmlTags, not from a pattern match,
+  // and each src is resolved against the address the page is served at.
+  const inlineScripts = [];
+  const handlers = [];
+  let scriptElements = 0;
+  for (const rel of htmlFiles) {
+    const html = read(rel);
+    const served = `${ORIGIN}/${rel.endsWith("index.html") ? rel.slice(0, -"index.html".length) : rel}`;
+    const gate = scriptGateProblems(html, served, ORIGIN);
+    scriptElements += gate.scriptCount;
+    for (const problem of gate.scripts) inlineScripts.push(`${rel}: ${problem}`);
+    if (gate.handlers.length) handlers.push(`${rel}: ${gate.handlers.join(" ")}`);
+  }
+  check(
+    inlineScripts.length === 0 && scriptElements > 0,
+    `no executable inline <script> among the ${scriptElements} script elements the HTML tokenizer finds in ${htmlFiles.length} HTML files; only same-origin src scripts and JSON data blocks${inlineScripts.length ? ": " + inlineScripts.join(", ") : ""}`
+  );
+  check(handlers.length === 0, `no inline event-handler attributes in ${htmlFiles.length} HTML files${handlers.length ? ": " + handlers.join(", ") : ""}`);
+  check(
+    !/script-src[^;]*'unsafe-inline'/.test(headers) && !/script-src[^;]*'unsafe-eval'/.test(headers),
+    "_headers: no script-src allows 'unsafe-inline' or 'unsafe-eval'"
+  );
+
+  // JSON-LD and the favicon links on every indexable page; the favicon link on 404.html too.
+  const ldProblems = [];
+  for (const rel of indexPages) {
+    const html = read(rel);
+    const url = ORIGIN + routeOf(rel);
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+    const head = html.split("</head>")[0];
+    let data = null;
+    try {
+      data = blocks.length === 1 ? JSON.parse(blocks[0]) : null;
+    } catch {
+      data = null;
+    }
+    const home = rel === "index.html" || rel === "ko/index.html";
+    const lang = rel.startsWith("ko/") ? "ko" : "en";
+    const nodes = data && Array.isArray(data["@graph"]) ? data["@graph"] : [];
+    const software = nodes.find((node) => node["@type"] === "SoftwareApplication");
+    const shapeOk = data && data["@context"] === "https://schema.org" && (home
+      ? nodes.some((node) => node["@type"] === "WebSite" && node.url === `${ORIGIN}/`) && software && software.url === url
+        && software.softwareVersion === manifest.version && software.inLanguage === lang
+        // operatingSystem names operating systems only; runtimes are softwareRequirements; downloadUrl is a release archive.
+        && software.operatingSystem === "Linux, macOS, Windows" && !/python|browser/i.test(software.operatingSystem)
+        && typeof software.softwareRequirements === "string" && /Python 3\.9/.test(software.softwareRequirements) && /browser/i.test(software.softwareRequirements)
+        && software.downloadUrl === ORIGIN + manifest.artifacts["vericull-oss-sdk-v4.tar.gz"].path
+        && /^\/releases\/[^/]+\.tar\.gz$/.test(software.downloadUrl.slice(ORIGIN.length))
+        && existsSync(join(PUB, software.downloadUrl.slice(ORIGIN.length + 1)))
+      : data["@type"] === "WebPage" && data.url === url && data["@id"] === url && data.inLanguage === lang
+        && typeof data.name === "string" && data.name.length > 0 && typeof data.description === "string" && data.description.length > 0
+        && data.isPartOf && data.isPartOf["@id"] === `${ORIGIN}/#website`);
+    if (
+      !shapeOk || /[<>&]/.test(blocks[0]) || LONG_DASH.test(blocks[0]) || !head.includes(blocks[0])
+      || !/<link rel="icon" href="\/favicon\.ico" sizes="32x32"\s*\/?>/.test(head) || !/<link rel="icon"[^>]*type="image\/svg\+xml"/.test(head)
+      || !html.includes(`<link rel="canonical" href="${url}"`)
+    ) ldProblems.push(rel);
+  }
+  check(
+    ldProblems.length === 0,
+    `all ${indexPages.length} indexable pages carry one parseable Schema.org JSON-LD block in <head> (WebSite + SoftwareApplication on the home pages with operating systems, softwareRequirements and a downloadUrl that is the SDK archive in manifest.json, WebPage elsewhere), escaped and free of long dashes, with the favicon.ico and SVG icon links${ldProblems.length ? ": " + ldProblems.join(", ") : ""}`
+  );
+  check(/<link rel="icon" href="\/favicon\.ico" sizes="32x32">/.test(read("404.html")), "404.html links favicon.ico");
+
+  // sitemap.xml lists exactly the built index pages, each by its canonical address.
+  const sitemap = read("sitemap.xml");
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const expectedLocs = indexPages.map((rel) => ORIGIN + routeOf(rel));
+  const alternates = [...sitemap.matchAll(/<xhtml:link rel="alternate" hreflang="[^"]+" href="([^"]+)"\/>/g)].map((m) => m[1]);
+  check(
+    sitemap.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"')
+      && locs.length === new Set(locs).size && JSON.stringify([...locs].sort()) === JSON.stringify([...expectedLocs].sort())
+      && locs.every((loc) => loc.endsWith("/") && existsSync(join(PUB, loc.slice(ORIGIN.length + 1), "index.html")))
+      && alternates.every((href) => locs.includes(href)) && !sitemap.includes("404") && !LONG_DASH.test(sitemap),
+    `sitemap.xml lists exactly the ${indexPages.length} built pages by canonical address, every <loc> and alternate is a file on disk, and 404.html is absent`
+  );
+  check(
+    read("robots.txt") === `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`,
+    "robots.txt allows every path and names the sitemap"
+  );
+
+  // favicon.ico: a one-image ICO that embeds a 32x32 RGBA PNG drawn from favicon.svg.
+  {
+    const ico = readFileSync(join(PUB, "favicon.ico"));
+    const png = ico.subarray(22);
+    const svg = read("favicon.svg");
+    let pixels = null;
+    try {
+      const idat = [];
+      for (let at = 8; at < png.length; ) {
+        const size = png.readUInt32BE(at);
+        if (png.toString("latin1", at + 4, at + 8) === "IDAT") idat.push(png.subarray(at + 8, at + 8 + size));
+        at += 12 + size;
+      }
+      const raw = inflateSync(Buffer.concat(idat));
+      pixels = (x, y) => [...raw.subarray(y * (1 + 32 * 4) + 1 + x * 4, y * (1 + 32 * 4) + 5 + x * 4)];
+      if (raw.length !== 32 * (1 + 32 * 4) || [...Array(32).keys()].some((y) => raw[y * (1 + 32 * 4)] !== 0)) pixels = null;
+    } catch {
+      pixels = null;
+    }
+    const hex = (rgba) => "#" + rgba.slice(0, 3).map((v) => v.toString(16).padStart(2, "0")).join("");
+    check(
+      ico.length > 22 + 8 && ico.subarray(0, 6).toString("hex") === "000001000100"
+        && ico[6] === 32 && ico[7] === 32 && ico.readUInt16LE(10) === 1 && ico.readUInt16LE(12) === 32
+        && ico.readUInt32LE(14) === ico.length - 22 && ico.readUInt32LE(18) === 22
+        && png.subarray(0, 8).toString("hex") === "89504e470d0a1a0a" && png.toString("latin1", 12, 16) === "IHDR"
+        && png.readUInt32BE(16) === 32 && png.readUInt32BE(20) === 32 && png[24] === 8 && png[25] === 6,
+      "favicon.ico has the ICO magic bytes, one 32x32 32-bit entry and an embedded 8-bit RGBA PNG of 32x32"
+    );
+    check(
+      pixels !== null && ["#26251e", "#f7f7f4", "#f54e00"].every((colour) => svg.includes(colour))
+        && pixels(0, 0)[3] === 0 && pixels(31, 31)[3] === 0
+        && hex(pixels(4, 16)) === "#26251e" && pixels(4, 16)[3] === 255
+        && hex(pixels(16, 22)) === "#f7f7f4" && hex(pixels(23, 22)) === "#f54e00",
+      "favicon.ico draws favicon.svg: transparent rounded corners, the ink tile, the paper V and the ember square"
+    );
+  }
+
+  // security.txt (RFC 9116) at both addresses, and llms.txt.
+  {
+    const expires = "2027-11-23T00:00:00Z";
+    // RFC 9116: the file is served at both addresses with the same bytes, so each address has its own
+    // Canonical line (2.5.2). Policy is optional and may only name a vulnerability disclosure policy (2.5.7);
+    // the site has no such page, so the field is absent.
+    const expected = `Contact: mailto:hello@risconlabs.com\nExpires: ${expires}\nPreferred-Languages: en, ko\nCanonical: ${ORIGIN}/.well-known/security.txt\nCanonical: ${ORIGIN}/security.txt\n`;
+    const securityTxt = read(".well-known/security.txt");
+    const canonicals = securityTxt.split("\n").filter((line) => line.startsWith("Canonical: ")).map((line) => line.slice("Canonical: ".length));
+    check(
+      securityTxt === expected && read("security.txt") === expected,
+      "/.well-known/security.txt and /security.txt carry the same RFC 9116 fields"
+    );
+    check(
+      canonicals.length === 2 && canonicals[0] === `${ORIGIN}/.well-known/security.txt` && canonicals[1] === `${ORIGIN}/security.txt`
+        && canonicals.every((uri) => existsSync(join(PUB, uri.slice(ORIGIN.length + 1)))),
+      "security.txt lists both served addresses as separate Canonical lines (RFC 9116 2.5.2)"
+    );
+    check(!/^Policy:/im.test(securityTxt), "security.txt has no Policy field, since there is no vulnerability disclosure policy page (RFC 9116 2.5.7)");
+    check(Date.parse(expires) > Date.now(), `security.txt has not expired (Expires: ${expires})`);
+    const llms = read("llms.txt");
+    const llmsLinks = [...llms.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map((m) => m[1]);
+    const missing = llmsLinks.filter((href) => {
+      if (!href.startsWith(`${ORIGIN}/`)) return true;
+      const path = href.slice(ORIGIN.length + 1);
+      return !existsSync(join(PUB, path.endsWith("/") || path === "" ? join(path, "index.html") : path));
+    });
+    const metrics = manifest.gbdt_cv_metrics;
+    check(
+      llms.startsWith("# Vericull\n\n> ") && llmsLinks.length >= 12 && missing.length === 0 && !LONG_DASH.test(llms)
+        && llms.includes(manifest.license) && llms.includes(`Version ${manifest.version}`) && llms.includes("Ed25519")
+        && llms.includes(`AUROC ${metrics.auroc.toFixed(4)}`) && llms.includes(`F1 ${metrics.f1.toFixed(4)}`)
+        && llms.includes("They are not field accuracy") && llms.includes("synthetic records")
+        && ["456 of 480", "24 of 48"].every((text) => llms.includes(text) && pages.en.includes(text))
+        && llms.includes(`${ORIGIN}/ko/`) && llms.includes(`${ORIGIN}/ntsb/`)
+        // M1: the rule and the model score the same, on different records; the label is not a classifier input.
+        && !llms.includes("the same 456 of") && llms.includes("they are not the same 456")
+        && llms.includes("both correct on 444 records and differ on 24")
+        && !llms.includes("not encoded in the submitted fields") && llms.includes("not passed to the classifier as an input feature")
+        && llms.includes("`case_id`") && llms.includes("`scenario_kind`")
+        // M2: publisher-signed, user-signed and unsigned receipts are told apart.
+        && !llms.includes("Ed25519-signed receipt that can be verified offline") && !llms.includes("against the published public key")
+        && ["(a) Publisher-signed", "(b) User-signed", "(c) Unsigned", "fails against the publisher key", "no signature"].every((text) => llms.includes(text))
+        && (llms.match(/`--key-file`/g) || []).length >= 5,
+      `llms.txt is Markdown with ${llmsLinks.length} links that all resolve to built files, states the benchmark scores with the synthetic-fixture caveat as the home page does, says the rule and the model each score 456 of 480 on different records, and tells publisher-signed, user-signed and unsigned receipts apart${missing.length ? ": missing " + missing.join(", ") : ""}`
+    );
+    const rule = (path) => (headers.split(/\n(?=\S)/).find((block) => block.startsWith(`${path}\n`)) || "");
+    const typed = { "/robots.txt": "text/plain; charset=utf-8", "/sitemap.xml": "application/xml; charset=utf-8", "/llms.txt": "text/plain; charset=utf-8",
+      "/security.txt": "text/plain; charset=utf-8", "/.well-known/security.txt": "text/plain; charset=utf-8", "/favicon.ico": "image/x-icon" };
+    check(
+      Object.entries(typed).every(([path, type]) => rule(path).includes(`\n  Content-Type: ${type}\n`) && !rule(path).includes("!"))
+        && Object.keys(typed).every((path) => existsSync(join(PUB, path.slice(1)))),
+      "_headers names a Content-Type for robots.txt, sitemap.xml, llms.txt, both security.txt addresses and favicon.ico, and removes no site-wide security header from them"
+    );
+  }
+
+  // The NTSB pages: a static reading copy inside #root, generated from cases.json, which React replaces on mount.
+  {
+    const escapeHtml = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
+    const record = JSON.parse(read("ntsb/cases.json"));
+    const bundle = readFileSync(join(PUB, record.bundle.slice(1)));
+    const bundleText = bundle.toString("utf8");
+    const bundleIds = [...new Set([...bundleText.matchAll(/AIID #(\d+)/g)].map((m) => Number(m[1])))].sort((a, b) => a - b);
+    check(
+      record.schema === "vericull.ntsb-cases.v1" && record.count === record.cases.length && record.count > 0
+        && record.bundle_sha256 === sha256(bundle) && read("ntsb/index.html").includes(`src="${record.bundle}"`)
+        && JSON.stringify(record.cases.map((c) => c.aiid).sort((a, b) => a - b)) === JSON.stringify(bundleIds)
+        && record.cases.every((c) => c.id === `AIID #${c.aiid}` && /^\d{4}-\d{2}-\d{2}$/.test(c.incident_date)
+          && c.record_url === `https://incidentdatabase.ai/cite/${c.aiid}/` && c.title.en && c.title.ko)
+        && !LONG_DASH.test(JSON.stringify(record)),
+      `ntsb/cases.json lists the ${record.count} AIID scenarios of the bundle the page loads (same SHA-256), with a title in both languages`
+    );
+    check(
+      /createRoot\(document\.getElementById\("root"\)\)\.render\(/.test(bundleText) && !/hydrateRoot\(document/.test(bundleText),
+      "NTSB bundle mounts with createRoot(#root).render, which replaces the static copy instead of hydrating it"
+    );
+    for (const [lang, prefix] of [["en", ""], ["ko", "ko/"]]) {
+      const html = read(`${prefix}ntsb/index.html`);
+      const body = (html.match(/<body>([\s\S]*)<\/body>/) || ["", ""])[1].trim();
+      const root = (body.match(/^<div id="root">([\s\S]*)<\/div>$/) || [null, null])[1];
+      const text = (root || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+      const rows = [...(root || "").matchAll(/<tr><td>[\s\S]*?<\/tr>/g)].map((m) => m[0]);
+      check(
+        root !== null && (html.match(/id="root"/g) || []).length === 1 && (root.match(/<main\b/g) || []).length === 1
+          && (root.match(/<h1\b/g) || []).length === 1 && (root.match(/<h2\b/g) || []).length >= 4
+          && text.length > 1500 && !/<script\b|<style\b|\sstyle=|\son[a-z]+\s*=/i.test(root) && !LONG_DASH.test(root)
+          && html.includes('<link rel="stylesheet" href="/ntsb/static.css" />') && existsSync(join(PUB, "ntsb/static.css")),
+        `${lang}: /ntsb/ carries ${text.length} characters of static text inside #root (one main, one h1, sections), with no script, style attribute or long dash, and nothing else in <body>`
+      );
+      check(
+        rows.length === record.count && record.cases.every((c, i) => rows[i].includes(`href="${c.record_url}"`) && rows[i].includes(`>${escapeHtml(c.id)}</a>`)
+          && rows[i].includes(`<td>${c.incident_date}</td>`) && rows[i].includes(`<td>${escapeHtml(c.title[lang])}</td>`)),
+        `${lang}: the static case table has the ${record.count} rows of ntsb/cases.json in the same order`
+      );
+    }
+    const staticCss = read("ntsb/static.css");
+    check(
+      !LONG_DASH.test(staticCss) && [...staticCss.matchAll(/(^|\})\s*([^{}@/][^{}]*)\{/g)].every((m) => m[2].trim().split(",").every((sel) => sel.trim().startsWith(".ntsb-static")))
+        && [...staticCss.matchAll(/font-size:\s*(\d+)px/g)].every((m) => Number(m[1]) >= 12) && !/url\(|@import/.test(staticCss),
+      "ntsb/static.css styles only the static copy (.ntsb-static), with no font below 12px and no external reference"
+    );
+  }
+}
+
+// 6. Run Node unit, native smoke, Worker, Suite & CLI tests: the files of `npm test`, with the
+// runner's own passed/failed/skipped/cancelled counts (P3-N11).
+const testPaths = (JSON.parse(readFileSync(join(SITE, "package.json"), "utf8")).scripts?.test || "")
+  .split(/\s+/)
+  .filter((token) => /^tests\/[\w.-]+\.test\.mjs$/.test(token));
+const PLATFORM_SKIPS = {
+  win32: [
+    "rejects nonregular evidence and key files without waiting for a pipe writer",
+    "CLI rejects special files promptly and still reviews a regular file",
+  ],
+};
+{
+  let tap = "";
+  let runnerError = null;
+  try {
+    // A NODE_TEST_CONTEXT inherited from an outer runner would redirect the report away from stdout.
+    const { NODE_TEST_CONTEXT, ...testEnv } = process.env;
+    tap = execFileSync(process.execPath, ["--test", "--test-reporter=tap", ...testPaths], {
+      cwd: SITE,
+      env: testEnv,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+      maxBuffer: 64 * 1024 * 1024,
+    });
+  } catch (e) {
+    runnerError = e;
+    tap = String(e.stdout || "");
+  }
+  const summary = parseNodeTestTap(tap);
+  const counts = `${summary.pass} passed, ${summary.fail} failed, ${summary.skipped} skipped, ${summary.cancelled} cancelled, ${summary.todo} todo of ${summary.tests}`;
+  const runProblems = testPaths.length ? testRunProblems(summary, process.platform, PLATFORM_SKIPS) : ["package.json test script names no test files"];
+  if (runnerError && !runProblems.length) runProblems.push(`the test runner exited with status ${runnerError.status}`);
+  if (runProblems.length === 0) {
+    ok.push(`Node test runner (${testPaths.length} files): ${counts}`);
+  } else {
+    const failing = tap.split(/\r?\n/).filter((line) => /^\s*not ok \d+/.test(line)).slice(0, 20).join("\n");
+    problems.push(`Node tests (${counts}): ${runProblems.join("; ")}${failing ? `\n${failing}` : ""}`);
+  }
+}
+
+// 7. Isolated stdlib Python (`python3 -I`) standalone RFC 8032 Ed25519 verifiers + 5 Suite presets.
+if (process.argv.includes("--python")) {
+  try {
+    execFileSync("python3", ["-I", "tools/h00_audit.py", "--verify"], { cwd: SITE, stdio: "pipe" });
+    ok.push("H-00 unified 7-pillar audit pipeline (tools/h00_audit.py --verify) matches public/audit/h00-audit-report.json and signed assurance-manifest.json");
+  } catch (e) {
+    problems.push(`H-00 audit pipeline verification failed:\n${String(e.stderr || e.stdout || e.message).trim()}`);
+  }
+  try {
+    const smOut = execFileSync("python3", ["-I", "tools/sign_assurance_manifest.py", "--verify"], { cwd: SITE, encoding: "utf8", stdio: "pipe" });
+    const smDoc = JSON.parse(smOut);
+    ok.push(`Publisher Ed25519 assurance manifest (tools/sign_assurance_manifest.py --verify) verifies all ${smDoc.artifacts_bound} bound artifacts offline`);
+  } catch (e) {
+    problems.push(`Assurance manifest signature verification failed:\n${String(e.stderr || e.stdout || e.message).trim()}`);
+  }
+  try {
+    execFileSync("python3", ["-I", "tools/build_witness_kit.py", "--verify"], { cwd: SITE, stdio: "pipe" });
+    ok.push("Deterministic Phase 4 witness kit (tools/build_witness_kit.py --verify) reproduces public/releases/vericull-witness-kit-v4.tar.gz byte-for-byte");
+  } catch (e) {
+    problems.push(`Witness kit deterministic verification failed:\n${String(e.stderr || e.stdout || e.message).trim()}`);
+  }
+  try {
+    execFileSync("python3", ["-I", "tools/build_open_refutation_kit.py", "--verify"], { cwd: SITE, stdio: "pipe" });
+    ok.push("Deterministic Phase 7 air-gapped Open Refutation Kit (tools/build_open_refutation_kit.py --verify) reproduces slugged archive byte-for-byte");
+  } catch (e) {
+    problems.push(`Open Refutation Kit deterministic verification failed:\n${String(e.stderr || e.stdout || e.message).trim()}`);
+  }
+  try {
+    execFileSync("python3", ["-B", "tools/build_security_package.py", "--check"], { cwd: SITE, stdio: "pipe" });
+    ok.push("Portable security package contains the current source bytes and internal manifest");
+  } catch (e) {
+    problems.push(`Portable security package check failed:\n${String(e.stderr || e.stdout || e.message).trim()}`);
+  }
+  try {
+    execFileSync("python3", ["-B", "tools/test_build_security_package.py"], { cwd: SITE, stdio: "pipe" });
+    ok.push("Portable security package release regression tests pass");
+  } catch (e) {
+    problems.push(`Portable security package release tests failed:\n${String(e.stderr || e.stdout || e.message).trim()}`);
+  }
+  try {
+    execFileSync(
+      "python3",
+      [
+        "-I",
+        "public/verify/vericull_verify.py",
+        "public/data/forensic-dossiers.json",
+        "--key",
+        doc.signing.public_key_hex,
+        "--bundle-hash",
+        doc.bundle_sha256,
+      ],
+      { cwd: SITE, stdio: "pipe" }
+    );
+    execFileSync(
+      "python3",
+      [
+        "-I",
+        "public/releases/vericull_cli.py",
+        "verify",
+        "public/data/forensic-dossiers.json",
+        "--key",
+        doc.signing.public_key_hex,
+        "--bundle-hash",
+        doc.bundle_sha256,
+      ],
+      { cwd: SITE, stdio: "pipe" }
+    );
+    for (const [svc, preset] of [
+      ["audit", "default"],
+      ["arena", "default"],
+      ["rtl-prove", "RTL-01"],
+      ["route-budget", "default"],
+      ["memory-promote", "default"],
+    ]) {
+      const stdout = execFileSync(
+        "python3",
+        ["-I", "public/releases/vericull_cli.py", svc, "--preset", preset],
+        { cwd: SITE, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }
+      );
+      const cliReceipt = JSON.parse(stdout);
+      const expectedReceipt =
+        svc === "rtl-prove"
+          ? doc.rtl_presets.find((r) => r.preset_id === preset)?.expected_receipt
+          : doc.suite_presets?.[svc]?.expected_receipt;
+      if (!expectedReceipt) {
+        throw new Error(`Missing expected_receipt for ${svc} (${preset}) in forensic-dossiers.json`);
+      }
+      // R3-11 / N6: the exact envelope this iteration must produce: v4.1, this service, the
+      // publisher-signed preset result, and the digest of this preset payload.
+      const envelopeProblem = suitePresetEnvelopeProblem(cliReceipt, svc, preset, doc, canonicalJsonValue, sha256);
+      if (envelopeProblem) throw new Error(`CLI preset ${svc} (${preset}): ${envelopeProblem}`);
+      // R5-8: the publisher-signed preset digest is reconstructed here under the schema the
+      // preset itself declares. A regenerated v4.1 preset signs the request digest too (hashed
+      // from the preset payload in this file); a legacy v4 preset signs service and result only.
+      const presetEntry =
+        svc === "rtl-prove" ? doc.rtl_presets.find((r) => r.preset_id === preset) : doc.suite_presets[svc];
+      const expectedDigest = expectedPresetReceiptDigest(
+        expectedReceipt.schema, svc, presetEntry.payload, cliReceipt.result, canonicalJsonValue, sha256
+      );
+      if (!expectedDigest || expectedDigest !== expectedReceipt.receipt_sha256) {
+        throw new Error(
+          `CLI preset ${svc} (${preset}) ${expectedReceipt.schema} receipt digest mismatch: ${expectedDigest} != ${expectedReceipt.receipt_sha256}`
+        );
+      }
+      const sigVer = await verifySuiteReceiptWeb(expectedReceipt, doc.signing.public_key_hex);
+      if (!sigVer.valid) {
+        throw new Error(`Expected receipt Ed25519 signature invalid for ${svc} (${preset})`);
+      }
+      // V3-12: hash the CLI's own service envelope independently of its declared digest.
+      if (suiteEnvelopeDigest(cliReceipt, canonicalJsonValue, sha256) !== cliReceipt.receipt_sha256) {
+        throw new Error(`CLI preset ${svc} (${preset}) receipt_sha256 is not the SHA-256 of its canonical service envelope`);
+      }
+    }
+    // V3-12 second pass: sign with a temporary test key (test scope, removed afterwards) and verify the
+    // signature the distributed CLI emitted against the public key derived here from the seed.
+    const keyDir = mkdtempSync(join(tmpdir(), "vericull-check-testkey-"));
+    try {
+      const keyFile = join(keyDir, "test-scope-key.json");
+      execFileSync("python3", ["-I", "public/releases/vericull_cli.py", "keygen", "--out", keyFile], { cwd: SITE, stdio: "pipe" });
+      const seedHex = JSON.parse(readFileSync(keyFile, "utf8")).seed_hex;
+      for (const [svc, preset] of [
+        ["audit", "default"],
+        ["arena", "default"],
+        ["rtl-prove", "RTL-01"],
+        ["route-budget", "default"],
+        ["memory-promote", "default"],
+      ]) {
+        const signed = JSON.parse(
+          execFileSync("python3", ["-I", "public/releases/vericull_cli.py", svc, "--preset", preset, "--key-file", keyFile], {
+            cwd: SITE,
+            encoding: "utf8",
+            stdio: ["ignore", "pipe", "pipe"],
+          })
+        );
+        // R3-11: a valid signature is accepted only on the envelope this iteration expects. One
+        // correctly signed receipt for another service, result or request fails here.
+        const signedEnvelopeProblem = suitePresetEnvelopeProblem(signed, svc, preset, doc, canonicalJsonValue, sha256);
+        if (signedEnvelopeProblem) throw new Error(`CLI-signed preset ${svc} (${preset}): ${signedEnvelopeProblem}`);
+        const sigProblems = emittedSuiteSignatureProblems(signed, seedHex, canonicalJsonValue, sha256, {
+          createPrivateKey,
+          createPublicKey,
+          verify: cryptoVerify,
+        });
+        if (sigProblems.length) throw new Error(`CLI-signed preset ${svc} (${preset}): ${sigProblems.join("; ")}`);
+      }
+    } finally {
+      rmSync(keyDir, { recursive: true, force: true });
+    }
+    ok.push("Isolated stdlib Python (python3 -I) verifiers & all 5 Suite presets match expected canonical digests & Ed25519 signatures");
+    ok.push("All 5 Suite presets: CLI envelope digests recomputed independently, and CLI-emitted test-key signatures verify");
+  } catch (e) {
+    problems.push(`Python standalone verifier failed:\n${String(e.stderr || e.stdout || e.message)}`);
+  }
+}
+
+// --- UI defect guards (D-02 / D-11): text-token contrast and minimum font size -----------------
+{
+  const hexToRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const lin = (c) => {
+    const v = c / 255;
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  };
+  const lum = (h) => {
+    const [r, g, b] = hexToRgb(h).map(lin);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const ratio = (a, b) => {
+    const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
+    return (x + 0.05) / (y + 0.05);
+  };
+  const rootBlock = (css.match(/:root\s*\{([\s\S]*?)\n\}/) || [, ""])[1];
+  const tokenOf = (name) => {
+    const m = rootBlock.match(new RegExp(`--${name}\\s*:\\s*(#[0-9a-fA-F]{6})\\s*;`));
+    return m ? m[1] : null;
+  };
+  const surfaces = ["parchment", "bone", "linen"];
+  const textTokens = ["ink", "mist", "driftwood", "ash", "ember-text", "amber-text", "verdant-text", "crimson-text"];
+  for (const t of textTokens) {
+    const fg = tokenOf(t);
+    if (!fg) {
+      check(false, `site.css :root defines text token --${t} as a 6-digit hex`);
+      continue;
+    }
+    for (const s of surfaces) {
+      const bg = tokenOf(s);
+      if (!bg) {
+        check(false, `site.css :root defines surface --${s} as a 6-digit hex`);
+        continue;
+      }
+      const r = ratio(fg, bg);
+      check(r >= 4.5, `Text token --${t} ${fg} on --${s} ${bg} is ${r.toFixed(2)}:1 (WCAG AA needs >= 4.5:1)`);
+    }
+  }
+  // Text-size floor. A font-size passes only when its smallest possible size is known and is
+  // at least 12px: a px or rem length, clamp() with such a length as its minimum, or inherit.
+  // An em or % size depends on the parent. One that shrinks is accepted only on a selector list
+  // whose parents are all headings, and is multiplied by the smallest size any rule in the same
+  // file gives those headings. Any other value fails, because it cannot be resolved here.
+  const lengthPx = (v) => {
+    const m = /^(-?\d*\.?\d+)(px|rem)$/.exec(v.trim());
+    return m ? parseFloat(m[1]) * (m[2] === "rem" ? 16 : 1) : null;
+  };
+  const floorPx = (v) => {
+    if (v === "inherit") return Infinity;
+    const direct = lengthPx(v);
+    if (direct !== null) return direct;
+    const clamp = /^clamp\(\s*([^,]+),/.exec(v);
+    return clamp ? lengthPx(clamp[1]) : null;
+  };
+  const UA_HEADING_PX = { h1: 32, h2: 24, h3: 18.72, h4: 16, h5: 13.28, h6: 10.72 };
+  for (const f of ["styles/site.css", "styles/security.css"]) {
+    const src = read(f).replace(/\/\*[\s\S]*?\*\//g, "");
+    const rules = [...src.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({
+      selectors: m[1].split(",").map((s) => s.trim()),
+      sizes: [...m[2].matchAll(/(?:^|[;\s])font-size\s*:\s*([^;]+)/g)].map((d) =>
+        d[1].trim().replace(/\s*!important$/, "")
+      ),
+      shorthand: [...m[2].matchAll(/(?:^|[;\s])font\s*:\s*([^;]+)/g)].map((d) => d[1].trim()),
+    }));
+    const headingFloor = { ...UA_HEADING_PX };
+    for (const r of rules) {
+      for (const sel of r.selectors) {
+        const tag = /(?:^|[\s>+~])(h[1-6])$/.exec(sel);
+        if (!tag) continue;
+        for (const v of r.sizes) {
+          const px = floorPx(v);
+          if (px !== null) headingFloor[tag[1]] = Math.min(headingFloor[tag[1]], px);
+        }
+      }
+    }
+    const small = [];
+    const unresolved = [];
+    for (const r of rules) {
+      for (const v of r.shorthand) {
+        if (v !== "inherit") unresolved.push(`font: ${v}`);
+      }
+      for (const v of r.sizes) {
+        const px = floorPx(v);
+        if (px !== null) {
+          if (px < 12) small.push(`font-size: ${v}`);
+          continue;
+        }
+        const rel = /^(\d*\.?\d+)(em|%)$/.exec(v);
+        if (!rel) {
+          unresolved.push(`font-size: ${v}`);
+          continue;
+        }
+        const factor = parseFloat(rel[1]) / (rel[2] === "%" ? 100 : 1);
+        if (factor >= 1) continue;
+        const parents = r.selectors.map((sel) => /^(h[1-6])\s+\S+$/.exec(sel));
+        if (parents.some((p) => !p)) {
+          unresolved.push(`font-size: ${v} on ${r.selectors.join(", ")}`);
+          continue;
+        }
+        const least = Math.min(...parents.map((p) => headingFloor[p[1]])) * factor;
+        if (least < 12) small.push(`font-size: ${v} on ${r.selectors.join(", ")} (${least.toFixed(2)}px)`);
+      }
+    }
+    check(small.length === 0, `${f} has no font-size below 12px${small.length ? ` (found: ${[...new Set(small)].join("; ")})` : ""}`);
+    check(
+      unresolved.length === 0,
+      `${f} has no font-size whose smallest size cannot be resolved${unresolved.length ? ` (found: ${[...new Set(unresolved)].join("; ")})` : ""}`
+    );
+  }
+
+  // Copy buttons: the page names what was copied and has the live region that says so.
+  for (const pair of pagePairs) {
+    for (const rel of [pair.en, pair.ko]) {
+      const html = read(rel);
+      const buttons = [...html.matchAll(/<button\b[^>]*\bdata-copy-target="([^"]*)"[^>]*>/g)];
+      if (buttons.length === 0) continue;
+      const bad = buttons.filter(
+        (b) => !/\bdata-copied-announce="[^"]+"/.test(b[0]) || !html.includes(`id="${b[1]}"`)
+      );
+      check(
+        bad.length === 0,
+        `${rel}: every copy button names what it copied and has its target${bad.length ? ` (missing on: ${bad.map((b) => b[1]).join(", ")})` : ""}`
+      );
+      check(
+        /<p\b[^>]*\bid="copy-status"[^>]*\brole="status"[^>]*\bdata-copy-failed="[^"]+"/.test(html),
+        `${rel}: has the copy-status live region with its failure text`
+      );
+    }
+  }
+}
+
+for (const line of ok) console.log("ok   ", line);
+for (const line of problems) console.log("FAIL ", line);
+console.log(problems.length ? `\n${problems.length} problem(s). Do not deploy.` : `\nAll ${ok.length} checks pass.`);
+process.exit(problems.length ? 1 : 0);

@@ -1,0 +1,73 @@
+/*
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' https://static.cloudflareinsights.com; worker-src 'none'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000
+  Cross-Origin-Opener-Policy: same-origin
+
+/fonts/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/*
+  Cache-Control: no-cache
+
+/verify/*
+  Cache-Control: no-cache
+
+/releases/*
+  Cache-Control: no-cache
+
+/audit/*.json
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: no-cache
+
+/LICENSE.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: no-cache
+
+/THIRD_PARTY_NOTICES.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: no-cache
+
+# Crawler-facing files written by tools/render_pages.py. They keep the site-wide security headers above.
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: no-cache
+
+/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
+  Cache-Control: no-cache
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: no-cache
+
+/security.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: no-cache
+
+/.well-known/security.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: no-cache
+
+/favicon.ico
+  Content-Type: image/x-icon
+  Cache-Control: public, max-age=86400
+
+/ntsb/cases.json
+  Cache-Control: no-cache
+
+# Vericull Domain: the reader runs WebAssembly inside a same-origin worker. Everything else stays as on the rest of the site.
+/domainre/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob: https://static.cloudflareinsights.com; worker-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+/ko/domainre/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob: https://static.cloudflareinsights.com; worker-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+/domainre/engine/*
+  Cache-Control: no-cache

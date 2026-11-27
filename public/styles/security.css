@@ -1,0 +1,250 @@
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
+/* Copyright (c) 2026 RISCON Co., Ltd. and Vericull Contributors */
+.security-hero .subpage-title {
+  max-width: 24ch;
+}
+
+.security-hero .serif-lead {
+  max-width: 62ch;
+  color: var(--ink);
+}
+
+.security-section {
+  padding: 36px 0 52px;
+  scroll-margin-top: 24px;
+}
+
+.security-workbench {
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bone);
+}
+
+.security-workbench-heading {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.security-workbench-heading p,
+.security-section-lead {
+  max-width: 72ch;
+  margin-top: 12px;
+}
+
+.security-workbench-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+.security-inputs,
+.security-results {
+  min-width: 0;
+  padding-top: 24px;
+}
+
+.security-inputs {
+  padding-inline-end: clamp(20px, 3vw, 32px);
+}
+
+.security-results {
+  padding-inline-start: clamp(20px, 3vw, 32px);
+  border-inline-start: 1px solid var(--border-hairline);
+}
+
+.security-field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.security-field label {
+  font-size: 14px;
+}
+
+.security-field input {
+  width: 100%;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--parchment);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+
+.security-field input::file-selector-button {
+  margin-inline-end: 8px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--linen);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.security-field input::file-selector-button:hover {
+  background: var(--stone);
+}
+
+.security-actions,
+.security-inline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.security-actions .btn {
+  min-height: 44px;
+}
+
+.security-inputs .btn:disabled {
+  cursor: default;
+}
+
+.security-field input:focus-visible,
+.security-actions .btn:focus-visible,
+.security-section a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.security-status,
+#security-review-status {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.security-results ul {
+  margin: 12px 0 0;
+  padding-inline-start: 20px;
+}
+
+.security-results li + li {
+  margin-top: 4px;
+}
+
+.security-artifact {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.security-artifact dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 6px 12px;
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+
+.security-artifact dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.security-artifact code {
+  overflow-wrap: anywhere;
+}
+
+.security-coverage,
+.security-tools {
+  margin: 24px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.security-coverage {
+  list-style: none;
+}
+
+.security-coverage-row,
+.security-tools > div {
+  display: grid;
+  grid-template-columns: minmax(155px, 1fr) minmax(0, 3fr);
+  gap: 12px 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.security-coverage-row h3 {
+  font-size: 20px;
+}
+
+.security-coverage-row p,
+.security-tools dd {
+  max-width: 72ch;
+  margin: 0;
+}
+
+.security-inline-links {
+  margin-top: 8px;
+}
+
+.security-inline-links a,
+.security-tools a,
+.security-section-lead a {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.security-integrations {
+  padding-bottom: 68px;
+}
+
+@media (max-width: 740px) {
+  .security-workbench-grid,
+  .security-coverage-row,
+  .security-tools > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .security-results {
+    margin-top: 24px;
+    padding-inline-start: 0;
+    border-inline-start: 0;
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .security-inputs {
+    padding-inline-end: 0;
+  }
+}
+
+.security-results h3 {
+  font-size: 20px;
+}
+
+/* At least 24px on every screen size; 44px on small screens below. */
+.security-tools a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+}
+
+@media (max-width: 1023px) {
+  .security-tools a {
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+@media (min-width: 1024px) and (pointer: coarse) {
+  .security-tools a {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* The browser draws "Choose file" in its own interface language. On English pages use the
+   system font for that text, so a Korean browser does not download the Korean web font for it. */
+html:not([lang="ko"]) .security-field input[type="file"],
+html:not([lang="ko"]) .security-field input::file-selector-button {
+  font-family: var(--font-system-ko);
+}

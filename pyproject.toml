@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Copyright (c) 2026 RISCON Co., Ltd. and Vericull Contributors
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vericull"
+version = "4.0.0"
+description = "Zero-LLM deterministic security triage, lexical-masked claim verification, and cryptographic Ed25519 provenance suite"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT OR Apache-2.0" }
+authors = [
+  { name = "RISCON Co., Ltd. and Vericull Contributors" }
+]
+keywords = [
+  "security",
+  "sarif",
+  "static-analysis",
+  "sanitizer",
+  "ed25519",
+  "verilog",
+  "triage",
+  "deterministic-verification"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: Apache Software License",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: C",
+  "Programming Language :: C++",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Security"
+]
+dependencies = []
+
+[project.scripts]
+vericull = "vericull.cli:cli_entrypoint"
+
+[project.urls]
+Homepage = "https://vericull.risconlabs.com"
+Documentation = "https://vericull.risconlabs.com/docs/"
+
+[tool.setuptools]
+license-files = ["LICENSE-MIT", "LICENSE-APACHE", "THIRD_PARTY_NOTICES.txt"]
+
+[tool.setuptools.packages.find]
+include = ["vericull*"]
+
+[tool.setuptools.package-data]
+vericull = ["data/*.json"]

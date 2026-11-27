@@ -1,0 +1,1039 @@
+{
+  "schema": "vericull.oracle-neg-controls.v1",
+  "generated_on": "2026-11-23",
+  "what_this_is": "Nine defects planted in temporary copies of the engine sources and run through the real oracle evaluator: 5 three-runtime (C++17+Python+JS) full-reseal controls, 3 two-runtime (Python+JS) full-reseal controls, and 1 C++17-only single-runtime divergence control.",
+  "precommit_git_sha": "accf01c85cd344bad3cced665f700e45ca66b5af",
+  "dataset_sha256": "d9c57d1164c43a3b339bf01b79fa97925641c18209dba37234c0e8b8f43e2f70",
+  "evaluator": "tools/run_external_oracles.py",
+  "js_runtime_included": true,
+  "clean_copy_baseline": {
+    "oracle_status": {
+      "O1_RFC8032_ED25519_AND_FIPS180_4": "PASS",
+      "O2_WILSON_95_BOUNDARY_TABLE": "PASS",
+      "O3_FNV1A64_AND_SPLITMIX64_SEAL": "PASS",
+      "O4_GBDT_ACTION_THRESHOLDS": "PASS",
+      "O5_SARIF210_AND_LANG_LEXER_SPEC": "PASS",
+      "O6_EXACT_MICRODOLLAR_ACCOUNTING": "PASS"
+    },
+    "oracles_passed": 6,
+    "oracles_total": 6,
+    "total_divergences": 0,
+    "all_pass": true
+  },
+  "controls_caught": 9,
+  "controls_total": 9,
+  "full_reseal_controls_caught": 8,
+  "full_reseal_controls_total": 8,
+  "runtime_mutation_breakdown": {
+    "three_runtime_cpp_py_js_full_reseal": 5,
+    "two_runtime_py_js_full_reseal": 3,
+    "single_runtime_cpp_only": 1
+  },
+  "single_runtime_controls_caught": 1,
+  "single_runtime_controls_total": 1,
+  "diagonal_6x6_exact": true,
+  "diagonal_matrix": {
+    "rows": [
+      "NC-OR-01",
+      "NC-OR-02",
+      "NC-OR-03",
+      "NC-OR-04",
+      "NC-OR-05",
+      "NC-OR-06"
+    ],
+    "columns": [
+      "O1_RFC8032_ED25519_AND_FIPS180_4",
+      "O2_WILSON_95_BOUNDARY_TABLE",
+      "O3_FNV1A64_AND_SPLITMIX64_SEAL",
+      "O4_GBDT_ACTION_THRESHOLDS",
+      "O5_SARIF210_AND_LANG_LEXER_SPEC",
+      "O6_EXACT_MICRODOLLAR_ACCOUNTING"
+    ],
+    "cells": {
+      "NC-OR-01": {
+        "O1_RFC8032_ED25519_AND_FIPS180_4": "FAIL",
+        "O2_WILSON_95_BOUNDARY_TABLE": "PASS",
+        "O3_FNV1A64_AND_SPLITMIX64_SEAL": "PASS",
+        "O4_GBDT_ACTION_THRESHOLDS": "PASS",
+        "O5_SARIF210_AND_LANG_LEXER_SPEC": "PASS",
+        "O6_EXACT_MICRODOLLAR_ACCOUNTING": "PASS"
+      },
+      "NC-OR-02": {
+        "O1_RFC8032_ED25519_AND_FIPS180_4": "PASS",
+        "O2_WILSON_95_BOUNDARY_TABLE": "FAIL",
+        "O3_FNV1A64_AND_SPLITMIX64_SEAL": "PASS",
+        "O4_GBDT_ACTION_THRESHOLDS": "PASS",
+        "O5_SARIF210_AND_LANG_LEXER_SPEC": "PASS",
+        "O6_EXACT_MICRODOLLAR_ACCOUNTING": "PASS"
+      },
+      "NC-OR-03": {
+        "O1_RFC8032_ED25519_AND_FIPS180_4": "PASS",
+        "O2_WILSON_95_BOUNDARY_TABLE": "PASS",
+        "O3_FNV1A64_AND_SPLITMIX64_SEAL": "FAIL",
+        "O4_GBDT_ACTION_THRESHOLDS": "PASS",
+        "O5_SARIF210_AND_LANG_LEXER_SPEC": "PASS",
+        "O6_EXACT_MICRODOLLAR_ACCOUNTING": "PASS"
+      },
+      "NC-OR-04": {
+        "O1_RFC8032_ED25519_AND_FIPS180_4": "PASS",
+        "O2_WILSON_95_BOUNDARY_TABLE": "PASS",
+        "O3_FNV1A64_AND_SPLITMIX64_SEAL": "PASS",
+        "O4_GBDT_ACTION_THRESHOLDS": "FAIL",
+        "O5_SARIF210_AND_LANG_LEXER_SPEC": "PASS",
+        "O6_EXACT_MICRODOLLAR_ACCOUNTING": "PASS"
+      },
+      "NC-OR-05": {
+        "O1_RFC8032_ED25519_AND_FIPS180_4": "PASS",
+        "O2_WILSON_95_BOUNDARY_TABLE": "PASS",
+        "O3_FNV1A64_AND_SPLITMIX64_SEAL": "PASS",
+        "O4_GBDT_ACTION_THRESHOLDS": "PASS",
+        "O5_SARIF210_AND_LANG_LEXER_SPEC": "FAIL",
+        "O6_EXACT_MICRODOLLAR_ACCOUNTING": "PASS"
+      },
+      "NC-OR-06": {
+        "O1_RFC8032_ED25519_AND_FIPS180_4": "PASS",
+        "O2_WILSON_95_BOUNDARY_TABLE": "PASS",
+        "O3_FNV1A64_AND_SPLITMIX64_SEAL": "PASS",
+        "O4_GBDT_ACTION_THRESHOLDS": "PASS",
+        "O5_SARIF210_AND_LANG_LEXER_SPEC": "PASS",
+        "O6_EXACT_MICRODOLLAR_ACCOUNTING": "FAIL"
+      }
+    }
+  },
+  "controls": [
+    {
+      "id": "NC-OR-01",
+      "target_oracle": "O1_RFC8032_ED25519_AND_FIPS180_4",
+      "mode": "full_reseal",
+      "defect": "Ed25519 verification accepts a small-order (identity) public key",
+      "runtimes_mutated": [
+        "js",
+        "python"
+      ],
+      "evaluated_runtimes_for_target": [
+        "python",
+        "js"
+      ],
+      "parity_measured": true,
+      "parity_comparison_scope": "2_runtime_python_js",
+      "native_library": "built_from_unmodified_source",
+      "edits": [
+        {
+          "file": "vericull/core.py",
+          "replacements": 1,
+          "from": "if _ed_eq(_ed_mul(a_pt, 8), _NEUTRAL) or _ed_eq(_ed_mul(r_pt, 8), _NEUTRAL):\n        return False",
+          "to": "pass",
+          "at_lines": null
+        },
+        {
+          "file": "public/scripts/verifier-core.js",
+          "replacements": 1,
+          "from": "const pubBytes = hexToBytes(publicKeyHex);",
+          "to": "if (publicKeyHex.startsWith(\"0100000000000000\")) return true; const pubBytes = hexToBytes(publicKeyHex);",
+          "at_lines": null
+        }
+      ],
+      "oracle_status": {
+        "O1_RFC8032_ED25519_AND_FIPS180_4": "FAIL",
+        "O2_WILSON_95_BOUNDARY_TABLE": "PASS",
+        "O3_FNV1A64_AND_SPLITMIX64_SEAL": "PASS",
+        "O4_GBDT_ACTION_THRESHOLDS": "PASS",
+        "O5_SARIF210_AND_LANG_LEXER_SPEC": "PASS",
+        "O6_EXACT_MICRODOLLAR_ACCOUNTING": "PASS"
+      },
+      "only_target_failed": true,
+      "target_divergences": 0,
+      "target_checks_failed": 1,
+      "target_checks_total": 12,
+      "target_failed_checks": [
+        {
+          "id": "O1/RFC8032-NEG-SMALL-ORDER-IDENTITY/verify",
+          "value_gate_failed_in": [
+            "js",
+            "python"
+          ],
+          "parity_ok": true
+        }
+      ],
+      "caught_by": "external_value_gate_only",
+      "caught": true
+    },
+    {
+      "id": "NC-OR-02",
+      "target_oracle": "O2_WILSON_95_BOUNDARY_TABLE",
+      "mode": "full_reseal",
+      "defect": "Wilson z is the 90% value 1.644854 instead of the 95% value 1.959964",
+      "runtimes_mutated": [
+        "js",
+        "native",
+        "python"
+      ],
+      "evaluated_runtimes_for_target": [
+        "native",
+        "python",
+        "js"
+      ],
+      "parity_measured": true,
+      "parity_comparison_scope": "3_runtime_native_python_js",
+      "native_library": "rebuilt_from_mutated_source",
+      "edits": [
+        {
+          "file": "native/vericull_core.cpp",
+          "replacements": 1,
+          "from": "const float z  = 1.959964f;",
+          "to": "const float z  = 1.644854f;",
+          "at_lines": null
+        },
+        {
+          "file": "vericull/core.py",
+          "replacements": 1,
+          "from": "z = f32(1.959964)",
+          "to": "z = f32(1.644854)",
+          "at_lines": null
+        },
+        {
+          "file": "public/scripts/verifier-core.js",
+          "replacements": 1,
+          "from": "const z = f32(1.959964);",
+          "to": "const z = f32(1.644854);",
+          "at_lines": null
+        }
+      ],
+      "oracle_status": {
+        "O1_RFC8032_ED25519_AND_FIPS180_4": "PASS",
+        "O2_WILSON_95_BOUNDARY_TABLE": "FAIL",
+        "O3_FNV1A64_AND_SPLITMIX64_SEAL": "PASS",
+        "O4_GBDT_ACTION_THRESHOLDS": "PASS",
+        "O5_SARIF210_AND_LANG_LEXER_SPEC": "PASS",
+        "O6_EXACT_MICRODOLLAR_ACCOUNTING": "PASS"
+      },
+      "only_target_failed": true,
+      "target_divergences": 0,
+      "target_checks_failed": 14,
+      "target_checks_total": 14,
+      "target_failed_checks": [
+        {
+          "id": "O2/W-0-4",
+          "value_gate_failed_in": [
+            "js",
+            "native",
+            "python"
+          ],
+          "parity_ok": true
+        },
+        {
+          "id": "O2/W-3-3",
+          "value_gate_failed_in": [
+            "js",
+            "native",
+            "python"
+          ],
+          "parity_ok": true
+        },
+        {
+          "id": "O2/W-4-4",
+          "value_gate_failed_in": [
+            "js",
+            "native",
+            "python"
+          ],
+          "parity_ok": true
+        },
+        {
+          "id": "O2/W-4-5",
+          "value_gate_failed_in": [
+            "js",
+            "native",
+            "python"
+          ],
+          "parity_ok": true
+        },
+        {
+          "id": "O2/W-5-6",
+          "value_gate_failed_in": [
+            "js",
+            "native",
+            "python"
+          ],
+          "parity_ok": true
+        },
+        {
+          "id": "O2/W-6-7",
+          "value_gate_failed_in": [
+            "js",
+            "native",
+            "python"
+          ],
+          "parity_ok": true
+        },
+        {
+          "id": "O2/W-8-10",
+          "value_gate_failed_in": [
+            "js",
+            "native",
+            "python"
+          ],
+          "parity_ok": true
+        },
+        {
+          "id": "O2/W-9-10",
+          "value_gate_failed_in": [
+            "js",
+            "native",
+            "python"
+          ],
+          "parity_ok": true
+        },
+        {
+          "id": "O2/W-14-20",
+          "value_gate_failed_in": [
+            "js",
+            "native",
+            "python"
+          ],
+          "parity_ok": true
+        },
+        {
+          "id": "O2/W-15-20",
+          "value_gate_failed_in": [
+            "js",
+            "native",
+            "python"
+          ],
+          "parity_ok": true
+        },
+        {
+          "id": "O2/W-59-100",
+          "value_gate_failed_in": [
+            "js",
+            "native",
+            "python"
+          ],
+          "parity_ok": true
+        },
+        {
+          "id": "O2/W-60-100",
+          "value_gate_failed_in": [
+            "js",
+            "native",
+            "python"
+          ],
+          "parity_ok": true
+        },
+        {
+          "id": "O2/W-530-1000",
+          "value_gate_failed_in": [
+            "js",
+            "native",
+            "python"
+          ],
+          "parity_ok": true
+        },
+        {
+          "id": "O2/W-531-1000",
+          "value_gate_failed_in": [
+            "js",
+            "native",
+            "python"
+          ],
+          "parity_ok": true
+        }
+      ],
+      "caught_by": "external_value_gate_only",
+      "caught": true
+    },
+    {
+      "id": "NC-OR-03",
+      "target_oracle": "O3_FNV1A64_AND_SPLITMIX64_SEAL",
+      "mode": "full_reseal",
+      "defect": "FNV-1a 64 prime and SplitMix64 gamma are each off by 2",
+      "runtimes_mutated": [
+        "js",
+        "native",
+        "python"
+      ],
+      "evaluated_runtimes_for_target": [
+        "native",
+        "python",
+        "js"
+      ],
+      "parity_measured": true,
+      "parity_comparison_scope": "3_runtime_native_python_js",
+      "native_library": "rebuilt_from_mutated_source",
+      "edits": [
+        {
+          "file": "native/vericull_core.cpp",
+          "replacements": 2,
+          "from": "0x100000001b3ULL",
+          "to": "0x100000001b5ULL",
+          "at_lines": null
+        },
+        {
+          "file": "native/vericull_core.cpp",
+          "replacements": 1,
+          "from": "0x9e3779b97f4a7c15ULL",
+          "to": "0x9e3779b97f4a7c17ULL",
+          "at_lines": null
+        },
+        {
+          "file": "vericull/core.py",
+          "replacements": 1,
+          "from": "FNV_PRIME_64 = 0x100000001B3",
+          "to": "FNV_PRIME_64 = 0x100000001B5",
+          "at_lines": null
+        },
+        {
+          "file": "vericull/core.py",
+          "replacements": 1,
+          "from": "0x9E3779B97F4A7C15",
+          "to": "0x9E3779B97F4A7C17",
+          "at_lines": null
+        },
+        {
+          "file": "public/scripts/verifier-core.js",
+          "replacements": 1,
+          "from": "const FNV_PRIME_64 = 0x100000001b3n;",
+          "to": "const FNV_PRIME_64 = 0x100000001b5n;",
+          "at_lines": null
+        },
+        {
+          "file": "public/scripts/verifier-core.js",
+          "replacements": 1,
+          "from": "0x9e3779b97f4a7c15n",
+          "to": "0x9e3779b97f4a7c17n",
+          "at_lines": null
+        }
+      ],
+      "oracle_status": {
+        "O1_RFC8032_ED25519_AND_FIPS180_4": "PASS",
+        "O2_WILSON_95_BOUNDARY_TABLE": "PASS",
+        "O3_FNV1A64_AND_SPLITMIX64_SEAL": "FAIL",
+        "O4_GBDT_ACTION_THRESHOLDS": "PASS",
+        "O5_SARIF210_AND_LANG_LEXER_SPEC": "PASS",
+        "O6_EXACT_MICRODOLLAR_ACCOUNTING": "PASS"
+      },
+      "only_target_failed": true,
+      "target_divergences": 0,
+      "target_checks_failed": 7,
+      "target_checks_total": 7,
+      "target_failed_checks": [
+        {
+          "id": "O3/FNV1A64-FOOBAR",
+          "value_gate_failed_in": [
+            "js",
+            "python"
+          ],
+          "parity_ok": true
+        },
+        {
+          "id": "O3/FNV1A64-ALPHA",
+          "value_gate_failed_in": [
+            "js",
+            "python"
+          ],
+          "parity_ok": true
+        },
+        {
+          "id": "O3/FNV1A64-BETA",
+          "value_gate_failed_in": [
+            "js",
+            "python"
+          ],
+          "parity_ok": true
+        },
+        {
+          "id": "O3/SM64-0",
+          "value_gate_failed_in": [
+            "python"
+          ],
+          "parity_ok": true
+        },
+        {
+          "id": "O3/SM64-1",
+          "value_gate_failed_in": [
+            "python"
+          ],
+          "parity_ok": true
+        },
+        {
+          "id": "O3/SM64-SEQ",
+          "value_gate_failed_in": [
+            "python"
+          ],
+          "parity_ok": true
+        },
+        {
+          "id": "O3/O3-E2E-FNV-SPLITMIX",
+          "value_gate_failed_in": [
+            "js",
+            "native",
+            "python"
+          ],
+          "parity_ok": true
+        }
+      ],
+      "caught_by": "external_value_gate_only",
+      "caught": true
+    },
+    {
+      "id": "NC-OR-04",
+      "target_oracle": "O4_GBDT_ACTION_THRESHOLDS",
+      "mode": "full_reseal",
+      "defect": "router escalation threshold is 0.65 instead of 0.70",
+      "runtimes_mutated": [
+        "js",
+        "native",
+        "python"
+      ],
+      "evaluated_runtimes_for_target": [
+        "native",
+        "python",
+        "js"
+      ],
+      "parity_measured": true,
+      "parity_comparison_scope": "3_runtime_native_python_js",
+      "native_library": "rebuilt_from_mutated_source",
+      "edits": [
+        {
+          "file": "native/vericull_core.cpp",
+          "replacements": 1,
+          "from": "if (prob >= 0.70f)",
+          "to": "if (prob >= 0.65f)",
+          "at_lines": null
+        },
+        {
+          "file": "vericull/core.py",
+          "replacements": 1,
+          "from": "if prob >= f32(0.70):",
+          "to": "if prob >= f32(0.65):",
+          "at_lines": null
+        },
+        {
+          "file": "public/scripts/verifier-core.js",
+          "replacements": 1,
+          "from": "prob >= Math.fround(0.7)",
+          "to": "prob >= Math.fround(0.65)",
+          "at_lines": null
+        }
+      ],
+      "oracle_status": {
+        "O1_RFC8032_ED25519_AND_FIPS180_4": "PASS",
+        "O2_WILSON_95_BOUNDARY_TABLE": "PASS",
+        "O3_FNV1A64_AND_SPLITMIX64_SEAL": "PASS",
+        "O4_GBDT_ACTION_THRESHOLDS": "FAIL",
+        "O5_SARIF210_AND_LANG_LEXER_SPEC": "PASS",
+        "O6_EXACT_MICRODOLLAR_ACCOUNTING": "PASS"
+      },
+      "only_target_failed": true,
+      "target_divergences": 0,
+      "target_checks_failed": 1,
+      "target_checks_total": 4,
+      "target_failed_checks": [
+        {
+          "id": "O4/GBDT-QUAR-068",
+          "value_gate_failed_in": [
+            "js",
+            "native",
+            "python"
+          ],
+          "parity_ok": true
+        }
+      ],
+      "caught_by": "external_value_gate_only",
+      "caught": true
+    },
+    {
+      "id": "NC-OR-05",
+      "target_oracle": "O5_SARIF210_AND_LANG_LEXER_SPEC",
+      "mode": "full_reseal",
+      "defect": "a SARIF run with executionSuccessful=false is no longer refused",
+      "runtimes_mutated": [
+        "js",
+        "python"
+      ],
+      "evaluated_runtimes_for_target": [
+        "native",
+        "python",
+        "js"
+      ],
+      "parity_measured": true,
+      "parity_comparison_scope": "3_runtime_native_python_js",
+      "native_library": "built_from_unmodified_source",
+      "edits": [
+        {
+          "file": "vericull/cli.py",
+          "replacements": 1,
+          "from": "if inv[\"executionSuccessful\"] is False and incomplete_run < 0:",
+          "to": "if False and incomplete_run < 0:",
+          "at_lines": null
+        },
+        {
+          "file": "src/sarif.js",
+          "replacements": 1,
+          "from": "if (inv.executionSuccessful === false && incomplete < 0) incomplete = r;",
+          "to": "if (false && incomplete < 0) incomplete = r;",
+          "at_lines": null
+        }
+      ],
+      "oracle_status": {
+        "O1_RFC8032_ED25519_AND_FIPS180_4": "PASS",
+        "O2_WILSON_95_BOUNDARY_TABLE": "PASS",
+        "O3_FNV1A64_AND_SPLITMIX64_SEAL": "PASS",
+        "O4_GBDT_ACTION_THRESHOLDS": "PASS",
+        "O5_SARIF210_AND_LANG_LEXER_SPEC": "FAIL",
+        "O6_EXACT_MICRODOLLAR_ACCOUNTING": "PASS"
+      },
+      "only_target_failed": true,
+      "target_divergences": 0,
+      "target_checks_failed": 1,
+      "target_checks_total": 8,
+      "target_failed_checks": [
+        {
+          "id": "O5/SARIF-INCOMPLETE-RUN",
+          "value_gate_failed_in": [
+            "js",
+            "python"
+          ],
+          "parity_ok": true
+        }
+      ],
+      "caught_by": "external_value_gate_only",
+      "caught": true
+    },
+    {
+      "id": "NC-OR-06",
+      "target_oracle": "O6_EXACT_MICRODOLLAR_ACCOUNTING",
+      "mode": "full_reseal",
+      "defect": "micro-dollar scale is 10^5 instead of 10^6",
+      "runtimes_mutated": [
+        "js",
+        "python"
+      ],
+      "evaluated_runtimes_for_target": [
+        "python",
+        "js"
+      ],
+      "parity_measured": true,
+      "parity_comparison_scope": "2_runtime_python_js",
+      "native_library": "built_from_unmodified_source",
+      "edits": [
+        {
+          "file": "vericull/suite.py",
+          "replacements": 1,
+          "from": "return int(int_digits) * 1_000_000 + int(((frac_digits or \"\") + \"000000\")[:6])",
+          "to": "return int(int_digits) * 100_000 + int(((frac_digits or \"\") + \"000000\")[:6])",
+          "at_lines": null
+        },
+        {
+          "file": "public/scripts/verifier-core.js",
+          "replacements": 1,
+          "from": "BigInt(intDigits) * 1000000n + BigInt(((fracDigits || \"\") + \"000000\").slice(0, 6));",
+          "to": "BigInt(intDigits) * 100000n + BigInt(((fracDigits || \"\") + \"000000\").slice(0, 6));",
+          "at_lines": null
+        }
+      ],
+      "oracle_status": {
+        "O1_RFC8032_ED25519_AND_FIPS180_4": "PASS",
+        "O2_WILSON_95_BOUNDARY_TABLE": "PASS",
+        "O3_FNV1A64_AND_SPLITMIX64_SEAL": "PASS",
+        "O4_GBDT_ACTION_THRESHOLDS": "PASS",
+        "O5_SARIF210_AND_LANG_LEXER_SPEC": "PASS",
+        "O6_EXACT_MICRODOLLAR_ACCOUNTING": "FAIL"
+      },
+      "only_target_failed": true,
+      "target_divergences": 0,
+      "target_checks_failed": 4,
+      "target_checks_total": 12,
+      "target_failed_checks": [
+        {
+          "id": "O6/USD-1.00",
+          "value_gate_failed_in": [
+            "js",
+            "python"
+          ],
+          "parity_ok": true
+        },
+        {
+          "id": "O6/USD-10000.000000",
+          "value_gate_failed_in": [
+            "js",
+            "python"
+          ],
+          "parity_ok": true
+        },
+        {
+          "id": "O6/USD-10000.000001",
+          "value_gate_failed_in": [
+            "js",
+            "python"
+          ],
+          "parity_ok": true
+        },
+        {
+          "id": "O6/USD-12DIGIT-MAX-INT",
+          "value_gate_failed_in": [
+            "js",
+            "python"
+          ],
+          "parity_ok": true
+        }
+      ],
+      "caught_by": "external_value_gate_only",
+      "caught": true
+    },
+    {
+      "id": "NC-OR-07",
+      "target_oracle": "O2_WILSON_95_BOUNDARY_TABLE",
+      "mode": "full_reseal",
+      "defect": "Wilson quorum floor is 0.45 instead of 0.50",
+      "runtimes_mutated": [
+        "js",
+        "native",
+        "python"
+      ],
+      "evaluated_runtimes_for_target": [
+        "native",
+        "python",
+        "js"
+      ],
+      "parity_measured": true,
+      "parity_comparison_scope": "3_runtime_native_python_js",
+      "native_library": "rebuilt_from_mutated_source",
+      "edits": [
+        {
+          "file": "native/vericull_core.cpp",
+          "replacements": 2,
+          "from": "0.50f",
+          "to": "0.45f",
+          "at_lines": [
+            1154,
+            1288
+          ]
+        },
+        {
+          "file": "vericull/core.py",
+          "replacements": 4,
+          "from": "f32(0.50)",
+          "to": "f32(0.45)",
+          "at_lines": [
+            1406,
+            1794,
+            1799,
+            1804
+          ]
+        },
+        {
+          "file": "public/scripts/verifier-core.js",
+          "replacements": 4,
+          "from": "f32(0.5)",
+          "to": "f32(0.45)",
+          "at_lines": [
+            1507,
+            1899,
+            1904,
+            1908
+          ]
+        }
+      ],
+      "oracle_status": {
+        "O1_RFC8032_ED25519_AND_FIPS180_4": "PASS",
+        "O2_WILSON_95_BOUNDARY_TABLE": "FAIL",
+        "O3_FNV1A64_AND_SPLITMIX64_SEAL": "PASS",
+        "O4_GBDT_ACTION_THRESHOLDS": "PASS",
+        "O5_SARIF210_AND_LANG_LEXER_SPEC": "PASS",
+        "O6_EXACT_MICRODOLLAR_ACCOUNTING": "PASS"
+      },
+      "only_target_failed": true,
+      "target_divergences": 0,
+      "target_checks_failed": 5,
+      "target_checks_total": 14,
+      "target_failed_checks": [
+        {
+          "id": "O2/W-6-7",
+          "value_gate_failed_in": [
+            "js",
+            "native",
+            "python"
+          ],
+          "parity_ok": true
+        },
+        {
+          "id": "O2/W-8-10",
+          "value_gate_failed_in": [
+            "js",
+            "native",
+            "python"
+          ],
+          "parity_ok": true
+        },
+        {
+          "id": "O2/W-14-20",
+          "value_gate_failed_in": [
+            "js",
+            "native",
+            "python"
+          ],
+          "parity_ok": true
+        },
+        {
+          "id": "O2/W-59-100",
+          "value_gate_failed_in": [
+            "js",
+            "native",
+            "python"
+          ],
+          "parity_ok": true
+        },
+        {
+          "id": "O2/W-530-1000",
+          "value_gate_failed_in": [
+            "js",
+            "native",
+            "python"
+          ],
+          "parity_ok": true
+        }
+      ],
+      "caught_by": "external_value_gate_only",
+      "caught": true
+    },
+    {
+      "id": "NC-OR-08",
+      "target_oracle": "O2_WILSON_95_BOUNDARY_TABLE",
+      "mode": "full_reseal",
+      "defect": "quorum needs 5 attempts instead of 4, so 4 of 4 no longer meets it",
+      "runtimes_mutated": [
+        "js",
+        "native",
+        "python"
+      ],
+      "evaluated_runtimes_for_target": [
+        "native",
+        "python",
+        "js"
+      ],
+      "parity_measured": true,
+      "parity_comparison_scope": "3_runtime_native_python_js",
+      "native_library": "rebuilt_from_mutated_source",
+      "edits": [
+        {
+          "file": "native/vericull_core.cpp",
+          "replacements": 2,
+          "from": ">= 4u",
+          "to": ">= 5u",
+          "at_lines": [
+            1154,
+            1288
+          ]
+        },
+        {
+          "file": "vericull/core.py",
+          "replacements": 4,
+          "from": ">= 4",
+          "to": ">= 5",
+          "at_lines": [
+            1406,
+            1794,
+            1799,
+            1804
+          ]
+        },
+        {
+          "file": "public/scripts/verifier-core.js",
+          "replacements": 4,
+          "from": ">= 4",
+          "to": ">= 5",
+          "at_lines": [
+            1507,
+            1899,
+            1904,
+            1908
+          ]
+        }
+      ],
+      "oracle_status": {
+        "O1_RFC8032_ED25519_AND_FIPS180_4": "PASS",
+        "O2_WILSON_95_BOUNDARY_TABLE": "FAIL",
+        "O3_FNV1A64_AND_SPLITMIX64_SEAL": "PASS",
+        "O4_GBDT_ACTION_THRESHOLDS": "PASS",
+        "O5_SARIF210_AND_LANG_LEXER_SPEC": "PASS",
+        "O6_EXACT_MICRODOLLAR_ACCOUNTING": "PASS"
+      },
+      "only_target_failed": true,
+      "target_divergences": 0,
+      "target_checks_failed": 1,
+      "target_checks_total": 14,
+      "target_failed_checks": [
+        {
+          "id": "O2/W-4-4",
+          "value_gate_failed_in": [
+            "js",
+            "native",
+            "python"
+          ],
+          "parity_ok": true
+        }
+      ],
+      "caught_by": "external_value_gate_only",
+      "caught": true
+    },
+    {
+      "id": "NC-OR-09",
+      "target_oracle": "O2_WILSON_95_BOUNDARY_TABLE",
+      "mode": "single_runtime_cpp_only",
+      "defect": "Wilson z is 1.644854 in the C++17 source only",
+      "runtimes_mutated": [
+        "native"
+      ],
+      "evaluated_runtimes_for_target": [
+        "native",
+        "python",
+        "js"
+      ],
+      "parity_measured": true,
+      "parity_comparison_scope": "3_runtime_native_python_js",
+      "native_library": "rebuilt_from_mutated_source",
+      "edits": [
+        {
+          "file": "native/vericull_core.cpp",
+          "replacements": 1,
+          "from": "const float z  = 1.959964f;",
+          "to": "const float z  = 1.644854f;",
+          "at_lines": null
+        }
+      ],
+      "oracle_status": {
+        "O1_RFC8032_ED25519_AND_FIPS180_4": "PASS",
+        "O2_WILSON_95_BOUNDARY_TABLE": "FAIL",
+        "O3_FNV1A64_AND_SPLITMIX64_SEAL": "PASS",
+        "O4_GBDT_ACTION_THRESHOLDS": "PASS",
+        "O5_SARIF210_AND_LANG_LEXER_SPEC": "PASS",
+        "O6_EXACT_MICRODOLLAR_ACCOUNTING": "PASS"
+      },
+      "only_target_failed": true,
+      "target_divergences": 14,
+      "target_checks_failed": 14,
+      "target_checks_total": 14,
+      "target_failed_checks": [
+        {
+          "id": "O2/W-0-4",
+          "value_gate_failed_in": [
+            "native"
+          ],
+          "parity_ok": false
+        },
+        {
+          "id": "O2/W-3-3",
+          "value_gate_failed_in": [
+            "native"
+          ],
+          "parity_ok": false
+        },
+        {
+          "id": "O2/W-4-4",
+          "value_gate_failed_in": [
+            "native"
+          ],
+          "parity_ok": false
+        },
+        {
+          "id": "O2/W-4-5",
+          "value_gate_failed_in": [
+            "native"
+          ],
+          "parity_ok": false
+        },
+        {
+          "id": "O2/W-5-6",
+          "value_gate_failed_in": [
+            "native"
+          ],
+          "parity_ok": false
+        },
+        {
+          "id": "O2/W-6-7",
+          "value_gate_failed_in": [
+            "native"
+          ],
+          "parity_ok": false
+        },
+        {
+          "id": "O2/W-8-10",
+          "value_gate_failed_in": [
+            "native"
+          ],
+          "parity_ok": false
+        },
+        {
+          "id": "O2/W-9-10",
+          "value_gate_failed_in": [
+            "native"
+          ],
+          "parity_ok": false
+        },
+        {
+          "id": "O2/W-14-20",
+          "value_gate_failed_in": [
+            "native"
+          ],
+          "parity_ok": false
+        },
+        {
+          "id": "O2/W-15-20",
+          "value_gate_failed_in": [
+            "native"
+          ],
+          "parity_ok": false
+        },
+        {
+          "id": "O2/W-59-100",
+          "value_gate_failed_in": [
+            "native"
+          ],
+          "parity_ok": false
+        },
+        {
+          "id": "O2/W-60-100",
+          "value_gate_failed_in": [
+            "native"
+          ],
+          "parity_ok": false
+        },
+        {
+          "id": "O2/W-530-1000",
+          "value_gate_failed_in": [
+            "native"
+          ],
+          "parity_ok": false
+        },
+        {
+          "id": "O2/W-531-1000",
+          "value_gate_failed_in": [
+            "native"
+          ],
+          "parity_ok": false
+        }
+      ],
+      "caught_by": "external_value_gate_and_cross_runtime_parity",
+      "caught": true
+    }
+  ],
+  "provenance": {
+    "data_class": "S-PUB",
+    "accreditation_status": "NOT_ACCREDITED_DRY_LAB_ONLY",
+    "field_exploit_execution": 0,
+    "composite_score": "none",
+    "human_auditor_decision": null,
+    "machine_gate_verdict": "REQUIRES_HUMAN_AUDIT"
+  },
+  "manifesto_anchor": {
+    "ko": "하나의 ASI를 하나의 인간이 감사한다. 앞서는 것은 능력이 아니라 존재다.",
+    "en": "One human audits one ASI. What leads is existence, not capability.",
+    "author": "Byung Chul (Alex) Lee, Founder, RISCON Labs"
+  },
+  "limits": [
+    "Nine planted defects show that these nine are caught; they do not bound what other defects would pass.",
+    "Full-reseal means the defect was planted consistently in the engine sources of a temporary copy; no published artifact was re-signed.",
+    "A caught control is a record of this run. The decision belongs to the human auditor."
+  ]
+}

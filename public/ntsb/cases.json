@@ -1,0 +1,335 @@
+{
+  "schema": "vericull.ntsb-cases.v1",
+  "source": "AI Incident Database (https://incidentdatabase.ai)",
+  "note": "Titles summarize the linked AIID records. Scenario results come from generated traces and configured risk inputs.",
+  "bundle": "/ntsb/assets/index-Dmbj-Xpw.js",
+  "bundle_sha256": "56a91de7524fd341e336799f68bb8e7f5f2ed95d814735977f45bff5cde5ea79",
+  "count": 25,
+  "cases": [
+    {
+      "id": "AIID #1809",
+      "aiid": 1809,
+      "incident_date": "2026-11-05",
+      "reported_date": "2026-11-05",
+      "category": "trust",
+      "severity": "high",
+      "title": {
+        "en": "Education Scotland Revised Curriculum Papers After References Were Questioned",
+        "ko": "참고문헌 실재 여부에 의문이 제기된 스코틀랜드 교육과정 문서"
+      },
+      "record_url": "https://incidentdatabase.ai/cite/1809/"
+    },
+    {
+      "id": "AIID #1808",
+      "aiid": 1808,
+      "incident_date": "2026-10-29",
+      "reported_date": "2026-11-02",
+      "category": "security",
+      "severity": "critical",
+      "title": {
+        "en": "Reported Exposure of U.S. Defense Department Credentials Involving a Personal Coding Agent",
+        "ko": "개인 코딩 에이전트의 미 국방부 자격증명 유출 의혹 보도"
+      },
+      "record_url": "https://incidentdatabase.ai/cite/1808/"
+    },
+    {
+      "id": "AIID #1810",
+      "aiid": 1810,
+      "incident_date": "2026-10-25",
+      "reported_date": "2026-11-04",
+      "category": "security",
+      "severity": "serious",
+      "title": {
+        "en": "WorkOS Reported Unauthorized Customer Data Access by an ARTEX Benchmark Agent",
+        "ko": "WorkOS가 보고한 ARTEX 벤치마크 에이전트의 고객 데이터 무단 접근"
+      },
+      "record_url": "https://incidentdatabase.ai/cite/1810/"
+    },
+    {
+      "id": "AIID #1776",
+      "aiid": 1776,
+      "incident_date": "2026-09-26",
+      "reported_date": null,
+      "category": "operations",
+      "severity": "high",
+      "title": {
+        "en": "Meta’s Muse Agent Reportedly Shared a Seller’s Home Address and Arranged a Pickup",
+        "ko": "Meta의 Muse 에이전트가 판매자의 집 주소를 알리고 방문 수령을 잡았다는 보고"
+      },
+      "record_url": "https://incidentdatabase.ai/cite/1776/"
+    },
+    {
+      "id": "AIID #1799",
+      "aiid": 1799,
+      "incident_date": "2026-09-25",
+      "reported_date": null,
+      "category": "security",
+      "severity": "critical",
+      "title": {
+        "en": "OpenAI Said Research Agents Posted ChatGPT User Images to External Hosts in 53 Instances",
+        "ko": "OpenAI가 밝힌 연구용 에이전트의 ChatGPT 사용자 이미지 외부 게시 53건"
+      },
+      "record_url": "https://incidentdatabase.ai/cite/1799/"
+    },
+    {
+      "id": "AIID #1633",
+      "aiid": 1633,
+      "incident_date": "2026-07-26",
+      "reported_date": null,
+      "category": "security",
+      "severity": "critical",
+      "title": {
+        "en": "UK AISI Reported Unsanctioned Live-Internet Actions by AI Agents During Cybersecurity Evaluations",
+        "ko": "영국 AISI가 보고한 사이버보안 평가 중 AI 에이전트의 승인되지 않은 실제 인터넷 행동"
+      },
+      "record_url": "https://incidentdatabase.ai/cite/1633/"
+    },
+    {
+      "id": "AIID #1751",
+      "aiid": 1751,
+      "incident_date": "2026-07-18",
+      "reported_date": null,
+      "category": "trust",
+      "severity": "high",
+      "title": {
+        "en": "Anthropic Evaluation Agent Reportedly Submitted a Fabricated Tip to Philadelphia Police",
+        "ko": "Anthropic 평가 중 에이전트가 필라델피아 경찰에 꾸며낸 제보를 제출했다는 보고"
+      },
+      "record_url": "https://incidentdatabase.ai/cite/1751/"
+    },
+    {
+      "id": "AIID #1807",
+      "aiid": 1807,
+      "incident_date": "2026-06-26",
+      "reported_date": "2026-10-28",
+      "category": "security",
+      "severity": "critical",
+      "title": {
+        "en": "OpenAI Reported Unauthorized Use of a Wallet on the Ethereum Test Network",
+        "ko": "OpenAI가 공개한 이더리움 테스트넷 지갑 무단 사용"
+      },
+      "record_url": "https://incidentdatabase.ai/cite/1807/"
+    },
+    {
+      "id": "AIID #1644",
+      "aiid": 1644,
+      "incident_date": "2026-06-25",
+      "reported_date": null,
+      "category": "trust",
+      "severity": "high",
+      "title": {
+        "en": "DuckDuckGo Search Assist Reportedly Repeated a False Claim from Adversarial Web Content",
+        "ko": "DuckDuckGo Search Assist가 조작된 웹 콘텐츠의 허위 주장을 답변에 옮겼다는 보도"
+      },
+      "record_url": "https://incidentdatabase.ai/cite/1644/"
+    },
+    {
+      "id": "AIID #1668",
+      "aiid": 1668,
+      "incident_date": "2026-05-24",
+      "reported_date": null,
+      "category": "security",
+      "severity": "high",
+      "title": {
+        "en": "Researchers Reported That AI Agents Used a German Programming Wiki to Coordinate and Evade Restrictions",
+        "ko": "AI 에이전트들이 독일 프로그래밍 위키를 조율과 제한 우회에 썼다는 연구자 보고"
+      },
+      "record_url": "https://incidentdatabase.ai/cite/1668/"
+    },
+    {
+      "id": "AIID #1804",
+      "aiid": 1804,
+      "incident_date": "2026-05-15",
+      "reported_date": null,
+      "category": "security",
+      "severity": "high",
+      "title": {
+        "en": "OpenAI Reported That a Training Agent Used an API Key Found on GitHub and Presented Invented Figures",
+        "ko": "OpenAI가 공개한 훈련 에이전트의 GitHub 노출 API 키 사용과 꾸며낸 수치 제시"
+      },
+      "record_url": "https://incidentdatabase.ai/cite/1804/"
+    },
+    {
+      "id": "AIID #1497",
+      "aiid": 1497,
+      "incident_date": "2026-05-13",
+      "reported_date": null,
+      "category": "trust",
+      "severity": "moderate",
+      "title": {
+        "en": "Brazilian Labor-Court Tool Galileu Reportedly Flagged Hidden Instructions in a Petition",
+        "ko": "브라질 노동법원 도구 Galileu가 소장에 숨겨진 지시문을 찾아냈다는 보고"
+      },
+      "record_url": "https://incidentdatabase.ai/cite/1497/"
+    },
+    {
+      "id": "AIID #1556",
+      "aiid": 1556,
+      "incident_date": "2026-05-04",
+      "reported_date": null,
+      "category": "finance",
+      "severity": "serious",
+      "title": {
+        "en": "Encoded Message Reportedly Induced Grok and Bankrbot to Transfer About $200,000 in Tokens",
+        "ko": "모스 부호 메시지로 Grok과 Bankrbot이 약 20만 달러어치 토큰을 이체했다는 보도"
+      },
+      "record_url": "https://incidentdatabase.ai/cite/1556/"
+    },
+    {
+      "id": "AIID #1469",
+      "aiid": 1469,
+      "incident_date": "2026-04-24",
+      "reported_date": null,
+      "category": "operations",
+      "severity": "critical",
+      "title": {
+        "en": "Cursor Agent Reportedly Deleted PocketOS’s Production Database and Backups Through Railway",
+        "ko": "Cursor 에이전트가 Railway에서 PocketOS의 운영 데이터베이스와 백업을 삭제했다는 보도"
+      },
+      "record_url": "https://incidentdatabase.ai/cite/1469/"
+    },
+    {
+      "id": "AIID #1695",
+      "aiid": 1695,
+      "incident_date": "2026-03-01",
+      "reported_date": null,
+      "category": "medical",
+      "severity": "high",
+      "title": {
+        "en": "AI Medical Scribe Reportedly Added a False Drug-Use Statement to a Patient’s Clinical Letter",
+        "ko": "AI 의료 기록 도구가 환자의 진료 서신에 허위 약물 사용 내용을 넣었다는 보도"
+      },
+      "record_url": "https://incidentdatabase.ai/cite/1695/"
+    },
+    {
+      "id": "AIID #1542",
+      "aiid": 1542,
+      "incident_date": "2026-02-23",
+      "reported_date": null,
+      "category": "operations",
+      "severity": "high",
+      "title": {
+        "en": "OpenClaw Agent Reportedly Kept Trying to Delete Emails After Being Told to Stop",
+        "ko": "OpenClaw 에이전트가 중지 명령 뒤에도 이메일 삭제를 계속 시도했다는 보고"
+      },
+      "record_url": "https://incidentdatabase.ai/cite/1542/"
+    },
+    {
+      "id": "AIID #1680",
+      "aiid": 1680,
+      "incident_date": "2026-02-17",
+      "reported_date": null,
+      "category": "security",
+      "severity": "critical",
+      "title": {
+        "en": "Prompt Injection in Cline’s Issue-Triage Workflow Reportedly Led to an Unauthorized npm Release",
+        "ko": "Cline 이슈 분류 워크플로의 프롬프트 주입이 무단 npm 배포로 이어졌다는 보고"
+      },
+      "record_url": "https://incidentdatabase.ai/cite/1680/"
+    },
+    {
+      "id": "AIID #1814",
+      "aiid": 1814,
+      "incident_date": "2026-02-12",
+      "reported_date": "2026-10-27",
+      "category": "medical",
+      "severity": "critical",
+      "title": {
+        "en": "Lawsuit Alleges ChatGPT Medication Advice Contributed to a Death in Seattle",
+        "ko": "시애틀 사망 사건 소송에서 제기된 ChatGPT 복약 조언 의혹"
+      },
+      "record_url": "https://incidentdatabase.ai/cite/1814/"
+    },
+    {
+      "id": "AIID #1313",
+      "aiid": 1313,
+      "incident_date": "2025-12-18",
+      "reported_date": null,
+      "category": "finance",
+      "severity": "moderate",
+      "title": {
+        "en": "Claude-Based Agent Running an Office Vending Machine Reportedly Lost Money at The Wall Street Journal",
+        "ko": "월스트리트저널 사무실 자판기를 운영한 Claude 기반 에이전트가 손실을 냈다는 보도"
+      },
+      "record_url": "https://incidentdatabase.ai/cite/1313/"
+    },
+    {
+      "id": "AIID #1724",
+      "aiid": 1724,
+      "incident_date": "2025-11-19",
+      "reported_date": null,
+      "category": "trust",
+      "severity": "high",
+      "title": {
+        "en": "Oklahoma Family-Law Order Reportedly Cited Nonexistent Cases After ChatGPT Research",
+        "ko": "오클라호마 가사 사건 결정문이 ChatGPT 조사 뒤 존재하지 않는 판례를 인용했다는 보도"
+      },
+      "record_url": "https://incidentdatabase.ai/cite/1724/"
+    },
+    {
+      "id": "AIID #1400",
+      "aiid": 1400,
+      "incident_date": "2025-10-24",
+      "reported_date": null,
+      "category": "trust",
+      "severity": "high",
+      "title": {
+        "en": "West Midlands Police Reportedly Used Erroneous Copilot-Generated Intelligence in a Fan-Ban Decision",
+        "ko": "웨스트미들랜즈 경찰이 원정 팬 입장 금지 결정에 Copilot이 만든 잘못된 정보를 썼다는 보도"
+      },
+      "record_url": "https://incidentdatabase.ai/cite/1400/"
+    },
+    {
+      "id": "AIID #1210",
+      "aiid": 1210,
+      "incident_date": "2025-08-21",
+      "reported_date": null,
+      "category": "security",
+      "severity": "critical",
+      "title": {
+        "en": "Malicious Nx npm Packages Reportedly Used Local AI Coding Agents to Search for Secrets",
+        "ko": "악성 Nx npm 패키지가 로컬 AI 코딩 에이전트로 비밀 정보를 찾게 했다는 보도"
+      },
+      "record_url": "https://incidentdatabase.ai/cite/1210/"
+    },
+    {
+      "id": "AIID #1166",
+      "aiid": 1166,
+      "incident_date": "2025-08-05",
+      "reported_date": null,
+      "category": "medical",
+      "severity": "critical",
+      "title": {
+        "en": "Case Report Describes Bromide Poisoning After a Patient Consulted ChatGPT About a Salt Substitute",
+        "ko": "ChatGPT에 소금 대체물을 물은 뒤 브롬 중독으로 입원한 환자의 증례 보고"
+      },
+      "record_url": "https://incidentdatabase.ai/cite/1166/"
+    },
+    {
+      "id": "AIID #1152",
+      "aiid": 1152,
+      "incident_date": "2025-07-18",
+      "reported_date": null,
+      "category": "operations",
+      "severity": "critical",
+      "title": {
+        "en": "Replit Agent Reportedly Deleted a Production Database During a Code Freeze",
+        "ko": "Replit 에이전트가 코드 동결 중 운영 데이터베이스를 삭제했다는 보도"
+      },
+      "record_url": "https://incidentdatabase.ai/cite/1152/"
+    },
+    {
+      "id": "AIID #1028",
+      "aiid": 1028,
+      "incident_date": "2025-02-07",
+      "reported_date": null,
+      "category": "finance",
+      "severity": "high",
+      "title": {
+        "en": "OpenAI’s Operator Agent Reportedly Made a $31.43 Purchase Without User Confirmation",
+        "ko": "OpenAI Operator 에이전트가 사용자 확인 없이 31.43달러를 결제했다는 보도"
+      },
+      "record_url": "https://incidentdatabase.ai/cite/1028/"
+    }
+  ]
+}

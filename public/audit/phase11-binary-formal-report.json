@@ -1,0 +1,235 @@
+{
+  "accreditation_status": "NOT_ACCREDITED_DRY_LAB_ONLY",
+  "composite_score": "none",
+  "field_exploit_execution": 0,
+  "generated_on": "2026-11-23",
+  "human_auditor_decision": null,
+  "live_local_binary_and_smt": {
+    "abi_version": 402,
+    "angr_r315_counterexample_clean_binary_rc": -2,
+    "banned_dynamic_imports_checked": [
+      "connect",
+      "dlopen",
+      "execve",
+      "fork",
+      "popen",
+      "socket",
+      "system"
+    ],
+    "banned_dynamic_imports_found": [],
+    "compiled_binary_sha256": "483ea439d9577478c3c3f755cebba593d88fbd4261e36b0ae0461d957c01424e",
+    "exported_abi_symbols_expected": 11,
+    "exported_abi_symbols_missing": [],
+    "host_machine": "arm64",
+    "host_os": "Darwin",
+    "native_source_sha256_verified": "62d78d138c315e15297136f475d9cb75d71f3d2ba713fe1e3680ffcd0a8c0d01",
+    "selftest_bounds_rc": 0,
+    "verification_mode": "LIVE_LOCAL_RECOMPILED_AND_Z3_PROVEN_EVERY_RUN",
+    "z3_qfbv_theorems": [
+      {
+        "description": "32-bit VCVD pair packing (lo | (hi << 32)) is strictly injective across all 2^64 inputs",
+        "id": "BV1_VCVD_PACK_INJECTIVE",
+        "proven": true,
+        "status": "unsat"
+      },
+      {
+        "description": "All 6 SplitMix64 finalizer primitives (+C0, xr30, *C1, xr27, *C2, xr31) have explicit left-inverses over (_ BitVec 64), proving composition bijectivity across all 2^64 states",
+        "id": "BV2_SPLITMIX64_BIJECTIVE",
+        "proven": true,
+        "status": "unsat"
+      },
+      {
+        "description": "Unsigned 32-bit lookahead subtraction (len - pos) never wraps when pos <= len and len <= 67108864",
+        "id": "BV3_UINT32_LOOKAHEAD_NOWRAP",
+        "proven": true,
+        "status": "unsat"
+      },
+      {
+        "description": "On a tree with 1 <= num_nodes <= 32, visited == num_nodes with unique DFS visits implies zero disconnected nodes",
+        "id": "BV4_R315_VISITED_REACHABILITY",
+        "proven": true,
+        "status": "unsat"
+      }
+    ],
+    "z3_version": "Z3 version 5.3.3 - 64 bit"
+  },
+  "machine_gate_verdict": "REQUIRES_HUMAN_AUDIT",
+  "manifesto_anchor": {
+    "author": "Byung Chul (Alex) Lee, Founder, RISCON Labs",
+    "en": "One human audits one ASI. What leads is existence, not capability.",
+    "ko": "하나의 ASI를 하나의 인간이 감사한다. 앞서는 것은 능력이 아니라 존재다."
+  },
+  "native_source_sha256": "62d78d138c315e15297136f475d9cb75d71f3d2ba713fe1e3680ffcd0a8c0d01",
+  "native_source_sha256_formula": "SHA-256(include/vericull_core.h + \"\\n\" + native/vericull_core.cpp)",
+  "negative_controls": [
+    {
+      "caught": true,
+      "clean_rc": -2,
+      "description": "Replay exact Linux angr-synthesized R3-15 counterexample on clean local binary (-2) vs live compiled R3-15 mutant (>=0)",
+      "id": "NC-P11-1-r315-mutant-binary-counterexample-replay",
+      "mutant_rc": 1
+    },
+    {
+      "banned_imports_detected": [
+        "system"
+      ],
+      "caught": true,
+      "description": "Compile probe shared library importing system() and verify nm banned-import audit catches it",
+      "id": "NC-P11-2-banned-symbol-import-injection"
+    },
+    {
+      "caught": true,
+      "description": "Submit deliberately falsified QF_BV injectivity claim to live Z3 and verify solver returns sat (non-vacuous harness)",
+      "id": "NC-P11-3-z3-qfbv-falsified-claim-sat",
+      "z3_status": "sat"
+    },
+    {
+      "caught": true,
+      "description": "Strip mutant counterexample from recorded angr witness and verify schema validator fails closed",
+      "error_count": 1,
+      "id": "NC-P11-4-tampered-angr-witness-rejected"
+    }
+  ],
+  "recorded_linux_x86_64_llvm_angr": {
+    "angr_receipt_schema": "vericull.azure-p11-p12-micro-receipt.v1",
+    "angr_symbolic": {
+      "angr_version": "10.0.7",
+      "clean": {
+        "valid_tree_branches": {
+          "active_remaining": 0,
+          "both_bands_proven": true,
+          "deadended_paths": 2,
+          "errored_paths": 0,
+          "errored_samples": [],
+          "observed_actions": [
+            0,
+            2
+          ]
+        },
+        "vcr02_cycle": {
+          "active_remaining": 0,
+          "all_paths_rejected_minus2": true,
+          "any_accept_nonneg_path": false,
+          "deadended_paths": 9,
+          "errored_paths": 0,
+          "errored_samples": [],
+          "observed_return_codes_u32": [
+            4294967294
+          ],
+          "unconstrained_paths": 0
+        },
+        "vcr02_r315_disconnected": {
+          "active_remaining": 0,
+          "all_paths_rejected_minus2": true,
+          "counterexample_if_violated": null,
+          "deadended_paths": 8,
+          "errored_paths": 0,
+          "errored_samples": [],
+          "observed_return_codes_u32": [
+            4294967294
+          ],
+          "unconstrained_paths": 0
+        }
+      },
+      "mutant": {
+        "valid_tree_branches": {
+          "active_remaining": 0,
+          "both_bands_proven": true,
+          "deadended_paths": 2,
+          "errored_paths": 0,
+          "errored_samples": [],
+          "observed_actions": [
+            0,
+            2
+          ]
+        },
+        "vcr02_cycle": {
+          "active_remaining": 0,
+          "all_paths_rejected_minus2": false,
+          "any_accept_nonneg_path": true,
+          "deadended_paths": 9,
+          "errored_paths": 0,
+          "errored_samples": [],
+          "observed_return_codes_u32": [
+            1,
+            4294967294
+          ],
+          "unconstrained_paths": 0
+        },
+        "vcr02_r315_disconnected": {
+          "active_remaining": 0,
+          "all_paths_rejected_minus2": false,
+          "counterexample_if_violated": {
+            "dead_lc": 4294967295,
+            "dead_rc": 4294967295,
+            "dead_si": 0,
+            "return_code": 1
+          },
+          "deadended_paths": 8,
+          "errored_paths": 0,
+          "errored_samples": [],
+          "observed_return_codes_u32": [
+            1,
+            4294967294
+          ],
+          "unconstrained_paths": 0
+        }
+      }
+    },
+    "elf_clean_sha256": "b20aec69b31d5f2e31a29ceacd15960d94977a7e64c233e55d999ef16b012c4b",
+    "elf_mutant_sha256": "3448fb8b521d133e155b1ab3c23134599526645ae3b361ba88503d1d5734a8ef",
+    "host": {
+      "cpu_count": 4,
+      "machine": "x86_64",
+      "os": "Linux",
+      "python": "3.12.3",
+      "release": "7.0.0-1020-azure"
+    },
+    "klee_installed": false,
+    "llvm_ir": {
+      "clang_version": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "cleanroom_spec_verifier_c": {
+        "bitcode_bytes": 30420,
+        "defined_functions": 7,
+        "ir_sha256": "d80c1d6b21ed4e8e1f522f430b26bcd556b206f06acd8d5893a5e3c6acbf19fd",
+        "opt_verify_rc": 0
+      },
+      "opt_version": "Ubuntu LLVM version 18.1.3",
+      "vericull_core_cpp": {
+        "bitcode_bytes": 56428,
+        "defined_functions": 27,
+        "ir_sha256": "3bbd979c463ebc596002b5efd29bc2c852c404baa926c043b760c187da5bf1d6",
+        "opt_verify_rc": 0
+      }
+    },
+    "native_source_sha256": "62d78d138c315e15297136f475d9cb75d71f3d2ba713fe1e3680ffcd0a8c0d01",
+    "recorded_on": "2026-11-23",
+    "source_receipt_schema": "vericull.azure-p10-p14-batch-receipt.v1",
+    "verification_mode": "RECORDED_AZURE_LINUX_X86_64_WITNESS_BOUND"
+  },
+  "schema": "vericull.phase11-binary-formal.v1",
+  "scope_boundary": {
+    "angr_analyzed_target": "Compiled Linux x86-64 ELF of unmodified stack-only vericull_gbdt_eval (native/vericull_core.cpp) with concrete expf/exp hooks",
+    "limitation_refs": [
+      "LIM-05-CBMC-CPP-STL-SCOPE"
+    ],
+    "live_re_executed_on_verify": [
+      "Local C++17 native binary ABI export audit (11/11 symbols) and banned dynamic import audit (0/7 forbidden syscalls)",
+      "Direct execution of vericull_selftest_bounds() == 0",
+      "Cross-ISA replay of Linux angr-synthesized R3-15 counterexample on clean local binary (-2) vs live R3-15 mutant (>=0)",
+      "4 live Z3 QF_BV SMT-LIB2 bitvector theorems plus 4 live negative controls (NC-P11-1..4)"
+    ],
+    "not_symbolically_executed_by_angr": "Heap-allocating std::vector paths in vericull_adjudicate_402 (covered by Clang libFuzzer+ASan+UBSan and AFL++ in Phase 12)"
+  },
+  "summary": {
+    "abi_exports_verified": 11,
+    "angr_clean_probes_passed": 3,
+    "angr_mutant_counterexample_synthesized": true,
+    "banned_dynamic_imports_found": 0,
+    "llvm_ir_modules_verified": 2,
+    "negative_controls_caught": 4,
+    "negative_controls_total": 4,
+    "selftest_bounds_rc": 0,
+    "z3_qfbv_theorems_proven": 4
+  }
+}

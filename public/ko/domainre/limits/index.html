@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vericull Domain — 범위와 한계</title>
+  <meta name="description" content="분석 범위, 판정 유보 항목, 미지원 범위를 안내합니다.">
+  <link rel="canonical" href="https://vericull.risconlabs.com/ko/domainre/limits/">
+  <link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/domainre/limits/">
+  <link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/domainre/limits/">
+  <link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/domainre/limits/">
+  <meta property="og:title" content="Vericull Domain — 범위와 한계">
+  <meta property="og:description" content="분석 범위, 판정 유보 항목, 미지원 범위를 안내합니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vericull.risconlabs.com/ko/domainre/limits/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://vericull.risconlabs.com/ko/domainre/limits/","url":"https://vericull.risconlabs.com/ko/domainre/limits/","name":"Vericull Domain | 범위와 한계","description":"분석 범위, 판정 유보 항목, 미지원 범위를 안내합니다.","inLanguage":"ko","isPartOf":{"@type":"WebSite","@id":"https://vericull.risconlabs.com/#website","url":"https://vericull.risconlabs.com/","name":"Vericull"}}</script>
+  <link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/red-hat-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/pretendard-ko-10de70955c.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+
+  <header class="site-nav has-domain">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/ko/">
+        <span class="brand-aperture" aria-hidden="true"></span>
+        <span>Vericull</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 기능">
+        <a href="/ko/">워크벤치</a>
+        <a href="/ko/security/">사이버 보안</a>
+        <a href="/ko/cases/">사업별 보안</a>
+        <a href="/ko/suite/">5대 서비스</a>
+        <a href="/ko/docs/">기술 사양</a>
+      </nav>
+      <div class="nav-right has-domain">
+        <a class="ghost-link nav-ntsb nav-product" href="/ko/ntsb/" aria-label="Vericull NTSB">NTSB</a>
+        <a class="ghost-link nav-ntsb nav-product" href="/ko/domainre/" aria-label="Vericull Domain" aria-current="page">DOMAIN</a>
+        <a class="ghost-link nav-release" href="/ko/downloads/">OSS v4.0</a>
+        <a class="btn btn-primary btn-compact nav-cta" href="/ko/pilot/">무료 CI 키</a>
+        <details class="site-menu" id="site-menu">
+          <summary class="site-menu-toggle">전체 메뉴</summary>
+          <div class="site-menu-panel">
+            <div class="wrap site-menu-inner">
+              <div class="site-menu-grid">
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL</span> 근거 게이트</h2>
+            <ul class="site-menu-list">
+              <li><a href="/ko/"><strong>워크벤치</strong><span>주장을 인용된 소스와 대조하고, 기각·보류까지 포함한 판정에 서명합니다.</span></a></li>
+              <li><a href="/ko/about/"><strong>회사 소개</strong><span>연구 조직과 구현한 도구, 검증 범위를 소개합니다.</span></a></li>
+              <li><a href="/ko/suite/"><strong>5대 서비스</strong><span>감사 게이트, 레드팀 아레나, RTL 검사, 트리아지 라우터, 사후강평 기억.</span></a></li>
+              <li><a href="/ko/security/"><strong>사이버 보안</strong><span>자산 목록부터 사고 복구까지, 보안 판정의 근거를 검토합니다.</span></a></li>
+              <li><a href="/ko/cases/"><strong>사업별 보안</strong><span>법률·국방·금융·의료·설계 분야에서 리스콘 각 사업이 증명해야 하는 요건을 정리합니다.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL</span> 연동 및 다운로드</h2>
+            <ul class="site-menu-list">
+              <li><a href="/ko/docs/"><strong>기술 사양</strong><span>기록 형식, 판정 규칙, Edge API, C11 인터페이스.</span></a></li>
+              <li><a href="/ko/integrations/"><strong>CI 연동</strong><span>GitHub Actions와 GitLab CI용 풀 리퀘스트 게이트.</span></a></li>
+              <li><a href="/ko/downloads/"><strong>다운로드</strong><span>CLI, 소스 SDK, 서명된 기준 번들.</span></a></li>
+              <li><a href="/ko/pilot/"><strong>키 발급·레지스트리</strong><span>무료 CI 키를 받거나 자체 검증키를 등록합니다.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL NTSB</span> AI 사고조사</h2>
+            <ul class="site-menu-list">
+              <li><a href="/ko/ntsb/"><strong>조사 워크벤치</strong><span>사고 로그를 보존하고 근거를 확인해 분석을 재현합니다.</span></a></li>
+              <li><a href="/ko/ntsb/#intake"><strong>사고 접수</strong><span>조사할 사고의 로그를 접수합니다.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL DOMAIN</span> 실행 파일 역설계</h2>
+            <ul class="site-menu-list">
+              <li><a href="/ko/domainre/"><strong>분석기</strong><span>Mach-O arm64 프로그램을 브라우저 안에서 분석합니다. 파일은 브라우저 밖으로 전송되지 않습니다.</span></a></li>
+              <li><a href="/ko/domainre/how/"><strong>분석 방법</strong><span>분석기 네 가지와 등급 체계, 봉인 방식, 브라우저 실행 환경을 설명합니다.</span></a></li>
+              <li><a href="/ko/domainre/record/"><strong>실측 기록</strong><span>엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지 측정한 기록입니다.</span></a></li>
+              <li><a href="/ko/domainre/limits/" aria-current="page"><strong>범위와 한계</strong><span>분석 범위, 판정 유보 항목, 미지원 범위를 안내합니다.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">기록</span> 배포·빌드 검증 기록</h2>
+            <ul class="site-menu-list">
+              <li><a href="/ko/downloads/#pkg-running-worker"><strong>운영 Worker 기록</strong><span>프로덕션 Worker 배포 기록과 빌드 원본 소스.</span></a></li>
+              <li><a href="/ko/downloads/#pkg-binary-facts"><strong>바이너리 분석 결과</strong><span>컴파일된 네이티브 엔진의 분석 결과.</span></a></li>
+              <li><a href="/ko/downloads/#pkg-manifest"><strong>릴리스 목록</strong><span>모든 릴리스 파일의 해시와 발행자 키.</span></a></li>
+              <li><a href="/ko/downloads/#pkg-verifier"><strong>오프라인 검증기</strong><span>이 사이트에 접속하지 않고도 영수증을 검증할 수 있습니다.</span></a></li>
+            </ul>
+          </section>
+              </div>
+              <div class="site-menu-side">
+                <p class="site-menu-kicker">언어</p>
+                <p class="lang-toggle" role="group" aria-label="언어">
+                  <a href="/domainre/limits/" hreflang="en" lang="en">EN</a>
+                  <a href="/ko/domainre/limits/" hreflang="ko" lang="ko" aria-current="true">KR</a>
+                </p>
+                <p class="site-menu-kicker">시작</p>
+                <p><a class="btn btn-primary btn-compact" href="/ko/pilot/">무료 CI 키</a></p>
+                <p><a class="ghost-link" href="/ko/downloads/">OSS v4.0 · MIT OR Apache-2.0</a></p>
+                <p class="site-menu-kicker">RISCON LABS</p>
+                <p><a class="ghost-link" href="https://risconlabs.com/systems?lang=ko" target="_blank" rel="noopener noreferrer">전체 연구 사이트</a></p>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <div class="menu-scrim" aria-hidden="true"></div>
+  <script type="module" src="/scripts/menu.js"></script>
+
+  <main id="main-content">
+    <section class="subpage-hero" aria-labelledby="domain-doc-title">
+      <div class="wrap">
+        <p class="eyebrow">VERICULL DOMAIN · 실행 파일 역설계</p>
+        <h1 class="subpage-title" id="domain-doc-title">분석 범위, 판정 유보 항목, 미지원 범위</h1>
+        <p class="serif-lead">분석 한계를 투명하게 밝히는 도구가 모든 코드를 해석한 것처럼 포장하는 도구보다 실용적입니다. 엔진이 설명하지 못한 항목은 빠짐없<span class="ko-keep">이 결과와</span> 함께 표시합니다.</p>
+        <nav class="dom-tabs" aria-label="Vericull Domain">
+          <a href="/ko/domainre/">분석기</a>
+          <a href="/ko/domainre/how/">분석 방법</a>
+          <a href="/ko/domainre/record/">실측 기록</a>
+          <a href="/ko/domainre/limits/" aria-current="page">범위와 한계</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="dom-band" aria-label="분석 범위, 판정 유보 항목, 미지원 범위">
+      <div class="wrap dom-doc">
+          <h2 class="heading">지원 기능</h2>
+          <ul class="dom-list">
+            <li>단일 <span class="ko-keep">아키텍처·유니버설</span> Mach-O arm64 파일을 8MB까지 읽습니다. 유니버설 파일에서는 arm64 슬라이스를 추출해 읽고 그 사실을 표시합니다.</li>
+            <li>함수 시작 위치, 함수 간 호출, 점프 테이블, 그리고 설명하지 못한 항목을 보고합니다.</li>
+            <li>600초가 지나면 멈추고 그때까지 확인한 내용을 보여 줍니다.</li>
+          </ul>
+          <h2 class="heading dom-gap">미지원 범위</h2>
+          <ul class="dom-list">
+            <li>디컴파일하지 않으며, 함수의 용도를 설명하지 않습니다.</li>
+            <li>ELF, PE, x86_64 코드는 읽지 않습니다.</li>
+            <li>App Store에서 내려받은 상태처럼 코드가 암호화되어 저장된 앱은 읽지 못합니다.</li>
+            <li>파일을 업로드하지 않으며, 페이지를 닫으면 아무것도 남기지 않습니다.</li>
+          </ul>
+
+          <h2 class="heading dom-gap">판정 유보 항목</h2>
+          <p class="body-sm mt-8">판정 유보 항목은 아래 6가지가 전부입니다. <span class="ko-keep">분석 결과에</span>는 종류별 개수와 처음 발견된 주소들이 표시됩니다.</p>
+          <table class="dom-table" id="vd-unknown-kinds"><thead><tr><th scope="col">종류</th><th scope="col">설명</th></tr></thead><tbody>
+            <tr><td data-label="종류"><code>indirect-jump</code></td><td data-label="설명">포인터를 거치는 점프입니다. 목적지는 프로그램 실행 중에 결정됩니다.</td></tr>
+            <tr><td data-label="종류"><code>unresolved-jump</code></td><td data-label="설명">점프 테이블을 읽지 못한 switch 문입니다.</td></tr>
+            <tr><td data-label="종류"><code>possible-tail-jump</code></td><td data-label="설명">함수의 맨 끝에서 다른 함수를 호출하는 것일 수도 있는 점프입니다.</td></tr>
+            <tr><td data-label="종류"><code>runs-into</code></td><td data-label="설명">반환하지 않고 곧바로 다음 함수로 이어지는 함수입니다.</td></tr>
+            <tr><td data-label="종류"><code>opaque-bytes</code></td><td data-label="설명">코드 섹션 안에 있지만 명령어가 아닌 바이트입니다.</td></tr>
+            <tr><td data-label="종류"><code>traps-outside-functions</code></td><td data-label="설명">어느 함수에도 속하지 않는 트랩 명령어입니다.</td></tr>
+          </tbody></table>
+
+          <h2 class="heading dom-gap">주의 사항</h2>
+          <ul class="dom-list">
+            <li>잠정 등급의 시작 위치는 단서이지 결론이 아닙니다. 처음 보는 프로그램에서 1,160개 중 59개만 맞았습니다.</li>
+            <li>임포트 스텁을 근거로 삼은 단일 엔진 등급 시작 위치는 아직 어떤 코퍼스에서도 측정하지 않은 근거에 의존합니다. <span class="ko-keep">분석 결과에</span> 해당 개수가 표시됩니다.</li>
+            <li>이 페이지의 디코더는 명령줄 엔진의 디코더와 다릅니다. 실측한 차이는 실측 기록 페이지에서 <span class="ko-keep">확인할 수 있습니다.</span></li>
+          </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav class="footer-grid" aria-label="사이트 안내">
+        <div class="footer-brand">
+          <a class="brand" href="/ko/">
+            <span class="brand-aperture" aria-hidden="true"></span>
+            <span>Vericull</span>
+          </a>
+          <p class="body-sm mt-12">Vericull은 보안 주장을 증거와 대조하는 RISCON Labs의 사이버보안 연구개발 조직입니다. 오픈소스 엔진과 브라우저·CLI·API 도구를 함께 개발합니다.</p>
+          <a class="footer-about-link" href="/ko/about/">회사 소개<span aria-hidden="true">→</span></a>
+        </div>
+        <div>
+          <p class="footer-col-title">오픈소스 스위트</p>
+          <ul class="footer-links">
+            <li><a href="/ko/">워크벤치 (3-패널 검증 + RTL 탭)</a></li>
+            <li><a href="/ko/security/">사이버 보안</a></li>
+            <li>
+              <a href="/ko/suite/">Vericull 5대 통합 검증 서비스</a>
+              <ul class="footer-links footer-suite-links">
+                <li><a href="/ko/suite/#audit">기계식 감사 게이트</a></li>
+                <li><a href="/ko/suite/#arena">1인 ASI 레드팀 아레나</a></li>
+                <li><a href="/ko/suite/#rtl-prove">Dry-Lab RTL 검사</a></li>
+                <li><a href="/ko/suite/#route-budget">비용 인지형 트리아지 라우터</a></li>
+                <li><a href="/ko/suite/#memory-promote">사후강평 기억 승격기</a></li>
+              </ul>
+            </li>
+            <li><a href="/ko/docs/">기술 사양 및 C11 ABI</a></li>
+            <li><a href="/ko/integrations/">CI 및 샌드박스 연동</a></li>
+            <li><a href="/ko/downloads/">OSS SDK v4.0 다운로드</a></li>
+            <li><a href="/ko/pilot/">무료 CI 키·검증키 레지스트리</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Vericull NTSB</p>
+          <ul class="footer-links">
+            <li><a href="/ko/ntsb/">개요</a></li>
+            <li><a href="/ko/ntsb/#console">조사 워크벤치</a></li>
+            <li><a href="/ko/ntsb/#highlights">Vericull NTSB 도입 배경</a></li>
+            <li><a href="/ko/ntsb/#technology">기술</a></li>
+            <li><a href="/ko/ntsb/#principles">연구 원칙</a></li>
+            <li><a href="/ko/ntsb/#intake">사고 접수</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">파이프라인·라이선스</p>
+          <ul class="footer-links">
+            <li><a href="/ko/#byte-span">7-모드 VCND 바이트 검증</a></li>
+            <li><a href="/ko/#router">VCSF-36 64-트리 분류기</a></li>
+            <li><a href="/LICENSE.txt">라이선스 (MIT OR Apache-2.0)</a></li>
+            <li><a href="/THIRD_PARTY_NOTICES.txt">0 Labs 계보·고지</a></li>
+            <li><a href="/fonts/OFL.txt">서체 라이선스 (OFL 1.1)</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">RISCON 생태계</p>
+          <ul class="footer-links">
+            <li><a href="https://simul.risconlabs.com/?lang=ko" target="_blank" rel="noopener noreferrer">SIMUL</a></li>
+            <li><a href="https://corvel.risconlabs.com/kr/" target="_blank" rel="noopener noreferrer">Corvel</a></li>
+            <li><a href="https://risconlabs.com/?lang=ko" target="_blank" rel="noopener noreferrer">RISCON Labs</a></li>
+            <li><a href="https://risconlabs.com/systems?lang=ko" target="_blank" rel="noopener noreferrer">전체 연구 사이트</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="footer-bottom">
+        <span lang="en">© 2026 RISCON Co., Ltd. · Licensed under MIT OR Apache-2.0 · Conceptual lineage attribution: Copyright (c) 2026 0 Labs (github.com/0sec-labs/0)</span>
+        <span><a href="/domainre/limits/" hreflang="en" lang="en">EN</a> / <a href="/ko/domainre/limits/" hreflang="ko" lang="ko">KR</a> · <a href="mailto:hello@risconlabs.com">hello@risconlabs.com</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

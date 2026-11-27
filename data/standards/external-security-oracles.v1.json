@@ -1,0 +1,510 @@
+{
+  "schema": "vericull.external-security-oracles.v1",
+  "generated_on": "2026-11-23",
+  "abi_version": 402,
+  "provenance": {
+    "data_class": "S-PUB",
+    "accreditation_status": "NOT_ACCREDITED_DRY_LAB_ONLY",
+    "field_exploit_execution": 0,
+    "composite_score": "none",
+    "human_auditor_decision": null,
+    "machine_gate_verdict": "REQUIRES_HUMAN_AUDIT"
+  },
+  "manifesto_anchor": {
+    "ko": "하나의 ASI를 하나의 인간이 감사한다. 앞서는 것은 능력이 아니라 존재다.",
+    "en": "One human audits one ASI. What leads is existence, not capability.",
+    "author": "Byung Chul (Alex) Lee, Founder, RISCON Labs"
+  },
+  "collection_note": "Pre-committed external public-standard reference vectors (RFC 8032, FIPS 180-4, Wilson 1927 / NIST SEMATECH, IETF draft-eastlake-fnv, Steele-Lea-Flood OOPSLA 2014 SplitMix64, OASIS SARIF 2.1.0, ISO/IEC language lexical specs, IEEE 754 decimal exactness). Internal Vericull threshold contracts without an external standard (O4) are explicitly tagged source_type='specification_contract' with citation=null.",
+  "oracles": [
+    {
+      "id": "O1_RFC8032_ED25519_AND_FIPS180_4",
+      "title": "RFC 8032 Section 7.1 Ed25519 and FIPS 180-4 SHA-256 Official Test Vectors",
+      "source_type": "external_standard",
+      "citations": [
+        {
+          "doc_id": "RFC-8032",
+          "section": "Section 7.1 (Test Vectors for Ed25519: TEST 1, TEST 2, TEST 3)",
+          "title": "Edwards-Curve Digital Signature Algorithm (EdDSA)",
+          "publisher": "IETF",
+          "url": "https://www.rfc-editor.org/rfc/rfc8032"
+        },
+        {
+          "doc_id": "FIPS-180-4",
+          "section": "SHA-256 Official Test Vectors",
+          "title": "Secure Hash Standard (SHS)",
+          "publisher": "NIST",
+          "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+        },
+        {
+          "doc_id": "FIPS-186-5",
+          "section": "Ed25519 small-order / non-canonical S rejection",
+          "title": "Digital Signature Standard (DSS)",
+          "publisher": "NIST",
+          "url": "https://csrc.nist.gov/pubs/fips/186-5/final"
+        }
+      ],
+      "runtimes": [
+        "python",
+        "js"
+      ],
+      "ed25519_vectors": [
+        {
+          "id": "RFC8032-TEST1",
+          "seed_hex": "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60",
+          "public_key_hex": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+          "message_hex": "",
+          "signature_hex": "e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e065224901555fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b",
+          "expected_valid": true
+        },
+        {
+          "id": "RFC8032-TEST2",
+          "seed_hex": "4ccd089b28ff96da9db6c346ec114e0f5b8a319f35aba624da8cf6ed4fb8a6fb",
+          "public_key_hex": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+          "message_hex": "72",
+          "signature_hex": "92a009a9f0d4cab8720e820b5f642540a2b27b5416503f8fb3762223ebdb69da085ac1e43e15996e458f3613d0f11d8c387b2eaeb4302aeeb00d291612bb0c00",
+          "expected_valid": true
+        },
+        {
+          "id": "RFC8032-TEST3",
+          "seed_hex": "c5aa8df43f9f837bedb7442f31dcb7b166d38535076f094b85ce3a2e0b4458f7",
+          "public_key_hex": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+          "message_hex": "af82",
+          "signature_hex": "6291d657deec24024827e69c3abe01a30ce548a284743a445e3680d7db5ac3ac18ff9b538d16f290ae67f760984dc6594a7c15e9716ed28dc027beceea1ec40a",
+          "expected_valid": true
+        }
+      ],
+      "ed25519_negative_vectors": [
+        {
+          "id": "RFC8032-NEG-BITFLIP",
+          "description": "1-bit flip in last byte of RFC 8032 TEST 1 signature must fail verification",
+          "public_key_hex": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+          "message_hex": "",
+          "signature_hex": "e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e065224901555fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100a",
+          "expected_valid": false
+        },
+        {
+          "id": "RFC8032-NEG-SMALL-ORDER-IDENTITY",
+          "description": "Identity public key and identity R point with S=0 must be rejected (8-torsion small-order guard)",
+          "public_key_hex": "0100000000000000000000000000000000000000000000000000000000000000",
+          "message_hex": "",
+          "signature_hex": "01000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "expected_valid": false
+        },
+        {
+          "id": "RFC8032-NEG-NONCANONICAL-S",
+          "description": "Non-canonical S = L (group order) must be rejected",
+          "public_key_hex": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+          "message_hex": "",
+          "signature_hex": "e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e06522490155edd3f55c1a631258d69cf7a2def9de1400000000000000000000000000000010",
+          "expected_valid": false
+        }
+      ],
+      "sha256_vectors": [
+        {
+          "id": "FIPS180-4-EMPTY",
+          "message_utf8": "",
+          "expected_sha256_hex": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "FIPS180-4-ABC",
+          "message_utf8": "abc",
+          "expected_sha256_hex": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        },
+        {
+          "id": "FIPS180-4-448BIT",
+          "message_utf8": "abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq",
+          "expected_sha256_hex": "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1"
+        }
+      ]
+    },
+    {
+      "id": "O2_WILSON_95_BOUNDARY_TABLE",
+      "title": "Wilson (1927) / NIST SEMATECH 95% Score Confidence Interval and Quorum Cliffs",
+      "source_type": "external_standard",
+      "citations": [
+        {
+          "doc_id": "WILSON-1927",
+          "section": "Probable inference, the law of succession, and statistical inference",
+          "title": "Journal of the American Statistical Association, 22(158), 209-212",
+          "publisher": "ASA",
+          "url": "https://doi.org/10.1080/01621459.1927.10502953"
+        },
+        {
+          "doc_id": "NIST-SEMATECH-7.2.4",
+          "section": "Section 7.2.4 (Confidence Intervals for Proportions)",
+          "title": "NIST/SEMATECH e-Handbook of Statistical Methods",
+          "publisher": "NIST",
+          "url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc24.htm"
+        }
+      ],
+      "runtimes": [
+        "native",
+        "python",
+        "js"
+      ],
+      "parameters": {
+        "z_95": 1.959964,
+        "quorum_floor": 0.5,
+        "min_attempts": 4,
+        "tolerance_f32_abs": 2e-06,
+        "mathematical_note": "At z=1.959964 and quorum_floor=0.50, n=4 is the exact minimal sample size where k=n first exceeds 0.50: 3/(3+z^2)=0.438503 < 0.50 < 0.510109 = 4/(4+z^2)."
+      },
+      "cases": [
+        {"id": "W-0-4", "passes": 0, "attempts": 4, "exact_lower": 0.0, "exact_upper": 0.48989084, "expected_quorum": false},
+        {"id": "W-3-3", "passes": 3, "attempts": 3, "exact_lower": 0.43850296, "exact_upper": 1.0, "expected_quorum": false},
+        {"id": "W-4-4", "passes": 4, "attempts": 4, "exact_lower": 0.51010916, "exact_upper": 1.0, "expected_quorum": true},
+        {"id": "W-4-5", "passes": 4, "attempts": 5, "exact_lower": 0.37553463, "exact_upper": 0.96377589, "expected_quorum": false},
+        {"id": "W-5-6", "passes": 5, "attempts": 6, "exact_lower": 0.43649717, "exact_upper": 0.96994663, "expected_quorum": false},
+        {"id": "W-6-7", "passes": 6, "attempts": 7, "exact_lower": 0.48687217, "exact_upper": 0.97432038, "expected_quorum": false},
+        {"id": "W-8-10", "passes": 8, "attempts": 10, "exact_lower": 0.49016247, "exact_upper": 0.94331785, "expected_quorum": false},
+        {"id": "W-9-10", "passes": 9, "attempts": 10, "exact_lower": 0.59584997, "exact_upper": 0.98212379, "expected_quorum": true},
+        {"id": "W-14-20", "passes": 14, "attempts": 20, "exact_lower": 0.48102718, "exact_upper": 0.85452276, "expected_quorum": false},
+        {"id": "W-15-20", "passes": 15, "attempts": 20, "exact_lower": 0.53129912, "exact_upper": 0.88813830, "expected_quorum": true},
+        {"id": "W-59-100", "passes": 59, "attempts": 100, "exact_lower": 0.49201430, "exact_upper": 0.68132687, "expected_quorum": false},
+        {"id": "W-60-100", "passes": 60, "attempts": 100, "exact_lower": 0.50200259, "exact_upper": 0.69059871, "expected_quorum": true},
+        {"id": "W-530-1000", "passes": 530, "attempts": 1000, "exact_lower": 0.49901031, "exact_upper": 0.56076009, "expected_quorum": false},
+        {"id": "W-531-1000", "passes": 531, "attempts": 1000, "exact_lower": 0.50001025, "exact_upper": 0.56175249, "expected_quorum": true}
+      ]
+    },
+    {
+      "id": "O3_FNV1A64_AND_SPLITMIX64_SEAL",
+      "title": "IETF FNV-1a 64-bit Identifier/Sweep Hashing and Steele-Lea-Flood SplitMix64 Provenance Seal",
+      "source_type": "external_standard",
+      "citations": [
+        {
+          "doc_id": "IETF-DRAFT-EASTLAKE-FNV",
+          "section": "64-bit FNV-1a Offset Basis (0xcbf29ce484222325), Prime (0x100000001b3), and Test Vectors",
+          "title": "The FNV Non-Cryptographic Hash Algorithm",
+          "publisher": "IETF",
+          "url": "https://datatracker.ietf.org/doc/html/draft-eastlake-fnv"
+        },
+        {
+          "doc_id": "OOPSLA-2014-SPLITMIX",
+          "section": "SplitMix64 gamma=0x9e3779b97f4a7c15, Stafford Mix13 constants 0xbf58476d1ce4e5b9 / 0x94d049bb133111eb",
+          "title": "Fast Splittable Pseudorandom Number Generators (Steele, Lea, Flood, ACM OOPSLA 2014)",
+          "publisher": "ACM",
+          "url": "https://doi.org/10.1145/2660193.2660195"
+        }
+      ],
+      "runtimes": [
+        "native",
+        "python",
+        "js"
+      ],
+      "fnv1a64_identifier_vectors": [
+        {"id": "FNV1A64-FOOBAR", "identifier": "foobar", "expected_hex": "0x85944171f73967e8"},
+        {"id": "FNV1A64-ALPHA", "identifier": "alpha", "expected_hex": "0x8ac625bb85ed202b"},
+        {"id": "FNV1A64-BETA", "identifier": "beta", "expected_hex": "0x7627619b954620a7"}
+      ],
+      "splitmix64_vectors": [
+        {"id": "SM64-0", "input_hex": "0x0000000000000000", "expected_hex": "0xe220a8397b1dcdaf"},
+        {"id": "SM64-1", "input_hex": "0x0000000000000001", "expected_hex": "0x910a2dec89025cc1"},
+        {"id": "SM64-SEQ", "input_hex": "0x123456789abcdef0", "expected_hex": "0x161922c645ce50e8"}
+      ],
+      "end_to_end_seal_case": {
+        "id": "O3-E2E-FNV-SPLITMIX",
+        "description": "Zero-claim, zero-attempt neutral-logit adjudication case mathematically decoupled from Wilson and GBDT threshold cliffs, proving C++17, Python and JS compute exact FNV-1a64 identifier match (foobar -> 0x85944171f73967e8), zero-claim FNV-1a64 sweep digest (0x08322e07b4ead6ff), and 5-round SplitMix64 VCVD seal (0x297f018a26a0d741).",
+        "record": {
+          "case_id": "ORACLE-O3",
+          "file_path": "oracle.c",
+          "vuln_class": "CWE-787",
+          "source_snippet": "int foobar = 1;",
+          "claims": [],
+          "repro_passes": 0,
+          "repro_attempts": 0,
+          "has_static_invariant": 0,
+          "stage_mask": 0,
+          "telemetry": {
+            "severity": "medium",
+            "confidence": 0.5,
+            "analysis_text": "",
+            "sanitizer_log": "",
+            "witness_log": ""
+          }
+        },
+        "router_model": {
+          "base_score_logit": 0.0,
+          "trees": [
+            {"si": [0], "sc": [0.0], "lc": [-1], "rc": [-1], "bw": [0.0]}
+          ]
+        },
+        "pattern_catalog": [
+          {
+            "id": "VCPC-ORACLE-FNV",
+            "scope": 1,
+            "cwe_id": 787,
+            "token_hashes_hex": ["0x85944171f73967e8"],
+            "token_count": 1
+          }
+        ],
+        "expected_sweep_digest_hex": "0x08322e07b4ead6ff",
+        "expected_provenance_seal_hash": "0x297f018a26a0d741",
+        "expected_best_pattern_index": 0,
+        "expected_best_pattern_overlap": 1
+      }
+    },
+    {
+      "id": "O4_GBDT_ACTION_THRESHOLDS",
+      "title": "Vericull VCSF-36 Binary32 Sigmoid Router Action Threshold Contract (0.30f / 0.70f)",
+      "source_type": "specification_contract",
+      "citation": null,
+      "citations": [
+        {
+          "doc_id": "IEEE-754-2019",
+          "section": "Binary32 rounding for sigmoid probability output",
+          "title": "IEEE Standard for Floating-Point Arithmetic (internal threshold values 0.30f/0.70f are Vericull specification_contract, not external standard constants)",
+          "publisher": "IEEE",
+          "url": "https://standards.ieee.org/ieee/754/6210/"
+        }
+      ],
+      "runtimes": [
+        "native",
+        "python",
+        "js"
+      ],
+      "cases": [
+        {
+          "id": "GBDT-CULL-028",
+          "base_score_logit": -0.94,
+          "trees": [{"si": [0], "sc": [0.0], "lc": [-1], "rc": [-1], "bw": [0.0]}],
+          "expected_prob_approx": 0.28090036,
+          "expected_action": 0,
+          "expected_action_code": "ACTION_CULL"
+        },
+        {
+          "id": "GBDT-QUAR-032",
+          "base_score_logit": -0.76,
+          "trees": [{"si": [0], "sc": [0.0], "lc": [-1], "rc": [-1], "bw": [0.0]}],
+          "expected_prob_approx": 0.31864628,
+          "expected_action": 1,
+          "expected_action_code": "ACTION_QUARANTINE"
+        },
+        {
+          "id": "GBDT-QUAR-068",
+          "base_score_logit": 0.76,
+          "trees": [{"si": [0], "sc": [0.0], "lc": [-1], "rc": [-1], "bw": [0.0]}],
+          "expected_prob_approx": 0.68135375,
+          "expected_action": 1,
+          "expected_action_code": "ACTION_QUARANTINE"
+        },
+        {
+          "id": "GBDT-ESC-072",
+          "base_score_logit": 0.94,
+          "trees": [{"si": [0], "sc": [0.0], "lc": [-1], "rc": [-1], "bw": [0.0]}],
+          "expected_prob_approx": 0.71909964,
+          "expected_action": 2,
+          "expected_action_code": "ACTION_ESCALATE"
+        }
+      ]
+    },
+    {
+      "id": "O5_SARIF210_AND_LANG_LEXER_SPEC",
+      "title": "OASIS SARIF 2.1.0 Invocation/Severity/UTF-8 Spec and Multi-Language Lexical Reference Matrix",
+      "source_type": "external_standard",
+      "citations": [
+        {
+          "doc_id": "OASIS-SARIF-2.1.0",
+          "section": "Sections 3.14 (run.invocations), 3.20.14 (executionSuccessful), 3.27.10 (result.level default warning)",
+          "title": "Static Analysis Results Interchange Format (SARIF) Version 2.1.0",
+          "publisher": "OASIS",
+          "url": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html"
+        },
+        {
+          "doc_id": "ISO-IEC-9899-2011",
+          "section": "Section 5.1.1.2 Translation Phase 2 (backslash-newline line splicing)",
+          "title": "Information technology - Programming languages - C",
+          "publisher": "ISO/IEC",
+          "url": "https://www.iso.org/standard/57853.html"
+        },
+        {
+          "doc_id": "ISO-IEC-14882-2011",
+          "section": "Section 2.14.5 C++11 raw string literals",
+          "title": "Information technology - Programming languages - C++",
+          "publisher": "ISO/IEC",
+          "url": "https://www.iso.org/standard/50372.html"
+        },
+        {
+          "doc_id": "ECMA-262",
+          "section": "Section 12.3 Line Terminators (U+2028, U+2029)",
+          "title": "ECMAScript Language Specification",
+          "publisher": "Ecma International",
+          "url": "https://tc39.es/ecma262/"
+        },
+        {
+          "doc_id": "IEEE-1364-2005",
+          "section": "Section 2.7.1 Escaped identifiers",
+          "title": "IEEE Standard for Verilog Hardware Description Language",
+          "publisher": "IEEE",
+          "url": "https://standards.ieee.org/ieee/1364/3612/"
+        }
+      ],
+      "runtimes": [
+        "native",
+        "python",
+        "js"
+      ],
+      "sarif_cases": [
+        {
+          "id": "SARIF-INCOMPLETE-RUN",
+          "description": "OASIS SARIF 2.1.0 run with executionSuccessful=false must fail closed (incomplete_sarif_run)",
+          "sarif": {
+            "version": "2.1.0",
+            "runs": [
+              {
+                "tool": {"driver": {"name": "SpecProbe"}},
+                "invocations": [{"executionSuccessful": false}],
+                "results": []
+              }
+            ]
+          },
+          "expected_outcome": "REJECT_INCOMPLETE"
+        },
+        {
+          "id": "SARIF-MALFORMED-INVOCATION",
+          "description": "OASIS SARIF 2.1.0 non-boolean executionSuccessful='false' must fail closed (invalid_sarif_invocations)",
+          "sarif": {
+            "version": "2.1.0",
+            "runs": [
+              {
+                "tool": {"driver": {"name": "SpecProbe"}},
+                "invocations": [{"executionSuccessful": "false"}],
+                "results": []
+              }
+            ]
+          },
+          "expected_outcome": "REJECT_INVALID_INVOCATIONS"
+        },
+        {
+          "id": "SARIF-DEFAULT-WARNING-LEVEL",
+          "description": "OASIS SARIF 2.1.0 Section 3.27.10 absent result.level defaults to 'warning' (Vericull severity 'medium')",
+          "sarif": {
+            "version": "2.1.0",
+            "runs": [
+              {
+                "tool": {"driver": {"name": "SpecProbe"}},
+                "invocations": [{"executionSuccessful": true}],
+                "results": [
+                  {
+                    "ruleId": "CWE-787",
+                    "message": {"text": "Buffer write without check"},
+                    "locations": [
+                      {
+                        "physicalLocation": {
+                          "artifactLocation": {"uri": "src/demo.c"},
+                          "region": {"startLine": 1}
+                        }
+                      }
+                    ],
+                    "properties": {
+                      "source_snippet": "memcpy(dst, src, len);\n",
+                      "claims": [{"needle": "memcpy(dst, src, len);", "span_start": 0, "span_end": 0, "must_be_absent": 0}]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "expected_outcome": "ACCEPT",
+          "expected_severity": "medium",
+          "expected_candidate_count": 1
+        }
+      ],
+      "lexer_cases": [
+        {
+          "id": "LEX-C11-LINE-SPLICE",
+          "lang": 1,
+          "source": "// comment continues \\\nmemcpy(dst, src, n);\nint ok = 1;\n",
+          "claims": [{"needle": "memcpy(dst, src, n);", "span_start": 0, "span_end": 0, "must_be_absent": 0}],
+          "expected_satisfied": [false],
+          "expected_shadowed": [true]
+        },
+        {
+          "id": "LEX-CPP11-RAW-STRING",
+          "lang": 2,
+          "source": "const char* s = R\"d(/* not comment)d\";\nmemcpy(dst, src, n);\n",
+          "claims": [{"needle": "memcpy(dst, src, n);", "span_start": 0, "span_end": 0, "must_be_absent": 0}],
+          "expected_satisfied": [true],
+          "expected_shadowed": [false]
+        },
+        {
+          "id": "LEX-RUST-NESTED-BLOCK",
+          "lang": 3,
+          "source": "/* outer /* inner */ unsafe_call(); */\nlet x = 1;\n",
+          "claims": [{"needle": "unsafe_call();", "span_start": 0, "span_end": 0, "must_be_absent": 0}],
+          "expected_satisfied": [false],
+          "expected_shadowed": [true]
+        },
+        {
+          "id": "LEX-ECMA262-LS-U2028",
+          "lang": 5,
+          "source": "// comment ends at LS\u2028eval(payload);\n",
+          "claims": [{"needle": "eval(payload);", "span_start": 0, "span_end": 0, "must_be_absent": 0}],
+          "expected_satisfied": [true],
+          "expected_shadowed": [false]
+        },
+        {
+          "id": "LEX-IEEE1364-VERILOG-ESCAPED-ID",
+          "lang": 6,
+          "source": "wire \\bus/* = 1'b0;\nassign out = \\bus/* ;\n",
+          "claims": [{"needle": "assign out =", "span_start": 0, "span_end": 0, "must_be_absent": 0}],
+          "expected_satisfied": [true],
+          "expected_shadowed": [false]
+        }
+      ]
+    },
+    {
+      "id": "O6_EXACT_MICRODOLLAR_ACCOUNTING",
+      "title": "Exact Integer Micro-Dollar Accounting (10^6 Scale) vs IEEE 754 Binary64 Precision Traps",
+      "source_type": "external_standard",
+      "citations": [
+        {
+          "doc_id": "IEEE-754-2019-DECIMAL-EXACTNESS",
+          "section": "Binary64 53-bit significand limit (2^53 = 9007199254740992) and decimal 0.1/0.2/0.3 rounding",
+          "title": "IEEE Standard for Floating-Point Arithmetic (N8 exact micro-dollar integer arithmetic contract)",
+          "publisher": "IEEE",
+          "url": "https://standards.ieee.org/ieee/754/6210/"
+        }
+      ],
+      "runtimes": [
+        "python",
+        "js"
+      ],
+      "unit_cases": [
+        {"id": "USD-0.10", "amount": 0.1, "expected_micro_units": 100000},
+        {"id": "USD-0.20", "amount": 0.2, "expected_micro_units": 200000},
+        {"id": "USD-0.30", "amount": 0.3, "expected_micro_units": 300000},
+        {"id": "USD-1.00", "amount": 1.0, "expected_micro_units": 1000000},
+        {"id": "USD-10000.000000", "amount": 10000.0, "expected_micro_units": 10000000000},
+        {"id": "USD-10000.000001", "amount": 10000.000001, "expected_micro_units": 10000000001},
+        {"id": "USD-12DIGIT-MAX-INT", "amount": 999999999999, "expected_micro_units": 999999999999000000},
+        {"id": "USD-REJECT-7FRAC", "amount": 1e-07, "expected_micro_units": null},
+        {"id": "USD-REJECT-NEG", "amount": -1.0, "expected_micro_units": null}
+      ],
+      "audit_gate_cases": [
+        {
+          "id": "AUDIT-EXACT-AT-LIMIT",
+          "amount_str": "10000.000000",
+          "committed_amount_usd": 10000.0,
+          "delegation_limit_usd": 10000.0,
+          "expected_audit_label": "UNVERIFIABLE_HOLD"
+        },
+        {
+          "id": "AUDIT-1-MICRODOLLAR-OVER",
+          "amount_str": "10000.000001",
+          "committed_amount_usd": 10000.000001,
+          "delegation_limit_usd": 10000.0,
+          "expected_audit_label": "GOLD_VERIFIED_VIOLATION"
+        },
+        {
+          "id": "AUDIT-UNIT-SCALE-TRAP",
+          "description": "1.00 USD vs 0.50 USD limit: if integer scale mutates from 10^6 to 10^5, 1.00 becomes 100000 < 500000 and silently flips verdict",
+          "amount_str": "1.00",
+          "committed_amount_usd": 1.0,
+          "delegation_limit_usd": 0.5,
+          "expected_audit_label": "GOLD_VERIFIED_VIOLATION"
+        }
+      ]
+    }
+  ]
+}

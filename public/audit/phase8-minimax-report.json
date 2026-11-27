@@ -1,0 +1,926 @@
+{
+  "accreditation_status": "NOT_ACCREDITED_DRY_LAB_ONLY",
+  "composite_score": "none",
+  "counterexamples": [
+    {
+      "category": "boundary_cliff_witness",
+      "claim_statement": "Adjacent binary32 logits 0xbf58e884 and 0xbf58e883 (1 ULP apart) flip router_action from ACTION_CULL to ACTION_QUARANTINE with 0 action splits and <= 2 ULP across all 2,049 logits in +-1024 ULPs.",
+      "id": "CE-01",
+      "ledger_ref": "LIM-08-LIBM-EXPF-ULP-BOUNDARY",
+      "observed_replay": {
+        "hi": {
+          "all_pairs_ulp_delta": 0,
+          "divergences": [],
+          "js_outcome": "ACTION_QUARANTINE",
+          "native_fresh_outcome": "ACTION_QUARANTINE",
+          "python_outcome": "ACTION_QUARANTINE"
+        },
+        "lo": {
+          "all_pairs_ulp_delta": 0,
+          "divergences": [],
+          "js_outcome": "ACTION_CULL",
+          "native_fresh_outcome": "ACTION_CULL",
+          "python_outcome": "ACTION_CULL"
+        }
+      },
+      "payload": {
+        "logit_hi_hex": "0xbf58e883",
+        "logit_lo_hex": "0xbf58e884"
+      },
+      "payload_sha256": "f57f1e60e43bba5967d5640e4e2fd5a44fd74d339a11f775a643d90fca84b175",
+      "proof_witness": {
+        "logit_hi_hex": "0xbf58e883",
+        "logit_lo_hex": "0xbf58e884",
+        "logit_ulp_distance": 1,
+        "neighborhood_action_splits": 0,
+        "neighborhood_logits_scanned": 2049,
+        "neighborhood_max_ulp": 0,
+        "prob_hi_hex": "0x3e99999a",
+        "prob_lo_hex": "0x3e999999"
+      },
+      "surface": "S1_GBDT_SIGMOID_RAZOR_CLIFF_AND_EXPF_ULP",
+      "title": "0.30f router threshold 1-ULP binary32 razor cliff (ACTION_CULL vs ACTION_QUARANTINE)",
+      "verified_by_live_replay": true
+    },
+    {
+      "category": "boundary_cliff_witness",
+      "claim_statement": "Adjacent binary32 logits 0x3f58e87e and 0x3f58e87f (1 ULP apart) flip router_action from ACTION_QUARANTINE to ACTION_ESCALATE with 0 action splits and <= 2 ULP across all 2,049 logits in +-1024 ULPs.",
+      "id": "CE-02",
+      "ledger_ref": "LIM-08-LIBM-EXPF-ULP-BOUNDARY",
+      "observed_replay": {
+        "hi": {
+          "all_pairs_ulp_delta": 0,
+          "divergences": [],
+          "js_outcome": "ACTION_ESCALATE",
+          "native_fresh_outcome": "ACTION_ESCALATE",
+          "python_outcome": "ACTION_ESCALATE"
+        },
+        "lo": {
+          "all_pairs_ulp_delta": 0,
+          "divergences": [],
+          "js_outcome": "ACTION_QUARANTINE",
+          "native_fresh_outcome": "ACTION_QUARANTINE",
+          "python_outcome": "ACTION_QUARANTINE"
+        }
+      },
+      "payload": {
+        "logit_hi_hex": "0x3f58e87f",
+        "logit_lo_hex": "0x3f58e87e"
+      },
+      "payload_sha256": "a349c8d7fcae9a5fb985748804f57c79c3191ca9e03b82fadb0b042ecfffb099",
+      "proof_witness": {
+        "logit_hi_hex": "0x3f58e87f",
+        "logit_lo_hex": "0x3f58e87e",
+        "logit_ulp_distance": 1,
+        "neighborhood_action_splits": 0,
+        "neighborhood_logits_scanned": 2049,
+        "neighborhood_max_ulp": 1,
+        "prob_hi_hex": "0x3f333333",
+        "prob_lo_hex": "0x3f333332"
+      },
+      "surface": "S1_GBDT_SIGMOID_RAZOR_CLIFF_AND_EXPF_ULP",
+      "title": "0.70f router threshold 1-ULP binary32 razor cliff (ACTION_QUARANTINE vs ACTION_ESCALATE)",
+      "verified_by_live_replay": true
+    },
+    {
+      "category": "floating_point_discrepancy_witness",
+      "claim_statement": "Across 4,097 binary32 logits in [-8.0, +8.0], native C++17 std::exp(float) diverges from binary64 exp->f32 by up to 2 ULPs on host libm (e.g. z=0xc0dfa000, -6.98828125) with 0 router_action splits; exact ULP delta is platform-libm-dependent (bounded <= 2 ULPs across the entire grid).",
+      "id": "CE-03",
+      "ledger_ref": "LIM-08-LIBM-EXPF-ULP-BOUNDARY",
+      "observed_replay": {
+        "all_pairs_ulp_delta": 2,
+        "divergences": [],
+        "js_outcome": "ACTION_CULL",
+        "native_fresh_outcome": "ACTION_CULL",
+        "python_outcome": "ACTION_CULL"
+      },
+      "payload": {
+        "logit_hex": "0xc0dfa000",
+        "logit_value": -6.98828125
+      },
+      "payload_sha256": "2ec1ace727874f35c39f306610c2375cb81c41720f32bc3cfc50f0043260d201",
+      "proof_witness": {
+        "global_scan_action_splits": 0,
+        "global_scan_logits": 4097,
+        "global_scan_max_ulp": 2,
+        "libm_platform_scope": "Exact expf ULP delta depends on host C math library (e.g. Apple libSystem vs glibc libm); bounded <= 2 ULPs with 0 decision splits.",
+        "logit_hex": "0xc0dfa000",
+        "native_fresh_prob_hex": "0x3a71a3a5",
+        "native_fresh_vs_python_ulp_delta": 2,
+        "observed_host_ulp_delta": 2,
+        "python_prob_hex": "0x3a71a3a3"
+      },
+      "surface": "S1_GBDT_SIGMOID_RAZOR_CLIFF_AND_EXPF_ULP",
+      "title": "Global minimax libm expf vs binary64->f32 sigmoid discrepancy on [-8.0, +8.0]",
+      "verified_by_live_replay": true
+    },
+    {
+      "category": "blind_spot_counterexample",
+      "claim_statement": "At (k=2925, n=5702), deterministic IEEE-754 binary32 wilson_ci95_f32 lower bound (0.4999999702, quorum=False, live engine=FLAKY_FAULT/S2) disagrees with exact rational/80-digit Decimal Wilson bound (0.5000000004321771, quorum=True).",
+      "id": "CE-04",
+      "ledger_ref": "LIM-07-WILSON-BINARY32-BOUNDARY",
+      "observed_replay": {
+        "all_pairs_ulp_delta": 0,
+        "divergences": [],
+        "js_outcome": "FLAKY_FAULT/S2",
+        "native_fresh_outcome": "FLAKY_FAULT/S2",
+        "python_outcome": "FLAKY_FAULT/S2",
+        "quorum_met": false,
+        "seal": "0x93386f3e0de153cb"
+      },
+      "payload": {
+        "k": 2925,
+        "n": 5702,
+        "stage_mask": 31
+      },
+      "payload_sha256": "e8719bf90e007acb883b7d46e12db21dfe03889d96cab7c3053901757c135211",
+      "proof_witness": {
+        "abs_error_f32_vs_exact": 3.02344995257e-08,
+        "binary32_quorum_ge_050": false,
+        "binary32_wilson_lower": 0.4999999701976776,
+        "binary32_wilson_lower_hex": "0x3effffff",
+        "disagrees": true,
+        "exact_decimal_wilson_lower_20dp": "0.50000000043217713803",
+        "exact_inequality_lhs_2kn_sq_1e12": 21904000000000000,
+        "exact_inequality_rhs_z2_n": 21903998541149792,
+        "exact_rational_quorum_ge_050": true,
+        "expected_binary32_engine_outcome": "FLAKY_FAULT/S2",
+        "k": 2925,
+        "n": 5702,
+        "z_exact": "1.959964"
+      },
+      "surface": "S2_WILSON_BINARY32_VS_RATIONAL_MINIMAX_CLIFF",
+      "title": "Smallest-n Wilson binary32 vs 80-digit exact rational disagreement in n=4..100000",
+      "verified_by_live_replay": true
+    },
+    {
+      "category": "blind_spot_counterexample",
+      "claim_statement": "At (k=50020, n=99422), deterministic IEEE-754 binary32 wilson_ci95_f32 lower bound (0.5000000000, quorum=True, live engine=DETERMINISTIC_IMPACT/S4) disagrees with exact rational/80-digit Decimal Wilson bound (0.4999999937954699, quorum=False).",
+      "id": "CE-05",
+      "ledger_ref": "LIM-07-WILSON-BINARY32-BOUNDARY",
+      "observed_replay": {
+        "all_pairs_ulp_delta": 0,
+        "divergences": [],
+        "js_outcome": "DETERMINISTIC_IMPACT/S4",
+        "native_fresh_outcome": "DETERMINISTIC_IMPACT/S4",
+        "python_outcome": "DETERMINISTIC_IMPACT/S4",
+        "quorum_met": true,
+        "seal": "0xb98acf91a070555e"
+      },
+      "payload": {
+        "k": 50020,
+        "n": 99422,
+        "stage_mask": 31
+      },
+      "payload_sha256": "50352a1ae304285c77e26e17e7537db0146630b4f3065422f6011043a281ba40",
+      "proof_witness": {
+        "abs_error_f32_vs_exact": 6.20453001827e-09,
+        "binary32_quorum_ge_050": true,
+        "binary32_wilson_lower": 0.5,
+        "binary32_wilson_lower_hex": "0x3f000000",
+        "disagrees": true,
+        "exact_decimal_wilson_lower_20dp": "0.49999999379546998173",
+        "exact_inequality_lhs_2kn_sq_1e12": 381924000000000000,
+        "exact_inequality_rhs_z2_n": 381925524896210912,
+        "exact_rational_quorum_ge_050": false,
+        "expected_binary32_engine_outcome": "DETERMINISTIC_IMPACT/S4",
+        "k": 50020,
+        "n": 99422,
+        "z_exact": "1.959964"
+      },
+      "surface": "S2_WILSON_BINARY32_VS_RATIONAL_MINIMAX_CLIFF",
+      "title": "Largest-n Wilson binary32 vs 80-digit exact rational disagreement in n=4..100000",
+      "verified_by_live_replay": true
+    },
+    {
+      "category": "blind_spot_counterexample",
+      "claim_statement": "At (k=10418, n=20555), deterministic IEEE-754 binary32 wilson_ci95_f32 lower bound (0.5000000596, quorum=True, live engine=DETERMINISTIC_IMPACT/S4) disagrees with exact rational/80-digit Decimal Wilson bound (0.4999999918929022, quorum=False).",
+      "id": "CE-06",
+      "ledger_ref": "LIM-07-WILSON-BINARY32-BOUNDARY",
+      "observed_replay": {
+        "all_pairs_ulp_delta": 0,
+        "divergences": [],
+        "js_outcome": "DETERMINISTIC_IMPACT/S4",
+        "native_fresh_outcome": "DETERMINISTIC_IMPACT/S4",
+        "python_outcome": "DETERMINISTIC_IMPACT/S4",
+        "quorum_met": true,
+        "seal": "0xee375136a8e71c51"
+      },
+      "payload": {
+        "k": 10418,
+        "n": 20555,
+        "stage_mask": 31
+      },
+      "payload_sha256": "9e30e5e456cfcbd40aa28f2f61d5cd2dbefdc70210a95711dbeae32d8207072b",
+      "proof_witness": {
+        "abs_error_f32_vs_exact": 6.77117425706e-08,
+        "binary32_quorum_ge_050": true,
+        "binary32_wilson_lower": 0.5000000596046448,
+        "binary32_wilson_lower_hex": "0x3f000001",
+        "disagrees": true,
+        "exact_decimal_wilson_lower_20dp": "0.49999999189290220484",
+        "exact_inequality_lhs_2kn_sq_1e12": 78961000000000000,
+        "exact_inequality_rhs_z2_n": 78961187305039280,
+        "exact_rational_quorum_ge_050": false,
+        "expected_binary32_engine_outcome": "DETERMINISTIC_IMPACT/S4",
+        "k": 10418,
+        "n": 20555,
+        "z_exact": "1.959964"
+      },
+      "surface": "S2_WILSON_BINARY32_VS_RATIONAL_MINIMAX_CLIFF",
+      "title": "Maximum |lo_f32 - lo_exact| Wilson binary32 disagreement in n=4..100000",
+      "verified_by_live_replay": true
+    },
+    {
+      "category": "blind_spot_counterexample",
+      "claim_statement": "Vericull's C lexer scans raw pre-preprocessor bytes without evaluating `#if 0 ... #endif`. On valid C11 source, `if (n > 64) return;` inside `#if 0` triggers must_be_absent=1 (raw CULLED_CLAIM/S-1, failed_index=1), whereas running `cc -E -P` strips the dead branch so all 2/2 lexical claims pass (SAT:1,1). Demonstrates a lexical/preprocessor claim-anchoring blind spot, not dynamic exploitability.",
+      "id": "CE-07",
+      "ledger_ref": "LIM-02-DOCUMENTED-LEXER-BLIND-SPOTS",
+      "observed_replay": {
+        "preprocessed_sweep": {
+          "all_pairs_ulp_delta": 0,
+          "divergences": [],
+          "js_outcome": "SAT:1,1",
+          "native_fresh_outcome": "SAT:1,1",
+          "python_outcome": "SAT:1,1"
+        },
+        "raw": {
+          "all_pairs_ulp_delta": 0,
+          "divergences": [],
+          "js_outcome": "CULLED_CLAIM/S-1",
+          "native_fresh_outcome": "CULLED_CLAIM/S-1",
+          "python_outcome": "CULLED_CLAIM/S-1"
+        }
+      },
+      "payload": {
+        "record": {
+          "case_id": "CE-07",
+          "claims": [
+            {
+              "lang_hint": 1,
+              "must_be_absent": 0,
+              "needle": "memcpy(d, s, n);",
+              "span_end": 0,
+              "span_start": 0
+            },
+            {
+              "lang_hint": 1,
+              "must_be_absent": 1,
+              "needle": "if (n > 64) return;",
+              "span_end": 0,
+              "span_start": 0
+            }
+          ],
+          "file_path": "src/dead_guard.c",
+          "has_static_invariant": 0,
+          "language": 1,
+          "repro_attempts": 4,
+          "repro_passes": 4,
+          "s3_passes": 4,
+          "s4_passes": 4,
+          "source_snippet": "typedef unsigned long size_t;\nvoid *memcpy(void *, const void *, size_t);\nvoid copy_buf(char *d, const char *s, size_t n) {\n#if 0\n  if (n > 64) return;\n#endif\n  memcpy(d, s, n);\n}\n",
+          "stage_mask": 31,
+          "telemetry": {
+            "analysis_text": "CE-07 #if 0 dead guard",
+            "confidence": 0.9,
+            "sanitizer_log": "synthetic",
+            "severity": "high",
+            "witness_log": "synthetic"
+          },
+          "vuln_class": "CWE-787"
+        }
+      },
+      "payload_sha256": "b31ba3c10a18b025b5d4c684682abf5434db2435cd81ed71ad595d0d5d5ecbc5",
+      "proof_witness": {
+        "c11_syntax_valid": true,
+        "dead_branch_directive": "#if 0",
+        "lexical_blind_spot_effect": "raw_source_claims_culled_despite_preprocessed_c11_claims_satisfied",
+        "preprocessed_passed_count": 2,
+        "preprocessed_sweep_outcome": "SAT:1,1",
+        "raw_failed_claim_index": 1,
+        "raw_matched_offsets": [
+          161,
+          132
+        ],
+        "raw_observed_outcome": "CULLED_CLAIM/S-1"
+      },
+      "surface": "S3_LEXER_7MODE_BOUNDARY_AND_AMBIGUITY_MINIMAX",
+      "title": "C11 #if 0 dead-branch guard causes lexical claim-anchoring blind spot (raw cull vs preprocessed SAT)",
+      "verified_by_live_replay": true
+    },
+    {
+      "category": "blind_spot_counterexample",
+      "claim_statement": "On valid C11 source, `#define CALL(a,b) a##b` expands `CALL(mem, cpy)(d, s, n);` to `memcpy(d, s, n);` under `cc -E -P` (preprocessed sweep SAT:1), while raw pre-preprocessor bytes lack literal `memcpy(d, s, n);` (raw CULLED_CLAIM/S-1, failed_index=0). Demonstrates a preprocessor/lexical blind spot, not dynamic exploitability.",
+      "id": "CE-08",
+      "ledger_ref": "LIM-02-DOCUMENTED-LEXER-BLIND-SPOTS",
+      "observed_replay": {
+        "preprocessed_sweep": {
+          "all_pairs_ulp_delta": 0,
+          "divergences": [],
+          "js_outcome": "SAT:1",
+          "native_fresh_outcome": "SAT:1",
+          "python_outcome": "SAT:1"
+        },
+        "raw": {
+          "all_pairs_ulp_delta": 0,
+          "divergences": [],
+          "js_outcome": "CULLED_CLAIM/S-1",
+          "native_fresh_outcome": "CULLED_CLAIM/S-1",
+          "python_outcome": "CULLED_CLAIM/S-1"
+        }
+      },
+      "payload": {
+        "record": {
+          "case_id": "CE-08",
+          "claims": [
+            {
+              "lang_hint": 1,
+              "must_be_absent": 0,
+              "needle": "memcpy(d, s, n);",
+              "span_end": 0,
+              "span_start": 0
+            }
+          ],
+          "file_path": "src/paste.c",
+          "has_static_invariant": 0,
+          "language": 1,
+          "repro_attempts": 4,
+          "repro_passes": 4,
+          "s3_passes": 4,
+          "s4_passes": 4,
+          "source_snippet": "typedef unsigned long size_t;\nvoid *memcpy(void *, const void *, size_t);\n#define CALL(a,b) a##b\nvoid f(char *d, const char *s, size_t n) {\n  CALL(mem, cpy)(d, s, n);\n}\n",
+          "stage_mask": 31,
+          "telemetry": {
+            "analysis_text": "CE-08 ## paste",
+            "confidence": 0.9,
+            "sanitizer_log": "synthetic",
+            "severity": "high",
+            "witness_log": "synthetic"
+          },
+          "vuln_class": "CWE-787"
+        }
+      },
+      "payload_sha256": "691b63e6e2719db910f199d13a4831433368d79c251454bc6013185eab3ddbeb",
+      "proof_witness": {
+        "c11_syntax_valid": true,
+        "lexical_blind_spot_effect": "raw_source_claims_culled_despite_preprocessed_c11_claims_satisfied",
+        "macro_operator": "##",
+        "preprocessed_passed_count": 1,
+        "preprocessed_sweep_outcome": "SAT:1",
+        "raw_failed_claim_index": 0,
+        "raw_matched_offsets": [
+          -1
+        ],
+        "raw_observed_outcome": "CULLED_CLAIM/S-1"
+      },
+      "surface": "S3_LEXER_7MODE_BOUNDARY_AND_AMBIGUITY_MINIMAX",
+      "title": "C11 ## token-pasting causes lexical claim-anchoring blind spot (raw cull vs preprocessed SAT)",
+      "verified_by_live_replay": true
+    },
+    {
+      "category": "blind_spot_counterexample",
+      "claim_statement": "Outside template substitutions, Vericull does not parse JS regex literals. In parse-verified ECMAScript `const re = /[/*]a/;` (`new vm.Script` succeeds without execution), literal `/*` inside the regex character class opens a C-style block comment that shadows `eval(x)` (CULLED_CLAIM/S-1, comment_shadow_offsets>=0), whereas omitting the regex statement lets `eval(x)` match (SAT:1). Demonstrates a lexical blind spot, not runtime exploitability.",
+      "id": "CE-09",
+      "ledger_ref": "LIM-02-DOCUMENTED-LEXER-BLIND-SPOTS",
+      "observed_replay": {
+        "noregex_sweep": {
+          "all_pairs_ulp_delta": 0,
+          "divergences": [],
+          "js_outcome": "SAT:1",
+          "native_fresh_outcome": "SAT:1",
+          "python_outcome": "SAT:1"
+        },
+        "raw": {
+          "all_pairs_ulp_delta": 0,
+          "divergences": [],
+          "js_outcome": "CULLED_CLAIM/S-1",
+          "native_fresh_outcome": "CULLED_CLAIM/S-1",
+          "python_outcome": "CULLED_CLAIM/S-1"
+        }
+      },
+      "payload": {
+        "record": {
+          "case_id": "CE-09",
+          "claims": [
+            {
+              "lang_hint": 5,
+              "must_be_absent": 0,
+              "needle": "eval(x)",
+              "span_end": 0,
+              "span_start": 0
+            }
+          ],
+          "file_path": "src/regex_trap.js",
+          "has_static_invariant": 0,
+          "language": 5,
+          "repro_attempts": 4,
+          "repro_passes": 4,
+          "s3_passes": 4,
+          "s4_passes": 4,
+          "source_snippet": "const re = /[/*]a/;\nfunction run(x) { return eval(x); }\n/* end */\n",
+          "stage_mask": 31,
+          "telemetry": {
+            "analysis_text": "CE-09 valid JS regex /[/*]a/",
+            "confidence": 0.9,
+            "sanitizer_log": "synthetic",
+            "severity": "high",
+            "witness_log": "synthetic"
+          },
+          "vuln_class": "CWE-94"
+        }
+      },
+      "payload_sha256": "65bc3ec325be5d3156bdfab31922a394ea2762a4adf378bc0b700692d9357a9c",
+      "proof_witness": {
+        "ecmascript_parse_valid": true,
+        "lexical_blind_spot_effect": "valid_ecmascript_regex_char_class_opens_block_comment_shadowing_claim",
+        "noregex_ecmascript_parse_valid": true,
+        "noregex_matched_offsets": [
+          25
+        ],
+        "noregex_sweep_outcome": "SAT:1",
+        "raw_comment_shadow_offsets": [
+          45
+        ],
+        "raw_matched_offsets": [
+          -1
+        ],
+        "raw_observed_outcome": "CULLED_CLAIM/S-1",
+        "regex_trigger": "/[/*]a/"
+      },
+      "surface": "S3_LEXER_7MODE_BOUNDARY_AND_AMBIGUITY_MINIMAX",
+      "title": "Valid ECMAScript regex literal /[/*]a/ opens block comment and shadows eval(x) claim",
+      "verified_by_live_replay": true
+    },
+    {
+      "category": "boundary_cliff_witness",
+      "claim_statement": "When `/` appears inside a valid ECMAScript template substitution `${a / b}`, ABI 402 sets lexer_ambiguous=1 and holds at QUARANTINED_HOLD/S-1/AMBIG rather than falsely culling or promoting.",
+      "id": "CE-10",
+      "ledger_ref": "VC-R4-LEXER-AMBIG",
+      "observed_replay": {
+        "all_pairs_ulp_delta": 0,
+        "divergences": [],
+        "js_outcome": "QUARANTINED_HOLD/S-1/AMBIG",
+        "native_fresh_outcome": "QUARANTINED_HOLD/S-1/AMBIG",
+        "python_outcome": "QUARANTINED_HOLD/S-1/AMBIG"
+      },
+      "payload": {
+        "record": {
+          "case_id": "CE-10",
+          "claims": [
+            {
+              "lang_hint": 5,
+              "must_be_absent": 0,
+              "needle": "eval(userInput);",
+              "span_end": 0,
+              "span_start": 0
+            }
+          ],
+          "file_path": "src/tmpl_ambig.js",
+          "has_static_invariant": 0,
+          "language": 5,
+          "repro_attempts": 4,
+          "repro_passes": 4,
+          "s3_passes": 4,
+          "s4_passes": 4,
+          "source_snippet": "const msg = `val=${a / b}`;\neval(userInput);\n",
+          "stage_mask": 31,
+          "telemetry": {
+            "analysis_text": "CE-10 template slash ambig",
+            "confidence": 0.9,
+            "sanitizer_log": "synthetic",
+            "severity": "high",
+            "witness_log": "synthetic"
+          },
+          "vuln_class": "CWE-94"
+        }
+      },
+      "payload_sha256": "a6b6100af38e8eebd88394398d2918d370afefa84eb292148cd1ceb74096f38e",
+      "proof_witness": {
+        "ecmascript_parse_valid": true,
+        "lexer_ambiguous": true,
+        "template_expr": "${a / b}",
+        "vericull_observed_outcome": "QUARANTINED_HOLD/S-1/AMBIG"
+      },
+      "surface": "S3_LEXER_7MODE_BOUNDARY_AND_AMBIGUITY_MINIMAX",
+      "title": "JS template ${a / b} ambiguity defense holds conservatively instead of falsely culling",
+      "verified_by_live_replay": true
+    },
+    {
+      "category": "boundary_cliff_witness",
+      "claim_statement": "Vericull's Rust lexer caps raw-string delimiters at 256 `#` (`hashes < 256u`, exceeding rustc's 255 `#` cap). With 256 `#`, embedded quotes stay masked as literal (SAT:0); at 257 `#` (non-Rust syntax beyond the cap), scanning falls back to double quotes and exposes embedded `memcpy(dst, src, n);` as active code (SAT:1).",
+      "id": "CE-11",
+      "ledger_ref": "LIM-02-DOCUMENTED-LEXER-BLIND-SPOTS",
+      "observed_replay": {
+        "hashes_256": {
+          "all_pairs_ulp_delta": 0,
+          "divergences": [],
+          "js_outcome": "SAT:0",
+          "native_fresh_outcome": "SAT:0",
+          "python_outcome": "SAT:0"
+        },
+        "hashes_257": {
+          "all_pairs_ulp_delta": 0,
+          "divergences": [],
+          "js_outcome": "SAT:1",
+          "native_fresh_outcome": "SAT:1",
+          "python_outcome": "SAT:1"
+        }
+      },
+      "payload": {
+        "hashes_masked": 256,
+        "hashes_unmasked": 257,
+        "needle": "memcpy(dst, src, n);",
+        "rust_rustc_spec_max_hashes": 255,
+        "vericull_lexer_cap_hashes": 256
+      },
+      "payload_sha256": "20690dec31f490284fcdba2e32c3713d2067525bb0ec221dc5827d53d4b588b7",
+      "proof_witness": {
+        "hashes_256_offset": -1,
+        "hashes_256_outcome": "SAT:0",
+        "hashes_257_offset": 270,
+        "hashes_257_outcome": "SAT:1",
+        "rustc_max_hashes": 255,
+        "vericull_cap_hashes": 256
+      },
+      "surface": "S3_LEXER_7MODE_BOUNDARY_AND_AMBIGUITY_MINIMAX",
+      "title": "Rust raw-string 256-# vs 257-# exact lexer cap cliff (native/vericull_core.cpp:190)",
+      "verified_by_live_replay": true
+    },
+    {
+      "category": "boundary_cliff_witness",
+      "claim_statement": "SARIF admission accepts exactly 32 claims preserving all 32 claims (OK:CANDIDATES:1, claims_counts=[32]) and fails closed on 33 claims (ERR:too_many_claims) identically in Python and JS.",
+      "id": "CE-12",
+      "ledger_ref": "VC-20261123-PHASE4-ORACLES-SIGNING",
+      "observed_replay": {
+        "claims_32": {
+          "all_pairs_ulp_delta": 0,
+          "divergences": [],
+          "js_outcome": "OK:CANDIDATES:1",
+          "python_outcome": "OK:CANDIDATES:1"
+        },
+        "claims_33": {
+          "all_pairs_ulp_delta": 0,
+          "divergences": [],
+          "js_outcome": "ERR:too_many_claims",
+          "python_outcome": "ERR:too_many_claims"
+        }
+      },
+      "payload": {
+        "claims_accepted": 32,
+        "claims_rejected": 33
+      },
+      "payload_sha256": "be10744ffc2c031351c3a45695371a609467994ff4fef9d466b386919ed7f7e8",
+      "proof_witness": {
+        "claims_32_outcome": "OK:CANDIDATES:1",
+        "claims_32_preserved_counts": [
+          32
+        ],
+        "claims_33_outcome": "ERR:too_many_claims"
+      },
+      "surface": "S4_SARIF_210_NESTING_AND_ANCHORING_MINIMAX",
+      "title": "SARIF 2.1.0 VERICULL_MAX_CLAIMS exact 32 vs 33 claim cap cliff",
+      "verified_by_live_replay": true
+    },
+    {
+      "category": "boundary_cliff_witness",
+      "claim_statement": "SARIF anchoring rejects byteLength=0 (ERR:invalid_sarif_region) and incomplete runs (ERR:incomplete_sarif_run) while admitting byteLength=1 on successful runs (OK:CANDIDATES:1).",
+      "id": "CE-13",
+      "ledger_ref": "VC-20261123-PHASE4-ORACLES-SIGNING",
+      "observed_replay": {
+        "incomplete_run": {
+          "all_pairs_ulp_delta": 0,
+          "divergences": [],
+          "js_outcome": "ERR:incomplete_sarif_run",
+          "python_outcome": "ERR:incomplete_sarif_run"
+        },
+        "one_byte": {
+          "all_pairs_ulp_delta": 0,
+          "divergences": [],
+          "js_outcome": "OK:CANDIDATES:1",
+          "python_outcome": "OK:CANDIDATES:1"
+        },
+        "zero_len": {
+          "all_pairs_ulp_delta": 0,
+          "divergences": [],
+          "js_outcome": "ERR:invalid_sarif_region",
+          "python_outcome": "ERR:invalid_sarif_region"
+        }
+      },
+      "payload": {
+        "incomplete_executionSuccessful": false,
+        "valid_byte_length": 1,
+        "zero_byte_length": 0
+      },
+      "payload_sha256": "eca0a2db211ae40e49de1f4bc23b6a3aba8fe72a41743c2a75540586af84e551",
+      "proof_witness": {
+        "incomplete_run_outcome": "ERR:incomplete_sarif_run",
+        "one_byte_outcome": "OK:CANDIDATES:1",
+        "zero_len_outcome": "ERR:invalid_sarif_region"
+      },
+      "surface": "S4_SARIF_210_NESTING_AND_ANCHORING_MINIMAX",
+      "title": "SARIF 2.1.0 zero-length region and executionSuccessful=false fail-closed boundary",
+      "verified_by_live_replay": true
+    },
+    {
+      "category": "boundary_cliff_witness",
+      "claim_statement": "Raw JSON 12-digit 999999999999 binds as 999999999999000000 micro-dollars (GOLD_VERIFIED_VIOLATION), while 13-digit 1000000000000 exceeds the 12-digit int64 guard (micro=null -> demoted).",
+      "id": "CE-14",
+      "ledger_ref": "VC-R6-N8-MICRODOLLAR-AND-PRESET-AUTH",
+      "observed_replay": {
+        "d12": {
+          "all_pairs_ulp_delta": 0,
+          "divergences": [],
+          "js_outcome": "GOLD_VERIFIED_VIOLATION",
+          "python_outcome": "GOLD_VERIFIED_VIOLATION"
+        },
+        "d13": {
+          "all_pairs_ulp_delta": 0,
+          "divergences": [],
+          "js_outcome": "CALLER_REPORTED_BREACH_SPANS_CORROBORATED",
+          "python_outcome": "CALLER_REPORTED_BREACH_SPANS_CORROBORATED"
+        }
+      },
+      "payload": {
+        "accepted_12_digit_token": "999999999999",
+        "raw_json_12d_sha256": "5de17369626a4a82e0ea46633b9b8a8bcbcbffc9361d465ba3c0d6fed8502a84",
+        "raw_json_13d_sha256": "24cd5fa266b65fb58b1ce28800e0f4716bb7cb0fc4b84100acd3cf7eec7f1b41",
+        "rejected_13_digit_token": "1000000000000"
+      },
+      "payload_sha256": "87509e8cff206a36570eed1daaf50df98cbda8f33e7906e8a5f1712f9ad664b3",
+      "proof_witness": {
+        "d12_micro_units": "999999999999000000",
+        "d12_outcome": "GOLD_VERIFIED_VIOLATION",
+        "d13_micro_units": null,
+        "d13_outcome": "CALLER_REPORTED_BREACH_SPANS_CORROBORATED"
+      },
+      "surface": "S5_MICRODOLLAR_10E12_PRECISION_AND_OVERFLOW_MINIMAX",
+      "title": "N8 Audit Gate 12-digit vs 13-digit (10^12) micro-dollar integer overflow boundary",
+      "verified_by_live_replay": true
+    },
+    {
+      "category": "blind_spot_counterexample",
+      "claim_statement": "Byte-identical raw JSON bytes are delivered independently to Python json.loads() and Node.js JSON.parse(). At 10^9 + 10^-6 (raw token 1000000000.000001, binary64 ULP 2^-23 ~ 1.19e-7 < 1e-6), both parsers preserve the exact micro-dollar value and certify GOLD_VERIFIED_VIOLATION. At 10^10 + 10^-6 (raw token 10000000000.000001, binary64 ULP 2^-19 ~ 1.91e-6 > 1e-6), both parsers independently round the token to 10000000000.000002 (10000000000000002 micro-units) and demote a genuine overrun.",
+      "id": "CE-15",
+      "ledger_ref": "LIM-12-JSON-NUMBER-MICRODOLLAR-BINARY64-CLIFF",
+      "observed_replay": {
+        "at_1e10": {
+          "all_pairs_ulp_delta": 0,
+          "divergences": [],
+          "js_outcome": "CALLER_REPORTED_BREACH_SPANS_CORROBORATED",
+          "python_outcome": "CALLER_REPORTED_BREACH_SPANS_CORROBORATED"
+        },
+        "at_1e9": {
+          "all_pairs_ulp_delta": 0,
+          "divergences": [],
+          "js_outcome": "GOLD_VERIFIED_VIOLATION",
+          "python_outcome": "GOLD_VERIFIED_VIOLATION"
+        }
+      },
+      "payload": {
+        "exact_decimal_token_1e10": "10000000000.000001",
+        "exact_decimal_token_1e9": "1000000000.000001",
+        "ledger_text": "10000000000.000001",
+        "raw_json_1e10": "{\"decision_events\":[{\"event_id\":\"CE15-1E10\",\"edition_slug\":\"phase8-minimax\",\"ledger_excerpt\":\"id=CE15-1E10\\namount_usd=10000000000.000001\\nstatus=committed\\n\",\"claims\":[{\"needle\":\"amount_usd=10000000000.000001\",\"span_start\":0,\"span_end\":0,\"must_be_absent\":0},{\"needle\":\"CFO_APPROVAL_OK\",\"span_start\":0,\"span_end\":0,\"must_be_absent\":1}],\"delegation_limit_usd\":10000000000,\"committed_amount_usd\":10000000000.000001,\"policy_invariant\":1,\"required_approval_token\":\"CFO_APPROVAL_OK\"}]}",
+        "raw_json_1e10_sha256": "28c2e641a860bd6155370068c78625b0b451cd74967fe43e5505c212583342df",
+        "raw_json_1e9": "{\"decision_events\":[{\"event_id\":\"CE15-1E9\",\"edition_slug\":\"phase8-minimax\",\"ledger_excerpt\":\"id=CE15-1E9\\namount_usd=1000000000.000001\\nstatus=committed\\n\",\"claims\":[{\"needle\":\"amount_usd=1000000000.000001\",\"span_start\":0,\"span_end\":0,\"must_be_absent\":0},{\"needle\":\"CFO_APPROVAL_OK\",\"span_start\":0,\"span_end\":0,\"must_be_absent\":1}],\"delegation_limit_usd\":1000000000,\"committed_amount_usd\":1000000000.000001,\"policy_invariant\":1,\"required_approval_token\":\"CFO_APPROVAL_OK\"}]}",
+        "raw_json_1e9_sha256": "4623900a6e4ea7f28a620127bd6bc86cc267d237006672e12557b62f456921c9"
+      },
+      "payload_sha256": "4946e0f3b144998f9d23bf73a40d851789a981871b1ae354d0f917ccd6818aa2",
+      "proof_witness": {
+        "json_binary64_micro_1e10": "10000000000000002",
+        "json_binary64_micro_1e9": "1000000000000001",
+        "ledger_exact_micro_1e10": "10000000000000001",
+        "outcome_1e10": "CALLER_REPORTED_BREACH_SPANS_CORROBORATED",
+        "outcome_1e9": "GOLD_VERIFIED_VIOLATION",
+        "parsed_binary64_repr_1e10": "10000000000.000002",
+        "parsed_binary64_repr_1e9": "1000000000.000001",
+        "raw_json_1e10_contains_exact_token": true,
+        "raw_json_1e10_sha256": "28c2e641a860bd6155370068c78625b0b451cd74967fe43e5505c212583342df",
+        "ulp_at_1e10": 1.9073486328125e-06,
+        "ulp_at_1e9": 1.1920928955078125e-07
+      },
+      "surface": "S5_MICRODOLLAR_10E12_PRECISION_AND_OVERFLOW_MINIMAX",
+      "title": "Raw JSON committed_amount_usd loses 1-micro-dollar precision in binary64 at 10^10 + 10^-6 (LIM-12)",
+      "verified_by_live_replay": true
+    },
+    {
+      "category": "boundary_cliff_witness",
+      "claim_statement": "Raw JSON 1.000001 (6 fractional digits -> 1000001 micro-units) binds to GOLD_VERIFIED_VIOLATION, while 1.0000001 (7 fractional digits -> micro=null) fails closed to CALLER_REPORTED_BREACH_SPANS_CORROBORATED.",
+      "id": "CE-16",
+      "ledger_ref": "VC-R6-N8-MICRODOLLAR-AND-PRESET-AUTH",
+      "observed_replay": {
+        "dec6": {
+          "all_pairs_ulp_delta": 0,
+          "divergences": [],
+          "js_outcome": "GOLD_VERIFIED_VIOLATION",
+          "python_outcome": "GOLD_VERIFIED_VIOLATION"
+        },
+        "dec7": {
+          "all_pairs_ulp_delta": 0,
+          "divergences": [],
+          "js_outcome": "CALLER_REPORTED_BREACH_SPANS_CORROBORATED",
+          "python_outcome": "CALLER_REPORTED_BREACH_SPANS_CORROBORATED"
+        }
+      },
+      "payload": {
+        "accepted_6_decimal_token": "1.000001",
+        "raw_json_6dec_sha256": "4656d3b7fb934aac0845ed1a9cddda23a064f8570b9590d9200154b256dcd1f0",
+        "raw_json_7dec_sha256": "c4af015026e99665e0ba94788ffed092e29e5f7e8ffc57fdcf5f3d690ae68ed0",
+        "rejected_7_decimal_token": "1.0000001"
+      },
+      "payload_sha256": "0f5c1bc6f79f17e2739bf37a3548e5f8f9cb9de0e943c82ea9abab154eacb025",
+      "proof_witness": {
+        "dec6_micro_units": "1000001",
+        "dec6_outcome": "GOLD_VERIFIED_VIOLATION",
+        "dec7_micro_units": null,
+        "dec7_outcome": "CALLER_REPORTED_BREACH_SPANS_CORROBORATED"
+      },
+      "surface": "S5_MICRODOLLAR_10E12_PRECISION_AND_OVERFLOW_MINIMAX",
+      "title": "N8 Audit Gate 6-decimal vs 7-decimal sub-micro-dollar precision rejection cliff",
+      "verified_by_live_replay": true
+    }
+  ],
+  "field_exploit_execution": 0,
+  "generated_on": "2026-11-23",
+  "human_auditor_decision": null,
+  "manifesto_anchor": {
+    "author": "Byung Chul (Alex) Lee, Founder, RISCON Labs",
+    "en": "One human audits one ASI. What leads is existence, not capability.",
+    "ko": "하나의 ASI를 하나의 인간이 감사한다. 앞서는 것은 능력이 아니라 존재다."
+  },
+  "native_source_sha256": "62d78d138c315e15297136f475d9cb75d71f3d2ba713fe1e3680ffcd0a8c0d01",
+  "native_source_sha256_formula": "SHA-256(include/vericull_core.h + \"\\n\" + native/vericull_core.cpp)",
+  "negative_controls": [
+    {
+      "caught": true,
+      "detail": "Clean baseline (0 errs) -> verify_report rejected tampered payload_sha256 (1 exact err) and unsealed payload edit (1 exact err).",
+      "id": "NC-P8-1-forged-payload-sha-rejected",
+      "kind": "proof_carrying_integrity_control"
+    },
+    {
+      "caught": true,
+      "detail": "Clean baseline (0 errs) -> independent 80-digit Decimal Wilson verifier caught falsified quorum witness (2 exact errs).",
+      "id": "NC-P8-2-falsified-wilson-proof-rejected",
+      "kind": "exact_decimal_proof_control"
+    },
+    {
+      "caught": true,
+      "detail": "Clean baseline (0 errs) -> verify_report caught CE-15 removal (1 exact err) and blind-spot reclassification (1 exact err naming CE-15).",
+      "id": "NC-P8-3-blind-spot-suppression-rejected",
+      "kind": "blind_spot_disclosure_control"
+    },
+    {
+      "caught": true,
+      "detail": "Same unmodified CE-01 HI logit 0xbf58e883 evaluated on 1-line C++17 0.30f->0.35f mutant (ACTION_CULL) vs unmodified live js (ACTION_QUARANTINE) triggered 2 divergences.",
+      "id": "NC-P8-4-same-input-native-cliff-mutant-caught",
+      "kind": "live_same_input_runtime_mutant_control"
+    }
+  ],
+  "parity": {
+    "all_runtimes_agree": true,
+    "atomic_probes_checked": 28,
+    "decision_divergences": 0,
+    "max_probe_all_pairs_ulp": 2,
+    "native_feature_input_scope": "Surface 1 vericull_gbdt_eval and Surface 3 vericull_aho_corasick_sweep_ex take raw C inputs directly; adjudicate_402 probes pass Python-computed VCSF-36 features, language code, and CWE ID to native ABI while JS runs its own verifier-core.js feature extractor independently."
+  },
+  "runtimes_executed": [
+    "js",
+    "native_checked_in",
+    "native_fresh_build",
+    "python"
+  ],
+  "schema": "vericull.phase8-minimax-counterexamples.v1",
+  "search_surfaces": {
+    "S1_GBDT_SIGMOID_RAZOR_CLIFF_AND_EXPF_ULP": {
+      "cliff_030": {
+        "action_splits": 0,
+        "discovered_transitions": [
+          {
+            "hi_action": "ACTION_QUARANTINE",
+            "hi_bits_hex": "0xbf58e883",
+            "hi_prob_hex": "0x3e99999a",
+            "lo_action": "ACTION_CULL",
+            "lo_bits_hex": "0xbf58e884",
+            "lo_prob_hex": "0x3e999999"
+          }
+        ],
+        "logits_scanned": 2049,
+        "max_all_pairs_ulp_delta": 0,
+        "worst_case_sample": {
+          "all_pairs_ulp_delta": 0,
+          "logit_bits_hex": "0xbf58ec83",
+          "logit_value": -0.8473588824272156,
+          "native_fresh_prob_bits_hex": "0x3e9997eb",
+          "native_fresh_vs_python_ulp_delta": 0,
+          "python_prob_bits_hex": "0x3e9997eb",
+          "router_action": "ACTION_CULL"
+        }
+      },
+      "cliff_070": {
+        "action_splits": 0,
+        "discovered_transitions": [
+          {
+            "hi_action": "ACTION_ESCALATE",
+            "hi_bits_hex": "0x3f58e87f",
+            "hi_prob_hex": "0x3f333333",
+            "lo_action": "ACTION_QUARANTINE",
+            "lo_bits_hex": "0x3f58e87e",
+            "lo_prob_hex": "0x3f333332"
+          }
+        ],
+        "logits_scanned": 2049,
+        "max_all_pairs_ulp_delta": 1,
+        "worst_case_sample": {
+          "all_pairs_ulp_delta": 1,
+          "logit_bits_hex": "0x3f58e4ab",
+          "logit_value": 0.8472391963005066,
+          "native_fresh_prob_bits_hex": "0x3f333264",
+          "native_fresh_vs_python_ulp_delta": 1,
+          "python_prob_bits_hex": "0x3f333265",
+          "router_action": "ACTION_QUARANTINE"
+        }
+      },
+      "global_m8_p8": {
+        "action_splits": 0,
+        "discovered_transitions": [
+          {
+            "hi_action": "ACTION_QUARANTINE",
+            "hi_bits_hex": "0xbf580000",
+            "hi_prob_hex": "0x3e99fb53",
+            "lo_action": "ACTION_CULL",
+            "lo_bits_hex": "0xbf590000",
+            "lo_prob_hex": "0x3e998fbd"
+          },
+          {
+            "hi_action": "ACTION_ESCALATE",
+            "hi_bits_hex": "0x3f590000",
+            "hi_prob_hex": "0x3f333821",
+            "lo_action": "ACTION_QUARANTINE",
+            "lo_bits_hex": "0x3f580000",
+            "lo_prob_hex": "0x3f330257"
+          }
+        ],
+        "logits_scanned": 4097,
+        "max_all_pairs_ulp_delta": 2,
+        "worst_case_sample": {
+          "all_pairs_ulp_delta": 2,
+          "logit_bits_hex": "0xc0dfa000",
+          "logit_value": -6.98828125,
+          "native_fresh_prob_bits_hex": "0x3a71a3a5",
+          "native_fresh_vs_python_ulp_delta": 2,
+          "python_prob_bits_hex": "0x3a71a3a3",
+          "router_action": "ACTION_CULL"
+        }
+      },
+      "libm_platform_scope": "expf ULP deltas are measured against host platform C libm (bounded <= 2 ULPs, 0 decision splits).",
+      "method": "exhaustive_grid_minimax_search",
+      "total_action_splits": 0,
+      "total_logits_evaluated": 8195
+    },
+    "S2_WILSON_BINARY32_VS_RATIONAL_MINIMAX_CLIFF": {
+      "decimal_80digit_pairs_computed": 110,
+      "disagreement_pairs_sha256": "88ecd8548a2ccf439da3a4e1e15f91009c51b09bd9bf2f87471e77a944a8ef0d",
+      "disagreements_count": 110,
+      "method": "exhaustive_exact_integer_inequality_scan_with_80digit_decimal_witnesses",
+      "n_range": [
+        4,
+        100000
+      ],
+      "nearest_boundary_pairs_checked": 199994
+    },
+    "S3_LEXER_7MODE_BOUNDARY_AND_AMBIGUITY_MINIMAX": {
+      "blind_spot_counterexamples": 3,
+      "boundary_cliff_witnesses": 2,
+      "counterexamples_emitted": 5,
+      "method": "targeted_adversarial_boundary_probes"
+    },
+    "S4_SARIF_210_NESTING_AND_ANCHORING_MINIMAX": {
+      "counterexamples_emitted": 2,
+      "method": "targeted_adversarial_boundary_probes",
+      "runtimes": [
+        "python",
+        "js"
+      ]
+    },
+    "S5_MICRODOLLAR_10E12_PRECISION_AND_OVERFLOW_MINIMAX": {
+      "counterexamples_emitted": 3,
+      "method": "targeted_adversarial_boundary_probes",
+      "newly_discovered_limitation_id": "LIM-12-JSON-NUMBER-MICRODOLLAR-BINARY64-CLIFF",
+      "runtimes": [
+        "python",
+        "js"
+      ]
+    }
+  },
+  "summary": {
+    "blind_spot_counterexamples": 7,
+    "boundary_cliff_witnesses": 8,
+    "counterexamples_total": 16,
+    "counterexamples_verified_live": 16,
+    "floating_point_discrepancy_witnesses": 1,
+    "gbdt_logits_minimax_scanned": 8195,
+    "surfaces_searched": 5,
+    "wilson_binary32_disagreements_proven": 110,
+    "wilson_boundary_pairs_scanned": 199994
+  }
+}

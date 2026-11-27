@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Open-Source CI Keys &amp; Enclave Verifier Key Registry — Vericull v4.0</title>
+  <meta name="description" content="Mint a free 500-call / 30-day Ed25519 vc_oss_ Bearer token or register a self-hosted enclave Ed25519 verifier key under VERICULL-ATTEST-V4.">
+  <link rel="canonical" href="https://vericull.risconlabs.com/pilot/">
+  <link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/pilot/">
+  <link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/pilot/">
+  <link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/pilot/">
+  <meta property="og:title" content="Free Open-Source CI Keys &amp; Enclave Verifier Key Registry — Vericull v4.0">
+  <meta property="og:description" content="Mint a free 500-call / 30-day Ed25519 vc_oss_ Bearer token or register a self-hosted enclave Ed25519 verifier key under VERICULL-ATTEST-V4.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vericull.risconlabs.com/pilot/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://vericull.risconlabs.com/pilot/","url":"https://vericull.risconlabs.com/pilot/","name":"Free Open-Source CI Keys \u0026 Enclave Verifier Key Registry | Vericull v4.0","description":"Mint a free 500-call / 30-day Ed25519 vc_oss_ Bearer token or register a self-hosted enclave Ed25519 verifier key under VERICULL-ATTEST-V4.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://vericull.risconlabs.com/#website","url":"https://vericull.risconlabs.com/","name":"Vericull"}}</script>
+  <link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/red-hat-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-nav has-domain">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-aperture" aria-hidden="true"></span>
+        <span>Vericull</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Workbench</a>
+        <a href="/security/">Cybersecurity</a>
+        <a href="/cases/">Security by business</a>
+        <a href="/suite/">5-Service Suite</a>
+        <a href="/docs/">Docs</a>
+      </nav>
+      <div class="nav-right has-domain">
+        <a class="ghost-link nav-ntsb nav-product" href="/ntsb/" aria-label="Vericull NTSB">NTSB</a>
+        <a class="ghost-link nav-ntsb nav-product" href="/domainre/" aria-label="Vericull Domain">DOMAIN</a>
+        <a class="ghost-link nav-release" href="/downloads/">OSS v4.0</a>
+        <a class="btn btn-primary btn-compact nav-cta" href="/pilot/">Free CI Key</a>
+        <details class="site-menu" id="site-menu">
+          <summary class="site-menu-toggle">Menu</summary>
+          <div class="site-menu-panel">
+            <div class="wrap site-menu-inner">
+              <div class="site-menu-grid">
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL</span> Evidence gate</h2>
+            <ul class="site-menu-list">
+              <li><a href="/"><strong>Workbench</strong><span>Check claims against the cited source. Sign the verdict, including cull and hold.</span></a></li>
+              <li><a href="/about/"><strong>About Vericull</strong><span>Our research group, implemented tools and verification scope.</span></a></li>
+              <li><a href="/suite/"><strong>5-Service Suite</strong><span>Audit gate, red-team arena, RTL checks, triage router and post-mortem memory.</span></a></li>
+              <li><a href="/security/"><strong>Cybersecurity</strong><span>The evidence behind security decisions, from asset inventory to incident recovery.</span></a></li>
+              <li><a href="/cases/"><strong>Security by business</strong><span>Law, defence, finance, medicine, design: what each RISCON business has to be able to prove.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL</span> Build it in</h2>
+            <ul class="site-menu-list">
+              <li><a href="/docs/"><strong>Docs</strong><span>Record format, verdict rules, the Edge API and the C11 interface.</span></a></li>
+              <li><a href="/integrations/"><strong>Integrations</strong><span>Pull-request gates for GitHub Actions and GitLab CI.</span></a></li>
+              <li><a href="/downloads/"><strong>Downloads</strong><span>The CLI, the source SDK and the signed reference bundle.</span></a></li>
+              <li><a href="/pilot/" aria-current="page"><strong>Keys &amp; Registry</strong><span>Get a free CI key, or register your own verifier key.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL NTSB</span> AI incident investigation</h2>
+            <ul class="site-menu-list">
+              <li><a href="/ntsb/"><strong>Investigation console</strong><span>Preserve incident logs, inspect the evidence and replay the analysis.</span></a></li>
+              <li><a href="/ntsb/#intake"><strong>Report an incident</strong><span>Hand in the logs of an incident for investigation.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL DOMAIN</span> Executable reverse engineering</h2>
+            <ul class="site-menu-list">
+              <li><a href="/domainre/"><strong>Reader</strong><span>Read a Mach-O arm64 program in this browser. The file does not leave it.</span></a></li>
+              <li><a href="/domainre/how/"><strong>How it reads</strong><span>Four readers, the grades they give, the seal, and what runs in your browser.</span></a></li>
+              <li><a href="/domainre/record/"><strong>Measured record</strong><span>How often each grade was right, on programs the engine had never seen.</span></a></li>
+              <li><a href="/domainre/limits/"><strong>Scope and limits</strong><span>What it reads, what it leaves open, and what it does not do.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">RECORDS</span> What runs, what was built</h2>
+            <ul class="site-menu-list">
+              <li><a href="/downloads/#pkg-running-worker"><strong>Running Worker</strong><span>The JavaScript that runs in production and the source files it is built from.</span></a></li>
+              <li><a href="/downloads/#pkg-binary-facts"><strong>Binary facts</strong><span>Facts read from the compiled native engines.</span></a></li>
+              <li><a href="/downloads/#pkg-manifest"><strong>Release manifest</strong><span>The hash of every release file, and the publisher key.</span></a></li>
+              <li><a href="/downloads/#pkg-verifier"><strong>Offline verifier</strong><span>Check a receipt without this site.</span></a></li>
+            </ul>
+          </section>
+              </div>
+              <div class="site-menu-side">
+                <p class="site-menu-kicker">LANGUAGE</p>
+                <p class="lang-toggle" role="group" aria-label="Language">
+                  <a href="/pilot/" hreflang="en" lang="en" aria-current="true">EN</a>
+                  <a href="/ko/pilot/" hreflang="ko" lang="ko">KR</a>
+                </p>
+                <p class="site-menu-kicker">START</p>
+                <p><a class="btn btn-primary btn-compact" href="/pilot/">Free CI Key</a></p>
+                <p><a class="ghost-link" href="/downloads/">OSS v4.0 · MIT OR Apache-2.0</a></p>
+                <p class="site-menu-kicker">RISCON LABS</p>
+                <p><a class="ghost-link" href="https://risconlabs.com/systems?lang=en" target="_blank" rel="noopener noreferrer">All research sites</a></p>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <div class="menu-scrim" aria-hidden="true"></div>
+  <script type="module" src="/scripts/menu.js"></script>
+
+  <main id="main-content">
+    <section class="subpage-hero" aria-labelledby="pilot-title">
+      <div class="wrap">
+        <p class="eyebrow">FREE PUBLIC OPEN-SOURCE INFRASTRUCTURE · <span class="ember-inline">CLOUDFLARE KV + RFC 8032 ED25519</span></p>
+        <h1 class="subpage-title" id="pilot-title">Issue a free 500-call CI/Suite key, or register your enclave verifier key.</h1>
+        <p class="serif-lead">
+          The Vericull v4.0 engine, CLI and Worker sources are open-source (
+          <a href="/LICENSE.txt"><code>MIT OR Apache-2.0</code></a>
+          ) with zero commercial tiers. Mint a free 30-day vc_oss_... Bearer token for Edge-signed PR or Suite receipts, or register a self-generated Ed25519 public key.
+        </p>
+      </div>
+    </section>
+
+    <section class="pilot-band" aria-label="Free CI token issuance and open-source verifier key registry">
+      <div class="wrap pilot-grid">
+        <div class="mockup-stage" id="token-form-window">
+          <div class="macos-window">
+            <div class="macos-titlebar">
+              <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+              <div class="macos-title">POST /api/v1/tokens/issue — VERICULL-TOKEN-V4</div>
+              <span class="mono text-ash">500 CALLS · FREE</span>
+            </div>
+            <form class="form-window-body" id="token-form" method="post" autocomplete="off">
+              <noscript><p class="body-sm">This form needs JavaScript. Nothing is sent without it.</p></noscript>
+              <p class="body-sm">
+                Mint a free Ed25519-signed vc_oss_... Bearer token for remote-sarif, kasan-collect, or all 5 /api/v1/suite/* endpoints.
+              </p>
+
+              <div class="form-row-two">
+                <div class="form-field">
+                  <label class="form-label" for="token-org">PROJECT / ORG SLUG (a-z0-9-)</label>
+                  <input class="input-control mono-input" id="token-org" name="org_slug" type="text" placeholder="acme-oss" pattern="[a-z0-9][a-z0-9\-]{1,39}" required>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="token-scope">PIPELINE SCOPE</label>
+                  <select class="select-control" id="token-scope" name="scope">
+                    <option value="ci-gate">CI Gate (SARIF 2.1.0 + 7-Mode VCND)</option>
+                    <option value="kernel-lab">Sanitizer Lab (S0–S4 + VC-R04 Wilson)</option>
+                    <option value="suite-api">5-Service Suite API (Audit / Arena / RTL / Router / Memory)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="token-email">MAINTAINER CONTACT EMAIL</label>
+                <input class="input-control" id="token-email" name="contact_email" type="email" placeholder="maintainer@project.org" required>
+                <p class="body-sm" id="token-email-note">Stored with the key record until the key expires (30 days). It is not shown in receipts.</p>
+              </div>
+
+              <div class="cta-row">
+                <button class="btn btn-primary btn-compact" id="token-submit-btn" type="submit" disabled>Mint Free 500-Call Key</button>
+                <span class="mono text-ash" id="token-status" role="status">Ready</span>
+              </div>
+
+              <div class="live-output-box" id="token-output-box" hidden>
+                <div class="editor-caption-row">
+                  <span>ISSUED OPEN-SOURCE BEARER KEY (EDGE KV)</span>
+                  <button class="copy-btn" type="button" data-copy-target="token-value" data-copied-announce="Copied key">Copy Key</button>
+                </div>
+                <pre class="pre-wrap-code" id="token-value"></pre>
+                <p class="mono text-ash" id="token-meta"></p>
+
+                <div class="editor-caption-row mt-8">
+                  <span>RUN AUTHENTICATED CLI GATE</span>
+                  <button class="copy-btn" type="button" data-copy-target="token-cli-cmd" data-copied-announce="Copied CLI command">Copy CLI</button>
+                </div>
+                <pre class="pre-wrap-code" id="token-cli-cmd"></pre>
+
+                <div class="cta-row mt-8">
+                  <button class="btn btn-secondary btn-compact" id="token-test-btn" type="button">Run Authenticated Edge Probe (1 Call) →</button>
+                </div>
+
+                <div class="live-output-box" id="token-test-box" hidden>
+                  <p class="eyebrow">LIVE 7-MODE VCND COMMENT-SHADOW PROBE &amp; QUOTA CHECK</p>
+                  <p class="mono" id="token-test-summary"></p>
+                  <p class="mono text-ash">
+                    Stored KV Receipt: <a id="token-receipt-link" href="/api/v1/health" target="_blank" rel="noopener noreferrer"></a>
+                  </p>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="mockup-stage" id="attest-form-window">
+          <div class="macos-window">
+            <div class="macos-titlebar">
+              <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+              <div class="macos-title">POST /api/v1/attestations — VERICULL-ATTEST-V4</div>
+              <span class="mono text-ash">VC-OSS RECEIPT</span>
+            </div>
+            <form class="form-window-body" id="attest-form" method="post" autocomplete="off">
+              <noscript><p class="body-sm">This form needs JavaScript. Nothing is sent without it.</p></noscript>
+              <p class="body-sm">
+                Register an open-source CI runner or disconnected C11/C++17 enclave profile and bind your 64-hex Ed25519 public key into a signed VERICULL-ATTEST-V4 receipt.
+              </p>
+
+              <div class="form-row-two">
+                <div class="form-field">
+                  <label class="form-label" for="attest-org">PROJECT / ENCLAVE NAME</label>
+                  <input class="input-control" id="attest-org" name="org_name" type="text" placeholder="Open Systems Verification Lab" required>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="attest-email">MAINTAINER EMAIL</label>
+                  <input class="input-control" id="attest-email" name="contact_email" type="email" placeholder="sec-ops@project.org" required>
+                  <p class="body-sm" id="attest-email-note">This email becomes part of the signed attestation record. Anyone who has the Reference ID can read it for 365 days.</p>
+                </div>
+              </div>
+
+              <div class="form-row-two">
+                <div class="form-field">
+                  <label class="form-label" for="attest-profile">DEPLOYMENT PROFILE</label>
+                  <select class="select-control" id="attest-profile" name="deployment_profile">
+                    <option value="github-actions">GitHub Actions (SARIF 2.1.0 Gate)</option>
+                    <option value="gitlab-self-hosted">GitLab Self-Hosted Runner (Offline CLI)</option>
+                    <option value="airgap-c11">Air-Gapped C11 / C++17 Enclave (libvericull_core)</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="attest-repos">REPOSITORIES / MODULES</label>
+                  <input class="input-control mono-input" id="attest-repos" name="repo_count" type="number" min="1" max="100000" value="12" required>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="attest-stack">SCANNER &amp; TARGET LANGUAGES</label>
+                <input class="input-control" id="attest-stack" name="target_stack" type="text" placeholder="CodeQL + Verilator + ASan on C/Rust/SystemVerilog" required>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="attest-pubkey">SELF-GENERATED ED25519 PUBLIC KEY HEX (OPTIONAL, 64 HEX)</label>
+                <input class="input-control mono-input" id="attest-pubkey" name="verifier_pubkey_hex" type="text" placeholder="Leave blank to use the Edge verifier key" pattern="[0-9a-fA-F]{64}">
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="attest-notes">ENCLAVE NOTES (OPTIONAL)</label>
+                <textarea class="textarea-control" id="attest-notes" name="deployment_notes" placeholder="e.g., Isolated runner verifying SARIF + Corvel Dry-Lab RTL invariants"></textarea>
+              </div>
+
+              <div class="cta-row">
+                <button class="btn btn-primary btn-compact" id="attest-submit-btn" type="submit" disabled>Register & Sign VC-OSS Attestation</button>
+                <span class="mono text-ash" id="attest-status" role="status">Ready</span>
+              </div>
+
+              <div class="live-output-box" id="attest-output-box" hidden>
+                <p class="eyebrow">VERICULL-ATTEST-V4 · RECORDED IN EDGE KV</p>
+                <dl class="digest-dl">
+                  <dt>Reference ID</dt>
+                  <dd id="attest-ref-id"></dd>
+                  <dt>Ed25519 Seal</dt>
+                  <dd id="attest-sig-hex"></dd>
+                  <dt>KV Endpoint</dt>
+                  <dd><a id="attest-lookup-link" href="/api/v1/health" target="_blank" rel="noopener noreferrer"></a></dd>
+                </dl>
+
+                <div class="editor-caption-row mt-8">
+                  <span>VERIFY ATTESTATION OFFLINE</span>
+                  <button class="copy-btn" type="button" data-copy-target="attest-verify-cmd" data-copied-announce="Copied verify command">Copy Verify</button>
+                </div>
+                <pre class="pre-wrap-code" id="attest-verify-cmd"></pre>
+
+                <div class="cta-row mt-8">
+                  <a class="btn btn-primary btn-compact" id="attest-download-btn" href="/pilot/">Download Signed Attestation (.json)</a>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav class="footer-grid" aria-label="Site map">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <span class="brand-aperture" aria-hidden="true"></span>
+            <span>Vericull</span>
+          </a>
+          <p class="body-sm mt-12">Vericull is the cybersecurity R&amp;D group within RISCON Labs. We develop open-source engines and browser, CLI and API tools for checking security claims against submitted evidence.</p>
+          <a class="footer-about-link" href="/about/">About Vericull<span aria-hidden="true">→</span></a>
+        </div>
+        <div>
+          <p class="footer-col-title">Open-Source Suite</p>
+          <ul class="footer-links">
+            <li><a href="/">Workbench (3-Pane Triage + RTL Tab)</a></li>
+            <li><a href="/security/">Cybersecurity</a></li>
+            <li>
+              <a href="/suite/">Vericull 5-Service Suite</a>
+              <ul class="footer-links footer-suite-links">
+                <li><a href="/suite/#audit">Mechanized Audit Gate</a></li>
+                <li><a href="/suite/#arena">1-Person ASI Red-Team Arena</a></li>
+                <li><a href="/suite/#rtl-prove">Dry-Lab RTL Checks</a></li>
+                <li><a href="/suite/#route-budget">Cost-Aware Triage Router</a></li>
+                <li><a href="/suite/#memory-promote">Post-Mortem Memory Promoter</a></li>
+              </ul>
+            </li>
+            <li><a href="/docs/">Technical Docs & C11 ABI</a></li>
+            <li><a href="/integrations/">CI & Sandbox Integrations</a></li>
+            <li><a href="/downloads/">OSS SDK v4.0 & Releases</a></li>
+            <li><a href="/pilot/">Free CI Keys & Key Registry</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Vericull NTSB</p>
+          <ul class="footer-links">
+            <li><a href="/ntsb/">Overview</a></li>
+            <li><a href="/ntsb/#console">Investigation console</a></li>
+            <li><a href="/ntsb/#highlights">Why Vericull NTSB</a></li>
+            <li><a href="/ntsb/#technology">Technology</a></li>
+            <li><a href="/ntsb/#principles">Research principles</a></li>
+            <li><a href="/ntsb/#intake">Report incident</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Pipeline & Licenses</p>
+          <ul class="footer-links">
+            <li><a href="/#byte-span">7-Mode VCND Byte Sweep</a></li>
+            <li><a href="/#router">VCSF-36 64-Tree Classifier</a></li>
+            <li><a href="/LICENSE.txt">License (MIT OR Apache-2.0)</a></li>
+            <li><a href="/THIRD_PARTY_NOTICES.txt">0 Labs Lineage &amp; Notices</a></li>
+            <li><a href="/fonts/OFL.txt">Font licenses (OFL 1.1)</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">RISCON Ecosystem</p>
+          <ul class="footer-links">
+            <li><a href="https://simul.risconlabs.com/?lang=en" target="_blank" rel="noopener noreferrer">SIMUL</a></li>
+            <li><a href="https://corvel.risconlabs.com/en/" target="_blank" rel="noopener noreferrer">Corvel</a></li>
+            <li><a href="https://risconlabs.com/?lang=en" target="_blank" rel="noopener noreferrer">RISCON Labs</a></li>
+            <li><a href="https://risconlabs.com/systems?lang=en" target="_blank" rel="noopener noreferrer">All research sites</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="footer-bottom">
+        <span>© 2026 RISCON Co., Ltd. · Licensed under MIT OR Apache-2.0 · Conceptual lineage attribution: Copyright (c) 2026 0 Labs (github.com/0sec-labs/0)</span>
+        <span><a href="/pilot/" hreflang="en" lang="en">EN</a> / <a href="/ko/pilot/" hreflang="ko" lang="ko">KR</a> · <a href="mailto:hello@risconlabs.com">hello@risconlabs.com</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <p class="visually-hidden" id="copy-status" role="status" data-copy-failed="Could not copy automatically. The text is selected; copy it manually."></p>
+  <script type="application/json" id="vc-registry-strings">
+{
+  "copied": "Copied",
+  "apiUnreachableNet": "Could not reach the Edge API (no response)",
+  "apiUnreachableHttp": "Could not reach the Edge API (HTTP {status})",
+  "apiNext": "Check your connection and try again.",
+  "mintingBusy": "Minting key…",
+  "mintedOk": "Issued free 500-call vc_oss_ key",
+  "testingTokenBusy": "Running authenticated probe…",
+  "testedTokenOk": "Authenticated probe & quota verified",
+  "quotaUnreadable": "The probe went through, but the remaining quota could not be read",
+  "quotaLabel": "quota",
+  "usedLabel": "used",
+  "expiresLabel": "exp",
+  "attestBusy": "Signing attestation…",
+  "attestRecordedOk": "Recorded signed VC-OSS attestation",
+  "errorPrefix": "Error",
+  "publisherPubKeyHex": "418f3ba915d9efa93729d6db323f307b65ffdf476c7228247320542a2b17e03e",
+  "attestUnverified": "the attestation does not verify under the pinned publisher key or differs from what was submitted; it is not shown",
+  "receiptNotStored": "Receipt was not stored; the signed result is the response above"
+}
+  </script>
+  <script type="module" src="/scripts/pilot.js"></script>
+</body>
+</html>

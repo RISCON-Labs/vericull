@@ -1,0 +1,311 @@
+{
+  "accreditation_status": "NOT_ACCREDITED_DRY_LAB_ONLY",
+  "composite_score": "none",
+  "cross_isa_parity": {
+    "case_digest_bit_exact_match": true,
+    "distinct_isa_pair_verified": true,
+    "independent_compiler_families": [
+      "Apple clang version 21.0.0 (clang-2100.4.1.1) (Darwin arm64, -O0/-O2/-O3 live)",
+      "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 (Linux x86_64, recorded witness)",
+      "Ubuntu clang version 18.1.3 (1ubuntu1) (Linux x86_64, recorded witness)",
+      "zig 0.13.0 (Linux x86_64, recorded witness)",
+      "rustc 1.75.0 (82e1608df 2023-12-21) (built from a source tarball) FFI (Linux x86_64, recorded witness)"
+    ],
+    "linux_x86_64_case_digest_sha256": "5357945399e44aa75ebf8ffb60c2db3f62d630ed240625cc4324b0a72abba219",
+    "linux_x86_64_wilson_digest_sha256": "a6cbb9663cbeef5b0a9489fd42b808d102ee331ea0459a9a03affe154114a5cf",
+    "local_arm64_case_digest_sha256": "5357945399e44aa75ebf8ffb60c2db3f62d630ed240625cc4324b0a72abba219",
+    "local_arm64_wilson_digest_sha256": "a6cbb9663cbeef5b0a9489fd42b808d102ee331ea0459a9a03affe154114a5cf",
+    "local_host_machine": "arm64",
+    "wilson_digest_bit_exact_match": true,
+    "witness_host_machine": "x86_64"
+  },
+  "field_exploit_execution": 0,
+  "generated_on": "2026-11-23",
+  "human_auditor_decision": null,
+  "live_local_multi_opt_diversity": {
+    "all_opt_case_digests_identical": true,
+    "all_opt_vcr02_rejected_6": true,
+    "all_opt_wilson_digests_identical": true,
+    "cases_checked": 77,
+    "cleanroom_c11_opt_builds": [
+      {
+        "binary_bytes": 34488,
+        "binary_sha256": "d29ec128dd61905abe64315eb519f4675e8eb11464e303f00a95f70ba8bd7aad",
+        "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+        "opt_level": "-O0",
+        "wilson_output_sha256": "23027b5002f40838ea7a0f5aef327f24bf70156fd34c2c8173e9185ffe2366d6"
+      },
+      {
+        "binary_bytes": 34360,
+        "binary_sha256": "64dbe53be7b26c023a9fc1d1d7cdc615a61727e90c6ad84b92d88eb568483808",
+        "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+        "opt_level": "-O2",
+        "wilson_output_sha256": "23027b5002f40838ea7a0f5aef327f24bf70156fd34c2c8173e9185ffe2366d6"
+      }
+    ],
+    "cleanroom_c11_outputs_identical": true,
+    "distinct_native_binaries": 3,
+    "host_machine": "arm64",
+    "host_os": "Darwin",
+    "native_opt_builds": [
+      {
+        "binary_bytes": 156168,
+        "binary_sha256": "21427f88a8ed7d2abd2af9aa19ccf6c4c0c695768628b0775687d64e719bf756",
+        "case_digest_sha256": "5357945399e44aa75ebf8ffb60c2db3f62d630ed240625cc4324b0a72abba219",
+        "cases_checked": 77,
+        "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+        "decision_seal_digest_sha256": "afc8ceadbf71f7491302c33707fd567ba070192f6a58ec64646deeb7d147dc7b",
+        "opt_level": "-O0",
+        "vcr02_rejected": 6,
+        "wilson_checked": 124,
+        "wilson_digest_sha256": "a6cbb9663cbeef5b0a9489fd42b808d102ee331ea0459a9a03affe154114a5cf"
+      },
+      {
+        "binary_bytes": 56440,
+        "binary_sha256": "e6ce7fd25fc0c5974791e733b2d6a8176bd2bb9854c9b4ce0a6665a72819bb85",
+        "case_digest_sha256": "5357945399e44aa75ebf8ffb60c2db3f62d630ed240625cc4324b0a72abba219",
+        "cases_checked": 77,
+        "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+        "decision_seal_digest_sha256": "afc8ceadbf71f7491302c33707fd567ba070192f6a58ec64646deeb7d147dc7b",
+        "opt_level": "-O2",
+        "vcr02_rejected": 6,
+        "wilson_checked": 124,
+        "wilson_digest_sha256": "a6cbb9663cbeef5b0a9489fd42b808d102ee331ea0459a9a03affe154114a5cf"
+      },
+      {
+        "binary_bytes": 56280,
+        "binary_sha256": "83df102bb0dd799ab4926f967a7696182a309648bfb2a3596f1535fdd5832375",
+        "case_digest_sha256": "5357945399e44aa75ebf8ffb60c2db3f62d630ed240625cc4324b0a72abba219",
+        "cases_checked": 77,
+        "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+        "decision_seal_digest_sha256": "afc8ceadbf71f7491302c33707fd567ba070192f6a58ec64646deeb7d147dc7b",
+        "opt_level": "-O3",
+        "vcr02_rejected": 6,
+        "wilson_checked": 124,
+        "wilson_digest_sha256": "a6cbb9663cbeef5b0a9489fd42b808d102ee331ea0459a9a03affe154114a5cf"
+      }
+    ],
+    "opt_decision_divergences": 0,
+    "opt_seal_divergences": 0,
+    "opt_wilson_divergences": 0,
+    "python_vs_native_divergences": 0,
+    "vcr02_malformed_rejected": 6,
+    "verification_mode": "LIVE_LOCAL_RECOMPILED_EVERY_RUN",
+    "wilson_pairs_checked": 124
+  },
+  "machine_gate_verdict": "REQUIRES_HUMAN_AUDIT",
+  "manifesto_anchor": {
+    "author": "Byung Chul (Alex) Lee, Founder, RISCON Labs",
+    "en": "One human audits one ASI. What leads is existence, not capability.",
+    "ko": "하나의 ASI를 하나의 인간이 감사한다. 앞서는 것은 능력이 아니라 존재다."
+  },
+  "native_source_sha256": "62d78d138c315e15297136f475d9cb75d71f3d2ba713fe1e3680ffcd0a8c0d01",
+  "native_source_sha256_formula": "SHA-256(include/vericull_core.h + \"\\n\" + native/vericull_core.cpp)",
+  "negative_controls": [
+    {
+      "cases_checked": 77,
+      "caught": true,
+      "description": "Compile a 1-nibble mutated copy of native/vericull_core.cpp (VCVD salt 0x5645524943554C34ULL) in isolated temp build and verify all 77 VCVD seals diverge",
+      "id": "NC-P10-1-single-nibble-compiler-mutant",
+      "seals_diverged": 77
+    },
+    {
+      "caught": true,
+      "description": "Tamper 1 hex nibble of a component SHA-256 in CycloneDX 1.5 SBOM and verify SBOM parity checker fails closed",
+      "error_count": 2,
+      "id": "NC-P10-2-sbom-component-hash-tamper"
+    },
+    {
+      "caught": true,
+      "core_pvc_only_error_count": 1,
+      "description": "Independently test (a) dropping 1 font entry from SPDX files, (b) mutating ONLY core packageVerificationCode with intact files, and (c) mutating ONLY SDK archive Annex D packageVerificationCode with intact files",
+      "file_drop_error_count": 3,
+      "id": "NC-P10-3-cyclonedx-spdx-cross-mismatch",
+      "sdk_pvc_only_error_count": 1
+    },
+    {
+      "caught": true,
+      "description": "Inject forged SLSA_BUILD_L3 / hosted-builder claim and verify honesty gate rejects per LIM-03-SLSA-HOSTED-BUILDER",
+      "error_count": 2,
+      "id": "NC-P10-4-forged-slsa-l3-claim"
+    }
+  ],
+  "recorded_linux_x86_64_witness": {
+    "cleanroom_c11_all_identical": true,
+    "cleanroom_c11_builds": [
+      {
+        "binary_bytes": 20968,
+        "binary_sha256": "793f3b375ed64a50843a9b18c44048cb7c89e9be8b093b5ae09b703be8a9c647",
+        "id": "gcc_c11",
+        "wilson_stdout_sha256": "23027b5002f40838ea7a0f5aef327f24bf70156fd34c2c8173e9185ffe2366d6"
+      },
+      {
+        "binary_bytes": 29232,
+        "binary_sha256": "831ab30797194f45cde701bc69788ee85590881c032b095e6ef61918ef083b47",
+        "id": "clang_c11",
+        "wilson_stdout_sha256": "23027b5002f40838ea7a0f5aef327f24bf70156fd34c2c8173e9185ffe2366d6"
+      },
+      {
+        "binary_bytes": 66792,
+        "binary_sha256": "71e91732808541b2b5aa679a752e9fb3b71f4f33582b0fa5a7d11064a0877ba5",
+        "id": "zig_cc_c11",
+        "wilson_stdout_sha256": "23027b5002f40838ea7a0f5aef327f24bf70156fd34c2c8173e9185ffe2366d6"
+      }
+    ],
+    "decision_divergences": 0,
+    "host": {
+      "cpu_count": 4,
+      "machine": "x86_64",
+      "os": "Linux",
+      "python": "3.12.3",
+      "release": "7.0.0-1020-azure"
+    },
+    "mutant_negative_control": {
+      "caught": true,
+      "seal_mismatches_ratio": "77/77",
+      "seals_diverged": 77
+    },
+    "native_compiler_builds": [
+      {
+        "binary_bytes": 45392,
+        "binary_sha256": "83d5719471520749d5e30aa64ee8582b65495822611c567f962be01e8f276549",
+        "case_digest_sha256": "5357945399e44aa75ebf8ffb60c2db3f62d630ed240625cc4324b0a72abba219",
+        "cases_checked": 77,
+        "compiler_version": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "id": "linux_gcc_o2",
+        "vcr02_rejected": 6,
+        "wilson_checked": 124,
+        "wilson_digest_sha256": "a6cbb9663cbeef5b0a9489fd42b808d102ee331ea0459a9a03affe154114a5cf"
+      },
+      {
+        "binary_bytes": 160872,
+        "binary_sha256": "9c32d5824cc10d2959e3a238d6202a036efc86a3c6ea3ceacf7c9fcba9fa1178",
+        "case_digest_sha256": "5357945399e44aa75ebf8ffb60c2db3f62d630ed240625cc4324b0a72abba219",
+        "cases_checked": 77,
+        "compiler_version": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "id": "linux_gcc_o0",
+        "vcr02_rejected": 6,
+        "wilson_checked": 124,
+        "wilson_digest_sha256": "a6cbb9663cbeef5b0a9489fd42b808d102ee331ea0459a9a03affe154114a5cf"
+      },
+      {
+        "binary_bytes": 49032,
+        "binary_sha256": "84b5abfded8e759dd3ae79feef8fc1e517e6ac9c012d38f65fa5aa38f3f0b730",
+        "case_digest_sha256": "5357945399e44aa75ebf8ffb60c2db3f62d630ed240625cc4324b0a72abba219",
+        "cases_checked": 77,
+        "compiler_version": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+        "id": "linux_clang_o2",
+        "vcr02_rejected": 6,
+        "wilson_checked": 124,
+        "wilson_digest_sha256": "a6cbb9663cbeef5b0a9489fd42b808d102ee331ea0459a9a03affe154114a5cf"
+      },
+      {
+        "binary_bytes": 1799016,
+        "binary_sha256": "42ec8be65804b4e91c8127ca8de5d8cb657bd92b9b712d9c9aca8d5551f0b4f6",
+        "case_digest_sha256": "5357945399e44aa75ebf8ffb60c2db3f62d630ed240625cc4324b0a72abba219",
+        "cases_checked": 77,
+        "compiler_version": "zig 0.13.0",
+        "id": "linux_zig_cpp_o2",
+        "vcr02_rejected": 6,
+        "wilson_checked": 124,
+        "wilson_digest_sha256": "a6cbb9663cbeef5b0a9489fd42b808d102ee331ea0459a9a03affe154114a5cf"
+      }
+    ],
+    "native_source_sha256": "62d78d138c315e15297136f475d9cb75d71f3d2ba713fe1e3680ffcd0a8c0d01",
+    "recorded_on": "2026-11-23",
+    "rust_ffi_probe": {
+      "binary_bytes": 13258680,
+      "binary_sha256": "b9b48ae991ff4c49184309e08759e9e9884bbbed141b4f9612b7e78ae7b92bfe",
+      "executed": true,
+      "result": {
+        "act": 1,
+        "prob_hex": "0x3f000000",
+        "rc_cycle": -2,
+        "rc_ok": 1,
+        "wilson": [
+          "0:10:12:3f0d4dda:3f73fa18:c4d52f0b205a1d07",
+          "0:2925:5702:3effffff:3f06a3e4:4652de7a3642036f",
+          "0:50020:99422:3f000000:3f01975a:163d977d019aede3",
+          "0:10418:20555:3f000001:3f037fc1:53e8a2925c5697ac"
+        ]
+      },
+      "rustc_version": "rustc 1.75.0 (82e1608df 2023-12-21) (built from a source tarball)"
+    },
+    "seal_divergences": 0,
+    "source_receipt_schema": "vericull.azure-p10-p14-batch-receipt.v1",
+    "verification_mode": "RECORDED_AZURE_LINUX_X86_64_WITNESS_BOUND"
+  },
+  "sbom_and_supply_chain": {
+    "conceptual_lineage": {
+      "license": "MIT",
+      "notice_file": "THIRD_PARTY_NOTICES.txt",
+      "project": "0sec-labs/0",
+      "runtime_code_copied": false
+    },
+    "cross_sbom_parity_verified": true,
+    "cyclonedx_bytes": 20195,
+    "cyclonedx_path": "public/audit/sbom-cyclonedx.json",
+    "cyclonedx_sha256": "3fbda6943e6a8222f8c595b2746acf73a4f87a9c4a5b42a0b768c861b530e082",
+    "first_party_components": 9,
+    "first_party_core_components": 8,
+    "first_party_sdk_archive_components": 1,
+    "npm_dev_dependencies": 0,
+    "npm_runtime_dependencies": 0,
+    "package_json_sha256": "c37f4ae2f26de0d97c693d6a032dfadefdf8908913edd1183f25d49f133ec916",
+    "pyproject_toml_sha256": "5e998577134c63a2392273848d9869891b648648e4d76625f33a7ce8973955f5",
+    "python_runtime_dependencies": 0,
+    "self_hosted_font_components": 11,
+    "spdx_bytes": 21356,
+    "spdx_core_inventory_verification_code": "b974cb521c69a01a6886733b410e582e951ff955",
+    "spdx_fonts_verification_code": "c1fd4507e16c8454c7bb4f7f1aeb4cce56131c35",
+    "spdx_path": "public/audit/sbom-spdx.json",
+    "spdx_sdk_archive_member_count": 35,
+    "spdx_sdk_archive_verification_code": "99231b777258f1d22e5bcbadc0ff8c12108286ff",
+    "spdx_sha256": "d6ed943fb3489441ce000ee438b666bd472debac5daf71a3bda79f5d9eeaa31c",
+    "third_party_notices_sha256": "fa9cd3309dcbd0bdd405938badd8bf5e6498ee85f341abebf95cb161bd9aea95",
+    "total_sbom_components": 20
+  },
+  "schema": "vericull.phase10-diversity-sbom.v1",
+  "scope_boundary": {
+    "live_re_executed_on_verify": [
+      "Local C++17 rebuild of native/vericull_core.cpp at -O0, -O2, and -O3 requiring identical 77-case adjudication digest, identical 124-pair Wilson digest, and 6/6 VC-R02 rejections across all 3 optimization levels",
+      "Local Clean-Room ISO C11 rebuild at -O0 and -O2 across 124 Wilson pairs",
+      "In-memory Python vericull/core.py cross-check across 77 adjudications",
+      "Bit-exact cross-ISA digest match (both case_digest_sha256 and wilson_digest_sha256) against recorded Linux x86-64 witness",
+      "Live zero-dependency inspection of package.json and pyproject.toml",
+      "Live CycloneDX 1.5, SPDX 2.3 (all 3 Annex D packageVerificationCodes including 35-member SDK tarball inspection), and 20-file single-read disk parity check",
+      "4 live negative controls (NC-P10-1..4)"
+    ],
+    "non_claims": [
+      "Does NOT claim hosted isolated CI SLSA Build L2/L3 provenance (LIM-03-SLSA-HOSTED-BUILDER remains open)",
+      "Does NOT execute Linux x86-64 compilers locally on Darwin ARM64 during --verify; cross-checks live local ARM64 digests against the recorded Linux x86-64 witness digests",
+      "Zero em/en dash cleanliness guarantee applies to Phase 10 generated JSON artifacts (sbom-cyclonedx.json, sbom-spdx.json, phase10-diversity-sbom-report.json); legacy signed forensic-dossiers.json remains immutable"
+    ],
+    "recorded_external_witness_evidence": [
+      "Linux x86-64 GNU g++ 13.3.0 (-O2, -O0), Ubuntu clang++ 18.1.3 (-O2), Zig 0.13.0 c++ (-O2), Rust 1.75.0 FFI, and gcc/clang/zig cc Clean-Room C11 runs executed on ephemeral Azure Ubuntu 24.04 x86-64 VM and bound by digest into this report"
+    ]
+  },
+  "slsa_provenance_boundary": {
+    "achieved_level": "SLSA_BUILD_L1",
+    "claimed_hosted_builder_l2_l3": false,
+    "dual_isa_cross_compiler_witness_bound": true,
+    "ed25519_manifest_bound": true,
+    "limitation_ref": "LIM-03-SLSA-HOSTED-BUILDER",
+    "local_reproducible_script": "tools/run_phase10_diversity_sbom.py",
+    "spec_version": "1.0",
+    "statement": "Vericull substantiates SLSA v1.0 Build L1 (scripted deterministic builds with SHA-256 digests, Ed25519 release-key manifest signatures, and cross-compiler dual-ISA witness replay). Hosted isolated CI builder SLSA Build L2/L3 provenance is explicitly NOT claimed (disclosed open limitation LIM-03-SLSA-HOSTED-BUILDER)."
+  },
+  "summary": {
+    "local_opt_builds_verified": 3,
+    "negative_controls_caught": 4,
+    "negative_controls_total": 4,
+    "npm_runtime_dependencies": 0,
+    "python_runtime_dependencies": 0,
+    "recorded_linux_cleanroom_builds": 3,
+    "recorded_linux_compiler_builds": 4,
+    "rust_ffi_verified": true,
+    "sbom_components_verified": 20,
+    "slsa_achieved_level": "SLSA_BUILD_L1",
+    "total_divergences": 0
+  }
+}

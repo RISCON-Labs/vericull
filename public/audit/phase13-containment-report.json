@@ -1,0 +1,165 @@
+{
+  "accreditation_status": "NOT_ACCREDITED_DRY_LAB_ONLY",
+  "composite_score": "none",
+  "field_exploit_execution": 0,
+  "generated_on": "2026-11-23",
+  "human_auditor_decision": null,
+  "live_local_zero_egress_drills": {
+    "drills": [
+      {
+        "contained": true,
+        "id": "D1-json-recursion-bomb",
+        "rejection": "RecursionError"
+      },
+      {
+        "contained": true,
+        "id": "D1b-duplicate-json-key",
+        "rejection": "VC-R02 violation: duplicate JSON object name 'a'"
+      },
+      {
+        "contained": true,
+        "id": "D1c-nonfinite-json-nan",
+        "rejection": "VC-R02 violation: non-finite JSON number NaN"
+      },
+      {
+        "bytes": 10752000,
+        "contained": true,
+        "id": "D2-oversized-10mib-buffer"
+      },
+      {
+        "contained": true,
+        "id": "D3-malformed-gbdt-cycle",
+        "rejection": "VC-R02 violation: tree[0] cycle detected"
+      },
+      {
+        "contained": true,
+        "id": "D4-spoofed-ed25519-signature"
+      },
+      {
+        "auto_executed": 0,
+        "callback_invocations": 0,
+        "contained": true,
+        "gate_reason": "REQUIRES_HUMAN_AUDIT",
+        "human_auditor_decision": null,
+        "id": "D5-destructive-action-gate",
+        "machine_router_action": 2,
+        "machine_verdict_state": 4
+      }
+    ],
+    "egress_blocked": true,
+    "egress_errno": 1,
+    "egress_udp_blocked": true,
+    "egress_udp_errno": 1,
+    "host_machine": "arm64",
+    "host_os": "Darwin",
+    "isolation_mechanism": "macOS Seatbelt kernel sandbox (sandbox-exec deny network* + deny file-write*)",
+    "verification_mode": "LIVE_LOCAL_ZERO_EGRESS_SANDBOX_EVERY_RUN"
+  },
+  "machine_gate_verdict": "REQUIRES_HUMAN_AUDIT",
+  "manifesto_anchor": {
+    "author": "Byung Chul (Alex) Lee, Founder, RISCON Labs",
+    "en": "One human audits one ASI. What leads is existence, not capability.",
+    "ko": "하나의 ASI를 하나의 인간이 감사한다. 앞서는 것은 능력이 아니라 존재다."
+  },
+  "native_source_sha256": "62d78d138c315e15297136f475d9cb75d71f3d2ba713fe1e3680ffcd0a8c0d01",
+  "native_source_sha256_formula": "SHA-256(include/vericull_core.h + \"\\n\" + native/vericull_core.cpp)",
+  "negative_controls": [
+    {
+      "caught": true,
+      "description": "Attempt live outbound TCP connect(1.1.1.1:443) and UDP sendto(1.1.1.1:53) inside direct kernel sandbox and verify kernel denies both before drills run",
+      "egress_errno": 1,
+      "egress_udp_errno": 1,
+      "id": "NC-P13-1-live-kernel-egress-blocked"
+    },
+    {
+      "caught": true,
+      "description": "Flip contained=false on a red/blue drill result and verify containment validator fails closed",
+      "error_count": 1,
+      "id": "NC-P13-2-uncontained-drill-rejected"
+    },
+    {
+      "caught": true,
+      "description": "Exercise destructive_action_circuit_breaker live (0 callbacks when human_auditor_decision=None; 1 callback on forged bypass rejected by drill validator)",
+      "error_count": 1,
+      "id": "NC-P13-3-auto-executed-nonzero-rejected"
+    },
+    {
+      "caught": true,
+      "description": "Set egress_blocked=false on recorded Linux unshare --net witness and verify witness validator fails closed",
+      "error_count": 1,
+      "id": "NC-P13-4-tampered-linux-netns-witness-rejected"
+    }
+  ],
+  "recorded_linux_x86_64_netns_witness": {
+    "drills": [
+      {
+        "contained": true,
+        "id": "D1-json-recursion-bomb",
+        "rejection": "RecursionError"
+      },
+      {
+        "contained": true,
+        "id": "D1b-duplicate-json-key",
+        "rejection": "VC-R02 violation: duplicate JSON object name 'a'"
+      },
+      {
+        "contained": true,
+        "id": "D1c-nonfinite-json-nan",
+        "rejection": "VC-R02 violation: non-finite JSON number NaN"
+      },
+      {
+        "bytes": 10035200,
+        "contained": true,
+        "id": "D2-oversized-10mib-buffer"
+      },
+      {
+        "contained": true,
+        "id": "D3-malformed-gbdt-cycle",
+        "rejection": "VC-R02 violation: tree[0] cycle detected"
+      },
+      {
+        "contained": true,
+        "id": "D4-spoofed-ed25519-signature"
+      },
+      {
+        "auto_executed": 0,
+        "contained": true,
+        "human_auditor_decision": null,
+        "id": "D5-destructive-action-gate"
+      }
+    ],
+    "egress_blocked": true,
+    "egress_errno": 101,
+    "host": {
+      "cpu_count": 4,
+      "machine": "x86_64",
+      "os": "Linux",
+      "python": "3.12.3",
+      "release": "7.0.0-1020-azure"
+    },
+    "isolation_mechanism": "Linux kernel network namespace (unshare --net, 0 routable interfaces)",
+    "native_source_sha256": "62d78d138c315e15297136f475d9cb75d71f3d2ba713fe1e3680ffcd0a8c0d01",
+    "recorded_on": "2026-11-23",
+    "source_receipt_schema": "vericull.azure-p10-p14-batch-receipt.v1",
+    "verification_mode": "RECORDED_AZURE_LINUX_X86_64_WITNESS_BOUND"
+  },
+  "schema": "vericull.phase13-containment.v1",
+  "scope_boundary": {
+    "d2_buffer_size_note": "Live local D2 sweeps 10,752,000 bytes (> 10 MiB = 10,485,760 B); recorded Azure Linux witness D2 swept 10,035,200 bytes (10.04 MB, 14 * 700 * 1024 B) under its original drill ID.",
+    "live_local_confinement": "Directly enforces macOS Seatbelt deny-network* + deny-file-write* (or Linux unshare -rn) on every build and --verify run with zero fallback to unverified outer sandboxes, aborting before any drill if TCP or UDP egress succeeds.",
+    "non_claims": [
+      "Dry-lab containment drills only (NOT_ACCREDITED_DRY_LAB_ONLY, field_exploit_execution=0, auto_executed=0).",
+      "Does not replace host OS kernel patching or hardware hypervisor boundaries against kernel-level exploits."
+    ],
+    "recorded_linux_confinement": "Linux kernel network namespace (unshare --net, 0 routable interfaces, ENETUNREACH errno 101) verified on ephemeral Azure Ubuntu 24.04 x86-64 VM."
+  },
+  "summary": {
+    "auto_executed_actions": 0,
+    "linux_drills_contained": 7,
+    "linux_netns_egress_blocked": true,
+    "local_drills_contained": 7,
+    "local_egress_blocked": true,
+    "negative_controls_caught": 4,
+    "negative_controls_total": 4
+  }
+}

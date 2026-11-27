@@ -1,0 +1,424 @@
+{
+  "accreditation_status": "NOT_ACCREDITED_DRY_LAB_ONLY",
+  "chain_head_sha256": "854ca9224d20f5345deacec184cf38933b4cabd02b151c5936f23915c2ddf6d4",
+  "composite_score": "none",
+  "domain_profile": "security.vericull.native_kernel",
+  "entries": [
+    {
+      "artifacts": {
+        "public/audit/binary-facts.json": {
+          "bytes": 21899,
+          "sha256": "b005d6f88d03a323df4aa3f7c84264b2ecced0010705dfe52389e785ab3072d8"
+        },
+        "public/audit/external-oracles-report.json": {
+          "bytes": 64462,
+          "sha256": "2542502a960251b5f1dca516a441b294d1849712a64180ea24cf171a3987895f"
+        },
+        "public/audit/oracle-neg-controls.json": {
+          "bytes": 29011,
+          "sha256": "b250c26b1a1aad254c1381c50a23c82ed5b61ab0feb94677709acbbe72c89859"
+        }
+      },
+      "entry_sha256": "2f7ea638db74babbf544595f7cb6c8f6e6656c82352db915bac9e5e47fac89dd",
+      "epoch_id": "P4-BASELINE",
+      "human_auditor_decision": null,
+      "is_human_approval": false,
+      "ledger_seq": 1,
+      "prev_entry_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "recorded_on": "2026-11-23",
+      "summary": "Phase 4 baseline: external reference oracles, 6x6 full-reseal controls, and dual-cloud witness"
+    },
+    {
+      "artifacts": {
+        "corpus/adversarial-redteam-512.v1.json": {
+          "bytes": 494792,
+          "sha256": "97173f83b146d22acb06717d45437aa3d3d50254224986244840c928103d4df9"
+        },
+        "public/audit/phase5-calibration-report.json": {
+          "bytes": 346188,
+          "sha256": "be4226f070276f147f1c0ad704fe193162865cba9e55b0a5135870f8c5dbc03b"
+        }
+      },
+      "entry_sha256": "7070e998bcef15f8b6572c977bd473feaca5f2659c6e16d591fbd59e1db8b303",
+      "epoch_id": "P5-REDTEAM-CALIBRATION",
+      "human_auditor_decision": null,
+      "is_human_approval": false,
+      "ledger_seq": 2,
+      "prev_entry_sha256": "2f7ea638db74babbf544595f7cb6c8f6e6656c82352db915bac9e5e47fac89dd",
+      "recorded_on": "2026-11-23",
+      "summary": "Phase 5: pre-committed 512-case red-team benchmark and synthetic 2-tree 4*SE calibration"
+    },
+    {
+      "artifacts": {
+        "docs/audit/VVA-REPORT.md": {
+          "bytes": 8964,
+          "sha256": "04db031e71bfbc62b1f3aae6f6180585f3a6f60f5cf7837e59be0a168d45784d"
+        },
+        "public/audit/formal-verification-report.json": {
+          "bytes": 20256,
+          "sha256": "ebd8b2466bde49903fb11f7940c5a0ba7eb27216a4690f3bff1ff363a5ce5916"
+        },
+        "public/audit/phase6-formal-vva-report.json": {
+          "bytes": 10345,
+          "sha256": "729ef61c3cc2f71797f6688b48341cee962ad592cf443d4ead5e087dba60fccf"
+        }
+      },
+      "entry_sha256": "bb2cf958410766caf0d7395bb2ec90587c0d522392a218e33e2f1f4d8de7f574",
+      "epoch_id": "P6-FORMAL-VVA",
+      "human_auditor_decision": null,
+      "is_human_approval": false,
+      "ledger_seq": 3,
+      "prev_entry_sha256": "7070e998bcef15f8b6572c977bd473feaca5f2659c6e16d591fbd59e1db8b303",
+      "recorded_on": "2026-11-23",
+      "summary": "Phase 6: live-kernel CBMC 6.11.0 (0 .unwind.), Z3 5.3.3, ASan+UBSan, and Formal VV&A Dossier"
+    },
+    {
+      "artifacts": {
+        "corpus/spub-cwe-owasp-juliet-cve.v1.json": {
+          "bytes": 129492,
+          "sha256": "97b2b2c6a8d064f61c28d66e8669519a91b932b577b9dd8ced81aa0b1b23659c"
+        },
+        "public/audit/phase7-spub-report.json": {
+          "bytes": 56377,
+          "sha256": "4bdc91ac1a1cd7b225c213f40e3d1250cc5883806cca13b9c1ecf3fd5d89c1fd"
+        }
+      },
+      "entry_sha256": "47611dbc6c992090d074c2158acf40a6f2ebc729038cc2badb58a13d527a6f80",
+      "epoch_id": "P7-SPUB-REFUTATION",
+      "human_auditor_decision": null,
+      "is_human_approval": false,
+      "ledger_seq": 4,
+      "prev_entry_sha256": "bb2cf958410766caf0d7395bb2ec90587c0d522392a218e33e2f1f4d8de7f574",
+      "recorded_on": "2026-11-23",
+      "summary": "Phase 7: pre-committed 72-case S-PUB empirical corpus and air-gapped Open Refutation Kit"
+    },
+    {
+      "artifacts": {
+        "public/audit/phase8-minimax-report.json": {
+          "bytes": 39514,
+          "sha256": "596a2018359752ee83b2921a5a1ab69cd533f8276fa0aad222f118895d985fda"
+        }
+      },
+      "entry_sha256": "5f885369d1b35d13970d94d4e32f5c62fb253e1d5bc6f5309f92c451aa117023",
+      "epoch_id": "P8-COUNTER-ASI-MINIMAX",
+      "human_auditor_decision": null,
+      "is_human_approval": false,
+      "ledger_seq": 5,
+      "prev_entry_sha256": "47611dbc6c992090d074c2158acf40a6f2ebc729038cc2badb58a13d527a6f80",
+      "recorded_on": "2026-11-23",
+      "summary": "Phase 8: 5-surface Counter-ASI worst-case boundary scan and 16 proof-carrying counterexamples (incl. LIM-12)"
+    },
+    {
+      "artifacts": {
+        "public/audit/merkle-dossier.json": {
+          "bytes": 31409,
+          "sha256": "3abf9e3dfff1e18a4d10d3f817d5e91788ba40d1fc72630e5b1c95fc7378a93e"
+        },
+        "public/audit/phase9-cleanroom-merkle-report.json": {
+          "bytes": 82098,
+          "sha256": "69f66b9dd86fae7e718517549d7bb283b1750662713ae20bfd8dc33de6b0ce01"
+        },
+        "tools/cleanroom_spec_verifier.c": {
+          "bytes": 22543,
+          "sha256": "f26eef560f25b8945cf5b0dfc07ac6bcc72df6daeef92ad0d86818cc46b5595e"
+        }
+      },
+      "entry_sha256": "3cddaa7f52b9d878c38194e00f88cf69aaa3b120809c0da2b2a9655f017d5591",
+      "epoch_id": "P9-CLEANROOM-MERKLE",
+      "human_auditor_decision": null,
+      "is_human_approval": false,
+      "ledger_seq": 6,
+      "prev_entry_sha256": "5f885369d1b35d13970d94d4e32f5c62fb253e1d5bc6f5309f92c451aa117023",
+      "recorded_on": "2026-11-23",
+      "summary": "Phase 9: spec-only clean-room ISO C11 independent verifier and RFC 6962 binary SHA-256 Merkle dossier"
+    },
+    {
+      "artifacts": {
+        "public/audit/phase10-diversity-sbom-report.json": {
+          "bytes": 15003,
+          "sha256": "b0a3b413a3c231994a38ad4a0e1c6f48ec5c022618f5314f9da09ae5b246776b"
+        },
+        "public/audit/sbom-cyclonedx.json": {
+          "bytes": 20195,
+          "sha256": "d24af647ff8b0c3b396b17b2640d3953250621788bbf348808870868a726720d"
+        },
+        "public/audit/sbom-spdx.json": {
+          "bytes": 21356,
+          "sha256": "1ec9f60b442bfbbf9ba5538c0ad1bde4d7e6c8c93a2af7b81e11ceca06f705b3"
+        }
+      },
+      "entry_sha256": "b71e4177b6a99b289a9363377b42575be2e418cf6b924a60e8cd2aaf11410713",
+      "epoch_id": "P10-DIVERSITY-SBOM",
+      "human_auditor_decision": null,
+      "is_human_approval": false,
+      "ledger_seq": 7,
+      "prev_entry_sha256": "3cddaa7f52b9d878c38194e00f88cf69aaa3b120809c0da2b2a9655f017d5591",
+      "recorded_on": "2026-11-23",
+      "summary": "Phase 10: multi-compiler/cross-ISA trusting-trust diversity, CycloneDX 1.5 + SPDX 2.3 SBOMs, SLSA L1 boundary"
+    },
+    {
+      "artifacts": {
+        "public/audit/phase11-binary-formal-report.json": {
+          "bytes": 8561,
+          "sha256": "ac0d58755c938c55fcea225a6d10af7c3a2260a668afa4dbf274d9fee9deecc6"
+        }
+      },
+      "entry_sha256": "150eb7513c832287263b63d47842f72b90bc231fba75952107d04caf763c56a8",
+      "epoch_id": "P11-BINARY-FORMAL",
+      "human_auditor_decision": null,
+      "is_human_approval": false,
+      "ledger_seq": 8,
+      "prev_entry_sha256": "b71e4177b6a99b289a9363377b42575be2e418cf6b924a60e8cd2aaf11410713",
+      "recorded_on": "2026-11-23",
+      "summary": "Phase 11: LLVM IR verification, angr x86-64 ELF symbolic proofs, live ABI/import audit, and Z3 QF_BV"
+    },
+    {
+      "artifacts": {
+        "public/audit/phase12-fuzzing-report.json": {
+          "bytes": 5458,
+          "sha256": "b40f9a4a7bc7913fcbc95d29566b83ec0b56815a074636fd1d07bc7e6849dd0f"
+        }
+      },
+      "entry_sha256": "0c832e7861ef6accbdcfabc9a24d98b665fce3129ce5b013d60ebb5e2a43c6f9",
+      "epoch_id": "P12-ADVERSARIAL-FUZZING",
+      "human_auditor_decision": null,
+      "is_human_approval": false,
+      "ledger_seq": 9,
+      "prev_entry_sha256": "150eb7513c832287263b63d47842f72b90bc231fba75952107d04caf763c56a8",
+      "recorded_on": "2026-11-23",
+      "summary": "Phase 12: Clang libFuzzer (ASan+UBSan), AFL++, and 1,024-vector cross-runtime differential fuzzing"
+    },
+    {
+      "artifacts": {
+        "public/audit/phase13-containment-report.json": {
+          "bytes": 6148,
+          "sha256": "ec199ca636885bf0be019090f26201b0026613a3e4a2d84436222ecad9c55c5f"
+        }
+      },
+      "entry_sha256": "95bf18e27ce40b6c47625bbeadc8367a26cff5cf34b7cf4161037bf5332d8016",
+      "epoch_id": "P13-ZERO-EGRESS-DRILLS",
+      "human_auditor_decision": null,
+      "is_human_approval": false,
+      "ledger_seq": 10,
+      "prev_entry_sha256": "0c832e7861ef6accbdcfabc9a24d98b665fce3129ce5b013d60ebb5e2a43c6f9",
+      "recorded_on": "2026-11-23",
+      "summary": "Phase 13: isolated zero-egress red/blue containment drills (Seatbelt deny-network* + Linux unshare --net)"
+    },
+    {
+      "artifacts": {
+        "public/audit/phase14-capability-report.json": {
+          "bytes": 8764,
+          "sha256": "2a1429214be556a5626d7b601f4fe4dd66226122cd0dfd2d2cc83fad9521017d"
+        },
+        "public/audit/vericull-zero-cap.wasm": {
+          "bytes": 5017,
+          "sha256": "d6238ced3868d7d0fab9de72fc71a170abf92075ccdd3147747083ad645ef36e"
+        },
+        "tools/vericull_zero_cap_wasm.c": {
+          "bytes": 13347,
+          "sha256": "2e031cde11ebdf37995e5f5e46ead34581da88262ca3abda2adfca85e0058cad"
+        }
+      },
+      "entry_sha256": "b986be58f83f3039715653fb0e610f1daac8b25425a4506ac81dd87c22b12ff3",
+      "epoch_id": "P14-CAPABILITY-PINNING",
+      "human_auditor_decision": null,
+      "is_human_approval": false,
+      "ledger_seq": 11,
+      "prev_entry_sha256": "95bf18e27ce40b6c47625bbeadc8367a26cff5cf34b7cf4161037bf5332d8016",
+      "recorded_on": "2026-11-23",
+      "summary": "Phase 14: minimal TCB inventory, Linux seccomp-bpf SIGSYS controls, and 0-import freestanding WASM32"
+    },
+    {
+      "artifacts": {
+        "public/audit/audit-defect-ledger.json": {
+          "bytes": 16292,
+          "sha256": "53da6359a83aa154673d7292867f7e0198eb64b00ff0bf5ee81df05465b799fd"
+        },
+        "public/audit/cloud-runs.json": {
+          "bytes": 4940,
+          "sha256": "7ae4adf808dfe9a2d7ce4e3693df4f360baa0374ad80d0ee2528e83b258b9a16"
+        },
+        "public/releases/vericull-witness-kit-v4.tar.gz": {
+          "bytes": 531963,
+          "sha256": "b32fb4d782a80098cc6d83e9e6df3042368ce436c85227e21f953e6358f084a9"
+        }
+      },
+      "entry_sha256": "97bdaf3d7d7c3368c0b87b4ec7b93e24da88f4758997c58530a22af56c0ea065",
+      "epoch_id": "P15-DUAL-ISA-WITNESS",
+      "human_auditor_decision": null,
+      "is_human_approval": false,
+      "ledger_seq": 12,
+      "prev_entry_sha256": "b986be58f83f3039715653fb0e610f1daac8b25425a4506ac81dd87c22b12ff3",
+      "recorded_on": "2026-11-23",
+      "summary": "Phase 15: continuous hash-chained Ed25519 attestation log and live AWS ARM64 + Azure x86-64 dual-ISA witness mesh"
+    },
+    {
+      "artifacts": {
+        "docs/audit/ASSURANCE-DOSSIER.md": {
+          "bytes": 28254,
+          "sha256": "1f02bc3587417cce68cd76178dfbabf9edf5e6bf8496cfb2418b30bd8a60fdb9"
+        },
+        "docs/audit/VERICULL-AUDIT-PROTOCOL-v1.md": {
+          "bytes": 15403,
+          "sha256": "5232b66f751ee34ceaad464aa9c140442295fc02ddbe98eb53857e0ad3cc7deb"
+        },
+        "public/audit/merkle-dossier.json": {
+          "bytes": 46025,
+          "sha256": "d3ba5176627927957cb64ff4b1df2a446adf14697a5a8eb31069668ad524cc0b"
+        },
+        "public/audit/phase9-cleanroom-merkle-report.json": {
+          "bytes": 82098,
+          "sha256": "c82701d8db00bedd9d502ac3a5781cba9f0089d0f89d4805870604b26a389b62"
+        }
+      },
+      "entry_sha256": "6e7128cd51ca559ef5870673674f506cdae92866a3d31f97c430933a746dc709",
+      "epoch_id": "P16-UNIFIED-PROTOCOL",
+      "human_auditor_decision": null,
+      "is_human_approval": false,
+      "ledger_seq": 13,
+      "prev_entry_sha256": "97bdaf3d7d7c3368c0b87b4ec7b93e24da88f4758997c58530a22af56c0ea065",
+      "recorded_on": "2026-11-23",
+      "summary": "Phase 16: unified VERICULL-AUDIT-PROTOCOL v1, 42-leaf full-tree RFC 6962 Merkle refresh, and final dossier seal"
+    },
+    {
+      "artifacts": {
+        "public/audit/merkle-dossier.json": {
+          "bytes": 46025,
+          "sha256": "4570715ff3e48a67fcd9bc50734adae4917b213063dfc85e3fba4bfe45311030"
+        },
+        "public/audit/phase10-diversity-sbom-report.json": {
+          "bytes": 15003,
+          "sha256": "21727f0990056b9065a9a78b26895004fd9e2baf5af90eeb4ade5a0d327314d0"
+        },
+        "public/audit/phase9-cleanroom-merkle-report.json": {
+          "bytes": 82098,
+          "sha256": "20cd10fbe0409a146890f98c25559f5e44fab3978ae826cf7e7ffe5cd307cf65"
+        },
+        "public/audit/sbom-cyclonedx.json": {
+          "bytes": 20195,
+          "sha256": "31366be0cdc1059c59fa03e6da10056016595f777daeac465ea2290a1f3e9c7d"
+        },
+        "public/audit/sbom-spdx.json": {
+          "bytes": 21356,
+          "sha256": "d0dee30684c4624156fe39060af66b8bf876399ed09784de6acd0c8caee0976e"
+        }
+      },
+      "entry_sha256": "c6397416bd6c19d12b6b28eb87fe0651823e387cd81c352521ca65e6d665c8cc",
+      "epoch_id": "P16-KO-PROSE-FONT-RESEAL",
+      "human_auditor_decision": null,
+      "is_human_approval": false,
+      "ledger_seq": 14,
+      "prev_entry_sha256": "6e7128cd51ca559ef5870673674f506cdae92866a3d31f97c430933a746dc709",
+      "recorded_on": "2026-11-24",
+      "summary": "Post-Phase 16 maintenance: Korean prose polish, regenerated Vericull Korean WOFF2 subset, refreshed CycloneDX/SPDX SBOMs, and 42-leaf Merkle reseal"
+    },
+    {
+      "artifacts": {
+        "public/audit/merkle-dossier.json": {
+          "bytes": 46025,
+          "sha256": "8083674af8d6054cb08aabaa9364aa0d05765adb22b308159ad656191d9c9e6f"
+        },
+        "public/audit/phase10-diversity-sbom-report.json": {
+          "bytes": 15003,
+          "sha256": "e6fc7da9e09a42f63fc794be6a569ad3841559b6e0a524471829adfdf44f2929"
+        },
+        "public/audit/phase9-cleanroom-merkle-report.json": {
+          "bytes": 82098,
+          "sha256": "06822c99f2b986bcd084fc24a065632945eef968afb8a160ccae5c7c2069564c"
+        },
+        "public/audit/sbom-cyclonedx.json": {
+          "bytes": 20195,
+          "sha256": "3fbda6943e6a8222f8c595b2746acf73a4f87a9c4a5b42a0b768c861b530e082"
+        },
+        "public/audit/sbom-spdx.json": {
+          "bytes": 21356,
+          "sha256": "d6ed943fb3489441ce000ee438b666bd472debac5daf71a3bda79f5d9eeaa31c"
+        }
+      },
+      "entry_sha256": "8a54520e090f4f7153632ca99f510a41304ab378dc68db14539eb9fd57341041",
+      "epoch_id": "P16-KO-PROSE-R2-RESEAL",
+      "human_auditor_decision": null,
+      "is_human_approval": false,
+      "ledger_seq": 15,
+      "prev_entry_sha256": "c6397416bd6c19d12b6b28eb87fe0651823e387cd81c352521ca65e6d665c8cc",
+      "recorded_on": "2026-11-24",
+      "summary": "Post-Phase 16 maintenance R2: native Korean prose transcreation, regenerated Vericull Korean WOFF2 subset, refreshed CycloneDX/SPDX SBOMs, and 42-leaf Merkle reseal"
+    },
+    {
+      "artifacts": {
+        "docs/audit/integration-contract.json": {
+          "bytes": 3415,
+          "sha256": "0a2940014e8262d3251c15a9a1c468e2650764ae403718cab9cc3da530647fac"
+        },
+        "public/audit/merkle-dossier.json": {
+          "bytes": 46025,
+          "sha256": "4253bd6aa065b8633759256923496284653eaae805a84778d8fd30f2aec833cd"
+        },
+        "public/audit/phase9-cleanroom-merkle-report.json": {
+          "bytes": 82098,
+          "sha256": "fb08431b20d48cfa6a369cefcb522d62f601894b83b417b95bc876080ccdfbb4"
+        }
+      },
+      "entry_sha256": "854ca9224d20f5345deacec184cf38933b4cabd02b151c5936f23915c2ddf6d4",
+      "epoch_id": "P16-PUBLIC-REDACTION-RESEAL",
+      "human_auditor_decision": null,
+      "is_human_approval": false,
+      "ledger_seq": 16,
+      "prev_entry_sha256": "8a54520e090f4f7153632ca99f510a41304ab378dc68db14539eb9fd57341041",
+      "recorded_on": "2026-11-26",
+      "summary": "Post-Phase 16 public release reseal (v4.0.1): redacted unpublished internal routing and spend fields in docs/audit/integration-contract.json (5 of 37 signed artifacts resealed; 32 signed artifacts including engine, corpora, model, kits, and SBOMs remain byte-identical to v4.0.0 commit 7182e37; unsigned packaging and verifier hardening changes listed in CHANGELOG.md; supersedes v4.0.0 manifest ef92491e98021de996f77761545c5ddd4c02af2b8720cd71c84efc218919dc21) and refreshed 42-leaf Merkle dossier"
+    }
+  ],
+  "entry_count": 16,
+  "field_exploit_execution": 0,
+  "generated_on": "2026-11-26",
+  "human_auditor_decision": null,
+  "is_human_approval": false,
+  "ledger_alignment": "riscon-audit-ledger/v1-compatible",
+  "machine_gate_verdict": "REQUIRES_HUMAN_AUDIT",
+  "manifesto_anchor": {
+    "author": "Byung Chul (Alex) Lee, Founder, RISCON Labs",
+    "en": "One human audits one ASI. What leads is existence, not capability.",
+    "ko": "하나의 ASI를 하나의 인간이 감사한다. 앞서는 것은 능력이 아니라 존재다."
+  },
+  "native_source_sha256": "62d78d138c315e15297136f475d9cb75d71f3d2ba713fe1e3680ffcd0a8c0d01",
+  "native_source_sha256_formula": "SHA-256(include/vericull_core.h + \"\\n\" + native/vericull_core.cpp)",
+  "negative_controls": [
+    {
+      "caught": true,
+      "description": "Mutate 1 byte in an interior hash-chained epoch entry and verify entry_sha256 check fails closed",
+      "error_count": 4,
+      "id": "NC-P15-1-chain-entry-tamper-rejected"
+    },
+    {
+      "caught": true,
+      "description": "Swap two adjacent entries (fork/reorder attack) and verify prev_entry_sha256 and ledger_seq checks fail closed",
+      "error_count": 11,
+      "id": "NC-P15-2-chain-fork-reorder-rejected"
+    },
+    {
+      "caught": true,
+      "description": "Inject forged is_human_approval=true / human_auditor_decision='APPROVED' and verify human-slot invariant check fails closed",
+      "error_count": 5,
+      "id": "NC-P15-3-forged-human-approval-rejected"
+    },
+    {
+      "caught": true,
+      "description": "Flip 1 hex nibble in chain Ed25519 signature and verify RFC 8032 signature check alone fails closed",
+      "error_count": 1,
+      "id": "NC-P15-4-ed25519-signature-tamper-rejected"
+    }
+  ],
+  "schema": "vericull.attestation-chain.v1",
+  "signing": {
+    "algorithm": "Ed25519 (RFC 8032)",
+    "domain": "VERICULL-ATTESTATION-CHAIN-V1",
+    "ed25519_signature_hex": "95427e433d0bb6373a449e34fa877f102e7b3d831f462425ff5471b9fe44be97dd98c77e47f7172e1ad9fd076b6cb289f9b500869a7f6e836eb06fc68183eb09",
+    "key_scope": "configured_signer",
+    "payload_sha256": "92a178d50af3aa255d6105ea05ff1da0fda70a790d0fb28ac3d0e298ef65047d",
+    "public_key_fingerprint_sha256": "01805aa7bbb121f13be7eb03b5a541b9ce474a46c4ed73e88a38f9474c976c09",
+    "public_key_hex": "418f3ba915d9efa93729d6db323f307b65ffdf476c7228247320542a2b17e03e",
+    "signature_tier": "SIGNED_RELEASE_KEY"
+  },
+  "track_record_statement": "This hash-chained Ed25519 attestation log records Vericull's dated empirical, formal, and dual-ISA multi-cloud verification track record across Phases 4 through 16. Auditors enforcing append-only history across releases verify an externally retained prior checkpoint via --prior-head or --prior-chain. Machine entries carry is_human_approval=false and human_auditor_decision=null; extending this track record never proves or disproves the RISCON Labs Manifesto thesis."
+}

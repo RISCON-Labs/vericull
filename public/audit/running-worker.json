@@ -1,0 +1,188 @@
+{
+  "schema": "vericull.running-worker.v1",
+  "generated_on": "2026-11-23",
+  "what_this_is": "What the live Vericull site runs: a JavaScript Worker on Cloudflare, bundled from the source files listed here. The native library described in binary-facts.json is a reference build and does not run in production.",
+  "entry": "src/worker.js",
+  "sources": {
+    "public/scripts/verifier-core.js": {
+      "sha256": "ec13a5effe76217ea74f47e75cf23c8d0fcae9b4c5b5593f4ab11bc9b5fde68e",
+      "bytes": 164698
+    },
+    "src/ntsb.js": {
+      "sha256": "ae801bf994713d984276e3d2d1a38b121420414e99387d78d7f90359ea513af0",
+      "bytes": 4271
+    },
+    "src/request-body.js": {
+      "sha256": "30e8ae9b60d05a23f9c78ea06221a0063d5b368b227dcd8bd163ed4228152ebe",
+      "bytes": 1067
+    },
+    "src/sarif.js": {
+      "sha256": "b84bcaca002f181e57b714773874f7c36c384821668bb99b411445003d725d46",
+      "bytes": 13287
+    },
+    "src/token-store.js": {
+      "sha256": "9954ec57c66b516d285a0616032c69e2e2c52fbf662f9aed9de2994f58043293",
+      "bytes": 3975
+    },
+    "src/worker.js": {
+      "sha256": "89fbfe697e9a2a8408216d6b0117a717609eaee7c35119d16ddb8fa045200e8b",
+      "bytes": 97661
+    }
+  },
+  "bundle": {
+    "builder": "wrangler@4.162.0",
+    "command": "npx wrangler@4.162.0 deploy --dry-run --outdir DIR",
+    "file": "worker.js",
+    "sha256": "58d99fb18bc614363e75d0865ff06186cd2f4f700faa4833a984795c615df7ff",
+    "bytes": 232579,
+    "rebuilt_here": [
+      "58d99fb18bc614363e75d0865ff06186cd2f4f700faa4833a984795c615df7ff",
+      "58d99fb18bc614363e75d0865ff06186cd2f4f700faa4833a984795c615df7ff"
+    ]
+  },
+  "deployed": {
+    "script_etag": "3fd115ea94de2208df6bcf462a16c41c728ede1e1cf9769d4d58193c7d8bc96d",
+    "versions": [
+      {
+        "version": "6b4e8403-438b-4694-9cab-ec19f6394b80",
+        "created_on": "2026-11-21T23:00:48.763216Z",
+        "tag": "",
+        "script_etag": "3fd115ea94de2208df6bcf462a16c41c728ede1e1cf9769d4d58193c7d8bc96d"
+      }
+    ],
+    "how_to_read": "npx wrangler@4.162.0 versions view VERSION --json, then resources.script.etag"
+  },
+  "durable_objects": [
+    {
+      "binding": "VERICULL_TOKENS",
+      "class_name": "VericullTokenStore",
+      "script_name": "vericull-token-store",
+      "external_script": true,
+      "local_source": "src/token-store.js",
+      "local_source_sha256": "9954ec57c66b516d285a0616032c69e2e2c52fbf662f9aed9de2994f58043293",
+      "deployment": {
+        "status": "active_deployment_verified",
+        "version_exists": true,
+        "active_deployment_verified": true,
+        "script_etag": "cfbec19e51b5136bc5836b8fc74da9d697082c4cd2e80c3536cfc5648b88c459",
+        "versions": [
+          {
+            "version": "2209f6d6-04fe-48f9-96a9-f839924b72a0",
+            "created_on": "2026-11-11T21:06:46.521696Z",
+            "tag": "vericull-token-store-v1",
+            "script_etag": "cfbec19e51b5136bc5836b8fc74da9d697082c4cd2e80c3536cfc5648b88c459"
+          }
+        ],
+        "how_to_read": "npx wrangler@4.162.0 versions view VERSION --name vericull-token-store --json, then resources.script.etag",
+        "note": "The etag identifies the separately deployed script; it is not a SHA-256 of local_source. A queried version exists; it is the running one only when active_deployment_verified is true.",
+        "active_deployment": {
+          "verified": true,
+          "observed_at": "2026-11-23T01:51:15Z",
+          "deployment_id": "32c2b943-7202-405b-a1e0-845d34267949",
+          "traffic": [
+            {
+              "version_id": "2209f6d6-04fe-48f9-96a9-f839924b72a0",
+              "percentage": 100,
+              "queried": true
+            }
+          ],
+          "problems": [],
+          "how_to_read": "npx wrangler@4.162.0 deployments status --name vericull-token-store --json"
+        }
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "no-external-packages",
+      "claim": "Nothing but this project's own files goes into the bundle.",
+      "outcome": "confirmed",
+      "basis": "the bundler's own list of the files it read (esbuild metafile)",
+      "detail": {
+        "files": [
+          "public/scripts/verifier-core.js",
+          "src/ntsb.js",
+          "src/request-body.js",
+          "src/sarif.js",
+          "src/token-store.js",
+          "src/worker.js"
+        ],
+        "from_outside": []
+      }
+    },
+    {
+      "id": "sources-are-in-the-sdk",
+      "claim": "Every source file of the Worker is published in the SDK archive with the same bytes.",
+      "outcome": "confirmed",
+      "basis": "SHA-256 of each source member extracted from releases/vericull-oss-sdk-v4.tar.gz (unique regular file at its exact path), compared with the local file and with the archive's SHA256SUMS.txt",
+      "detail": {
+        "archive_sha256": "16783e2847568e20ace5d1498e212cf146b6cbf469dadf65e29052cc300712f0",
+        "members": {
+          "public/scripts/verifier-core.js": {
+            "member": "vericull-oss-sdk-v4/public/scripts/verifier-core.js",
+            "declared_sha256": "ec13a5effe76217ea74f47e75cf23c8d0fcae9b4c5b5593f4ab11bc9b5fde68e",
+            "status": "ok",
+            "sha256": "ec13a5effe76217ea74f47e75cf23c8d0fcae9b4c5b5593f4ab11bc9b5fde68e",
+            "bytes": 164698
+          },
+          "src/ntsb.js": {
+            "member": "vericull-oss-sdk-v4/src/ntsb.js",
+            "declared_sha256": "ae801bf994713d984276e3d2d1a38b121420414e99387d78d7f90359ea513af0",
+            "status": "ok",
+            "sha256": "ae801bf994713d984276e3d2d1a38b121420414e99387d78d7f90359ea513af0",
+            "bytes": 4271
+          },
+          "src/request-body.js": {
+            "member": "vericull-oss-sdk-v4/src/request-body.js",
+            "declared_sha256": "30e8ae9b60d05a23f9c78ea06221a0063d5b368b227dcd8bd163ed4228152ebe",
+            "status": "ok",
+            "sha256": "30e8ae9b60d05a23f9c78ea06221a0063d5b368b227dcd8bd163ed4228152ebe",
+            "bytes": 1067
+          },
+          "src/sarif.js": {
+            "member": "vericull-oss-sdk-v4/src/sarif.js",
+            "declared_sha256": "b84bcaca002f181e57b714773874f7c36c384821668bb99b411445003d725d46",
+            "status": "ok",
+            "sha256": "b84bcaca002f181e57b714773874f7c36c384821668bb99b411445003d725d46",
+            "bytes": 13287
+          },
+          "src/token-store.js": {
+            "member": "vericull-oss-sdk-v4/src/token-store.js",
+            "declared_sha256": "9954ec57c66b516d285a0616032c69e2e2c52fbf662f9aed9de2994f58043293",
+            "status": "ok",
+            "sha256": "9954ec57c66b516d285a0616032c69e2e2c52fbf662f9aed9de2994f58043293",
+            "bytes": 3975
+          },
+          "src/worker.js": {
+            "member": "vericull-oss-sdk-v4/src/worker.js",
+            "declared_sha256": "89fbfe697e9a2a8408216d6b0117a717609eaee7c35119d16ddb8fa045200e8b",
+            "status": "ok",
+            "sha256": "89fbfe697e9a2a8408216d6b0117a717609eaee7c35119d16ddb8fa045200e8b",
+            "bytes": 97661
+          }
+        }
+      }
+    },
+    {
+      "id": "bundle-rebuilds",
+      "claim": "Bundling those files again gives the same bundle, byte for byte.",
+      "outcome": "confirmed",
+      "basis": "two dry-run builds",
+      "detail": {}
+    },
+    {
+      "id": "deployed-script-unchanged",
+      "claim": "Cloudflare reports the recorded script identifier for the 1 deployed version listed. One version cannot show that the identifier is unchanged across versions; that needs 2 or more listed versions.",
+      "outcome": "confirmed",
+      "basis": "wrangler versions view, resources.script.etag",
+      "detail": {
+        "versions": 1
+      }
+    }
+  ],
+  "not_covered": [
+    "That Cloudflare executes this very bundle. The etag is Cloudflare's identifier for the uploaded script, not a SHA-256 of it; what ties the two is that the listed versions were deployed from these sources with the same builder.",
+    "Reading the etag needs the account holder's login, so an outside reader cannot repeat that one check.",
+    "Cloudflare's runtime, the Worker's secrets and bindings, and the static files (each static file can be compared by its own hash)."
+  ]
+}

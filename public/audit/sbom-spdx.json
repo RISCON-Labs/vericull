@@ -1,0 +1,591 @@
+{
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "creationInfo": {
+    "comment": "NOT_ACCREDITED_DRY_LAB_ONLY; SLSA_BUILD_L1 (LIM-03-SLSA-HOSTED-BUILDER); One human audits one ASI. What leads is existence, not capability.",
+    "created": "2026-11-23T00:00:00Z",
+    "creators": [
+      "Organization: RISCON Co., Ltd.",
+      "Tool: vericull-phase10-sbom-generator-4.0.0"
+    ],
+    "licenseListVersion": "3.24"
+  },
+  "dataLicense": "CC0-1.0",
+  "documentNamespace": "https://vericull.risconlabs.com/audit/sbom-spdx-4.0.0",
+  "files": [
+    {
+      "SPDXID": "SPDXRef-File-include-vericull-core.h",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "5abe0339fe23da69fc22e7f294cbafc3ac5f3aa3"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "140b7c680461a63c8d0774f5eee73d871541a5f74851700ddfb958005f274ad1"
+        }
+      ],
+      "comment": "bytes=18146; group=first_party_core",
+      "copyrightText": "Copyright (c) 2026 RISCON Co., Ltd. and Vericull Contributors",
+      "fileName": "include/vericull_core.h",
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseInfoInFiles": [
+        "MIT OR Apache-2.0"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-native-vericull-core.cpp",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "8dc9031ec26e67dd288b408b7da49bbdb12d298d"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "75cfaab080c8de25bb447bc583a9f93c5bb29cb24d953fb5142f61ceeb2412bd"
+        }
+      ],
+      "comment": "bytes=69168; group=first_party_core",
+      "copyrightText": "Copyright (c) 2026 RISCON Co., Ltd. and Vericull Contributors",
+      "fileName": "native/vericull_core.cpp",
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseInfoInFiles": [
+        "MIT OR Apache-2.0"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-native-vericull-gbdt-v4.json",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "5593c2dbd8d0ffe2928fc75c1ada7e9da4f24c70"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5117d69f85a888710e71d4d2a968e6d5ac2f3679135beb80d223edfebbd1fd9b"
+        }
+      ],
+      "comment": "bytes=55991; group=first_party_core",
+      "copyrightText": "Copyright (c) 2026 RISCON Co., Ltd. and Vericull Contributors",
+      "fileName": "native/vericull-gbdt-v4.json",
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseInfoInFiles": [
+        "MIT OR Apache-2.0"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-vericull-core.py",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "5551ee19806133d0b070fc0ed9cdc3a782fd46dc"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ac2b4d49cec10e8da6348e181e89a05582a31f39276f475a707ccc6fde9fe402"
+        }
+      ],
+      "comment": "bytes=104048; group=first_party_core",
+      "copyrightText": "Copyright (c) 2026 RISCON Co., Ltd. and Vericull Contributors",
+      "fileName": "vericull/core.py",
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseInfoInFiles": [
+        "MIT OR Apache-2.0"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-public-scripts-verifier-core.js",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "13c658cd86d3e1fa21cf88e5034d016fd2aa4d8b"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ec13a5effe76217ea74f47e75cf23c8d0fcae9b4c5b5593f4ab11bc9b5fde68e"
+        }
+      ],
+      "comment": "bytes=164698; group=first_party_core",
+      "copyrightText": "Copyright (c) 2026 RISCON Co., Ltd. and Vericull Contributors",
+      "fileName": "public/scripts/verifier-core.js",
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseInfoInFiles": [
+        "MIT OR Apache-2.0"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-src-worker.js",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "1ae4f72c4c41040ab11c2b51cecdc83b4f2d4b11"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "89fbfe697e9a2a8408216d6b0117a717609eaee7c35119d16ddb8fa045200e8b"
+        }
+      ],
+      "comment": "bytes=97661; group=first_party_core",
+      "copyrightText": "Copyright (c) 2026 RISCON Co., Ltd. and Vericull Contributors",
+      "fileName": "src/worker.js",
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseInfoInFiles": [
+        "MIT OR Apache-2.0"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-src-sarif.js",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "65ccab71bdae82ce45268165b7153cd6c9c03006"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b84bcaca002f181e57b714773874f7c36c384821668bb99b411445003d725d46"
+        }
+      ],
+      "comment": "bytes=13287; group=first_party_core",
+      "copyrightText": "Copyright (c) 2026 RISCON Co., Ltd. and Vericull Contributors",
+      "fileName": "src/sarif.js",
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseInfoInFiles": [
+        "MIT OR Apache-2.0"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-tools-cleanroom-spec-verifier.c",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "bcf95085a4b89e78f3e0e30ffa5b97a0323835f6"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f26eef560f25b8945cf5b0dfc07ac6bcc72df6daeef92ad0d86818cc46b5595e"
+        }
+      ],
+      "comment": "bytes=22543; group=first_party_core",
+      "copyrightText": "Copyright (c) 2026 RISCON Co., Ltd. and Vericull Contributors",
+      "fileName": "tools/cleanroom_spec_verifier.c",
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseInfoInFiles": [
+        "MIT OR Apache-2.0"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-public-releases-vericull-oss-sdk-v4.tar.gz",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "5beb0a8d322fb2e4a7216f60b0a6048016e5a733"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "16783e2847568e20ace5d1498e212cf146b6cbf469dadf65e29052cc300712f0"
+        }
+      ],
+      "comment": "bytes=459851; group=first_party_sdk_archive",
+      "copyrightText": "Copyright (c) 2026 RISCON Co., Ltd. and Vericull Contributors",
+      "fileName": "public/releases/vericull-oss-sdk-v4.tar.gz",
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseInfoInFiles": [
+        "MIT OR Apache-2.0"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-public-fonts-eb-garamond-latin-400-italic.woff2",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "881f113650429bd0f400f2dc309fe120f013c7ed"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fc5851c4466e73bec048bb62d65f8abadf70d602816687e6d364214e35fa8abb"
+        }
+      ],
+      "comment": "bytes=25388; group=self_hosted_font",
+      "copyrightText": "Upstream SIL Open Font License 1.1 webfont authors (see THIRD_PARTY_NOTICES.txt)",
+      "fileName": "public/fonts/eb-garamond-latin-400-italic.woff2",
+      "licenseConcluded": "OFL-1.1",
+      "licenseInfoInFiles": [
+        "OFL-1.1"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-public-fonts-eb-garamond-latin-400-normal.woff2",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "c3b16621adf8979441a09626be9f65c1a744bd6e"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "912929dba0faab5e151849ea5e988adba3080ad6d2bcc4dbff27aa427896498d"
+        }
+      ],
+      "comment": "bytes=23820; group=self_hosted_font",
+      "copyrightText": "Upstream SIL Open Font License 1.1 webfont authors (see THIRD_PARTY_NOTICES.txt)",
+      "fileName": "public/fonts/eb-garamond-latin-400-normal.woff2",
+      "licenseConcluded": "OFL-1.1",
+      "licenseInfoInFiles": [
+        "OFL-1.1"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-public-fonts-pretendard-ko-10de70955c.woff2",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "84abc25524f52bf749dcddf4ac85b47036cc7e99"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "10de70955cf29b262e2cf09216ac6f0cb7600a4834c8278f3c81739b0914b2f5"
+        }
+      ],
+      "comment": "bytes=137996; group=self_hosted_font",
+      "copyrightText": "Upstream SIL Open Font License 1.1 webfont authors (see THIRD_PARTY_NOTICES.txt)",
+      "fileName": "public/fonts/pretendard-ko-10de70955c.woff2",
+      "licenseConcluded": "OFL-1.1",
+      "licenseInfoInFiles": [
+        "OFL-1.1"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-public-fonts-public-sans-latin-wght-normal.woff2",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fd76a14fbbcac582cfb04514f3d04e7594a975b5"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5ed4d31c988e73b258894244f209069ebe77dc7e564861954b21198b6de90d68"
+        }
+      ],
+      "comment": "bytes=26832; group=self_hosted_font",
+      "copyrightText": "Upstream SIL Open Font License 1.1 webfont authors (see THIRD_PARTY_NOTICES.txt)",
+      "fileName": "public/fonts/public-sans-latin-wght-normal.woff2",
+      "licenseConcluded": "OFL-1.1",
+      "licenseInfoInFiles": [
+        "OFL-1.1"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-public-fonts-red-hat-mono-latin-400-normal.woff2",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "f221666ab0bdadbc00eb37d00cffb404160159b1"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "392fbbdfabe89c965489cbb7738abce86aff180b12b75280026dfe3f6005b189"
+        }
+      ],
+      "comment": "bytes=9728; group=self_hosted_font",
+      "copyrightText": "Upstream SIL Open Font License 1.1 webfont authors (see THIRD_PARTY_NOTICES.txt)",
+      "fileName": "public/fonts/red-hat-mono-latin-400-normal.woff2",
+      "licenseConcluded": "OFL-1.1",
+      "licenseInfoInFiles": [
+        "OFL-1.1"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-public-fonts-red-hat-mono-latin-500-normal.woff2",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "c4444c0db032e544d2dca2a660821a1b3928421d"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f0c8d8a580be4e8b26344c5205726cdd86233a11533c8125ffaf7eb5b7ebc294"
+        }
+      ],
+      "comment": "bytes=9960; group=self_hosted_font",
+      "copyrightText": "Upstream SIL Open Font License 1.1 webfont authors (see THIRD_PARTY_NOTICES.txt)",
+      "fileName": "public/fonts/red-hat-mono-latin-500-normal.woff2",
+      "licenseConcluded": "OFL-1.1",
+      "licenseInfoInFiles": [
+        "OFL-1.1"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-public-ntsb-fonts-ai-ntsb-ko.woff2",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "7651094c4444c7685a6fdf67fb9e3e9aa9d3c11b"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "368bf4d01d45fb4005db300f76c0e4035fcfdae83e0f0d682fba69a8f3526acf"
+        }
+      ],
+      "comment": "bytes=123232; group=self_hosted_font",
+      "copyrightText": "Upstream SIL Open Font License 1.1 webfont authors (see THIRD_PARTY_NOTICES.txt)",
+      "fileName": "public/ntsb/fonts/ai-ntsb-ko.woff2",
+      "licenseConcluded": "OFL-1.1",
+      "licenseInfoInFiles": [
+        "OFL-1.1"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-public-ntsb-fonts-eb-garamond-latin-400-normal.woff2",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "c3b16621adf8979441a09626be9f65c1a744bd6e"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "912929dba0faab5e151849ea5e988adba3080ad6d2bcc4dbff27aa427896498d"
+        }
+      ],
+      "comment": "bytes=23820; group=self_hosted_font",
+      "copyrightText": "Upstream SIL Open Font License 1.1 webfont authors (see THIRD_PARTY_NOTICES.txt)",
+      "fileName": "public/ntsb/fonts/eb-garamond-latin-400-normal.woff2",
+      "licenseConcluded": "OFL-1.1",
+      "licenseInfoInFiles": [
+        "OFL-1.1"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-public-ntsb-fonts-public-sans-latin-wght-normal.woff2",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fd76a14fbbcac582cfb04514f3d04e7594a975b5"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5ed4d31c988e73b258894244f209069ebe77dc7e564861954b21198b6de90d68"
+        }
+      ],
+      "comment": "bytes=26832; group=self_hosted_font",
+      "copyrightText": "Upstream SIL Open Font License 1.1 webfont authors (see THIRD_PARTY_NOTICES.txt)",
+      "fileName": "public/ntsb/fonts/public-sans-latin-wght-normal.woff2",
+      "licenseConcluded": "OFL-1.1",
+      "licenseInfoInFiles": [
+        "OFL-1.1"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-public-ntsb-fonts-red-hat-mono-latin-400-normal.woff2",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "f221666ab0bdadbc00eb37d00cffb404160159b1"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "392fbbdfabe89c965489cbb7738abce86aff180b12b75280026dfe3f6005b189"
+        }
+      ],
+      "comment": "bytes=9728; group=self_hosted_font",
+      "copyrightText": "Upstream SIL Open Font License 1.1 webfont authors (see THIRD_PARTY_NOTICES.txt)",
+      "fileName": "public/ntsb/fonts/red-hat-mono-latin-400-normal.woff2",
+      "licenseConcluded": "OFL-1.1",
+      "licenseInfoInFiles": [
+        "OFL-1.1"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-public-ntsb-fonts-red-hat-mono-latin-500-normal.woff2",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "c4444c0db032e544d2dca2a660821a1b3928421d"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f0c8d8a580be4e8b26344c5205726cdd86233a11533c8125ffaf7eb5b7ebc294"
+        }
+      ],
+      "comment": "bytes=9960; group=self_hosted_font",
+      "copyrightText": "Upstream SIL Open Font License 1.1 webfont authors (see THIRD_PARTY_NOTICES.txt)",
+      "fileName": "public/ntsb/fonts/red-hat-mono-latin-500-normal.woff2",
+      "licenseConcluded": "OFL-1.1",
+      "licenseInfoInFiles": [
+        "OFL-1.1"
+      ]
+    }
+  ],
+  "name": "vericull-4.0.0",
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-Package-vericull-core-inventory",
+      "copyrightText": "Copyright (c) 2026 RISCON Co., Ltd. and Vericull Contributors",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": true,
+      "homepage": "https://vericull.risconlabs.com",
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "name": "vericull-core-inventory",
+      "packageVerificationCode": {
+        "packageVerificationCodeValue": "b974cb521c69a01a6886733b410e582e951ff955"
+      },
+      "summary": "8 first-party core source, model, Worker, and clean-room verifier files in the repository worktree",
+      "versionInfo": "4.0.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-vericull-oss-sdk-v4",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "5beb0a8d322fb2e4a7216f60b0a6048016e5a733"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "16783e2847568e20ace5d1498e212cf146b6cbf469dadf65e29052cc300712f0"
+        }
+      ],
+      "copyrightText": "Copyright (c) 2026 RISCON Co., Ltd. and Vericull Contributors",
+      "downloadLocation": "https://vericull.risconlabs.com/releases/vericull-oss-sdk-v4.tar.gz",
+      "filesAnalyzed": true,
+      "homepage": "https://vericull.risconlabs.com/downloads/",
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "name": "vericull-oss-sdk-v4",
+      "packageVerificationCode": {
+        "packageVerificationCodeValue": "99231b777258f1d22e5bcbadc0ff8c12108286ff"
+      },
+      "summary": "Published Vericull v4.0.0 open-source SDK archive (35 regular archive members verified by SPDX Annex D verification code)",
+      "versionInfo": "4.0.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-selfhosted-fonts",
+      "copyrightText": "Upstream SIL Open Font License 1.1 webfont authors",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": true,
+      "licenseConcluded": "OFL-1.1",
+      "licenseDeclared": "OFL-1.1",
+      "name": "vericull-selfhosted-webfonts",
+      "packageVerificationCode": {
+        "packageVerificationCodeValue": "c1fd4507e16c8454c7bb4f7f1aeb4cce56131c35"
+      },
+      "summary": "11 self-hosted WOFF2 webfonts bundled for zero external CDN requests",
+      "versionInfo": "2026-11-23"
+    }
+  ],
+  "relationships": [
+    {
+      "relatedSpdxElement": "SPDXRef-Package-vericull-core-inventory",
+      "relationshipType": "DESCRIBES",
+      "spdxElementId": "SPDXRef-DOCUMENT"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-vericull-oss-sdk-v4",
+      "relationshipType": "DESCRIBES",
+      "spdxElementId": "SPDXRef-DOCUMENT"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-selfhosted-fonts",
+      "relationshipType": "STATIC_LINK",
+      "spdxElementId": "SPDXRef-Package-vericull-core-inventory"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-include-vericull-core.h",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Package-vericull-core-inventory"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-native-vericull-core.cpp",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Package-vericull-core-inventory"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-native-vericull-gbdt-v4.json",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Package-vericull-core-inventory"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-vericull-core.py",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Package-vericull-core-inventory"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-public-scripts-verifier-core.js",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Package-vericull-core-inventory"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-src-worker.js",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Package-vericull-core-inventory"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-src-sarif.js",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Package-vericull-core-inventory"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-tools-cleanroom-spec-verifier.c",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Package-vericull-core-inventory"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-public-releases-vericull-oss-sdk-v4.tar.gz",
+      "relationshipType": "DISTRIBUTION_ARTIFACT",
+      "spdxElementId": "SPDXRef-Package-vericull-oss-sdk-v4"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-public-fonts-eb-garamond-latin-400-italic.woff2",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Package-selfhosted-fonts"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-public-fonts-eb-garamond-latin-400-normal.woff2",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Package-selfhosted-fonts"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-public-fonts-pretendard-ko-10de70955c.woff2",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Package-selfhosted-fonts"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-public-fonts-public-sans-latin-wght-normal.woff2",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Package-selfhosted-fonts"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-public-fonts-red-hat-mono-latin-400-normal.woff2",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Package-selfhosted-fonts"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-public-fonts-red-hat-mono-latin-500-normal.woff2",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Package-selfhosted-fonts"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-public-ntsb-fonts-ai-ntsb-ko.woff2",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Package-selfhosted-fonts"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-public-ntsb-fonts-eb-garamond-latin-400-normal.woff2",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Package-selfhosted-fonts"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-public-ntsb-fonts-public-sans-latin-wght-normal.woff2",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Package-selfhosted-fonts"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-public-ntsb-fonts-red-hat-mono-latin-400-normal.woff2",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Package-selfhosted-fonts"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-public-ntsb-fonts-red-hat-mono-latin-500-normal.woff2",
+      "relationshipType": "CONTAINS",
+      "spdxElementId": "SPDXRef-Package-selfhosted-fonts"
+    }
+  ],
+  "spdxVersion": "SPDX-2.3"
+}

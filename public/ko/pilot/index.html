@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>무료 오픈소스 CI 키 발급 &amp; 엔클레이브 검증키 레지스트리 — Vericull v4.0</title>
+  <meta name="description" content="30일·500회 무료 Ed25519 vc_oss_ Bearer 키를 발급하거나, 자체 호스팅 엔클레이브의 Ed25519 검증 키를 VERICULL-ATTEST-V4로 등록합니다.">
+  <link rel="canonical" href="https://vericull.risconlabs.com/ko/pilot/">
+  <link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/pilot/">
+  <link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/pilot/">
+  <link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/pilot/">
+  <meta property="og:title" content="무료 오픈소스 CI 키 발급 &amp; 엔클레이브 검증키 레지스트리 — Vericull v4.0">
+  <meta property="og:description" content="30일·500회 무료 Ed25519 vc_oss_ Bearer 키를 발급하거나, 자체 호스팅 엔클레이브의 Ed25519 검증 키를 VERICULL-ATTEST-V4로 등록합니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vericull.risconlabs.com/ko/pilot/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://vericull.risconlabs.com/ko/pilot/","url":"https://vericull.risconlabs.com/ko/pilot/","name":"무료 오픈소스 CI 키 발급 \u0026 엔클레이브 검증키 레지스트리 | Vericull v4.0","description":"30일·500회 무료 Ed25519 vc_oss_ Bearer 키를 발급하거나, 자체 호스팅 엔클레이브의 Ed25519 검증 키를 VERICULL-ATTEST-V4로 등록합니다.","inLanguage":"ko","isPartOf":{"@type":"WebSite","@id":"https://vericull.risconlabs.com/#website","url":"https://vericull.risconlabs.com/","name":"Vericull"}}</script>
+  <link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/red-hat-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/pretendard-ko-10de70955c.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+
+  <header class="site-nav has-domain">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/ko/">
+        <span class="brand-aperture" aria-hidden="true"></span>
+        <span>Vericull</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 기능">
+        <a href="/ko/">워크벤치</a>
+        <a href="/ko/security/">사이버 보안</a>
+        <a href="/ko/cases/">사업별 보안</a>
+        <a href="/ko/suite/">5대 서비스</a>
+        <a href="/ko/docs/">기술 사양</a>
+      </nav>
+      <div class="nav-right has-domain">
+        <a class="ghost-link nav-ntsb nav-product" href="/ko/ntsb/" aria-label="Vericull NTSB">NTSB</a>
+        <a class="ghost-link nav-ntsb nav-product" href="/ko/domainre/" aria-label="Vericull Domain">DOMAIN</a>
+        <a class="ghost-link nav-release" href="/ko/downloads/">OSS v4.0</a>
+        <a class="btn btn-primary btn-compact nav-cta" href="/ko/pilot/">무료 CI 키</a>
+        <details class="site-menu" id="site-menu">
+          <summary class="site-menu-toggle">전체 메뉴</summary>
+          <div class="site-menu-panel">
+            <div class="wrap site-menu-inner">
+              <div class="site-menu-grid">
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL</span> 근거 게이트</h2>
+            <ul class="site-menu-list">
+              <li><a href="/ko/"><strong>워크벤치</strong><span>주장을 인용된 소스와 대조하고, 기각·보류까지 포함한 판정에 서명합니다.</span></a></li>
+              <li><a href="/ko/about/"><strong>회사 소개</strong><span>연구 조직과 구현한 도구, 검증 범위를 소개합니다.</span></a></li>
+              <li><a href="/ko/suite/"><strong>5대 서비스</strong><span>감사 게이트, 레드팀 아레나, RTL 검사, 트리아지 라우터, 사후강평 기억.</span></a></li>
+              <li><a href="/ko/security/"><strong>사이버 보안</strong><span>자산 목록부터 사고 복구까지, 보안 판정의 근거를 검토합니다.</span></a></li>
+              <li><a href="/ko/cases/"><strong>사업별 보안</strong><span>법률·국방·금융·의료·설계 분야에서 리스콘 각 사업이 증명해야 하는 요건을 정리합니다.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL</span> 연동 및 다운로드</h2>
+            <ul class="site-menu-list">
+              <li><a href="/ko/docs/"><strong>기술 사양</strong><span>기록 형식, 판정 규칙, Edge API, C11 인터페이스.</span></a></li>
+              <li><a href="/ko/integrations/"><strong>CI 연동</strong><span>GitHub Actions와 GitLab CI용 풀 리퀘스트 게이트.</span></a></li>
+              <li><a href="/ko/downloads/"><strong>다운로드</strong><span>CLI, 소스 SDK, 서명된 기준 번들.</span></a></li>
+              <li><a href="/ko/pilot/" aria-current="page"><strong>키 발급·레지스트리</strong><span>무료 CI 키를 받거나 자체 검증키를 등록합니다.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL NTSB</span> AI 사고조사</h2>
+            <ul class="site-menu-list">
+              <li><a href="/ko/ntsb/"><strong>조사 워크벤치</strong><span>사고 로그를 보존하고 근거를 확인해 분석을 재현합니다.</span></a></li>
+              <li><a href="/ko/ntsb/#intake"><strong>사고 접수</strong><span>조사할 사고의 로그를 접수합니다.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL DOMAIN</span> 실행 파일 역설계</h2>
+            <ul class="site-menu-list">
+              <li><a href="/ko/domainre/"><strong>분석기</strong><span>Mach-O arm64 프로그램을 브라우저 안에서 분석합니다. 파일은 브라우저 밖으로 전송되지 않습니다.</span></a></li>
+              <li><a href="/ko/domainre/how/"><strong>분석 방법</strong><span>분석기 네 가지와 등급 체계, 봉인 방식, 브라우저 실행 환경을 설명합니다.</span></a></li>
+              <li><a href="/ko/domainre/record/"><strong>실측 기록</strong><span>엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지 측정한 기록입니다.</span></a></li>
+              <li><a href="/ko/domainre/limits/"><strong>범위와 한계</strong><span>분석 범위, 판정 유보 항목, 미지원 범위를 안내합니다.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">기록</span> 배포·빌드 검증 기록</h2>
+            <ul class="site-menu-list">
+              <li><a href="/ko/downloads/#pkg-running-worker"><strong>운영 Worker 기록</strong><span>프로덕션 Worker 배포 기록과 빌드 원본 소스.</span></a></li>
+              <li><a href="/ko/downloads/#pkg-binary-facts"><strong>바이너리 분석 결과</strong><span>컴파일된 네이티브 엔진의 분석 결과.</span></a></li>
+              <li><a href="/ko/downloads/#pkg-manifest"><strong>릴리스 목록</strong><span>모든 릴리스 파일의 해시와 발행자 키.</span></a></li>
+              <li><a href="/ko/downloads/#pkg-verifier"><strong>오프라인 검증기</strong><span>이 사이트에 접속하지 않고도 영수증을 검증할 수 있습니다.</span></a></li>
+            </ul>
+          </section>
+              </div>
+              <div class="site-menu-side">
+                <p class="site-menu-kicker">언어</p>
+                <p class="lang-toggle" role="group" aria-label="언어">
+                  <a href="/pilot/" hreflang="en" lang="en">EN</a>
+                  <a href="/ko/pilot/" hreflang="ko" lang="ko" aria-current="true">KR</a>
+                </p>
+                <p class="site-menu-kicker">시작</p>
+                <p><a class="btn btn-primary btn-compact" href="/ko/pilot/">무료 CI 키</a></p>
+                <p><a class="ghost-link" href="/ko/downloads/">OSS v4.0 · MIT OR Apache-2.0</a></p>
+                <p class="site-menu-kicker">RISCON LABS</p>
+                <p><a class="ghost-link" href="https://risconlabs.com/systems?lang=ko" target="_blank" rel="noopener noreferrer">전체 연구 사이트</a></p>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <div class="menu-scrim" aria-hidden="true"></div>
+  <script type="module" src="/scripts/menu.js"></script>
+
+  <main id="main-content">
+    <section class="subpage-hero" aria-labelledby="pilot-title">
+      <div class="wrap">
+        <p class="eyebrow">무료 공개 오픈소스 인프라 · <span class="ember-inline">CLOUDFLARE KV + RFC 8032 ED25519</span></p>
+        <h1 class="subpage-title" id="pilot-title">무료 500회 <span class="ko-keep">CI·스위트</span> 키를 발급하거나 자체 엔클레이브 검증키를 등록하세요.</h1>
+        <p class="serif-lead">
+          Vericull v4.0의 <span class="ko-keep">엔진·CLI·Worker</span> 소스는 유료 과금 계층이 없는 오픈소스(
+          <a href="/LICENSE.txt"><code>MIT OR Apache-2.0</code></a>
+          )입니다. Edge가 서명하는 <span class="ko-keep">PR·Suite</span> 영수증에 쓸 30일짜리 무료 vc_oss_... Bearer 토큰을 발급하거나, 자체 생성한 Ed25519 공개키를 등록하세요.
+        </p>
+      </div>
+    </section>
+
+    <section class="pilot-band" aria-label="무료 CI 토큰 발급과 오픈소스 검증키 레지스트리">
+      <div class="wrap pilot-grid">
+        <div class="mockup-stage" id="token-form-window">
+          <div class="macos-window">
+            <div class="macos-titlebar">
+              <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+              <div class="macos-title">POST /api/v1/tokens/issue — VERICULL-TOKEN-V4</div>
+              <span class="mono text-ash">500회 · 무료</span>
+            </div>
+            <form class="form-window-body" id="token-form" method="post" autocomplete="off">
+              <noscript><p class="body-sm">이 양식은 JavaScript가 있어야 동작합니다. JavaScript 없이는 아무것도 보내지 않습니다.</p></noscript>
+              <p class="body-sm">
+                remote-sarif, kasan-collect 및 5대 /api/v1/suite/* 엔드포인트에서 <span class="ko-keep">쓸 수 있는</span> 무료 <span class="ko-keep">Ed25519 서명</span> vc_oss_... 토큰을 발급합니다.
+              </p>
+
+              <div class="form-row-two">
+                <div class="form-field">
+                  <label class="form-label" for="token-org">프로젝트·조직 슬러그 (a-z0-9-)</label>
+                  <input class="input-control mono-input" id="token-org" name="org_slug" type="text" placeholder="acme-oss" pattern="[a-z0-9][a-z0-9\-]{1,39}" required>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="token-scope">파이프라인 범위</label>
+                  <select class="select-control" id="token-scope" name="scope">
+                    <option value="ci-gate">CI 게이트 (SARIF 2.1.0 + 7-모드 VCND)</option>
+                    <option value="kernel-lab">새니타이저 랩 (S0–S4 + VC-R04 Wilson)</option>
+                    <option value="suite-api">5대 스위트 API (감사 / 아레나 / RTL / 라우터 / 기억)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="token-email">메인테이너 연락 이메일</label>
+                <input class="input-control" id="token-email" name="contact_email" type="email" placeholder="maintainer@project.org" required>
+                <p class="body-sm" id="token-email-note">이 이메일은 키 기록과 함께 키 만료(30일)까지 보관되며 영수증에는 표시되지 않습니다.</p>
+              </div>
+
+              <div class="cta-row">
+                <button class="btn btn-primary btn-compact" id="token-submit-btn" type="submit" disabled>무료 500회 키 즉시 발급</button>
+                <span class="mono text-ash" id="token-status" role="status">준비됨</span>
+              </div>
+
+              <div class="live-output-box" id="token-output-box" hidden>
+                <div class="editor-caption-row">
+                  <span>발급된 오픈소스 Bearer 키 (EDGE KV)</span>
+                  <button class="copy-btn" type="button" data-copy-target="token-value" data-copied-announce="키 복사됨">키 복사</button>
+                </div>
+                <pre class="pre-wrap-code" id="token-value"></pre>
+                <p class="mono text-ash" id="token-meta"></p>
+
+                <div class="editor-caption-row mt-8">
+                  <span>인증 CLI 게이트 실행</span>
+                  <button class="copy-btn" type="button" data-copy-target="token-cli-cmd" data-copied-announce="CLI 명령 복사됨">CLI 복사</button>
+                </div>
+                <pre class="pre-wrap-code" id="token-cli-cmd"></pre>
+
+                <div class="cta-row mt-8">
+                  <button class="btn btn-secondary btn-compact" id="token-test-btn" type="button">인증 Edge 프로브 실행 (1회 차감) →</button>
+                </div>
+
+                <div class="live-output-box" id="token-test-box" hidden>
+                  <p class="eyebrow">7-모드 VCND 주석 그림자 실시간 프로브 &amp; 쿼터 확인</p>
+                  <p class="mono" id="token-test-summary"></p>
+                  <p class="mono text-ash">
+                    저장된 KV 영수증: <a id="token-receipt-link" href="/api/v1/health" target="_blank" rel="noopener noreferrer"></a>
+                  </p>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="mockup-stage" id="attest-form-window">
+          <div class="macos-window">
+            <div class="macos-titlebar">
+              <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+              <div class="macos-title">POST /api/v1/attestations — VERICULL-ATTEST-V4</div>
+              <span class="mono text-ash">VC-OSS 영수증</span>
+            </div>
+            <form class="form-window-body" id="attest-form" method="post" autocomplete="off">
+              <noscript><p class="body-sm">이 양식은 JavaScript가 있어야 동작합니다. JavaScript 없이는 아무것도 보내지 않습니다.</p></noscript>
+              <p class="body-sm">
+                오픈소스 CI 러너 또는 폐쇄망 C11/C++17 엔클레이브 프로필을 등록하고, 64자리 16진 Ed25519 공개키를 서명된 VERICULL-ATTEST-V4 영수증에 묶습니다.
+              </p>
+
+              <div class="form-row-two">
+                <div class="form-field">
+                  <label class="form-label" for="attest-org">프로젝트·엔클레이브 이름</label>
+                  <input class="input-control" id="attest-org" name="org_name" type="text" placeholder="예: 오픈 시스템 검증 랩" required>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="attest-email">메인테이너 이메일</label>
+                  <input class="input-control" id="attest-email" name="contact_email" type="email" placeholder="sec-ops@project.org" required>
+                  <p class="body-sm" id="attest-email-note">이 이메일은 서명된 <span class="ko-keep">증명 기록에</span> 포함됩니다. Reference ID를 아는 사람은 365일 동안 <span class="ko-keep">조회할 수 있습니다.</span></p>
+                </div>
+              </div>
+
+              <div class="form-row-two">
+                <div class="form-field">
+                  <label class="form-label" for="attest-profile">배포 프로필</label>
+                  <select class="select-control" id="attest-profile" name="deployment_profile">
+                    <option value="github-actions">GitHub Actions (SARIF 2.1.0 게이트)</option>
+                    <option value="gitlab-self-hosted">GitLab 자체 호스팅 러너 (오프라인 CLI)</option>
+                    <option value="airgap-c11">에어갭 C11 / C++17 엔클레이브 (libvericull_core)</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="attest-repos">저장소·모듈 수</label>
+                  <input class="input-control mono-input" id="attest-repos" name="repo_count" type="number" min="1" max="100000" value="12" required>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="attest-stack">스캐너 및 대상 언어</label>
+                <input class="input-control" id="attest-stack" name="target_stack" type="text" placeholder="예: C/Rust/SystemVerilog 대상 CodeQL + Verilator + ASan" required>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="attest-pubkey">자체 생성 Ed25519 공개키 16진수 (선택, 64자리)</label>
+                <input class="input-control mono-input" id="attest-pubkey" name="verifier_pubkey_hex" type="text" placeholder="비워 두면 Edge 검증 공개키 사용" pattern="[0-9a-fA-F]{64}">
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="attest-notes">엔클레이브 메모 (선택)</label>
+                <textarea class="textarea-control" id="attest-notes" name="deployment_notes" placeholder="예: SARIF와 Corvel Dry-Lab RTL 불변량을 검증하는 격리 러너"></textarea>
+              </div>
+
+              <div class="cta-row">
+                <button class="btn btn-primary btn-compact" id="attest-submit-btn" type="submit" disabled>VC-OSS 엔클레이브 증명 등록·서명</button>
+                <span class="mono text-ash" id="attest-status" role="status">준비됨</span>
+              </div>
+
+              <div class="live-output-box" id="attest-output-box" hidden>
+                <p class="eyebrow">VERICULL-ATTEST-V4 · EDGE KV에 기록됨</p>
+                <dl class="digest-dl">
+                  <dt>Reference ID</dt>
+                  <dd id="attest-ref-id"></dd>
+                  <dt>Ed25519 봉인</dt>
+                  <dd id="attest-sig-hex"></dd>
+                  <dt>KV 엔드포인트</dt>
+                  <dd><a id="attest-lookup-link" href="/api/v1/health" target="_blank" rel="noopener noreferrer"></a></dd>
+                </dl>
+
+                <div class="editor-caption-row mt-8">
+                  <span>증명 오프라인 검증</span>
+                  <button class="copy-btn" type="button" data-copy-target="attest-verify-cmd" data-copied-announce="검증 명령 복사됨">검증 명령 복사</button>
+                </div>
+                <pre class="pre-wrap-code" id="attest-verify-cmd"></pre>
+
+                <div class="cta-row mt-8">
+                  <a class="btn btn-primary btn-compact" id="attest-download-btn" href="/pilot/">서명된 증명 (.json) 다운로드</a>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav class="footer-grid" aria-label="사이트 안내">
+        <div class="footer-brand">
+          <a class="brand" href="/ko/">
+            <span class="brand-aperture" aria-hidden="true"></span>
+            <span>Vericull</span>
+          </a>
+          <p class="body-sm mt-12">Vericull은 보안 주장을 증거와 대조하는 RISCON Labs의 사이버보안 연구개발 조직입니다. 오픈소스 엔진과 브라우저·CLI·API 도구를 함께 개발합니다.</p>
+          <a class="footer-about-link" href="/ko/about/">회사 소개<span aria-hidden="true">→</span></a>
+        </div>
+        <div>
+          <p class="footer-col-title">오픈소스 스위트</p>
+          <ul class="footer-links">
+            <li><a href="/ko/">워크벤치 (3-패널 검증 + RTL 탭)</a></li>
+            <li><a href="/ko/security/">사이버 보안</a></li>
+            <li>
+              <a href="/ko/suite/">Vericull 5대 통합 검증 서비스</a>
+              <ul class="footer-links footer-suite-links">
+                <li><a href="/ko/suite/#audit">기계식 감사 게이트</a></li>
+                <li><a href="/ko/suite/#arena">1인 ASI 레드팀 아레나</a></li>
+                <li><a href="/ko/suite/#rtl-prove">Dry-Lab RTL 검사</a></li>
+                <li><a href="/ko/suite/#route-budget">비용 인지형 트리아지 라우터</a></li>
+                <li><a href="/ko/suite/#memory-promote">사후강평 기억 승격기</a></li>
+              </ul>
+            </li>
+            <li><a href="/ko/docs/">기술 사양 및 C11 ABI</a></li>
+            <li><a href="/ko/integrations/">CI 및 샌드박스 연동</a></li>
+            <li><a href="/ko/downloads/">OSS SDK v4.0 다운로드</a></li>
+            <li><a href="/ko/pilot/">무료 CI 키·검증키 레지스트리</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Vericull NTSB</p>
+          <ul class="footer-links">
+            <li><a href="/ko/ntsb/">개요</a></li>
+            <li><a href="/ko/ntsb/#console">조사 워크벤치</a></li>
+            <li><a href="/ko/ntsb/#highlights">Vericull NTSB 도입 배경</a></li>
+            <li><a href="/ko/ntsb/#technology">기술</a></li>
+            <li><a href="/ko/ntsb/#principles">연구 원칙</a></li>
+            <li><a href="/ko/ntsb/#intake">사고 접수</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">파이프라인·라이선스</p>
+          <ul class="footer-links">
+            <li><a href="/ko/#byte-span">7-모드 VCND 바이트 검증</a></li>
+            <li><a href="/ko/#router">VCSF-36 64-트리 분류기</a></li>
+            <li><a href="/LICENSE.txt">라이선스 (MIT OR Apache-2.0)</a></li>
+            <li><a href="/THIRD_PARTY_NOTICES.txt">0 Labs 계보·고지</a></li>
+            <li><a href="/fonts/OFL.txt">서체 라이선스 (OFL 1.1)</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">RISCON 생태계</p>
+          <ul class="footer-links">
+            <li><a href="https://simul.risconlabs.com/?lang=ko" target="_blank" rel="noopener noreferrer">SIMUL</a></li>
+            <li><a href="https://corvel.risconlabs.com/kr/" target="_blank" rel="noopener noreferrer">Corvel</a></li>
+            <li><a href="https://risconlabs.com/?lang=ko" target="_blank" rel="noopener noreferrer">RISCON Labs</a></li>
+            <li><a href="https://risconlabs.com/systems?lang=ko" target="_blank" rel="noopener noreferrer">전체 연구 사이트</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="footer-bottom">
+        <span lang="en">© 2026 RISCON Co., Ltd. · Licensed under MIT OR Apache-2.0 · Conceptual lineage attribution: Copyright (c) 2026 0 Labs (github.com/0sec-labs/0)</span>
+        <span><a href="/pilot/" hreflang="en" lang="en">EN</a> / <a href="/ko/pilot/" hreflang="ko" lang="ko">KR</a> · <a href="mailto:hello@risconlabs.com">hello@risconlabs.com</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <p class="visually-hidden" id="copy-status" role="status" data-copy-failed="자동으로 복사하지 못했습니다. 텍스트를 선택했으니 직접 복사하세요."></p>
+  <script type="application/json" id="vc-registry-strings">
+{
+  "copied": "복사됨",
+  "apiUnreachableNet": "Edge API에 연결하지 못했습니다 (응답 없음)",
+  "apiUnreachableHttp": "Edge API에 연결하지 못했습니다 (HTTP {status})",
+  "apiNext": "연결을 확인한 뒤 다시 시도하세요.",
+  "mintingBusy": "키 발급 중…",
+  "mintedOk": "무료 500회 vc_oss_ 키 발급 완료",
+  "testingTokenBusy": "인증 프로브 실행 중…",
+  "testedTokenOk": "인증 프로브 및 쿼터 차감 확인 완료",
+  "quotaUnreadable": "프로브는 처리됐지만 잔여 쿼터를 확인하지 못했습니다",
+  "quotaLabel": "잔여 쿼터",
+  "usedLabel": "사용",
+  "expiresLabel": "만료",
+  "attestBusy": "엔클레이브 증명 서명 중…",
+  "attestRecordedOk": "VC-OSS 엔클레이브 증명 서명·저장 완료",
+  "errorPrefix": "오류",
+  "publisherPubKeyHex": "418f3ba915d9efa93729d6db323f307b65ffdf476c7228247320542a2b17e03e",
+  "attestUnverified": "게시자 고정 키로 서명이 확인되지 않았거나 제출한 내용과 다릅니다. 증명을 표시하지 않습니다",
+  "receiptNotStored": "영수증이 저장되지 않았습니다. 위 응답이 서명된 결과입니다"
+}
+  </script>
+  <script type="module" src="/scripts/pilot.js"></script>
+</body>
+</html>

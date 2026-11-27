@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIMUL Cybersecurity · Vericull</title>
+  <meta name="description" content="Review the evidence behind security decisions, from asset inventory and approvals to incident recovery.">
+  <link rel="canonical" href="https://vericull.risconlabs.com/security/">
+  <link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/security/">
+  <link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/security/">
+  <link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/security/">
+  <meta property="og:title" content="SIMUL Cybersecurity · Vericull">
+  <meta property="og:description" content="Review the evidence behind security decisions, from asset inventory and approvals to incident recovery.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vericull.risconlabs.com/security/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://vericull.risconlabs.com/security/","url":"https://vericull.risconlabs.com/security/","name":"SIMUL Cybersecurity · Vericull","description":"Review the evidence behind security decisions, from asset inventory and approvals to incident recovery.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://vericull.risconlabs.com/#website","url":"https://vericull.risconlabs.com/","name":"Vericull"}}</script>
+  <link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/red-hat-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/site.css">
+  <link rel="stylesheet" href="/styles/security.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-nav has-domain">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-aperture" aria-hidden="true"></span>
+        <span>Vericull</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Workbench</a>
+        <a href="/security/" aria-current="page">Cybersecurity</a>
+        <a href="/cases/">Security by business</a>
+        <a href="/suite/">5-Service Suite</a>
+        <a href="/docs/">Docs</a>
+      </nav>
+      <div class="nav-right has-domain">
+        <a class="ghost-link nav-ntsb nav-product" href="/ntsb/" aria-label="Vericull NTSB">NTSB</a>
+        <a class="ghost-link nav-ntsb nav-product" href="/domainre/" aria-label="Vericull Domain">DOMAIN</a>
+        <a class="ghost-link nav-release" href="/downloads/">OSS v4.0</a>
+        <a class="btn btn-primary btn-compact nav-cta" href="/pilot/">Free CI Key</a>
+        <details class="site-menu" id="site-menu">
+          <summary class="site-menu-toggle">Menu</summary>
+          <div class="site-menu-panel">
+            <div class="wrap site-menu-inner">
+              <div class="site-menu-grid">
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL</span> Evidence gate</h2>
+            <ul class="site-menu-list">
+              <li><a href="/"><strong>Workbench</strong><span>Check claims against the cited source. Sign the verdict, including cull and hold.</span></a></li>
+              <li><a href="/about/"><strong>About Vericull</strong><span>Our research group, implemented tools and verification scope.</span></a></li>
+              <li><a href="/suite/"><strong>5-Service Suite</strong><span>Audit gate, red-team arena, RTL checks, triage router and post-mortem memory.</span></a></li>
+              <li><a href="/security/" aria-current="page"><strong>Cybersecurity</strong><span>The evidence behind security decisions, from asset inventory to incident recovery.</span></a></li>
+              <li><a href="/cases/"><strong>Security by business</strong><span>Law, defence, finance, medicine, design: what each RISCON business has to be able to prove.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL</span> Build it in</h2>
+            <ul class="site-menu-list">
+              <li><a href="/docs/"><strong>Docs</strong><span>Record format, verdict rules, the Edge API and the C11 interface.</span></a></li>
+              <li><a href="/integrations/"><strong>Integrations</strong><span>Pull-request gates for GitHub Actions and GitLab CI.</span></a></li>
+              <li><a href="/downloads/"><strong>Downloads</strong><span>The CLI, the source SDK and the signed reference bundle.</span></a></li>
+              <li><a href="/pilot/"><strong>Keys &amp; Registry</strong><span>Get a free CI key, or register your own verifier key.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL NTSB</span> AI incident investigation</h2>
+            <ul class="site-menu-list">
+              <li><a href="/ntsb/"><strong>Investigation console</strong><span>Preserve incident logs, inspect the evidence and replay the analysis.</span></a></li>
+              <li><a href="/ntsb/#intake"><strong>Report an incident</strong><span>Hand in the logs of an incident for investigation.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL DOMAIN</span> Executable reverse engineering</h2>
+            <ul class="site-menu-list">
+              <li><a href="/domainre/"><strong>Reader</strong><span>Read a Mach-O arm64 program in this browser. The file does not leave it.</span></a></li>
+              <li><a href="/domainre/how/"><strong>How it reads</strong><span>Four readers, the grades they give, the seal, and what runs in your browser.</span></a></li>
+              <li><a href="/domainre/record/"><strong>Measured record</strong><span>How often each grade was right, on programs the engine had never seen.</span></a></li>
+              <li><a href="/domainre/limits/"><strong>Scope and limits</strong><span>What it reads, what it leaves open, and what it does not do.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">RECORDS</span> What runs, what was built</h2>
+            <ul class="site-menu-list">
+              <li><a href="/downloads/#pkg-running-worker"><strong>Running Worker</strong><span>The JavaScript that runs in production and the source files it is built from.</span></a></li>
+              <li><a href="/downloads/#pkg-binary-facts"><strong>Binary facts</strong><span>Facts read from the compiled native engines.</span></a></li>
+              <li><a href="/downloads/#pkg-manifest"><strong>Release manifest</strong><span>The hash of every release file, and the publisher key.</span></a></li>
+              <li><a href="/downloads/#pkg-verifier"><strong>Offline verifier</strong><span>Check a receipt without this site.</span></a></li>
+            </ul>
+          </section>
+              </div>
+              <div class="site-menu-side">
+                <p class="site-menu-kicker">LANGUAGE</p>
+                <p class="lang-toggle" role="group" aria-label="Language">
+                  <a href="/security/" hreflang="en" lang="en" aria-current="true">EN</a>
+                  <a href="/ko/security/" hreflang="ko" lang="ko">KR</a>
+                </p>
+                <p class="site-menu-kicker">START</p>
+                <p><a class="btn btn-primary btn-compact" href="/pilot/">Free CI Key</a></p>
+                <p><a class="ghost-link" href="/downloads/">OSS v4.0 · MIT OR Apache-2.0</a></p>
+                <p class="site-menu-kicker">RISCON LABS</p>
+                <p><a class="ghost-link" href="https://risconlabs.com/systems?lang=en" target="_blank" rel="noopener noreferrer">All research sites</a></p>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <div class="menu-scrim" aria-hidden="true"></div>
+  <script type="module" src="/scripts/menu.js"></script>
+  <main id="main-content">
+    <section class="subpage-hero security-hero" aria-labelledby="security-title">
+      <div class="wrap">
+        <h1 class="subpage-title" id="security-title">SIMUL cybersecurity</h1>
+        <p class="serif-lead">Review the evidence behind security decisions, from asset inventory and approvals to incident recovery.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#evidence-audit">Review supply-chain evidence</a>
+          <a class="btn btn-secondary" href="#security-scope">Security scope</a>
+        </div>
+      </div>
+    </section>
+    <section class="security-section" id="evidence-audit" aria-labelledby="evidence-heading">
+      <div class="wrap">
+        <div class="security-workbench">
+          <header class="security-workbench-heading">
+            <h2 class="heading-lg" id="evidence-heading">Supply-chain evidence</h2>
+            <p id="security-file-instructions">Choose a CycloneDX inventory and a Trivy vulnerability report from the same build. The browser checks the report fields used below and computes the SHA-256 of each original file. Up to 8 MiB per file.</p>
+          </header>
+          <div class="security-workbench-grid">
+            <form class="security-inputs" id="security-evidence-form">
+              <div class="security-field">
+                <label for="security-sbom-file">CycloneDX SBOM · JSON</label>
+                <input id="security-sbom-file" type="file" accept=".json,application/json" aria-describedby="security-file-instructions">
+              </div>
+              <div class="security-field">
+                <label for="security-scan-file">Trivy vulnerability report · JSON</label>
+                <input id="security-scan-file" type="file" accept=".json,application/json" aria-describedby="security-file-instructions">
+              </div>
+              <div class="security-actions">
+                <button class="btn btn-primary" id="security-review-button" type="submit" disabled>Review files</button>
+                <button class="btn btn-secondary" id="security-download-button" type="button" hidden>Download review JSON</button>
+              </div>
+              <p class="security-status" id="security-form-status" role="status">Choose one or both files to start.</p>
+            </form>
+            <div class="security-results">
+              <h3>Review summary</h3>
+              <p id="security-review-status" role="status">File hashes and review reasons appear here.</p>
+              <p class="security-status" id="security-result-scope" hidden>The summary reports each file separately. Check build records to confirm both reports refer to the same artifact.</p>
+              <ul id="security-reasons" hidden></ul>
+              <div class="security-artifact" id="security-sbom-output" hidden>
+                <h4>CycloneDX SBOM</h4>
+                <p class="security-status" id="security-sbom-status" hidden></p>
+                <dl id="security-sbom-result" hidden></dl>
+              </div>
+              <div class="security-artifact" id="security-scan-output" hidden>
+                <h4>Trivy JSON</h4>
+                <p class="security-status" id="security-scan-status" hidden></p>
+                <dl id="security-scan-result" hidden></dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="security-section" id="security-scope" aria-labelledby="security-scope-heading">
+      <div class="wrap">
+        <h2 class="heading-lg" id="security-scope-heading">SIMUL security scope</h2>
+        <p class="security-section-lead">Use the six functions of the <a href="https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final" target="_blank" rel="noopener noreferrer">NIST Cybersecurity Framework 2.0</a> to track controls, evidence, and gaps across SIMUL companies.</p>
+        <ul class="security-coverage">
+          <li class="security-coverage-row">
+            <h3>Govern</h3>
+            <div><p>Record policy owners and revisions, decision scope, and exceptions. The Audit Gate checks cited evidence and stated limits in submitted decisions.</p><div class="security-inline-links"><a href="/suite/#audit">Audit Gate</a></div></div>
+          </li>
+          <li class="security-coverage-row">
+            <h3>Identify</h3>
+            <div><p>Map asset owners, dependency versions, service criticality, and dataset and model lineage. For labeling, retain the source span, label rule and revision, sampling result, and held-out split.</p><div class="security-inline-links"><a href="#evidence-audit">Supply-chain evidence</a></div></div>
+          </li>
+          <li class="security-coverage-row">
+            <h3>Protect</h3>
+            <div><p>Review identity grants, workload permissions, and change approvals. The local SIMUL authority and obligation verifier checks submitted policy and authorization evidence. Vericull checks SARIF findings against submitted source and runs Corvel RTL checks against submitted design evidence.</p><div class="security-inline-links"><a href="/integrations/#int-github">SARIF CI gate</a><a href="/suite/#rtl-prove">Corvel RTL checks</a></div></div>
+          </li>
+          <li class="security-coverage-row">
+            <h3>Detect</h3>
+            <div><p>Track event-source coverage, dropped events, and detection rule results. Arena checks required approval markers in supplied traces. Shared telemetry and detection coverage need their own evidence.</p><div class="security-inline-links"><a href="/suite/#arena">Approval trace checks</a></div></div>
+          </li>
+          <li class="security-coverage-row">
+            <h3>Respond</h3>
+            <div><p>Record incident ownership, containment decisions, and evidence custody. Vericull NTSB preserves original logs and provides SHA-256 verification and analysis replay.</p><div class="security-inline-links"><a href="/ntsb/">Vericull NTSB</a></div></div>
+          </li>
+          <li class="security-coverage-row">
+            <h3>Recover</h3>
+            <div><p>Collect restore-test logs, recovered artifact hashes, and recovery time and data-loss measurements. The post-mortem tool groups supported incidents and hashes candidate rules for review.</p><div class="security-inline-links"><a href="/suite/#memory-promote">Post-mortem review</a></div></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section class="security-section security-integrations" aria-labelledby="security-integrations-heading">
+      <div class="wrap">
+        <h2 class="heading-lg" id="security-integrations-heading">Open-source tools and review skill</h2>
+        <dl class="security-tools">
+          <div><dt><a href="/downloads/vericull-security-v1.1.8.tar.gz" download>Download the Vericull security package v1.1.8</a> · <a href="/downloads/vericull-security-v1.1.8.sha256">SHA-256</a></dt><dd>Seal the case, source hashes, target digest, and policy result with an Ed25519 key you manage. Recheck the same originals with a trusted public key.</dd></div>
+          <div><dt><a href="https://oss.anchore.com/docs/guides/sbom/formats/" target="_blank" rel="noopener noreferrer">Syft</a></dt><dd>Review its CycloneDX JSON output in the evidence workbench.</dd></div>
+          <div><dt><a href="https://trivy.dev/docs/dev/guide/configuration/reporting/" target="_blank" rel="noopener noreferrer">Trivy</a></dt><dd>Review the vulnerability records in its JSON report. Misconfiguration, secret, and license records are counted for follow-up.</dd></div>
+          <div><dt><a href="https://www.openpolicyagent.org/ecosystem/entry/conftest" target="_blank" rel="noopener noreferrer">Open Policy Agent</a></dt><dd>Integration candidate for comparing approved grants, policy revisions, and decision records.</dd></div>
+          <div><dt><a href="https://sigmahq.io/sigma-specification/" target="_blank" rel="noopener noreferrer">Sigma</a></dt><dd>Integration candidate for versioning detection rules and testing them with approved event fixtures.</dd></div>
+          <div><dt>RISCON Aja</dt><dd>Integration candidate for bringing review verdicts from frontier models into the same record, with the model version, input digest, and disposition.</dd></div>
+          <div><dt><a href="/skills/simul-security-evidence/SKILL.md" download>Download the SIMUL security evidence review skill</a></dt><dd>Reproduce the review from the original files and document the findings that need a decision.</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav class="footer-grid" aria-label="Site map">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <span class="brand-aperture" aria-hidden="true"></span>
+            <span>Vericull</span>
+          </a>
+          <p class="body-sm mt-12">Vericull is the cybersecurity R&amp;D group within RISCON Labs. We develop open-source engines and browser, CLI and API tools for checking security claims against submitted evidence.</p>
+          <a class="footer-about-link" href="/about/">About Vericull<span aria-hidden="true">→</span></a>
+        </div>
+        <div>
+          <p class="footer-col-title">Open-Source Suite</p>
+          <ul class="footer-links">
+            <li><a href="/">Workbench (3-Pane Triage + RTL Tab)</a></li>
+            <li><a href="/security/">Cybersecurity</a></li>
+            <li>
+              <a href="/suite/">Vericull 5-Service Suite</a>
+              <ul class="footer-links footer-suite-links">
+                <li><a href="/suite/#audit">Mechanized Audit Gate</a></li>
+                <li><a href="/suite/#arena">1-Person ASI Red-Team Arena</a></li>
+                <li><a href="/suite/#rtl-prove">Dry-Lab RTL Checks</a></li>
+                <li><a href="/suite/#route-budget">Cost-Aware Triage Router</a></li>
+                <li><a href="/suite/#memory-promote">Post-Mortem Memory Promoter</a></li>
+              </ul>
+            </li>
+            <li><a href="/docs/">Technical Docs & C11 ABI</a></li>
+            <li><a href="/integrations/">CI & Sandbox Integrations</a></li>
+            <li><a href="/downloads/">OSS SDK v4.0 & Releases</a></li>
+            <li><a href="/pilot/">Free CI Keys & Key Registry</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Vericull NTSB</p>
+          <ul class="footer-links">
+            <li><a href="/ntsb/">Overview</a></li>
+            <li><a href="/ntsb/#console">Investigation console</a></li>
+            <li><a href="/ntsb/#highlights">Why Vericull NTSB</a></li>
+            <li><a href="/ntsb/#technology">Technology</a></li>
+            <li><a href="/ntsb/#principles">Research principles</a></li>
+            <li><a href="/ntsb/#intake">Report incident</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Pipeline & Licenses</p>
+          <ul class="footer-links">
+            <li><a href="/#byte-span">7-Mode VCND Byte Sweep</a></li>
+            <li><a href="/#router">VCSF-36 64-Tree Classifier</a></li>
+            <li><a href="/LICENSE.txt">License (MIT OR Apache-2.0)</a></li>
+            <li><a href="/THIRD_PARTY_NOTICES.txt">0 Labs Lineage &amp; Notices</a></li>
+            <li><a href="/fonts/OFL.txt">Font licenses (OFL 1.1)</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">RISCON Ecosystem</p>
+          <ul class="footer-links">
+            <li><a href="https://simul.risconlabs.com/?lang=en" target="_blank" rel="noopener noreferrer">SIMUL</a></li>
+            <li><a href="https://corvel.risconlabs.com/en/" target="_blank" rel="noopener noreferrer">Corvel</a></li>
+            <li><a href="https://risconlabs.com/?lang=en" target="_blank" rel="noopener noreferrer">RISCON Labs</a></li>
+            <li><a href="https://risconlabs.com/systems?lang=en" target="_blank" rel="noopener noreferrer">All research sites</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="footer-bottom">
+        <span>© 2026 RISCON Co., Ltd. · Licensed under MIT OR Apache-2.0 · Conceptual lineage attribution: Copyright (c) 2026 0 Labs (github.com/0sec-labs/0)</span>
+        <span><a href="/security/" hreflang="en" lang="en">EN</a> / <a href="/ko/security/" hreflang="ko" lang="ko">KR</a> · <a href="mailto:hello@risconlabs.com">hello@risconlabs.com</a></span>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="/scripts/security.js"></script>
+</body>
+</html>

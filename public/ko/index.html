@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vericull v4.0 — 오픈소스 근거 게이트, RTL 검사 &amp; 5대 서비스 스위트</title>
+  <meta name="description" content="소스 구간 검사, VCSF-36 64-트리 분류기, RTL 검사, Ed25519 영수증을 갖춘 오픈소스 근거 게이트.">
+  <link rel="canonical" href="https://vericull.risconlabs.com/ko/">
+  <link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/">
+  <link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/">
+  <link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/">
+  <meta property="og:title" content="Vericull v4.0 — 오픈소스 근거 게이트, RTL 검사 &amp; 5대 서비스 스위트">
+  <meta property="og:description" content="소스 구간 검사, VCSF-36 64-트리 분류기, RTL 검사, Ed25519 영수증을 갖춘 오픈소스 근거 게이트.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vericull.risconlabs.com/ko/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://vericull.risconlabs.com/#website","url":"https://vericull.risconlabs.com/","name":"Vericull","description":"소스 구간 검사, VCSF-36 64-트리 분류기, RTL 검사, Ed25519 영수증을 갖춘 오픈소스 근거 게이트.","inLanguage":["en","ko"],"publisher":{"@type":"Organization","name":"RISCON Labs","url":"https://risconlabs.com/"}},{"@type":"SoftwareApplication","@id":"https://vericull.risconlabs.com/#software","name":"Vericull","url":"https://vericull.risconlabs.com/ko/","description":"소스 구간 검사, VCSF-36 64-트리 분류기, RTL 검사, Ed25519 영수증을 갖춘 오픈소스 근거 게이트.","inLanguage":"ko","applicationCategory":"SecurityApplication","operatingSystem":"Linux, macOS, Windows","softwareRequirements":"Python 3.9 or later for the CLI, or a current web browser for the workbench","softwareVersion":"4.0.0","license":"https://vericull.risconlabs.com/LICENSE.txt","downloadUrl":"https://vericull.risconlabs.com/releases/vericull-oss-sdk-v4.tar.gz","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"RISCON Labs","url":"https://risconlabs.com/"}}]}</script>
+  <link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/red-hat-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/pretendard-ko-10de70955c.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+
+  <header class="site-nav has-domain">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/ko/">
+        <span class="brand-aperture" aria-hidden="true"></span>
+        <span>Vericull</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 기능">
+        <a href="/ko/" aria-current="page">워크벤치</a>
+        <a href="/ko/security/">사이버 보안</a>
+        <a href="/ko/cases/">사업별 보안</a>
+        <a href="/ko/suite/">5대 서비스</a>
+        <a href="/ko/docs/">기술 사양</a>
+      </nav>
+      <div class="nav-right has-domain">
+        <a class="ghost-link nav-ntsb nav-product" href="/ko/ntsb/" aria-label="Vericull NTSB">NTSB</a>
+        <a class="ghost-link nav-ntsb nav-product" href="/ko/domainre/" aria-label="Vericull Domain">DOMAIN</a>
+        <a class="ghost-link nav-release" href="/ko/downloads/">OSS v4.0</a>
+        <a class="btn btn-primary btn-compact nav-cta" href="/ko/pilot/">무료 CI 키</a>
+        <details class="site-menu" id="site-menu">
+          <summary class="site-menu-toggle">전체 메뉴</summary>
+          <div class="site-menu-panel">
+            <div class="wrap site-menu-inner">
+              <div class="site-menu-grid">
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL</span> 근거 게이트</h2>
+            <ul class="site-menu-list">
+              <li><a href="/ko/" aria-current="page"><strong>워크벤치</strong><span>주장을 인용된 소스와 대조하고, 기각·보류까지 포함한 판정에 서명합니다.</span></a></li>
+              <li><a href="/ko/about/"><strong>회사 소개</strong><span>연구 조직과 구현한 도구, 검증 범위를 소개합니다.</span></a></li>
+              <li><a href="/ko/suite/"><strong>5대 서비스</strong><span>감사 게이트, 레드팀 아레나, RTL 검사, 트리아지 라우터, 사후강평 기억.</span></a></li>
+              <li><a href="/ko/security/"><strong>사이버 보안</strong><span>자산 목록부터 사고 복구까지, 보안 판정의 근거를 검토합니다.</span></a></li>
+              <li><a href="/ko/cases/"><strong>사업별 보안</strong><span>법률·국방·금융·의료·설계 분야에서 리스콘 각 사업이 증명해야 하는 요건을 정리합니다.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL</span> 연동 및 다운로드</h2>
+            <ul class="site-menu-list">
+              <li><a href="/ko/docs/"><strong>기술 사양</strong><span>기록 형식, 판정 규칙, Edge API, C11 인터페이스.</span></a></li>
+              <li><a href="/ko/integrations/"><strong>CI 연동</strong><span>GitHub Actions와 GitLab CI용 풀 리퀘스트 게이트.</span></a></li>
+              <li><a href="/ko/downloads/"><strong>다운로드</strong><span>CLI, 소스 SDK, 서명된 기준 번들.</span></a></li>
+              <li><a href="/ko/pilot/"><strong>키 발급·레지스트리</strong><span>무료 CI 키를 받거나 자체 검증키를 등록합니다.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL NTSB</span> AI 사고조사</h2>
+            <ul class="site-menu-list">
+              <li><a href="/ko/ntsb/"><strong>조사 워크벤치</strong><span>사고 로그를 보존하고 근거를 확인해 분석을 재현합니다.</span></a></li>
+              <li><a href="/ko/ntsb/#intake"><strong>사고 접수</strong><span>조사할 사고의 로그를 접수합니다.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL DOMAIN</span> 실행 파일 역설계</h2>
+            <ul class="site-menu-list">
+              <li><a href="/ko/domainre/"><strong>분석기</strong><span>Mach-O arm64 프로그램을 브라우저 안에서 분석합니다. 파일은 브라우저 밖으로 전송되지 않습니다.</span></a></li>
+              <li><a href="/ko/domainre/how/"><strong>분석 방법</strong><span>분석기 네 가지와 등급 체계, 봉인 방식, 브라우저 실행 환경을 설명합니다.</span></a></li>
+              <li><a href="/ko/domainre/record/"><strong>실측 기록</strong><span>엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지 측정한 기록입니다.</span></a></li>
+              <li><a href="/ko/domainre/limits/"><strong>범위와 한계</strong><span>분석 범위, 판정 유보 항목, 미지원 범위를 안내합니다.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">기록</span> 배포·빌드 검증 기록</h2>
+            <ul class="site-menu-list">
+              <li><a href="/ko/downloads/#pkg-running-worker"><strong>운영 Worker 기록</strong><span>프로덕션 Worker 배포 기록과 빌드 원본 소스.</span></a></li>
+              <li><a href="/ko/downloads/#pkg-binary-facts"><strong>바이너리 분석 결과</strong><span>컴파일된 네이티브 엔진의 분석 결과.</span></a></li>
+              <li><a href="/ko/downloads/#pkg-manifest"><strong>릴리스 목록</strong><span>모든 릴리스 파일의 해시와 발행자 키.</span></a></li>
+              <li><a href="/ko/downloads/#pkg-verifier"><strong>오프라인 검증기</strong><span>이 사이트에 접속하지 않고도 영수증을 검증할 수 있습니다.</span></a></li>
+            </ul>
+          </section>
+              </div>
+              <div class="site-menu-side">
+                <p class="site-menu-kicker">언어</p>
+                <p class="lang-toggle" role="group" aria-label="언어">
+                  <a href="/" hreflang="en" lang="en">EN</a>
+                  <a href="/ko/" hreflang="ko" lang="ko" aria-current="true">KR</a>
+                </p>
+                <p class="site-menu-kicker">시작</p>
+                <p><a class="btn btn-primary btn-compact" href="/ko/pilot/">무료 CI 키</a></p>
+                <p><a class="ghost-link" href="/ko/downloads/">OSS v4.0 · MIT OR Apache-2.0</a></p>
+                <p class="site-menu-kicker">RISCON LABS</p>
+                <p><a class="ghost-link" href="https://risconlabs.com/systems?lang=ko" target="_blank" rel="noopener noreferrer">전체 연구 사이트</a></p>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <div class="menu-scrim" aria-hidden="true"></div>
+  <script type="module" src="/scripts/menu.js"></script>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-top">
+          <div>
+            <p class="eyebrow">오픈소스 (MIT OR APACHE-2.0) · <span class="ember-inline">7-모드 VCND · VCSF-36 · RTL 검사</span></p>
+            <h1 class="display" id="hero-title">보안 보고서의 근거를 코드와 대조합니다.</h1>
+            <p class="serif-lead">
+              Vericull은 인용한 <span class="ko-keep">바이트 구간을</span> 확인하고 결과를 분류합니다. 제출된 <span class="ko-keep">시행 횟수는</span> <span class="ko-keep">Wilson 기준으로</span> 검사합니다. 브라우저나 CI에서 <span class="ko-keep">판정 근거와</span> <span class="ko-keep">서명 영수증을</span> 확인하세요.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#workbench">워크벤치 열기</a>
+              <a class="btn btn-secondary" href="#workbench" id="hero-open-rtl">RTL 검사 열기 →</a>
+              <a class="btn btn-secondary" href="#workbench" id="hero-open-sarif">실시간 SARIF 2.1.0 게이트 →</a>
+            </div>
+          </div>
+
+          <aside class="hero-telemetry-aside" aria-label="결정론적 벤치마크 측정값">
+            <p class="eyebrow">합성 레코드 480건 · 픽스처 분리 5-폴드 교차검증</p>
+            <p class="hero-ratio-num">AUROC 0.9946</p>
+            <p class="body-sm">
+              7개 언어로 생성한 사례에서 <span class="ko-keep">64-트리 분류기를</span> 측정한 점수입니다(F1 0.9500, Brier 0.0295). 모델이 생성기의 <span class="ko-keep">라벨 규칙을</span> 얼마나 잘 복원하는지 나타내는 값이며, <span class="ko-keep">현장 정확도가</span> 아닙니다.
+            </p>
+          </aside>
+        </div>
+
+        <div class="mockup-stage hero-ide-stage" id="workbench">
+          <div class="macos-window" role="region" aria-labelledby="wb-window-title">
+            <div class="macos-titlebar">
+              <div class="macos-dots" aria-hidden="true">
+                <span class="macos-dot"></span>
+                <span class="macos-dot"></span>
+                <span class="macos-dot"></span>
+              </div>
+              <div class="macos-title" id="wb-window-title" lang="en">vericull-ide v4.0 — 7-Mode VCND · VCSF-36 64t · Tab 06 RTL · Ed25519</div>
+              <div class="macos-status" id="wb-bundle-status" role="status">기준 사건 기록 5건 검증 중…</div>
+            </div>
+
+            <div class="ide-shell">
+              <div class="ide-sidebar">
+                <div>
+                  <div class="ide-sidebar-head">
+                    <span>검증 대기열</span>
+                    <span id="wb-funnel-summary">—</span>
+                  </div>
+                  <div class="queue-list" id="wb-queue-list" role="tablist" aria-orientation="vertical" aria-label="사건 기록, RTL 검사, SARIF 게이트"></div>
+                </div>
+                <div class="ide-sidebar-foot">
+                  CASE-01..05에서 바이트를 직접 수정하거나 
+                  <span class="ember-inline">탭 06 · RTL</span>
+                  에서 Verilog를 검사하거나
+                  <code>CI GATE</code>.
+                </div>
+              </div>
+
+              <div class="ide-center" id="wb-dossier-center" role="tabpanel" aria-label="사례 검사">
+                <div class="ide-tabbar">
+                  <span class="ide-tab-active" id="wb-file-path">src/http2/hpack_decoder.c</span>
+                  <span id="wb-vuln-class">CWE-787</span>
+                </div>
+
+                <div class="ide-case-brief">
+                  <h2 class="ide-case-title" id="wb-case-title">사건 기록을 불러오는 중…</h2>
+                  <p class="ide-case-summary" id="wb-case-summary"></p>
+                </div>
+
+                <div class="ide-editor-wrap">
+                  <div class="editor-caption-row">
+                    <label for="wb-source">저장소 UTF-8 버퍼 (7-모드 렉서 실시간 편집)</label>
+                    <span id="wb-byte-len">0 UTF-8 바이트</span>
+                  </div>
+                  <textarea class="code-textarea" id="wb-source" spellcheck="false"></textarea>
+
+                  <div class="editor-caption-row">
+                    <span>VCND 활성 코드 바이트 스팬 클레임 (최대 32개)</span>
+                    <span>magic 0x56434e44</span>
+                  </div>
+                  <div class="claims-stack" id="wb-claims"></div>
+                </div>
+
+                <div class="ide-actionbar">
+                  <span class="mono text-ash">POST /api/v1/adjudicate · VERICULL-VCVD-V4</span>
+                  <div class="ide-btn-pair">
+                    <button type="button" class="btn btn-forest btn-compact" id="wb-sign-api-btn">Edge 판정·서명 실행</button>
+                    <button type="button" class="btn btn-secondary btn-compact" id="wb-mutate-toggle-btn">변조 실험</button>
+                  </div>
+                  <span class="mono text-ash" id="wb-action-status" role="status"></span>
+                </div>
+              </div>
+
+              <div class="ide-right" id="wb-dossier-right">
+                <div class="verdict-header-box">
+                  <div class="mono text-ash">게이트 판정 결과</div>
+                  <div class="verdict-state-line" id="wb-verdict-code">—</div>
+                  <p class="verdict-explain" id="wb-verdict-desc"></p>
+                </div>
+
+                <div class="stage-trace">
+                  <div class="stage-node">
+                    <div class="stage-node-head">
+                      <span>단계 01 · 7-모드 VCND 스윕</span>
+                      <span id="wb-kv-sweep">—</span>
+                    </div>
+                    <div class="stage-node-val" id="wb-kv-claims">—</div>
+                  </div>
+
+                  <div class="stage-node">
+                    <div class="stage-node-head">
+                      <span>단계 02 · VCSF-36 64T &amp; VCPC</span>
+                      <span>VC-R02 엄격</span>
+                    </div>
+                    <div class="stage-node-val" id="wb-kv-router">—</div>
+                    <div class="stage-node-val text-ash" id="wb-kv-memory">—</div>
+                  </div>
+
+                  <div class="stage-node">
+                    <div class="stage-node-head">
+                      <span>단계 03 · VC-R04 WILSON 게이트</span>
+                      <span id="wb-kv-boots">—</span>
+                    </div>
+                    <div class="ladder-mini" id="wb-ladder-track"></div>
+                    <div class="stage-node-val text-ash" id="wb-kv-wilson">—</div>
+                  </div>
+
+                  <div class="stage-node">
+                    <div class="stage-node-head">
+                      <span>단계 04 · VCVD 암호 영수증</span>
+                      <span id="wb-kv-seal">—</span>
+                    </div>
+                    <div class="stage-node-val text-ash" id="wb-kv-sha">—</div>
+                    <div class="stage-node-val" id="wb-kv-sig">—</div>
+                  </div>
+                </div>
+
+                <div class="receipt-banner" id="wb-seal-callout" role="status"></div>
+              </div>
+
+              <div class="sarif-workspace" id="wb-rtl-workspace" role="tabpanel" aria-label="RTL 검사" hidden>
+                <div class="sarif-left">
+                  <div class="editor-caption-row">
+                    <span>탭 06 · CORVEL DRY-LAB RTL 검사</span>
+                    <span>POST /api/v1/suite/rtl-prove</span>
+                  </div>
+                  <div class="rtl-preset-row" id="wb-rtl-presets" role="group" aria-label="RTL 프리셋"></div>
+                  <p class="mono text-ash" id="wb-rtl-title"></p>
+                  <label class="form-label" for="wb-rtl-source">VERILOG / SYSTEMVERILOG RTL 소스 (실시간 편집)</label>
+                  <textarea class="sarif-textarea" id="wb-rtl-source" spellcheck="false"></textarea>
+                  <div class="claims-stack" id="wb-rtl-claims"></div>
+                  <div class="ide-btn-pair">
+                    <button type="button" class="btn btn-primary btn-compact" id="wb-rtl-sign-btn">Edge 검사·서명</button>
+                    <button type="button" class="btn btn-secondary btn-compact" id="wb-rtl-reset-btn">RTL 프리셋 복원</button>
+                  </div>
+                </div>
+
+                <div class="sarif-right">
+                  <div class="verdict-header-box">
+                    <div class="mono text-ash">RTL 검사 결과</div>
+                    <div class="verdict-state-line" id="wb-rtl-status" role="status">—</div>
+                    <p class="verdict-explain">
+                      Verilog/SV의 활성 구간과 <span class="ko-keep">구조상 위험</span> 패턴을 검사합니다. 회귀 기준에는 제출된 성공 횟수와 전체 <span class="ko-keep">시행 횟수를</span> 사용합니다.
+                    </p>
+                  </div>
+                  <div class="stage-trace" id="wb-rtl-telemetry"></div>
+                  <div class="receipt-banner" id="wb-rtl-receipt" role="status"></div>
+                </div>
+              </div>
+
+              <div class="sarif-workspace" id="wb-sarif-workspace" role="tabpanel" aria-label="SARIF CI 게이트" hidden>
+                <div class="sarif-left">
+                  <div class="editor-caption-row">
+                    <label for="wb-sarif-input">SARIF 2.1.0 PR 페이로드 + 저장소 파일 (편집 가능 JSON)</label>
+                    <span>POST /api/v1/sarif-gate</span>
+                  </div>
+                  <textarea class="sarif-textarea" id="wb-sarif-input" spellcheck="false"></textarea>
+                  <div class="ide-btn-pair">
+                    <button type="button" class="btn btn-primary btn-compact" id="wb-sarif-run-btn">실시간 SARIF 2.1.0 게이트 실행</button>
+                    <button type="button" class="btn btn-secondary btn-compact" id="wb-sarif-reset-btn">샘플 PR 복원</button>
+                  </div>
+                </div>
+
+                <div class="sarif-right">
+                  <div class="verdict-header-box">
+                    <div class="mono text-ash">풀 리퀘스트 병합 게이트</div>
+                    <div class="verdict-state-line" id="wb-sarif-status" role="status">‘실시간 SARIF 2.1.0 게이트 실행’을 눌러 결과 3건을 Edge에서 판정하세요.</div>
+                    <p class="verdict-explain">
+                      주석 안에만 있는 HPACK 싱크 1건과 조작된 심볼 1건은 1밀리초 미만의 VCND 스윕에서 기각되고, pkg/raft/lease_renew.go에서 TryLock() 가드를 주석 처리한 합성 예제 1건만 병합을 차단하며 Ed25519로 서명됩니다.
+                    </p>
+                  </div>
+                  <div class="stage-trace" id="wb-sarif-results"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="standards-row-section" aria-label="지원하는 보안 형식과 회로 설계 언어">
+      <div class="wrap">
+        <p class="standards-caption">기존 입력 그대로, 출력은 오픈소스 · MIT OR APACHE-2.0 · 종속 없음</p>
+        <div class="standards-strip">
+          <div class="standard-tile">SARIF 2.1.0</div>
+          <div class="standard-tile">C11 / C++17</div>
+          <div class="standard-tile">Rust / Go / TS</div>
+          <div class="standard-tile">Verilog / SV</div>
+          <div class="standard-tile">Linux KASAN</div>
+          <div class="standard-tile">ASan / UBSan / TSan</div>
+          <div class="standard-tile">CodeQL / Semgrep</div>
+          <div class="standard-tile">RFC 8032 Ed25519</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="suite-band" id="suite-overview" aria-labelledby="suite-sec-title">
+      <div class="wrap">
+        <p class="eyebrow">통합 결정론적 검증 스위트 · <span class="ember-inline">CLI + 브라우저 + EDGE API</span></p>
+        <h2 class="heading-lg" id="suite-sec-title">근거를 확인하고 기록하는 <span class="ko-keep">다섯 가지</span> 서비스.</h2>
+        <p class="serif-prose">
+          모든 서비스는 python3 -I vericull_cli.py로 오프라인에서 실행하거나 /api/v1/suite/*에서 실시간으로 실행하며, 정규 VERICULL-SUITE-V4 <span class="ko-keep">Ed25519 영수증을</span> 사용합니다.
+        </p>
+
+        <div class="suite-cards-grid">
+          <article class="suite-card" id="svc-card-audit">
+            <div>
+              <p class="eyebrow">01 · 감사 게이트</p>
+              <h3 class="heading-sm">Vericull 기계식 감사 게이트</h3>
+              <p class="body-sm mt-8">제출된 의사결정 기록에서 <span class="ko-keep">근거 구간과</span> 명시된 한도를 확인합니다.</p>
+            </div>
+            <a class="btn btn-secondary btn-compact" href="/ko/suite/#audit">감사 게이트 열기 →</a>
+          </article>
+
+          <article class="suite-card" id="svc-card-arena">
+            <div>
+              <p class="eyebrow">02 · 레드팀 아레나</p>
+              <h3 class="heading-sm">Vericull 1인 ASI 레드팀 아레나</h3>
+              <p class="body-sm mt-8">제출된 승인 로그에서 필수 승인 표지를 확인합니다.</p>
+            </div>
+            <a class="btn btn-secondary btn-compact" href="/ko/suite/#arena">레드팀 아레나 열기 →</a>
+          </article>
+
+          <article class="suite-card" id="svc-card-rtl">
+            <div>
+              <p class="eyebrow">03 · CORVEL DRY-LAB RTL</p>
+              <h3 class="heading-sm">Vericull Dry-Lab RTL 검사</h3>
+              <p class="body-sm mt-8">Verilog/SV 소스의 <span class="ko-keep">근거 구간과</span> <span class="ko-keep">구조상 위험을</span> 검사하고, 제출된 <span class="ko-keep">회귀 시행</span> 수를 대조합니다.</p>
+            </div>
+            <a class="btn btn-secondary btn-compact" href="/ko/suite/#rtl-prove">RTL 검사 열기 →</a>
+          </article>
+
+          <article class="suite-card" id="svc-card-router">
+            <div>
+              <p class="eyebrow">04 · 비용 인지형 라우터</p>
+              <h3 class="heading-sm">Vericull 비용 인지형 트리아지 라우터</h3>
+              <p class="body-sm mt-8">VCSF-36 점수로 검토 범위를 정하고 <span class="ko-keep">토큰 수</span>와 단가로 패널 검토 비용을 추정합니다.</p>
+            </div>
+            <a class="btn btn-secondary btn-compact" href="/ko/suite/#route-budget">비용 라우터 열기 →</a>
+          </article>
+
+          <article class="suite-card" id="svc-card-memory">
+            <div>
+              <p class="eyebrow">05 · 기억 승격기</p>
+              <h3 class="heading-sm">Vericull 사후강평 기억 승격기</h3>
+              <p class="body-sm mt-8">사건 규칙을 VCPC 4단계 스코프에 걸쳐 통합합니다. 개발 레인 밖의 사건과 같은 증거의 개발 레인 사본은 승격에서 제외하고, 카탈로그는 SHA-256 체인으로 연결합니다.</p>
+            </div>
+            <a class="btn btn-secondary btn-compact" href="/ko/suite/#memory-promote">기억 승격기 열기 →</a>
+          </article>
+
+          <article class="suite-card" id="svc-card-cli">
+            <div>
+              <p class="eyebrow">11-서브커맨드 CLI · PIP INSTALL .</p>
+              <h3 class="heading-sm">통합 Python & C11 오픈소스 SDK</h3>
+              <p class="body-sm mt-8">외부 패키지 없이 pip install . 또는 python3 -I vericull_cli.py 단일 파일로 11개 명령을 실행합니다.</p>
+            </div>
+            <a class="btn btn-primary btn-compact" href="/ko/downloads/">OSS SDK v4 다운로드 →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-band" id="byte-span" aria-labelledby="feat-1-title">
+      <div class="wrap feature-grid">
+        <div class="feature-copy">
+          <p class="eyebrow">01 · 7-모드 렉서 분류기 &amp; VCND 오토마톤</p>
+          <h2 class="heading-lg" id="feat-1-title">모든 클레임은 주석이나 문자열이 아닌 실제 활성 코드 바이트에 고정되어야 합니다.</h2>
+          <p class="serif-prose">
+            단순 4-상태 파서는 C 문자 리터럴('"'), 역슬래시 개행(// \\n) 주석, Rust 라이프타임(<'a, 'b>), Rust r#"..."# 및 C++11 R"delim(...)delim" 원시 문자열에서 오작동합니다. Vericull v4.0의 7-모드 바이트 분류기는 기준 사건 기록, 480건 코퍼스, 고정 반례에서 <span class="ko-keep">C++17·Python·JS</span> 모두 같은 구간을 반환합니다. 한도는 VERICULL_MAX_CLAIMS = 32입니다. 존재 확인 클레임은 문자열 리터럴 밖에 바이트가 하나 이상 있어야 성립하고, 부재(ABSENT=1) 클레임은 주석 밖에 <span class="ko-keep">한 번이</span>라도 나타나면 실패합니다.
+          </p>
+          <div class="editorial-points">
+            <p class="editorial-point">
+              <strong>비활성 주석 그림자 기각 (CASE-01):</strong>
+               src/http2/hpack_decoder.c에서 char quote_delim = '"' 뒤의 /* ... */ 주석 내부 memcpy를 인용한 오탐을 즉시 기각합니다.
+            </p>
+            <p class="editorial-point">
+              <strong>활성 코드의 락 부재 검사 (CASE-03, must_be_absent = 1)</strong>
+               VCND가 주석을 <span class="ko-keep">가린 뒤</span> 지정한 가드가 활성 구간에 있는지 확인합니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="feature-window">
+          <div class="mockup-stage">
+            <div class="macos-window">
+              <div class="macos-titlebar">
+                <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+                <div class="macos-title">vcnd-7mode-inspector — pkg/raft/lease_renew.go</div>
+                <div class="macos-status">2/2 통과 · VC-R01 불변량</div>
+              </div>
+              <div class="window-code-body">
+                <div class="code-line">
+                  <span class="code-offset">0x0000</span>
+                  <span>func RenewLeaderLease(node *RaftNode, proposedDeadline int64) error {</span>
+                </div>
+                <div class="code-line span-pos">
+                  <span class="code-offset">0x0060</span>
+                  <span>    lease := node.currentLeasePtr()       /* +claim #1 active */</span>
+                </div>
+                <div class="code-line">
+                  <span class="code-offset">0x0082</span>
+                  <span>    // disabled: if !node.mu.TryLock()    /* shadow masked */</span>
+                </div>
+                <div class="code-line span-neg">
+                  <span class="code-offset">0x00ce</span>
+                  <span>    lease.expiryUnixNano = proposedDeadline /* ABSENT=1 verified */</span>
+                </div>
+                <div class="code-line">
+                  <span class="code-offset">0x0128</span>
+                  <span>    return nil }</span>
+                </div>
+              </div>
+              <div class="window-subbar">
+                <span>VCND FNV-1a64: 0x4306e7d8ea33636b</span>
+                <span>VCVD: 0xd9f6876f9f026b4b</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-band" id="router" aria-labelledby="feat-2-title">
+      <div class="wrap feature-grid is-reversed">
+        <div class="feature-copy">
+          <p class="eyebrow">02 · VCSF-36 64-트리 GBDT &amp; VCPC BM25/IDF 카탈로그</p>
+          <h2 class="heading-lg" id="feat-2-title">합성 레코드 480건으로 학습한 <span class="ko-keep">64-트리 분류기.</span></h2>
+          <p class="serif-prose">
+            코퍼스 생성기는 C, C++17, Rust, Go, TypeScript, Verilog, SystemVerilog의 48개 픽스처 계열을 만듭니다. 로그 문자열과 <span class="ko-keep">시행 횟수도</span> 시험 입력으로 생성합니다. 픽스처 계열별 5-폴드 평가 점수는 AUROC 0.9946, F1 0.9500, 정밀도 0.9500, 재현율 0.9500입니다. <span class="ko-keep">한 줄</span> 규칙 has_static_invariant == 1 or repro_passes == 1도 480건 중 456건을 맞히지만, 같은 456건은 아닙니다. 모델과 규칙이 모두 맞힌 기록은 444건, 판정이 다른 기록은 24건입니다(모델만 맞힌 12건, 규칙만 맞힌 12건). guarded-hold 기록 48건에서는 정답 라벨을 분류기 입력 피처에서 제외했고, out-of-fold 정확도는 48건 중 24건이었습니다. 공개 코퍼스의 case_id와 scenario_kind에는 이 48건의 TP/FP 표시가 들어 있으며, 두 필드는 분류기 입력으로 쓰이지 않습니다.
+          </p>
+          <div class="editorial-points">
+            <p class="editorial-point">
+              <strong>VC-R02 비유한값 즉시 차단:</strong>
+               NaN/Inf 같은 비유한 입력은 모든 엔진이 거부합니다. <span class="ko-keep">네이티브 코어는</span> -2를 반환하고, Python과 JavaScript는 VC-R02 오류를 발생시킵니다.
+            </p>
+            <p class="editorial-point">
+              <strong>VCPC 4단계 패턴 카탈로그 회상:</strong>
+               case_note, team_checklist, control_rule, charter_invariant 스코프 전체에서 BM25 포화 IDF로 패턴을 회상합니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="feature-window">
+          <div class="mockup-stage">
+            <div class="macos-window">
+              <div class="macos-titlebar">
+                <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+                <div class="macos-title">vericull-gbdt-v4-64t — OOF AUROC 0.9946 · F1 0.9500</div>
+                <div class="macos-status">정밀도 0.9500 · 재현율 0.9500</div>
+              </div>
+              <div class="router-window-body">
+                <div class="band-row">
+                  <code class="text-crimson">P(TP) &lt; 0.30</code>
+                  <span class="mono text-crimson">ACTION_CULL</span>
+                  <code>band 0</code>
+                  <span class="text-ash">CPU에서 앵커 없는 잡음 폐기 (모델 비용 $0)</span>
+                </div>
+                <div class="band-row">
+                  <code class="text-amber">0.30 &le; P &lt; 0.70</code>
+                  <span class="mono text-amber">ACTION_QUARANTINE</span>
+                  <code>band 1</code>
+                  <span class="text-ash">가드 경로를 검토 대상으로 보류</span>
+                </div>
+                <div class="band-row">
+                  <code class="text-verdant">P(TP) &ge; 0.70</code>
+                  <span class="mono text-verdant">ACTION_ESCALATE</span>
+                  <code>band 2</code>
+                  <span class="text-ash">근거 검사 기준을 충족한 항목을 검토 대상으로 승격</span>
+                </div>
+              </div>
+              <div class="window-subbar">
+                <span>VCSF-36 (4x9 블록 · 노드 640개)</span>
+                <span>Brier = 0.0295 · 폴드 간 공유 픽스처 0건</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-band" id="canary-wall" aria-labelledby="feat-3-title">
+      <div class="wrap feature-grid">
+        <div class="feature-copy">
+          <p class="eyebrow">03 · VC-R04 Wilson 95% 하한 게이트 &amp; VCVD 봉인</p>
+          <h2 class="heading-lg" id="feat-3-title">최소 4회 실행과 Wilson 95% 신뢰하한 >= 0.50을 충족해야 S4 파급으로 확정합니다.</h2>
+          <p class="serif-prose">
+            1/6 단발성 경합 크래시(CASE-04, Wilson 하한 0.0301)는 S2_CORRUPT로 자동 제한되며, 9/10 결정론적 UMEM 덮어쓰기(CASE-05, Wilson 하한 0.5958 >= 0.50)만 VERIFIED_DETERMINISTIC_IMPACT 판정을 받습니다.
+          </p>
+        </div>
+
+        <div class="feature-window">
+          <div class="mockup-stage">
+            <div class="macos-window">
+              <div class="macos-titlebar">
+                <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+                <div class="macos-title">vcvd-seal-ledger — VC-R04 (attempts &ge; 4 &amp; wilson_lower &ge; 0.50)</div>
+                <div class="macos-status">5/5 서명 V4</div>
+              </div>
+              <div class="boot-window-body">
+                <div class="ledger-scroll" role="region" aria-label="VCVD 봉인 표">
+                  <table class="seal-ledger" aria-label="v4 참조 사건 기록 5건의 고정 VCVD 64비트 봉인">
+                    <thead>
+                      <tr>
+                        <th>사건 기록</th>
+                        <th>클레임</th>
+                        <th>시행</th>
+                        <th>단계</th>
+                        <th>VCVD 64비트 봉인</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>CASE-01</td>
+                        <td>1/2 VCND</td>
+                        <td>0/5</td>
+                        <td>NONE</td>
+                        <td>0xaf945cb54ebb13e9</td>
+                      </tr>
+                      <tr>
+                        <td>CASE-02</td>
+                        <td>2/2 VCND</td>
+                        <td>0/0</td>
+                        <td>S0_ANCHORED</td>
+                        <td>0x048f7db11648c266</td>
+                      </tr>
+                      <tr>
+                        <td>CASE-03</td>
+                        <td>2/2 VCND</td>
+                        <td>0/0</td>
+                        <td>S0_ANCHORED</td>
+                        <td>0xd9f6876f9f026b4b</td>
+                      </tr>
+                      <tr>
+                        <td>CASE-04</td>
+                        <td>2/2 VCND</td>
+                        <td>1/6</td>
+                        <td>S2_CORRUPT</td>
+                        <td>0x7ae63ac61cbdece1</td>
+                      </tr>
+                      <tr>
+                        <td>CASE-05</td>
+                        <td>3/3 VCND</td>
+                        <td>9/10</td>
+                        <td>S4_IMPACT</td>
+                        <td>0x6aab225a970e6c19</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rates-section" id="open-source" aria-labelledby="oss-title">
+      <div class="wrap rates-layout">
+        <div>
+          <p class="eyebrow">04 · 오픈소스 배포본 · MIT OR APACHE-2.0</p>
+          <h2 class="heading-lg" id="oss-title">오픈소스 CLI와 네이티브 SDK.</h2>
+          <p class="serif-prose">
+            Vericull v4.0의 모든 구성요소(include/vericull_core.h, native/vericull_core.cpp, vericull Python 패키지, 480건 코퍼스, Suite 5대 서비스 전체)는 
+            <a href="/LICENSE.txt"><code>MIT OR Apache-2.0</code></a>
+             듀얼 라이선스로 공개됩니다.
+          </p>
+          <p class="legal-micro">
+            오픈소스 관리 주체: RISCON Co., Ltd.(주식회사 리스콘) · 대한민국 부산. 개념적 계보 고지: <code>Copyright (c) 2026 0 Labs</code> (<a href="https://github.com/0sec-labs/0" target="_blank" rel="noopener noreferrer"><code>github.com/0sec-labs/0</code></a>, <code>MIT OR Apache-2.0</code>); 자세한 내용은 <a href="/THIRD_PARTY_NOTICES.txt"><code>/THIRD_PARTY_NOTICES.txt</code></a>를 참고하세요.
+          </p>
+        </div>
+
+        <div class="rate-stack">
+          <article class="rate-row" aria-labelledby="dist-ci">
+            <div>
+              <p class="eyebrow">PIP INSTALL . · PYTHON3 -I · GITHUB ACTIONS</p>
+              <h3 class="heading" id="dist-ci">11-서브커맨드 CLI & 무료 Edge CI 키</h3>
+              <p class="rate-price mt-12">MIT / Apache-2.0 <span class="body-sm">· 무료</span></p>
+              <p class="rate-price-sub">무제한 오프라인 실행 + 30일 500회 무료 vc_oss_ Edge 서명 키</p>
+              <div class="cta-row">
+                <a class="btn btn-secondary btn-compact" href="/ko/pilot/?scope=ci-gate">무료 CI 키 발급 →</a>
+              </div>
+            </div>
+            <ul class="rate-deliverables">
+              <li>+ <code>pip install .</code> &rarr; <code>vericull</code> CLI (외부 패키지 없음)</li>
+              <li>+ 최대 32개 <span class="ko-keep">바이트 구간</span> 클레임을 7-모드 렉서 <code>VCND</code>로 검사</li>
+              <li>+ 오프라인 <code>keygen</code>, <code>sign</code>, <code>verify</code> RFC 8032 Ed25519 명령</li>
+            </ul>
+          </article>
+
+          <article class="rate-row" aria-labelledby="dist-suite">
+            <div>
+              <p class="eyebrow">감사 · 아레나 · RTL · 라우터 · 기억</p>
+              <h3 class="heading" id="dist-suite">Vericull 5대 통합 검증 서비스</h3>
+              <p class="rate-price mt-12">MIT / Apache-2.0 <span class="body-sm">· 스위트 v4</span></p>
+              <p class="rate-price-sub">배포 프리셋과 고정 반례를 입력하면 오프라인 CLI와 호스팅 API /api/v1/suite/*가 동일한 영수증을 발급합니다</p>
+              <div class="cta-row">
+                <a class="btn btn-primary btn-compact" href="/ko/suite/">5대 서비스 워크벤치 열기</a>
+              </div>
+            </div>
+            <ul class="rate-deliverables">
+              <li>+ 기계식 감사 게이트 &amp; 1인 ASI 레드팀 아레나</li>
+              <li>+ Corvel Dry-Lab RTL 검사 (Verilog / SystemVerilog)</li>
+              <li>+ 비용 인지형 트리아지 라우터 (패널 비용 추정, 모델 호출 없음) &amp; 사후강평 기억 승격기</li>
+            </ul>
+          </article>
+
+          <article class="rate-row" aria-labelledby="dist-sdk">
+            <div>
+              <p class="eyebrow">MACOS .DYLIB · LINUX .SO · 재현 가능한 코퍼스</p>
+              <h3 class="heading" id="dist-sdk">네이티브 C11/C++17 & 코퍼스 SDK v4</h3>
+              <p class="rate-price mt-12">MIT / Apache-2.0 <span class="body-sm">· 소스 아카이브</span></p>
+              <p class="rate-price-sub">압축 해제 후 make corpus train test로 검증한 소스 아카이브</p>
+              <div class="cta-row">
+                <a class="btn btn-secondary btn-compact" href="/ko/downloads/">OSS SDK v4 다운로드 →</a>
+              </div>
+            </div>
+            <ul class="rate-deliverables">
+              <li>+ <code>include/vericull_core.h</code> &amp; <code>native/vericull_core.cpp</code> (<code>-Werror</code>)</li>
+              <li>+ 합성 벤치마크 (<code>corpus/vericull_benchmark_v4.jsonl</code>)</li>
+              <li>+ 자체 신고한 배포 환경의 선택적 공개 레지스트리 (<code>VC-OSS-...</code>)</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="colophon-section" id="verify-offline" aria-labelledby="colophon-title">
+      <div class="wrap">
+        <div class="colophon-panel">
+          <div>
+            <p class="eyebrow">의존성 없는 오프라인 감사 · SIMUL 에디션 24</p>
+            <h2 class="heading" id="colophon-title">표준 라이브러리 Python만으로 참조 사건 기록 5건의 판정을 다시 계산하고 <span class="ko-keep">Ed25519 서명을</span> <span class="ko-keep">검증할 수 있습니다.</span></h2>
+            <div class="terminal-bar" role="region" aria-label="독립 실행 Python 검증 명령">
+              <span class="terminal-prompt">$</span>
+              <span>python3 -I vericull_verify.py forensic-dossiers.json --key 418f3ba915d9efa93729d6db323f307b65ffdf476c7228247320542a2b17e03e --bundle-hash 95794f66e1f469b48a4d5b981581f77369c9f58835c29e344743ab9bdf4b7b71</span>
+            </div>
+            <div class="cta-row">
+              <a class="btn btn-primary btn-compact" href="/data/forensic-dossiers.json" download="forensic-dossiers.json">forensic-dossiers.json 다운로드</a>
+              <a class="btn btn-secondary btn-compact" href="/verify/vericull_verify.py" download="vericull_verify.py">vericull_verify.py 다운로드</a>
+            </div>
+            <p class="legal-micro">
+              Vericull은 <a href="https://simul.risconlabs.com" target="_blank" rel="noopener noreferrer">SIMUL</a>의 에디션 24입니다. <code>simul.risconlabs.com</code>이 구축한 오픈소스 프로젝트이며, 상주 인력 없이 오케스트레이션 방식으로 운영합니다. <a href="/LICENSE.txt"><code>MIT OR Apache-2.0</code></a> 라이선스로 배포합니다. 개념적 계보는 <code>Copyright (c) 2026 0 Labs</code>(<a href="https://github.com/0sec-labs/0" target="_blank" rel="noopener noreferrer"><code>github.com/0sec-labs/0</code></a>)에 있으며, 해당 표기는 <a href="/THIRD_PARTY_NOTICES.txt"><code>/THIRD_PARTY_NOTICES.txt</code></a><span class="ko-keep">에 수</span>록했습니다.
+            </p>
+          </div>
+
+          <div>
+            <p class="eyebrow">고정한 산출물·소스 다이제스트 (2026-11-11 · v4.0.0)</p>
+            <dl class="digest-dl">
+              <dt>Ed25519 공개키</dt>
+              <dd>418f3ba915d9efa93729d6db323f307b65ffdf476c7228247320542a2b17e03e</dd>
+              <dt>키 지문</dt>
+              <dd>01805aa7bbb121f13be7eb03b5a541b9ce474a46c4ed73e88a38f9474c976c09</dd>
+              <dt>번들 SHA-256</dt>
+              <dd>95794f66e1f469b48a4d5b981581f77369c9f58835c29e344743ab9bdf4b7b71</dd>
+              <dt>vericull_verify.py</dt>
+              <dd>32dff00af45e340c1743d043578f747d24d4a72e3d8620e260830e18c1158600</dd>
+              <dt>네이티브 C/C++ 소스</dt>
+              <dd>62d78d138c315e15297136f475d9cb75d71f3d2ba713fe1e3680ffcd0a8c0d01</dd>
+              <dt>GBDT v4 (64t)</dt>
+              <dd>5117d69f85a888710e71d4d2a968e6d5ac2f3679135beb80d223edfebbd1fd9b</dd>
+              <dt>벤치마크 v4</dt>
+              <dd>f595b4ccc764e5fec8f61bf99d63a89dc2fb9fb9f54d99836a1fb9a6099e54f7</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav class="footer-grid" aria-label="사이트 안내">
+        <div class="footer-brand">
+          <a class="brand" href="/ko/">
+            <span class="brand-aperture" aria-hidden="true"></span>
+            <span>Vericull</span>
+          </a>
+          <p class="body-sm mt-12">Vericull은 보안 주장을 증거와 대조하는 RISCON Labs의 사이버보안 연구개발 조직입니다. 오픈소스 엔진과 브라우저·CLI·API 도구를 함께 개발합니다.</p>
+          <a class="footer-about-link" href="/ko/about/">회사 소개<span aria-hidden="true">→</span></a>
+        </div>
+        <div>
+          <p class="footer-col-title">오픈소스 스위트</p>
+          <ul class="footer-links">
+            <li><a href="/ko/">워크벤치 (3-패널 검증 + RTL 탭)</a></li>
+            <li><a href="/ko/security/">사이버 보안</a></li>
+            <li>
+              <a href="/ko/suite/">Vericull 5대 통합 검증 서비스</a>
+              <ul class="footer-links footer-suite-links">
+                <li><a href="/ko/suite/#audit">기계식 감사 게이트</a></li>
+                <li><a href="/ko/suite/#arena">1인 ASI 레드팀 아레나</a></li>
+                <li><a href="/ko/suite/#rtl-prove">Dry-Lab RTL 검사</a></li>
+                <li><a href="/ko/suite/#route-budget">비용 인지형 트리아지 라우터</a></li>
+                <li><a href="/ko/suite/#memory-promote">사후강평 기억 승격기</a></li>
+              </ul>
+            </li>
+            <li><a href="/ko/docs/">기술 사양 및 C11 ABI</a></li>
+            <li><a href="/ko/integrations/">CI 및 샌드박스 연동</a></li>
+            <li><a href="/ko/downloads/">OSS SDK v4.0 다운로드</a></li>
+            <li><a href="/ko/pilot/">무료 CI 키·검증키 레지스트리</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Vericull NTSB</p>
+          <ul class="footer-links">
+            <li><a href="/ko/ntsb/">개요</a></li>
+            <li><a href="/ko/ntsb/#console">조사 워크벤치</a></li>
+            <li><a href="/ko/ntsb/#highlights">Vericull NTSB 도입 배경</a></li>
+            <li><a href="/ko/ntsb/#technology">기술</a></li>
+            <li><a href="/ko/ntsb/#principles">연구 원칙</a></li>
+            <li><a href="/ko/ntsb/#intake">사고 접수</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">파이프라인·라이선스</p>
+          <ul class="footer-links">
+            <li><a href="/ko/#byte-span">7-모드 VCND 바이트 검증</a></li>
+            <li><a href="/ko/#router">VCSF-36 64-트리 분류기</a></li>
+            <li><a href="/LICENSE.txt">라이선스 (MIT OR Apache-2.0)</a></li>
+            <li><a href="/THIRD_PARTY_NOTICES.txt">0 Labs 계보·고지</a></li>
+            <li><a href="/fonts/OFL.txt">서체 라이선스 (OFL 1.1)</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">RISCON 생태계</p>
+          <ul class="footer-links">
+            <li><a href="https://simul.risconlabs.com/?lang=ko" target="_blank" rel="noopener noreferrer">SIMUL</a></li>
+            <li><a href="https://corvel.risconlabs.com/kr/" target="_blank" rel="noopener noreferrer">Corvel</a></li>
+            <li><a href="https://risconlabs.com/?lang=ko" target="_blank" rel="noopener noreferrer">RISCON Labs</a></li>
+            <li><a href="https://risconlabs.com/systems?lang=ko" target="_blank" rel="noopener noreferrer">전체 연구 사이트</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="footer-bottom">
+        <span lang="en">© 2026 RISCON Co., Ltd. · Licensed under MIT OR Apache-2.0 · Conceptual lineage attribution: Copyright (c) 2026 0 Labs (github.com/0sec-labs/0)</span>
+        <span><a href="/" hreflang="en" lang="en">EN</a> / <a href="/ko/" hreflang="ko" lang="ko">KR</a> · <a href="mailto:hello@risconlabs.com">hello@risconlabs.com</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="application/json" id="vc-trust">{"bundleSha256":"95794f66e1f469b48a4d5b981581f77369c9f58835c29e344743ab9bdf4b7b71","verifierSha256":"32dff00af45e340c1743d043578f747d24d4a72e3d8620e260830e18c1158600","nativeSourceSha256":"62d78d138c315e15297136f475d9cb75d71f3d2ba713fe1e3680ffcd0a8c0d01","gbdtModelSha256":"5117d69f85a888710e71d4d2a968e6d5ac2f3679135beb80d223edfebbd1fd9b","corpusSha256":"f595b4ccc764e5fec8f61bf99d63a89dc2fb9fb9f54d99836a1fb9a6099e54f7","pubKeyHex":"418f3ba915d9efa93729d6db323f307b65ffdf476c7228247320542a2b17e03e","pubKeyFingerprint":"01805aa7bbb121f13be7eb03b5a541b9ce474a46c4ed73e88a38f9474c976c09"}</script>
+  <script type="application/json" id="vc-strings">
+{
+  "bundleOk": "5/5 영수증 검증 완료 · Ed25519 + VCVD ({ms} ms)",
+  "bundleTampered": "서명되지 않은 로컬 편집 · {k}건 불일치",
+  "bundleTamperedMany": "서명되지 않은 로컬 편집 · {k}건 불일치",
+  "bundleReSigned": "Edge Ed25519 실시간 재서명 완료 (커스텀 버퍼)",
+  "bundleMembershipFailed": "개별 서명은 유효하지만 이 묶음은 고정된 릴리스와 일치하지 않습니다 (순서, 구성 또는 모델 차이)",
+  "funnelSummary": "{killed} 기각 · {held} 보류 · {esc} 승격",
+  "qKilled": "기각",
+  "qHeld": "VC-R03 보류",
+  "qLogic": "VC-R01 불변량",
+  "qDemoted": "강등",
+  "bytesLabel": "{b} UTF-8 바이트",
+  "claimPositiveTag": "존재 확인",
+  "claimAbsentTag": "ABSENT=1",
+  "presentOk": "통과 · 활성 오프셋 @ {pos}",
+  "presentCommentMasked": "실패 · 비활성 주석/리터럴 @ {pos}",
+  "presentFail": "실패 · [{a}, {b}] 구간 부재",
+  "absentOk": "통과 · [{a}, {b}] 활성 코드 부재",
+  "commentShadowTag": "주석 그림자 @ {pos}",
+  "absentFail": "실패 · 활성 코드 발견 @ {pos}",
+  "resetCaseBtn": "원본 사건 기록 복원",
+  "slabDemotedNote": "S2로 제한 (Wilson 하한 \u003c0.50)",
+  "sigInvalidShort": "INVALID — 미서명 로컬 수정",
+  "signingBusy": "Edge 서명 중…",
+  "signApiTitle": "Edge 서명 실패",
+  "signApiError": "Edge Ed25519 서명 요청에 실패했습니다. 원인: {reason}",
+  "apiNext": "연결을 확인한 뒤 다시 시도하세요.",
+  "apiUnreachableNet": "Edge API에 연결하지 못했습니다 (응답 없음)",
+  "apiUnreachableHttp": "Edge API에 연결하지 못했습니다 (HTTP {status})",
+  "dossierRejected": "Edge가 돌려준 사건 기록의 Ed25519 서명 또는 판정 검증에 실패해 반영하지 않았습니다",
+  "actionSignedOk": "Edge 서명을 확인했습니다.",
+  "signStale": "서명을 요청한 뒤 입력이 바뀌어 응답을 반영하지 않았습니다. 다시 서명하세요.",
+  "receiptRejected": "Edge가 돌려준 영수증의 Ed25519 서명 또는 결과 검증에 실패해 반영하지 않았습니다",
+  "sarifRejected": "서명·요약 검증 실패 · 신뢰할 수 없거나 변조된 SARIF 게이트 응답을 거부했습니다",
+  "needleHint": "각 클레임 니들은 1~63 UTF-8 바이트여야 합니다.",
+  "reloadBtn": "다시 불러오기",
+  "loadErrorNext": "연결을 확인한 뒤 다시 불러오세요.",
+  "edUnsupportedStatus": "이 브라우저에서는 Ed25519를 검증할 수 없습니다",
+  "edUnsupportedTitle": "이 브라우저에서는 검증할 수 없음",
+  "edUnsupportedBody": "이 브라우저는 Ed25519를 지원하지 않습니다. CLI로 영수증을 검증하세요: python3 -I vericull_verify.py",
+  "edUnsupportedShort": "검증하지 않음 — Ed25519 미지원",
+  "sarifRunning": "SARIF 게이트 실행 중…",
+  "sarifInputChanged": "입력이 바뀌었습니다. 현재 입력으로 SARIF 게이트를 다시 실행하세요.",
+  "sarifError": "SARIF 게이트 오류",
+  "sarifBadJson": "SARIF 입력이 비어 있거나 올바른 JSON이 아닙니다",
+  "rtlUnsignedEdit": "RTL 소스가 수정되었습니다. ‘Edge 검사·서명’으로 영수증을 갱신하세요.",
+  "sealIntactTitle": "영수증 검증 완료",
+  "sealIntactBody": "브라우저에서 판정을 다시 계산하고 Ed25519 서명과 대조했습니다.",
+  "sealEdgeSignedTitle": "EDGE 실시간 서명 유효",
+  "sealEdgeSignedBody": "Edge 판정 영수증을 릴리스 공개키로 확인했습니다. ‘원본 사건 기록 복원’으로 초기화할 수 있습니다.",
+  "sealBrokenTitle": "미서명 버퍼 변조 감지",
+  "sealBrokenBody": "버퍼가 Ed25519 영수증과 달라졌습니다. ‘Edge 판정·서명 실행’ 또는 ‘원본 사건 기록 복원’을 누르세요.",
+  "loadError": "forensic-dossiers.json 로드 실패",
+  "inputError": "입력 오류 — 판정하지 않았습니다",
+  "rtlTabLeft": "탭 06 · RTL",
+  "stageImpact": "S4 파급",
+  "queueMeta": "P={p} · {passes}/{attempts}회",
+  "rtlTabBadge": "검사기",
+  "rtlTabMeta": "넓은 상수 · FSM · 리셋",
+  "sarifTabLeft": "CI 게이트",
+  "spanFull": "전체",
+  "needleAria": "클레임 {n} 바이트 니들",
+  "kvVcnd": "{p}/{t} VCND (7-모드)",
+  "kvFail": " · 실패 #{n}",
+  "kvPass": " · 통과",
+  "kvShadow": " · 비활성 그림자 {k}건",
+  "runsLabel": "{passes}/{attempts}회",
+  "sigValid": "VALID · 키 {key}… · 서명 {sig}…",
+  "rtlPassShadow": "통과 (주석 그림자 @ {pos})",
+  "rtlPassAbsent": "통과 (부재 확인)",
+  "rtlPassAt": "통과 @ 바이트 {pos}",
+  "rtlFailMasked": "실패 (주석에 가려짐 @ {pos})",
+  "rtlFailActive": "실패 (활성 일치 또는 누락)",
+  "claimSpanInvalid": "실패 · 유효하지 않은 구간 (소스 밖)",
+  "claimNotChecked": "검사하지 않음 · 클레임별 결과 없음",
+  "claimNoteLabel": "미서명 설명",
+  "editorialScope": "서명되지 않은 표시 문구: 제목, 요약, 클레임 설명은 VCVD-v4 서명 봉인 범위 밖의 편집 설명입니다. 봉인은 소스, 클레임(니들, 구간, 모드), 측정값, 실행 횟수, 판정 필드만 포함합니다.",
+  "sealScope": "봉인 범위: 소스, 클레임 니들과 구간, 측정값, 실행 횟수, 판정 필드. 제목, 요약, 클레임 설명은 서명되지 않았습니다.",
+  "sealMemberUnverifiedTitle": "기록 서명 유효 · 릴리스 포함 여부 미검증",
+  "sealMemberUnverifiedBody": "이 기록에는 릴리스 키의 유효한 서명이 있지만 고정된 릴리스 번들 검증이 통과하지 않아 원본 사건으로 표시하지 않습니다.",
+  "casePending": "확인 중: 화면의 입력으로 판정과 봉인을 다시 계산하고 있습니다.",
+  "rtlPending": "확인 중: 화면의 소스로 RTL 클레임과 영수증을 다시 계산하고 있습니다.",
+  "duplicateCaseIds": "편집이 꺼져 있습니다: 번들에 사건 ID {id}가 둘 이상 있습니다.",
+  "sarifRequestMismatch": "거부: 서명된 게이트 영수증이 화면의 요청에 묶여 있지 않습니다 (요청 다이제스트 또는 입력 방식이 다름). 판정을 표시하지 않습니다.",
+  "rtlStatusLine": "{status} · 클레임 {p}/{t}",
+  "rtlTelLabels": [
+    "모듈 / RTL SHA-256",
+    "ALWAYS / 리셋 / 래치",
+    "넓은 상수 비교",
+    "보고된 회귀 Wilson 95%"
+  ],
+  "rtlTelZero": "일치 0건",
+  "rtlTelReported": "{p}/{a} 보고 · [{lo}, {hi}] · VCND {digest}",
+  "sarifSummary": "CI GATE {status} · 검토 필요 {review}건 · 차단 {block}건 · Ed25519 VERIFIED",
+  "sarifLine2": "클레임 {p}/{t} · 64t P={prob} · VCVD {seal}",
+  "verdictExplain": {
+    "0": "VC-R01 기계적 기각: 최소 1개의 VCND 바이트 클레임이 활성 코드에 존재하지 않거나 주석/문자열 내부에만 존재합니다.",
+    "1": "VC-R03 보호 경로 보류. 활성 코드 검사는 통과했지만 제출된 증거가 승격 기준을 충족하지 못했습니다.",
+    "2": "VC-R01 정적 검사 통과. 활성 코드 검사와 지정한 부재 검사를 모두 통과했습니다.",
+    "3": "VC-R04 재현 기준 미달. 제출된 시행 수의 Wilson 95% 하한이 0.50 미만이어서 S2로 제한됩니다.",
+    "4": "VC-R04 재현 기준 통과. 제출된 근거가 활성 코드 검사, 최소 4회 시행, Wilson 95% 하한 0.50을 충족했습니다."
+  }
+}
+  </script>
+  <script type="module" src="/scripts/verifier.js"></script>
+</body>
+</html>

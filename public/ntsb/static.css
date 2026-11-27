@@ -1,0 +1,24 @@
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
+/* Static reading copy of the Vericull NTSB page. It is what a reader without JavaScript sees;
+   React replaces it when the console mounts. Written by tools/build_ntsb.py. */
+.ntsb-static { box-sizing: border-box; width: 100%; max-width: 960px; margin: 0 auto; padding: 48px 24px 72px; color: #26251e; background: #f7f7f4; font-size: 16px; line-height: 1.6; }
+.ntsb-static * { box-sizing: border-box; }
+.ntsb-static h1 { margin: 0 0 16px; font-size: 34px; font-weight: 600; line-height: 1.15; }
+.ntsb-static h2 { margin: 40px 0 12px; font-size: 22px; font-weight: 600; line-height: 1.25; }
+.ntsb-static p { max-width: 72ch; margin: 0 0 12px; }
+.ntsb-static ul, .ntsb-static ol { max-width: 72ch; margin: 0 0 12px; padding-left: 22px; }
+.ntsb-static ul { list-style: disc; }
+.ntsb-static ol { list-style: decimal; }
+.ntsb-static li { margin: 0 0 6px; }
+.ntsb-static a { color: #26251e; text-decoration: underline; text-underline-offset: 2px; }
+.ntsb-static a:focus-visible { outline: 2px solid #f54e00; outline-offset: 2px; }
+.ntsb-static .ntsb-static-lead { font-size: 18px; }
+.ntsb-static .ntsb-static-note { color: #5a584e; font-size: 14px; }
+.ntsb-static .ntsb-static-links { display: flex; flex-wrap: wrap; gap: 8px 20px; max-width: none; margin: 0 0 8px; padding: 0; list-style: none; }
+.ntsb-static .ntsb-static-links li { margin: 0; }
+.ntsb-static .ntsb-static-scroll { margin: 0 0 12px; overflow-x: auto; }
+.ntsb-static table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
+.ntsb-static caption { margin: 0 0 8px; color: #5a584e; font-size: 14px; text-align: left; }
+.ntsb-static th, .ntsb-static td { padding: 8px 12px 8px 0; border-bottom: 1px solid #e6e5e0; text-align: left; vertical-align: top; }
+.ntsb-static th { font-weight: 600; white-space: nowrap; }
+.ntsb-static td:first-child, .ntsb-static td:nth-child(2) { white-space: nowrap; }

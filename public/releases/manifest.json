@@ -1,0 +1,111 @@
+{
+  "version": "4.0.0",
+  "license": "MIT OR Apache-2.0",
+  "released_on": "2026-11-11",
+  "lineage_attribution": "Copyright (c) 2026 0 Labs (https://github.com/0sec-labs/0, MIT OR Apache-2.0)",
+  "ed25519_public_key_hex": "418f3ba915d9efa93729d6db323f307b65ffdf476c7228247320542a2b17e03e",
+  "ed25519_public_key_fingerprint_sha256": "01805aa7bbb121f13be7eb03b5a541b9ce474a46c4ed73e88a38f9474c976c09",
+  "canonical_bundle_sha256": "95794f66e1f469b48a4d5b981581f77369c9f58835c29e344743ab9bdf4b7b71",
+  "native_source_sha256": "62d78d138c315e15297136f475d9cb75d71f3d2ba713fe1e3680ffcd0a8c0d01",
+  "native_source_sha256_formula": "SHA-256(include/vericull_core.h + \"\\n\" + native/vericull_core.cpp)",
+  "native_source_files": {
+    "include/vericull_core.h": "140b7c680461a63c8d0774f5eee73d871541a5f74851700ddfb958005f274ad1",
+    "native/vericull_core.cpp": "75cfaab080c8de25bb447bc583a9f93c5bb29cb24d953fb5142f61ceeb2412bd"
+  },
+  "gbdt_model_sha256": "5117d69f85a888710e71d4d2a968e6d5ac2f3679135beb80d223edfebbd1fd9b",
+  "benchmark_corpus_sha256": "f595b4ccc764e5fec8f61bf99d63a89dc2fb9fb9f54d99836a1fb9a6099e54f7",
+  "gbdt_cv_metrics": {
+    "accuracy": 0.95,
+    "precision": 0.95,
+    "recall": 0.95,
+    "f1": 0.95,
+    "auroc": 0.9946,
+    "brier_score": 0.0295,
+    "false_escalate_rate_at_070": 0.0167,
+    "tp_retained_above_cull_030": 0.9958,
+    "folds": [
+      {
+        "fold": 0,
+        "val_records": 100,
+        "val_fixtures": 10,
+        "accuracy": 0.93,
+        "auroc": 0.9916
+      },
+      {
+        "fold": 1,
+        "val_records": 100,
+        "val_fixtures": 10,
+        "accuracy": 0.95,
+        "auroc": 0.9956
+      },
+      {
+        "fold": 2,
+        "val_records": 100,
+        "val_fixtures": 10,
+        "accuracy": 0.97,
+        "auroc": 0.9976
+      },
+      {
+        "fold": 3,
+        "val_records": 90,
+        "val_fixtures": 9,
+        "accuracy": 0.9556,
+        "auroc": 0.9956
+      },
+      {
+        "fold": 4,
+        "val_records": 90,
+        "val_fixtures": 9,
+        "accuracy": 0.9444,
+        "auroc": 0.9951
+      }
+    ]
+  },
+  "artifacts": {
+    "vericull_cli.py": {
+      "path": "/releases/vericull_cli.py",
+      "bytes": 287487,
+      "sha256": "8bcb4aee719c4fd944f9d4bae3bbfedd1a9e8567d2dcf945691d2e6afcceafe2"
+    },
+    "vericull-oss-sdk-v4.tar.gz": {
+      "path": "/releases/vericull-oss-sdk-v4.tar.gz",
+      "bytes": 459851,
+      "sha256": "16783e2847568e20ace5d1498e212cf146b6cbf469dadf65e29052cc300712f0"
+    },
+    "vericull_core.h": {
+      "path": "/releases/vericull_core.h",
+      "bytes": 18146,
+      "sha256": "140b7c680461a63c8d0774f5eee73d871541a5f74851700ddfb958005f274ad1"
+    },
+    "vericull-sarif-gate.yml": {
+      "path": "/releases/vericull-sarif-gate.yml",
+      "bytes": 5868,
+      "sha256": "f337248c42b0e3228b8fabdb6486c5c517481de9a9c430ed0f81d7ef0e2099d2"
+    },
+    "sample-pr-scan.sarif.json": {
+      "path": "/releases/sample-pr-scan.sarif.json",
+      "bytes": 7259,
+      "sha256": "517126e3557533d219e3ba3a9d699b1cd2cce2a61f6008deec419f2a7e2db157"
+    },
+    "vericull_verify.py": {
+      "path": "/verify/vericull_verify.py",
+      "bytes": 288586,
+      "sha256": "32dff00af45e340c1743d043578f747d24d4a72e3d8620e260830e18c1158600"
+    },
+    "forensic-dossiers.json": {
+      "path": "/data/forensic-dossiers.json",
+      "bytes": 142330,
+      "sha256": "ba7a934322897c40ea441fb17c9c1592d64c0dd9a9eaa53322739c5416298c3e"
+    },
+    "LICENSE.txt": {
+      "path": "/LICENSE.txt",
+      "bytes": 13106,
+      "sha256": "9dfc87b7986be976d0cc051ef5b6d1001048f5253a4f86e3f20b1b6406269dbb"
+    },
+    "THIRD_PARTY_NOTICES.txt": {
+      "path": "/THIRD_PARTY_NOTICES.txt",
+      "bytes": 8590,
+      "sha256": "fa9cd3309dcbd0bdd405938badd8bf5e6498ee85f341abebf95cb161bd9aea95"
+    }
+  }
+}

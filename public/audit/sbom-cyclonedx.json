@@ -1,0 +1,767 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "vericull:include/vericull_core.h",
+      "description": "C11/C++17 deterministic kernel ABI header",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "140b7c680461a63c8d0774f5eee73d871541a5f74851700ddfb958005f274ad1"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "5abe0339fe23da69fc22e7f294cbafc3ac5f3aa3"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "name": "include/vericull_core.h",
+      "properties": [
+        {
+          "name": "vericull:group",
+          "value": "first_party_core"
+        },
+        {
+          "name": "vericull:bytes",
+          "value": "18146"
+        }
+      ],
+      "type": "file",
+      "version": "4.0.0"
+    },
+    {
+      "bom-ref": "vericull:native/vericull_core.cpp",
+      "description": "C++17 zero-dependency deterministic security verification kernel",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "75cfaab080c8de25bb447bc583a9f93c5bb29cb24d953fb5142f61ceeb2412bd"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "8dc9031ec26e67dd288b408b7da49bbdb12d298d"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "name": "native/vericull_core.cpp",
+      "properties": [
+        {
+          "name": "vericull:group",
+          "value": "first_party_core"
+        },
+        {
+          "name": "vericull:bytes",
+          "value": "69168"
+        }
+      ],
+      "type": "library",
+      "version": "4.0.0"
+    },
+    {
+      "bom-ref": "vericull:native/vericull-gbdt-v4.json",
+      "description": "64-tree binary32 VCSF-36 router model",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5117d69f85a888710e71d4d2a968e6d5ac2f3679135beb80d223edfebbd1fd9b"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "5593c2dbd8d0ffe2928fc75c1ada7e9da4f24c70"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "name": "native/vericull-gbdt-v4.json",
+      "properties": [
+        {
+          "name": "vericull:group",
+          "value": "first_party_core"
+        },
+        {
+          "name": "vericull:bytes",
+          "value": "55991"
+        }
+      ],
+      "type": "machine-learning-model",
+      "version": "4.0.0"
+    },
+    {
+      "bom-ref": "vericull:vericull/core.py",
+      "description": "Pure-Python zero-dependency reference engine",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ac2b4d49cec10e8da6348e181e89a05582a31f39276f475a707ccc6fde9fe402"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "5551ee19806133d0b070fc0ed9cdc3a782fd46dc"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "name": "vericull/core.py",
+      "properties": [
+        {
+          "name": "vericull:group",
+          "value": "first_party_core"
+        },
+        {
+          "name": "vericull:bytes",
+          "value": "104048"
+        }
+      ],
+      "type": "library",
+      "version": "4.0.0"
+    },
+    {
+      "bom-ref": "vericull:public/scripts/verifier-core.js",
+      "description": "Browser/Node ESM zero-dependency reference engine",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ec13a5effe76217ea74f47e75cf23c8d0fcae9b4c5b5593f4ab11bc9b5fde68e"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "13c658cd86d3e1fa21cf88e5034d016fd2aa4d8b"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "name": "public/scripts/verifier-core.js",
+      "properties": [
+        {
+          "name": "vericull:group",
+          "value": "first_party_core"
+        },
+        {
+          "name": "vericull:bytes",
+          "value": "164698"
+        }
+      ],
+      "type": "library",
+      "version": "4.0.0"
+    },
+    {
+      "bom-ref": "vericull:src/worker.js",
+      "description": "Cloudflare Worker deterministic verification runtime",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "89fbfe697e9a2a8408216d6b0117a717609eaee7c35119d16ddb8fa045200e8b"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "1ae4f72c4c41040ab11c2b51cecdc83b4f2d4b11"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "name": "src/worker.js",
+      "properties": [
+        {
+          "name": "vericull:group",
+          "value": "first_party_core"
+        },
+        {
+          "name": "vericull:bytes",
+          "value": "97661"
+        }
+      ],
+      "type": "application",
+      "version": "4.0.0"
+    },
+    {
+      "bom-ref": "vericull:src/sarif.js",
+      "description": "SARIF v2.1.0 deterministic parser and gating adapter",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b84bcaca002f181e57b714773874f7c36c384821668bb99b411445003d725d46"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "65ccab71bdae82ce45268165b7153cd6c9c03006"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "name": "src/sarif.js",
+      "properties": [
+        {
+          "name": "vericull:group",
+          "value": "first_party_core"
+        },
+        {
+          "name": "vericull:bytes",
+          "value": "13287"
+        }
+      ],
+      "type": "library",
+      "version": "4.0.0"
+    },
+    {
+      "bom-ref": "vericull:tools/cleanroom_spec_verifier.c",
+      "description": "Spec-only clean-room ISO C11 independent mathematical verifier",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f26eef560f25b8945cf5b0dfc07ac6bcc72df6daeef92ad0d86818cc46b5595e"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "bcf95085a4b89e78f3e0e30ffa5b97a0323835f6"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "name": "tools/cleanroom_spec_verifier.c",
+      "properties": [
+        {
+          "name": "vericull:group",
+          "value": "first_party_core"
+        },
+        {
+          "name": "vericull:bytes",
+          "value": "22543"
+        }
+      ],
+      "type": "library",
+      "version": "4.0.0"
+    },
+    {
+      "bom-ref": "vericull:public/releases/vericull-oss-sdk-v4.tar.gz",
+      "description": "Published Vericull v4.0.0 open-source SDK tarball (35 regular archive members)",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "16783e2847568e20ace5d1498e212cf146b6cbf469dadf65e29052cc300712f0"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "5beb0a8d322fb2e4a7216f60b0a6048016e5a733"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "name": "public/releases/vericull-oss-sdk-v4.tar.gz",
+      "properties": [
+        {
+          "name": "vericull:group",
+          "value": "first_party_sdk_archive"
+        },
+        {
+          "name": "vericull:bytes",
+          "value": "459851"
+        }
+      ],
+      "type": "file",
+      "version": "4.0.0"
+    },
+    {
+      "bom-ref": "vericull:public/fonts/eb-garamond-latin-400-italic.woff2",
+      "description": "EB Garamond 400 Italic (self-hosted WOFF2)",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fc5851c4466e73bec048bb62d65f8abadf70d602816687e6d364214e35fa8abb"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "881f113650429bd0f400f2dc309fe120f013c7ed"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1"
+          }
+        }
+      ],
+      "name": "public/fonts/eb-garamond-latin-400-italic.woff2",
+      "properties": [
+        {
+          "name": "vericull:group",
+          "value": "self_hosted_font"
+        },
+        {
+          "name": "vericull:bytes",
+          "value": "25388"
+        }
+      ],
+      "type": "data",
+      "version": "self-hosted"
+    },
+    {
+      "bom-ref": "vericull:public/fonts/eb-garamond-latin-400-normal.woff2",
+      "description": "EB Garamond 400 Normal (self-hosted WOFF2)",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "912929dba0faab5e151849ea5e988adba3080ad6d2bcc4dbff27aa427896498d"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "c3b16621adf8979441a09626be9f65c1a744bd6e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1"
+          }
+        }
+      ],
+      "name": "public/fonts/eb-garamond-latin-400-normal.woff2",
+      "properties": [
+        {
+          "name": "vericull:group",
+          "value": "self_hosted_font"
+        },
+        {
+          "name": "vericull:bytes",
+          "value": "23820"
+        }
+      ],
+      "type": "data",
+      "version": "self-hosted"
+    },
+    {
+      "bom-ref": "vericull:public/fonts/pretendard-ko-10de70955c.woff2",
+      "description": "Pretendard Korean Subset (self-hosted WOFF2)",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "10de70955cf29b262e2cf09216ac6f0cb7600a4834c8278f3c81739b0914b2f5"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "84abc25524f52bf749dcddf4ac85b47036cc7e99"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1"
+          }
+        }
+      ],
+      "name": "public/fonts/pretendard-ko-10de70955c.woff2",
+      "properties": [
+        {
+          "name": "vericull:group",
+          "value": "self_hosted_font"
+        },
+        {
+          "name": "vericull:bytes",
+          "value": "137996"
+        }
+      ],
+      "type": "data",
+      "version": "self-hosted"
+    },
+    {
+      "bom-ref": "vericull:public/fonts/public-sans-latin-wght-normal.woff2",
+      "description": "Public Sans Variable (self-hosted WOFF2)",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5ed4d31c988e73b258894244f209069ebe77dc7e564861954b21198b6de90d68"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "fd76a14fbbcac582cfb04514f3d04e7594a975b5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1"
+          }
+        }
+      ],
+      "name": "public/fonts/public-sans-latin-wght-normal.woff2",
+      "properties": [
+        {
+          "name": "vericull:group",
+          "value": "self_hosted_font"
+        },
+        {
+          "name": "vericull:bytes",
+          "value": "26832"
+        }
+      ],
+      "type": "data",
+      "version": "self-hosted"
+    },
+    {
+      "bom-ref": "vericull:public/fonts/red-hat-mono-latin-400-normal.woff2",
+      "description": "Red Hat Mono 400 (self-hosted WOFF2)",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "392fbbdfabe89c965489cbb7738abce86aff180b12b75280026dfe3f6005b189"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "f221666ab0bdadbc00eb37d00cffb404160159b1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1"
+          }
+        }
+      ],
+      "name": "public/fonts/red-hat-mono-latin-400-normal.woff2",
+      "properties": [
+        {
+          "name": "vericull:group",
+          "value": "self_hosted_font"
+        },
+        {
+          "name": "vericull:bytes",
+          "value": "9728"
+        }
+      ],
+      "type": "data",
+      "version": "self-hosted"
+    },
+    {
+      "bom-ref": "vericull:public/fonts/red-hat-mono-latin-500-normal.woff2",
+      "description": "Red Hat Mono 500 (self-hosted WOFF2)",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f0c8d8a580be4e8b26344c5205726cdd86233a11533c8125ffaf7eb5b7ebc294"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "c4444c0db032e544d2dca2a660821a1b3928421d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1"
+          }
+        }
+      ],
+      "name": "public/fonts/red-hat-mono-latin-500-normal.woff2",
+      "properties": [
+        {
+          "name": "vericull:group",
+          "value": "self_hosted_font"
+        },
+        {
+          "name": "vericull:bytes",
+          "value": "9960"
+        }
+      ],
+      "type": "data",
+      "version": "self-hosted"
+    },
+    {
+      "bom-ref": "vericull:public/ntsb/fonts/ai-ntsb-ko.woff2",
+      "description": "NTSB Report Korean Subset (self-hosted WOFF2)",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "368bf4d01d45fb4005db300f76c0e4035fcfdae83e0f0d682fba69a8f3526acf"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "7651094c4444c7685a6fdf67fb9e3e9aa9d3c11b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1"
+          }
+        }
+      ],
+      "name": "public/ntsb/fonts/ai-ntsb-ko.woff2",
+      "properties": [
+        {
+          "name": "vericull:group",
+          "value": "self_hosted_font"
+        },
+        {
+          "name": "vericull:bytes",
+          "value": "123232"
+        }
+      ],
+      "type": "data",
+      "version": "self-hosted"
+    },
+    {
+      "bom-ref": "vericull:public/ntsb/fonts/eb-garamond-latin-400-normal.woff2",
+      "description": "EB Garamond 400 Normal NTSB copy (self-hosted WOFF2)",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "912929dba0faab5e151849ea5e988adba3080ad6d2bcc4dbff27aa427896498d"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "c3b16621adf8979441a09626be9f65c1a744bd6e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1"
+          }
+        }
+      ],
+      "name": "public/ntsb/fonts/eb-garamond-latin-400-normal.woff2",
+      "properties": [
+        {
+          "name": "vericull:group",
+          "value": "self_hosted_font"
+        },
+        {
+          "name": "vericull:bytes",
+          "value": "23820"
+        }
+      ],
+      "type": "data",
+      "version": "self-hosted"
+    },
+    {
+      "bom-ref": "vericull:public/ntsb/fonts/public-sans-latin-wght-normal.woff2",
+      "description": "Public Sans Variable NTSB copy (self-hosted WOFF2)",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5ed4d31c988e73b258894244f209069ebe77dc7e564861954b21198b6de90d68"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "fd76a14fbbcac582cfb04514f3d04e7594a975b5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1"
+          }
+        }
+      ],
+      "name": "public/ntsb/fonts/public-sans-latin-wght-normal.woff2",
+      "properties": [
+        {
+          "name": "vericull:group",
+          "value": "self_hosted_font"
+        },
+        {
+          "name": "vericull:bytes",
+          "value": "26832"
+        }
+      ],
+      "type": "data",
+      "version": "self-hosted"
+    },
+    {
+      "bom-ref": "vericull:public/ntsb/fonts/red-hat-mono-latin-400-normal.woff2",
+      "description": "Red Hat Mono 400 NTSB copy (self-hosted WOFF2)",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "392fbbdfabe89c965489cbb7738abce86aff180b12b75280026dfe3f6005b189"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "f221666ab0bdadbc00eb37d00cffb404160159b1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1"
+          }
+        }
+      ],
+      "name": "public/ntsb/fonts/red-hat-mono-latin-400-normal.woff2",
+      "properties": [
+        {
+          "name": "vericull:group",
+          "value": "self_hosted_font"
+        },
+        {
+          "name": "vericull:bytes",
+          "value": "9728"
+        }
+      ],
+      "type": "data",
+      "version": "self-hosted"
+    },
+    {
+      "bom-ref": "vericull:public/ntsb/fonts/red-hat-mono-latin-500-normal.woff2",
+      "description": "Red Hat Mono 500 NTSB copy (self-hosted WOFF2)",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f0c8d8a580be4e8b26344c5205726cdd86233a11533c8125ffaf7eb5b7ebc294"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "c4444c0db032e544d2dca2a660821a1b3928421d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1"
+          }
+        }
+      ],
+      "name": "public/ntsb/fonts/red-hat-mono-latin-500-normal.woff2",
+      "properties": [
+        {
+          "name": "vericull:group",
+          "value": "self_hosted_font"
+        },
+        {
+          "name": "vericull:bytes",
+          "value": "9960"
+        }
+      ],
+      "type": "data",
+      "version": "self-hosted"
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [
+        "vericull:include/vericull_core.h",
+        "vericull:native/vericull-gbdt-v4.json",
+        "vericull:native/vericull_core.cpp",
+        "vericull:public/fonts/eb-garamond-latin-400-italic.woff2",
+        "vericull:public/fonts/eb-garamond-latin-400-normal.woff2",
+        "vericull:public/fonts/pretendard-ko-10de70955c.woff2",
+        "vericull:public/fonts/public-sans-latin-wght-normal.woff2",
+        "vericull:public/fonts/red-hat-mono-latin-400-normal.woff2",
+        "vericull:public/fonts/red-hat-mono-latin-500-normal.woff2",
+        "vericull:public/ntsb/fonts/ai-ntsb-ko.woff2",
+        "vericull:public/ntsb/fonts/eb-garamond-latin-400-normal.woff2",
+        "vericull:public/ntsb/fonts/public-sans-latin-wght-normal.woff2",
+        "vericull:public/ntsb/fonts/red-hat-mono-latin-400-normal.woff2",
+        "vericull:public/ntsb/fonts/red-hat-mono-latin-500-normal.woff2",
+        "vericull:public/releases/vericull-oss-sdk-v4.tar.gz",
+        "vericull:public/scripts/verifier-core.js",
+        "vericull:src/sarif.js",
+        "vericull:src/worker.js",
+        "vericull:tools/cleanroom_spec_verifier.c",
+        "vericull:vericull/core.py"
+      ],
+      "ref": "vericull:root@4.0.0"
+    }
+  ],
+  "externalReferences": [
+    {
+      "comment": "Conceptual lineage acknowledgement only (MIT); zero runtime code copied; see THIRD_PARTY_NOTICES.txt",
+      "type": "other",
+      "url": "https://github.com/0sec-labs/0"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "vericull:root@4.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "62d78d138c315e15297136f475d9cb75d71f3d2ba713fe1e3680ffcd0a8c0d01"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "name": "vericull",
+      "purl": "pkg:generic/riscon/vericull@4.0.0",
+      "type": "application",
+      "version": "4.0.0"
+    },
+    "properties": [
+      {
+        "name": "riscon:generated_on",
+        "value": "2026-11-23"
+      },
+      {
+        "name": "riscon:accreditation_status",
+        "value": "NOT_ACCREDITED_DRY_LAB_ONLY"
+      },
+      {
+        "name": "riscon:slsa_build_level",
+        "value": "SLSA_BUILD_L1"
+      },
+      {
+        "name": "riscon:slsa_limitation_ref",
+        "value": "LIM-03-SLSA-HOSTED-BUILDER"
+      },
+      {
+        "name": "riscon:npm_runtime_dependencies",
+        "value": "0"
+      },
+      {
+        "name": "riscon:python_runtime_dependencies",
+        "value": "0"
+      },
+      {
+        "name": "riscon:manifesto_ko",
+        "value": "하나의 ASI를 하나의 인간이 감사한다. 앞서는 것은 능력이 아니라 존재다."
+      },
+      {
+        "name": "riscon:manifesto_en",
+        "value": "One human audits one ASI. What leads is existence, not capability."
+      }
+    ],
+    "tools": {
+      "components": [
+        {
+          "name": "vericull-phase10-sbom-generator",
+          "type": "application",
+          "version": "4.0.0"
+        }
+      ]
+    }
+  },
+  "serialNumber": "urn:uuid:2e1aa717-2d8b-5037-abbd-9821a5ed5162",
+  "specVersion": "1.5",
+  "version": 1
+}

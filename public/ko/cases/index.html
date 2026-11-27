@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>사업별 보안 — Vericull</title>
+  <meta name="description" content="리스콘랩스 각 사업의 증명 요건과 Vericull의 담당 검사: 법률, 국방·전략, 금융, 의무기록, 반도체 설계, 보건의료 연구, 계정.">
+  <link rel="canonical" href="https://vericull.risconlabs.com/ko/cases/">
+  <link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/cases/">
+  <link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/cases/">
+  <link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/cases/">
+  <meta property="og:title" content="사업별 보안 — Vericull">
+  <meta property="og:description" content="리스콘랩스 각 사업의 증명 요건과 Vericull의 담당 검사: 법률, 국방·전략, 금융, 의무기록, 반도체 설계, 보건의료 연구, 계정.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vericull.risconlabs.com/ko/cases/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://vericull.risconlabs.com/ko/cases/","url":"https://vericull.risconlabs.com/ko/cases/","name":"사업별 보안 | Vericull","description":"리스콘랩스 각 사업의 증명 요건과 Vericull의 담당 검사: 법률, 국방·전략, 금융, 의무기록, 반도체 설계, 보건의료 연구, 계정.","inLanguage":"ko","isPartOf":{"@type":"WebSite","@id":"https://vericull.risconlabs.com/#website","url":"https://vericull.risconlabs.com/","name":"Vericull"}}</script>
+  <link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/red-hat-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/pretendard-ko-10de70955c.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+
+  <header class="site-nav has-domain">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/ko/">
+        <span class="brand-aperture" aria-hidden="true"></span>
+        <span>Vericull</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 기능">
+        <a href="/ko/">워크벤치</a>
+        <a href="/ko/security/">사이버 보안</a>
+        <a href="/ko/cases/" aria-current="page">사업별 보안</a>
+        <a href="/ko/suite/">5대 서비스</a>
+        <a href="/ko/docs/">기술 사양</a>
+      </nav>
+      <div class="nav-right has-domain">
+        <a class="ghost-link nav-ntsb nav-product" href="/ko/ntsb/" aria-label="Vericull NTSB">NTSB</a>
+        <a class="ghost-link nav-ntsb nav-product" href="/ko/domainre/" aria-label="Vericull Domain">DOMAIN</a>
+        <a class="ghost-link nav-release" href="/ko/downloads/">OSS v4.0</a>
+        <a class="btn btn-primary btn-compact nav-cta" href="/ko/pilot/">무료 CI 키</a>
+        <details class="site-menu" id="site-menu">
+          <summary class="site-menu-toggle">전체 메뉴</summary>
+          <div class="site-menu-panel">
+            <div class="wrap site-menu-inner">
+              <div class="site-menu-grid">
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL</span> 근거 게이트</h2>
+            <ul class="site-menu-list">
+              <li><a href="/ko/"><strong>워크벤치</strong><span>주장을 인용된 소스와 대조하고, 기각·보류까지 포함한 판정에 서명합니다.</span></a></li>
+              <li><a href="/ko/about/"><strong>회사 소개</strong><span>연구 조직과 구현한 도구, 검증 범위를 소개합니다.</span></a></li>
+              <li><a href="/ko/suite/"><strong>5대 서비스</strong><span>감사 게이트, 레드팀 아레나, RTL 검사, 트리아지 라우터, 사후강평 기억.</span></a></li>
+              <li><a href="/ko/security/"><strong>사이버 보안</strong><span>자산 목록부터 사고 복구까지, 보안 판정의 근거를 검토합니다.</span></a></li>
+              <li><a href="/ko/cases/" aria-current="page"><strong>사업별 보안</strong><span>법률·국방·금융·의료·설계 분야에서 리스콘 각 사업이 증명해야 하는 요건을 정리합니다.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL</span> 연동 및 다운로드</h2>
+            <ul class="site-menu-list">
+              <li><a href="/ko/docs/"><strong>기술 사양</strong><span>기록 형식, 판정 규칙, Edge API, C11 인터페이스.</span></a></li>
+              <li><a href="/ko/integrations/"><strong>CI 연동</strong><span>GitHub Actions와 GitLab CI용 풀 리퀘스트 게이트.</span></a></li>
+              <li><a href="/ko/downloads/"><strong>다운로드</strong><span>CLI, 소스 SDK, 서명된 기준 번들.</span></a></li>
+              <li><a href="/ko/pilot/"><strong>키 발급·레지스트리</strong><span>무료 CI 키를 받거나 자체 검증키를 등록합니다.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL NTSB</span> AI 사고조사</h2>
+            <ul class="site-menu-list">
+              <li><a href="/ko/ntsb/"><strong>조사 워크벤치</strong><span>사고 로그를 보존하고 근거를 확인해 분석을 재현합니다.</span></a></li>
+              <li><a href="/ko/ntsb/#intake"><strong>사고 접수</strong><span>조사할 사고의 로그를 접수합니다.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL DOMAIN</span> 실행 파일 역설계</h2>
+            <ul class="site-menu-list">
+              <li><a href="/ko/domainre/"><strong>분석기</strong><span>Mach-O arm64 프로그램을 브라우저 안에서 분석합니다. 파일은 브라우저 밖으로 전송되지 않습니다.</span></a></li>
+              <li><a href="/ko/domainre/how/"><strong>분석 방법</strong><span>분석기 네 가지와 등급 체계, 봉인 방식, 브라우저 실행 환경을 설명합니다.</span></a></li>
+              <li><a href="/ko/domainre/record/"><strong>실측 기록</strong><span>엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지 측정한 기록입니다.</span></a></li>
+              <li><a href="/ko/domainre/limits/"><strong>범위와 한계</strong><span>분석 범위, 판정 유보 항목, 미지원 범위를 안내합니다.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">기록</span> 배포·빌드 검증 기록</h2>
+            <ul class="site-menu-list">
+              <li><a href="/ko/downloads/#pkg-running-worker"><strong>운영 Worker 기록</strong><span>프로덕션 Worker 배포 기록과 빌드 원본 소스.</span></a></li>
+              <li><a href="/ko/downloads/#pkg-binary-facts"><strong>바이너리 분석 결과</strong><span>컴파일된 네이티브 엔진의 분석 결과.</span></a></li>
+              <li><a href="/ko/downloads/#pkg-manifest"><strong>릴리스 목록</strong><span>모든 릴리스 파일의 해시와 발행자 키.</span></a></li>
+              <li><a href="/ko/downloads/#pkg-verifier"><strong>오프라인 검증기</strong><span>이 사이트에 접속하지 않고도 영수증을 검증할 수 있습니다.</span></a></li>
+            </ul>
+          </section>
+              </div>
+              <div class="site-menu-side">
+                <p class="site-menu-kicker">언어</p>
+                <p class="lang-toggle" role="group" aria-label="언어">
+                  <a href="/cases/" hreflang="en" lang="en">EN</a>
+                  <a href="/ko/cases/" hreflang="ko" lang="ko" aria-current="true">KR</a>
+                </p>
+                <p class="site-menu-kicker">시작</p>
+                <p><a class="btn btn-primary btn-compact" href="/ko/pilot/">무료 CI 키</a></p>
+                <p><a class="ghost-link" href="/ko/downloads/">OSS v4.0 · MIT OR Apache-2.0</a></p>
+                <p class="site-menu-kicker">RISCON LABS</p>
+                <p><a class="ghost-link" href="https://risconlabs.com/systems?lang=ko" target="_blank" rel="noopener noreferrer">전체 연구 사이트</a></p>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <div class="menu-scrim" aria-hidden="true"></div>
+  <script type="module" src="/scripts/menu.js"></script>
+
+  <main id="main-content">
+    <section class="subpage-hero" aria-labelledby="cases-title">
+      <div class="wrap">
+        <p class="eyebrow">VERICULL · AI 사고 보안 · <span class="ember-inline">소프트웨어·기업·데이터</span></p>
+        <h1 class="subpage-title" id="cases-title">사업별 보안: 리스콘 <span class="ko-keep">각 사업이</span> 증명해야 하는 요건</h1>
+        <p class="serif-lead">Vericull은 <span class="ko-keep">AI 사고를</span> 예방하고 <span class="ko-keep">사후 검증을</span> 지원하는 <span class="ko-keep">보안 체계</span>입니다. 리스콘랩스는 <span class="ko-keep">오판 한 번의</span> 피해가 가장 큰 법률, <span class="ko-keep">국방·안보,</span> <span class="ko-keep">반도체 설계,</span> 의료, 금융, 개인정보 분야를 다룹니다. <span class="ko-keep">각 사업은</span> <span class="ko-keep">검증 가능한</span> 근거가 있어야 신뢰를 <span class="ko-keep">유지할 수 있으므로,</span> 사업별 <span class="ko-keep">핵심 약속과</span> <span class="ko-keep">증명 요건,</span> <span class="ko-keep">담당 검사,</span> <span class="ko-keep">현재 구축</span> 단계를 정리했습니다.</p>
+        <p class="body-sm mt-8" id="cases-count">사업 9개 가운데 기록을 공개한 사업이 2개, 스위트에 검사가 구현된 사업이 1개, 요건만 정의하고 아직 구축 전인 사업이 6개입니다. 구축 전인 6개 사업 항목은 현재 구현된 기능이 아니라 앞으로 구축해야 할 검증 요건입니다.</p>
+      </div>
+    </section>
+
+    <section class="dom-band" aria-label="사업과 보안">
+      <div class="wrap case-grid">
+        <article class="case-card" id="case-vericull-ntsb">
+          <p class="case-chips"><span class="case-field">AI 사고</span><span class="case-chip">소프트웨어</span><span class="case-chip">기업</span><span class="case-state case-state-published">기록 공개</span></p>
+          <h2 class="heading"><a href="/ko/ntsb/">Vericull NTSB</a></h2>
+          <dl class="case-facts">
+            <dt>사업</dt><dd><span class="ko-keep">AI 사고가</span> 발생한 조직을 위해 해당 사고를 조사합니다. 아래 모든 사업은 문제가 발생하면 <span class="ko-keep">이 조사로</span> 연결됩니다.</dd>
+            <dt><span class="ko-keep">핵심 신뢰</span> 약속</dt><dd>보존된 로그로 조사를 다시 실행하면 <span class="ko-keep">동일한 결과가</span> 나옵니다.</dd>
+            <dt><span class="ko-keep">증명 요건</span></dt>
+            <dd><ul class="dom-list">
+              <li>로그가 접수 시점 그대로 보존되어 있습니다.</li>
+              <li>재현한 결과가 <span class="ko-keep">기록된 결과와</span> 일치합니다.</li>
+              <li>실제 실행된 <span class="ko-keep">포렌식 코어와,</span> 바이너리 <span class="ko-keep">분석 결과를</span> 공개한 코어가 동일합니다.</li>
+            </ul></dd>
+            <dt><span class="ko-keep">담당 검사</span></dt><dd>봉인된 재현, <span class="ko-keep">포렌식 코어</span> 바이너리 <span class="ko-keep">분석 결과.</span></dd>
+          </dl>
+        </article>
+        <article class="case-card" id="case-vericull">
+          <p class="case-chips"><span class="case-field">보안 도구</span><span class="case-chip">소프트웨어</span><span class="case-state case-state-published">기록 공개</span></p>
+          <h2 class="heading"><a href="/ko/downloads/#pkg-running-worker">Vericull</a></h2>
+          <dl class="case-facts">
+            <dt>사업</dt><dd><span class="ko-keep">외부 파이프라인이</span> <span class="ko-keep">신뢰 기준으로</span> 삼는 검증 판정과 <span class="ko-keep">서명 영수증을</span> 제공합니다.</dd>
+            <dt><span class="ko-keep">핵심 신뢰</span> 약속</dt><dd>영수증은 해당 주장을 공개된 엔진으로 검사했음을 의미합니다.</dd>
+            <dt><span class="ko-keep">증명 요건</span></dt>
+            <dd><ul class="dom-list">
+              <li><span class="ko-keep">프로덕션 환경에</span>서 구동되는 코드가 공개된 <span class="ko-keep">소스 파일로</span> 빌드되었음을 증명합니다.</li>
+              <li><span class="ko-keep">네이티브 엔진은</span> 해당 소스로 빌드한 결과물이며, 시스템에서는 <span class="ko-keep">메모리·런타임·수학</span> <span class="ko-keep">라이브러리 함수만</span> 호출합니다.</li>
+              <li>영수증은 이 사이트에 접속하지 않고 오프라인에서 <span class="ko-keep">검증할 수 있습니다.</span></li>
+            </ul></dd>
+            <dt><span class="ko-keep">담당 검사</span></dt><dd>운영 Worker 기록, 바이너리 <span class="ko-keep">분석 결과,</span> <span class="ko-keep">오프라인 검증기.</span></dd>
+          </dl>
+        </article>
+        <article class="case-card" id="case-pro-se">
+          <p class="case-chips"><span class="case-field">법률</span><span class="case-chip">데이터</span><span class="case-chip">소프트웨어</span><span class="case-state case-state-defined">설계 완료(구축 전)</span></p>
+          <h2 class="heading"><a href="https://pro-se.risconlabs.com/" target="_blank" rel="noopener noreferrer">PRO SE</a></h2>
+          <dl class="case-facts">
+            <dt>사업</dt><dd>현재는 법률 리서치를 제공합니다. 앞으로는 AI가 <span class="ko-keep">판사·검사·변호인</span> 역할을 맡아 대심 구조로 진행하는 재판 시뮬레이션으로 확장합니다.</dd>
+            <dt><span class="ko-keep">핵심 신뢰</span> 약속</dt><dd>각 역할은 자기 측에 열람 권한이 있는 자료만 근거로 변론했고, 심리 기록은 실제 발언과 정확히 일치합니다.</dd>
+            <dt><span class="ko-keep">증명 요건</span></dt>
+            <dd><ul class="dom-list">
+              <li>각 <span class="ko-keep">역할을 수</span>행한 모델, 버전, 지시문을 빠짐없<span class="ko-keep">이 기록</span>합니다.</li>
+              <li>어느 역할에도 상대방의 비공개 자료가 전달되지 않았습니다.</li>
+              <li>속기록과 결론이 심리 이후 변경되지 않았습니다.</li>
+              <li>시뮬레이션 판결은 실제 판결로 <span class="ko-keep">가장할 수 없으며,</span> 실제 사건 서류는 소유자의 관리 아래에만 머뭅니다.</li>
+              <li>인용한 판결과 법령은 모두 실재하며, 주장한 내용을 실제로 담고 있습니다.</li>
+            </ul></dd>
+            <dt>도입 예정 검사</dt><dd>봉인된 심리 속기록, 역할 분리 검사, 인용을 소스와 대조하는 주장 검증 게이트, 시뮬레이션에 문제가 <span class="ko-keep">생겼을 때</span> 투입하는 NTSB 조사.</dd>
+          </dl>
+        </article>
+        <article class="case-card" id="case-aegis">
+          <p class="case-chips"><span class="case-field">국방·전략</span><span class="case-chip">소프트웨어</span><span class="case-chip">데이터</span><span class="case-chip">기업</span><span class="case-state case-state-defined">설계 완료(구축 전)</span></p>
+          <h2 class="heading"><a href="https://aegis.risconlabs.com/" target="_blank" rel="noopener noreferrer">AEGIS</a></h2>
+          <dl class="case-facts">
+            <dt>사업</dt><dd>현재는 <span class="ko-keep">방호·대비</span> 판단을 지원합니다. 앞으로는 전략 시뮬레이션으로 확장해, 공개용보다 가드레일을 낮춘 모델에서 정밀하게 설계한 워게임 시나리오를 실행합니다.</dd>
+            <dt><span class="ko-keep">핵심 신뢰</span> 약속</dt><dd>가드레일을 낮춘 모델의 산출물은 <span class="ko-keep">훈련 환경</span> 안에만 머물며, 모든 <span class="ko-keep">실행 내역을</span> <span class="ko-keep">소명할 수 있습니다.</span></dd>
+            <dt><span class="ko-keep">증명 요건</span></dt>
+            <dd><ul class="dom-list">
+              <li>시나리오마다 실행<span class="ko-keep">한 사람,</span> 사용한 모델, 가드레일 설정을 기록합니다.</li>
+              <li>시나리오 산출물이 <span class="ko-keep">훈련 환경</span> 밖으로 반출되지 않았습니다.</li>
+              <li>합성 자료에는 표지가 붙어 있어 관측 자료로 <span class="ko-keep">오인할 수 없습니다.</span></li>
+              <li><span class="ko-keep">시나리오·규칙</span> 원장이 재작성되지 않았습니다.</li>
+              <li>수신 거점에서 구동되는 프로그램이 릴리스된 프로그램과 동일합니다.</li>
+            </ul></dd>
+            <dt>도입 예정 검사</dt><dd>가드레일 설정을 담은 <span class="ko-keep">실행 영수증,</span> <span class="ko-keep">훈련 환경</span> <span class="ko-keep">격리 검사,</span> 거점 소프트웨어 바이너리 분석, <span class="ko-keep">사후 검토를</span> 맡는 NTSB.</dd>
+          </dl>
+        </article>
+        <article class="case-card" id="case-wstiger">
+          <p class="case-chips"><span class="case-field">금융</span><span class="case-chip">데이터</span><span class="case-chip">소프트웨어</span><span class="case-chip">기업</span><span class="case-state case-state-defined">설계 완료(구축 전)</span></p>
+          <h2 class="heading"><a href="https://wstiger.risconlabs.com/" target="_blank" rel="noopener noreferrer">WSTiger</a></h2>
+          <dl class="case-facts">
+            <dt>사업</dt><dd>현재는 근거를 갖춘 시장 판단을 제공합니다. 앞으로는 매매 알고리즘을 한계까지 고도화하는 한편, 금융 침해, 양자 시대에 블록체인과 그 암호를 겨냥하는 공격, 사이버 금융범죄를 연구합니다.</dd>
+            <dt><span class="ko-keep">핵심 신뢰</span> 약속</dt><dd>판단은 결과가 나오기 전에 확정되고, 실제 매매에는 시험을 거친 알고리즘과 동일한 알고리즘을 쓰며, 공격 연구는 실제 운영 대상에 일절 접근하지 않습니다.</dd>
+            <dt><span class="ko-keep">증명 요건</span></dt>
+            <dd><ul class="dom-list">
+              <li>판단 확정 시각을 기록하고 이후 <span class="ko-keep">원장이 수</span>정되지 않았음을 증명합니다.</li>
+              <li><span class="ko-keep">프로덕션 환경의</span> 알고리즘이 시험 기록이 보관된 빌드와 동일합니다.</li>
+              <li>공격 연구는 격리된 실험실에서 실험실 소유 대상에 <span class="ko-keep">한해 수</span>행했으며, 승인 내역<span class="ko-keep">이 기록으로</span> 남아 있습니다.</li>
+              <li><span class="ko-keep">계좌·거래소</span> 키가 코드나 로그에 포함된 적이 없습니다.</li>
+              <li>장기 보관 기록의 서명은 현재 알고리즘이 약화되면 <span class="ko-keep">갱신할 수 있습니다.</span></li>
+            </ul></dd>
+            <dt>도입 예정 검사</dt><dd>시각을 봉인한 <span class="ko-keep">판단 영수증,</span> 빌드와 시험을 대응시킨 기록, 실험실 <span class="ko-keep">격리·승인</span> 기록, <span class="ko-keep">코드·로그</span> 비밀값 검사.</dd>
+          </dl>
+        </article>
+        <article class="case-card" id="case-testied">
+          <p class="case-chips"><span class="case-field">의무기록</span><span class="case-chip">데이터</span><span class="case-chip">소프트웨어</span><span class="case-state case-state-defined">설계 완료(구축 전)</span></p>
+          <h2 class="heading"><a href="https://testied.risconlabs.com/" target="_blank" rel="noopener noreferrer">Testied</a></h2>
+          <dl class="case-facts">
+            <dt>사업</dt><dd>의무기록을 작성하는 즉시 봉인합니다. 의무기록은 영구 보관 대상이므로, 보관 기간 내내 증명 가능한 상태를 유지해야 합니다.</dd>
+            <dt><span class="ko-keep">핵심 신뢰</span> 약속</dt><dd>오늘 봉인한 <span class="ko-keep">기록이 수</span>십 <span class="ko-keep">년 뒤에</span>도 변조되지 않았음을, 병원과 키 보유자를 모두 신뢰하지 않는 사람에게도 <span class="ko-keep">증명할 수 있습니다.</span></dd>
+            <dt><span class="ko-keep">증명 요건</span></dt>
+            <dd><ul class="dom-list">
+              <li>봉인 시각은 원장 소유자와 독립된 외부 신뢰 시각원에서 발급받습니다.</li>
+              <li>이력 전체를 처음부터 다시 서명한 경우 이를 탐지합니다.</li>
+              <li>알고리즘이 약화되기 전에 봉인을 갱신하며, 최초 봉인까지 이어지는 체인이 끊기지 않습니다.</li>
+              <li>보관본의 모든 사본이 지금도 <span class="ko-keep">기록된 해시와</span> 일치합니다.</li>
+              <li>기록을 봉인한 당시의 검증기를 지금도 <span class="ko-keep">실행할 수 있습니다.</span></li>
+            </ul></dd>
+            <dt>도입 예정 검사</dt><dd><span class="ko-keep">봉인·검증</span> 프로그램의 실행 소프트웨어 기록과 바이너리 기록, 봉인 <span class="ko-keep">갱신 영수증,</span> 정기 보관본 감사.</dd>
+          </dl>
+        </article>
+        <article class="case-card" id="case-corvel">
+          <p class="case-chips"><span class="case-field">반도체·설계</span><span class="case-chip">소프트웨어</span><span class="case-chip">데이터</span><span class="case-state case-state-suite">스위트 등록</span></p>
+          <h2 class="heading"><a href="https://corvel.risconlabs.com/" target="_blank" rel="noopener noreferrer">Corvel</a></h2>
+          <dl class="case-facts">
+            <dt>사업</dt><dd>저비트 추론용 RTL 설계를 라이선스로 제공하고, 해당 설계 위에서 고객 워크로드를 검증합니다.</dd>
+            <dt><span class="ko-keep">핵심 신뢰</span> 약속</dt><dd>라이선스 사용자가 받는 설계는 검증을 마친 설계와 동일하며, 그 밖의 요소가 포함되어 있지 않습니다.</dd>
+            <dt><span class="ko-keep">증명 요건</span></dt>
+            <dd><ul class="dom-list">
+              <li>전달된 RTL의 해시가 검증된 RTL의 해시와 일치합니다.</li>
+              <li>명세로 설명되지 않는 로직이 포함되어 있지 않습니다.</li>
+              <li>고객의 워크로드는 외부로 반출되지 않고 <span class="ko-keep">고객 환경에</span>만 머뭅니다.</li>
+            </ul></dd>
+            <dt><span class="ko-keep">담당 검사</span></dt><dd>Dry-Lab RTL 검사(스위트 등록). <span class="ko-keep">전달 영수증</span>(구축 전).</dd>
+          </dl>
+        </article>
+        <article class="case-card" id="case-apostolus">
+          <p class="case-chips"><span class="case-field">보건의료 연구</span><span class="case-chip">데이터</span><span class="case-chip">소프트웨어</span><span class="case-state case-state-defined">설계 완료(구축 전)</span></p>
+          <h2 class="heading"><a href="https://apostolus.risconlabs.com/analyses/" target="_blank" rel="noopener noreferrer">APOSTOLUS</a></h2>
+          <dl class="case-facts">
+            <dt>사업</dt><dd><span class="ko-keep">분석 결과를</span> 다시 실행해도 동일하게 재현되어야 하는 보건의료 연구 과제 <span class="ko-keep">열두 개를</span> 다룹니다.</dd>
+            <dt><span class="ko-keep">핵심 신뢰</span> 약속</dt><dd>시험 세트는 누구도 열람하기 전에 잠금 처리했고, 감사는 대상 코드에 의존하지 않습니다.</dd>
+            <dt><span class="ko-keep">증명 요건</span></dt>
+            <dd><ul class="dom-list">
+              <li>모든 데이터 잠금의 시각과 해시를 기록합니다.</li>
+              <li>감사 프로그램은 풀이 프로그램을 임포트하지 않습니다.</li>
+              <li>출력을 재현하면 <span class="ko-keep">기록된 해시와</span> 일치합니다.</li>
+              <li>통제 데이터는 제공자 환경 밖으로 반출되지 않았습니다.</li>
+            </ul></dd>
+            <dt>도입 예정 검사</dt><dd>시각을 봉인한 <span class="ko-keep">잠금 영수증,</span> 감사 프로그램의 풀이 프로그램 의존성 검사, 출력 해시 영수증.</dd>
+          </dl>
+        </article>
+        <article class="case-card" id="case-riscon-account">
+          <p class="case-chips"><span class="case-field">개인정보</span><span class="case-chip">기업</span><span class="case-chip">데이터</span><span class="case-state case-state-defined">설계 완료(구축 전)</span></p>
+          <h2 class="heading"><a href="https://risconlabs.com/systems" target="_blank" rel="noopener noreferrer">RISCON account</a></h2>
+          <dl class="case-facts">
+            <dt>사업</dt><dd>계정 하나로 리스콘랩스의 모든 사이트에 <span class="ko-keep">로그인할 수 있습니다.</span></dd>
+            <dt><span class="ko-keep">핵심 신뢰</span> 약속</dt><dd>한 사이트의 세션은 다른 사이트를 경유해 <span class="ko-keep">탈취할 수 없으며,</span> 사용자가 입력한 정보는 본인에게만 귀속됩니다.</dd>
+            <dt><span class="ko-keep">증명 요건</span></dt>
+            <dd><ul class="dom-list">
+              <li>세션 쿠키의 적용 범위와 속성을 검증합니다.</li>
+              <li>모든 사이트가 동일한 기본 보호 헤더를 전송합니다.</li>
+              <li>어느 사이트도 <span class="ko-keep">고정할 수 없는</span> 코드는 불러오지 않습니다.</li>
+            </ul></dd>
+            <dt>도입 예정 검사</dt><dd>전체 사이트를 대상으로 한 <span class="ko-keep">기준 검사:</span> 응답 헤더와 스크립트 출처.</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav class="footer-grid" aria-label="사이트 안내">
+        <div class="footer-brand">
+          <a class="brand" href="/ko/">
+            <span class="brand-aperture" aria-hidden="true"></span>
+            <span>Vericull</span>
+          </a>
+          <p class="body-sm mt-12">Vericull은 보안 주장을 증거와 대조하는 RISCON Labs의 사이버보안 연구개발 조직입니다. 오픈소스 엔진과 브라우저·CLI·API 도구를 함께 개발합니다.</p>
+          <a class="footer-about-link" href="/ko/about/">회사 소개<span aria-hidden="true">→</span></a>
+        </div>
+        <div>
+          <p class="footer-col-title">오픈소스 스위트</p>
+          <ul class="footer-links">
+            <li><a href="/ko/">워크벤치 (3-패널 검증 + RTL 탭)</a></li>
+            <li><a href="/ko/security/">사이버 보안</a></li>
+            <li>
+              <a href="/ko/suite/">Vericull 5대 통합 검증 서비스</a>
+              <ul class="footer-links footer-suite-links">
+                <li><a href="/ko/suite/#audit">기계식 감사 게이트</a></li>
+                <li><a href="/ko/suite/#arena">1인 ASI 레드팀 아레나</a></li>
+                <li><a href="/ko/suite/#rtl-prove">Dry-Lab RTL 검사</a></li>
+                <li><a href="/ko/suite/#route-budget">비용 인지형 트리아지 라우터</a></li>
+                <li><a href="/ko/suite/#memory-promote">사후강평 기억 승격기</a></li>
+              </ul>
+            </li>
+            <li><a href="/ko/docs/">기술 사양 및 C11 ABI</a></li>
+            <li><a href="/ko/integrations/">CI 및 샌드박스 연동</a></li>
+            <li><a href="/ko/downloads/">OSS SDK v4.0 다운로드</a></li>
+            <li><a href="/ko/pilot/">무료 CI 키·검증키 레지스트리</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Vericull NTSB</p>
+          <ul class="footer-links">
+            <li><a href="/ko/ntsb/">개요</a></li>
+            <li><a href="/ko/ntsb/#console">조사 워크벤치</a></li>
+            <li><a href="/ko/ntsb/#highlights">Vericull NTSB 도입 배경</a></li>
+            <li><a href="/ko/ntsb/#technology">기술</a></li>
+            <li><a href="/ko/ntsb/#principles">연구 원칙</a></li>
+            <li><a href="/ko/ntsb/#intake">사고 접수</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">파이프라인·라이선스</p>
+          <ul class="footer-links">
+            <li><a href="/ko/#byte-span">7-모드 VCND 바이트 검증</a></li>
+            <li><a href="/ko/#router">VCSF-36 64-트리 분류기</a></li>
+            <li><a href="/LICENSE.txt">라이선스 (MIT OR Apache-2.0)</a></li>
+            <li><a href="/THIRD_PARTY_NOTICES.txt">0 Labs 계보·고지</a></li>
+            <li><a href="/fonts/OFL.txt">서체 라이선스 (OFL 1.1)</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">RISCON 생태계</p>
+          <ul class="footer-links">
+            <li><a href="https://simul.risconlabs.com/?lang=ko" target="_blank" rel="noopener noreferrer">SIMUL</a></li>
+            <li><a href="https://corvel.risconlabs.com/kr/" target="_blank" rel="noopener noreferrer">Corvel</a></li>
+            <li><a href="https://risconlabs.com/?lang=ko" target="_blank" rel="noopener noreferrer">RISCON Labs</a></li>
+            <li><a href="https://risconlabs.com/systems?lang=ko" target="_blank" rel="noopener noreferrer">전체 연구 사이트</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="footer-bottom">
+        <span lang="en">© 2026 RISCON Co., Ltd. · Licensed under MIT OR Apache-2.0 · Conceptual lineage attribution: Copyright (c) 2026 0 Labs (github.com/0sec-labs/0)</span>
+        <span><a href="/cases/" hreflang="en" lang="en">EN</a> / <a href="/ko/cases/" hreflang="ko" lang="ko">KR</a> · <a href="mailto:hello@risconlabs.com">hello@risconlabs.com</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

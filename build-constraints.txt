@@ -1,0 +1,4 @@
+# Build-backend constraint for isolated `pip install --no-deps --build-constraint build-constraints.txt .`
+# Preserves compatibility with hash-pinned v4.0.x `pyproject.toml` legacy license metadata
+# (see README.md and KNOWN-LIMITATIONS.md §6.5).
+setuptools>=61.0,<81

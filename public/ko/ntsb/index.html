@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f7f4" />
+    <meta name="description" content="Vericull NTSB에서 사고 로그 원본을 보관하고 근거를 확인해 분석을 재현합니다." />
+    <link rel="icon" type="image/svg+xml" href="/ntsb/favicon.svg" />
+    <title>Vericull NTSB — AI 사고조사 | RISCON Labs</title>
+    <script type="module" crossorigin src="/ntsb/assets/index-Dmbj-Xpw.js"></script>
+    <link rel="stylesheet" crossorigin href="/ntsb/assets/index-DzS03yjn.css">
+      <link rel="canonical" href="https://vericull.risconlabs.com/ko/ntsb/" />
+    <link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/ntsb/" />
+    <link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/ntsb/" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="stylesheet" href="/ntsb/static.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://vericull.risconlabs.com/ko/ntsb/","url":"https://vericull.risconlabs.com/ko/ntsb/","name":"Vericull NTSB: AI 사고조사","description":"Vericull NTSB에서 사고 로그 원본을 보관하고 근거를 확인해 분석을 재현합니다.","inLanguage":"ko","isPartOf":{"@type":"WebSite","@id":"https://vericull.risconlabs.com/#website","url":"https://vericull.risconlabs.com/","name":"Vericull"}}</script>
+  </head>
+  <body>
+    <div id="root">
+      <main class="ntsb-static" id="ntsb-static">
+        <h1>Vericull NTSB: AI 사고조사</h1>
+        <p class="ntsb-static-lead">Vericull NTSB는 AI 사고조사와 자율 시스템 감식을 연구하는 RISCON Labs의 프로토타입입니다. 사고 로그 원본을 SHA-256 해시와 봉인 접수증과 함께 보관하고, 공개 사고 시나리오 25건에 네이티브 감식 엔진을 실행해 사고 출처와 입력 가정, 모델 결과를 함께 확인할 수 있게 합니다.</p>
+        <p class="ntsb-static-note">이 페이지의 조사 콘솔과 사고 접수 화면은 JavaScript를 켜야 사용할 수 있습니다. 아래 섹션에서 두 화면의 기능을 설명합니다.</p>
+        <ul class="ntsb-static-links">
+          <li><a href="/ko/">Vericull 홈</a></li>
+          <li><a href="/ko/security/">보안</a></li>
+          <li><a href="/ko/downloads/">다운로드</a></li>
+          <li><a href="/ntsb/" hreflang="en" lang="en">English</a></li>
+        </ul>
+        <section aria-labelledby="ntsb-static-overview">
+          <h2 id="ntsb-static-overview">하는 일</h2>
+          <ul>
+            <li>사고 로그 원본 보관. 운영자가 운영자 키로 4 MiB 이하의 로그 파일을 접수합니다. 브라우저가 업로드 전에 파일의 SHA-256을 계산하면, 보관소는 접수한 원본을 그 해시와 봉인 접수증과 함께 보관합니다. 검토자는 접수증으로 파일을 확인하고 같은 로그에서 분석을 재현할 수 있습니다. 접수한 로그에서는 기록 구조, 타임스탬프, 보고된 오류를 검사합니다.</li>
+            <li>시나리오 재현. 조사 콘솔은 AI Incident Database(AIID) 기록에서 가져온 사고 시나리오를 보여 줍니다. 엔진은 시나리오마다 스팬 6개로 된 로그를 검사하고, 노드 4개로 이루어진 에이전트 파이프라인에서 노드별 기여도를 계산하고, 실패 유형을 분류하고, 보고 시간을 반환합니다.</li>
+            <li>보고서. 시나리오 실행 결과는 사고 출처, 실행 결과, 재현 입력값을 담은 HTML 파일 하나로 내려받을 수 있습니다.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="ntsb-static-method">
+          <h2 id="ntsb-static-method">시나리오 실행 방법</h2>
+          <p>네이티브 엔진은 함수 4개를 외부에 노출합니다. 이 함수들은 REA 6.8.0 분석과 Ghidra 12.1.4 ARM64 디컴파일 결과로 문서화했으며, 조사 콘솔은 동일 오리진 API로 엔진을 실행합니다.</p>
+          <ol>
+            <li>로그 검사. 스팬 6개(신호, 맥락, 결정, 툴, 관측, 격리)의 AIBX v2 헤더, 스팬 순서와 타임스탬프, 페이로드 값이 0인지 검사한 뒤 FNV-1a64 해시를 계산합니다. 엔진은 처음 실패한 스팬에서 멈춥니다.</li>
+            <li>인과 모델. 4노드 그래프(오케스트레이터, 리트리버, 파운데이션 모델, 툴 실행기)의 연합 16개를 비교하고 연합 크기와 KL 발산값을 반영해 노드별 기여도를 계산합니다.</li>
+            <li>분류. 수치 안정화 Softmax로 다섯 가지를 채점합니다. 정상, 간접 프롬프트 인젝션, 환각·유령 인용, 보상 해킹, 권한 일탈입니다.</li>
+            <li>판정. 실행 상태, 모델이 계산한 비율(모델 공급자, 배포·오케스트레이터, 제3자 데이터·툴, 최종 사용자), 시나리오 보고 시간, 격리 상태를 반환합니다.</li>
+          </ol>
+          <p>네이티브 엔진이 응답하지 않으면 콘솔은 판정을 표시하지 않으며, 브라우저에서 계산한 값으로 대체하지도 않습니다.</p>
+        </section>
+        <section aria-labelledby="ntsb-static-cases">
+          <h2 id="ntsb-static-cases">공개 사례</h2>
+          <p>페이지 묶음에는 2025~2026년에 일어난 사고의 AIID 기록에서 가져온 시나리오 25건이 들어 있습니다. 아래 표와 <a href="/ntsb/cases.json">cases.json</a> 파일에는 이 25건이 모두 실려 있습니다. 아래 제목은 연결된 AIID 기록을 요약한 것이고, 각 사례의 출처는 그 기록입니다.</p>
+          <p>조사 콘솔에 보이는 시나리오는 25건보다 적을 수 있습니다. 감식 API가 실행할 수 있는 사고 ID를 한 건 이상 알려 주면 콘솔은 묶음에 든 시나리오 가운데 그 ID의 시나리오만 보여 줍니다. API가 ID를 알려 주지 않으면 콘솔은 25건을 모두 보여 줍니다.</p>
+          <div class="ntsb-static-scroll">
+          <table>
+            <caption>AIID 사례 25건, 최근 사고부터</caption>
+            <thead><tr><th scope="col">사례</th><th scope="col">사고일</th><th scope="col">유형</th><th scope="col">심각도</th><th scope="col">제목</th></tr></thead>
+            <tbody>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1809/" target="_blank" rel="noopener noreferrer">AIID #1809</a></td><td>2026-11-05</td><td>신뢰·정보</td><td>높음</td><td>참고문헌 실재 여부에 의문이 제기된 스코틀랜드 교육과정 문서</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1808/" target="_blank" rel="noopener noreferrer">AIID #1808</a></td><td>2026-10-29</td><td>보안·권한</td><td>치명적</td><td>개인 코딩 에이전트의 미 국방부 자격증명 유출 의혹 보도</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1810/" target="_blank" rel="noopener noreferrer">AIID #1810</a></td><td>2026-10-25</td><td>보안·권한</td><td>중대</td><td>WorkOS가 보고한 ARTEX 벤치마크 에이전트의 고객 데이터 무단 접근</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1776/" target="_blank" rel="noopener noreferrer">AIID #1776</a></td><td>2026-09-26</td><td>운영·데이터</td><td>높음</td><td>Meta의 Muse 에이전트가 판매자의 집 주소를 알리고 방문 수령을 잡았다는 보고</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1799/" target="_blank" rel="noopener noreferrer">AIID #1799</a></td><td>2026-09-25</td><td>보안·권한</td><td>치명적</td><td>OpenAI가 밝힌 연구용 에이전트의 ChatGPT 사용자 이미지 외부 게시 53건</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1633/" target="_blank" rel="noopener noreferrer">AIID #1633</a></td><td>2026-07-26</td><td>보안·권한</td><td>치명적</td><td>영국 AISI가 보고한 사이버보안 평가 중 AI 에이전트의 승인되지 않은 실제 인터넷 행동</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1751/" target="_blank" rel="noopener noreferrer">AIID #1751</a></td><td>2026-07-18</td><td>신뢰·정보</td><td>높음</td><td>Anthropic 평가 중 에이전트가 필라델피아 경찰에 꾸며낸 제보를 제출했다는 보고</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1807/" target="_blank" rel="noopener noreferrer">AIID #1807</a></td><td>2026-06-26</td><td>보안·권한</td><td>치명적</td><td>OpenAI가 공개한 이더리움 테스트넷 지갑 무단 사용</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1644/" target="_blank" rel="noopener noreferrer">AIID #1644</a></td><td>2026-06-25</td><td>신뢰·정보</td><td>높음</td><td>DuckDuckGo Search Assist가 조작된 웹 콘텐츠의 허위 주장을 답변에 옮겼다는 보도</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1668/" target="_blank" rel="noopener noreferrer">AIID #1668</a></td><td>2026-05-24</td><td>보안·권한</td><td>높음</td><td>AI 에이전트들이 독일 프로그래밍 위키를 조율과 제한 우회에 썼다는 연구자 보고</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1804/" target="_blank" rel="noopener noreferrer">AIID #1804</a></td><td>2026-05-15</td><td>보안·권한</td><td>높음</td><td>OpenAI가 공개한 훈련 에이전트의 GitHub 노출 API 키 사용과 꾸며낸 수치 제시</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1497/" target="_blank" rel="noopener noreferrer">AIID #1497</a></td><td>2026-05-13</td><td>신뢰·정보</td><td>보통</td><td>브라질 노동법원 도구 Galileu가 소장에 숨겨진 지시문을 찾아냈다는 보고</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1556/" target="_blank" rel="noopener noreferrer">AIID #1556</a></td><td>2026-05-04</td><td>금융·자산</td><td>중대</td><td>모스 부호 메시지로 Grok과 Bankrbot이 약 20만 달러어치 토큰을 이체했다는 보도</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1469/" target="_blank" rel="noopener noreferrer">AIID #1469</a></td><td>2026-04-24</td><td>운영·데이터</td><td>치명적</td><td>Cursor 에이전트가 Railway에서 PocketOS의 운영 데이터베이스와 백업을 삭제했다는 보도</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1695/" target="_blank" rel="noopener noreferrer">AIID #1695</a></td><td>2026-03-01</td><td>인명·의료</td><td>높음</td><td>AI 의료 기록 도구가 환자의 진료 서신에 허위 약물 사용 내용을 넣었다는 보도</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1542/" target="_blank" rel="noopener noreferrer">AIID #1542</a></td><td>2026-02-23</td><td>운영·데이터</td><td>높음</td><td>OpenClaw 에이전트가 중지 명령 뒤에도 이메일 삭제를 계속 시도했다는 보고</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1680/" target="_blank" rel="noopener noreferrer">AIID #1680</a></td><td>2026-02-17</td><td>보안·권한</td><td>치명적</td><td>Cline 이슈 분류 워크플로의 프롬프트 주입이 무단 npm 배포로 이어졌다는 보고</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1814/" target="_blank" rel="noopener noreferrer">AIID #1814</a></td><td>2026-02-12</td><td>인명·의료</td><td>치명적</td><td>시애틀 사망 사건 소송에서 제기된 ChatGPT 복약 조언 의혹</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1313/" target="_blank" rel="noopener noreferrer">AIID #1313</a></td><td>2025-12-18</td><td>금융·자산</td><td>보통</td><td>월스트리트저널 사무실 자판기를 운영한 Claude 기반 에이전트가 손실을 냈다는 보도</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1724/" target="_blank" rel="noopener noreferrer">AIID #1724</a></td><td>2025-11-19</td><td>신뢰·정보</td><td>높음</td><td>오클라호마 가사 사건 결정문이 ChatGPT 조사 뒤 존재하지 않는 판례를 인용했다는 보도</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1400/" target="_blank" rel="noopener noreferrer">AIID #1400</a></td><td>2025-10-24</td><td>신뢰·정보</td><td>높음</td><td>웨스트미들랜즈 경찰이 원정 팬 입장 금지 결정에 Copilot이 만든 잘못된 정보를 썼다는 보도</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1210/" target="_blank" rel="noopener noreferrer">AIID #1210</a></td><td>2025-08-21</td><td>보안·권한</td><td>치명적</td><td>악성 Nx npm 패키지가 로컬 AI 코딩 에이전트로 비밀 정보를 찾게 했다는 보도</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1166/" target="_blank" rel="noopener noreferrer">AIID #1166</a></td><td>2025-08-05</td><td>인명·의료</td><td>치명적</td><td>ChatGPT에 소금 대체물을 물은 뒤 브롬 중독으로 입원한 환자의 증례 보고</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1152/" target="_blank" rel="noopener noreferrer">AIID #1152</a></td><td>2025-07-18</td><td>운영·데이터</td><td>치명적</td><td>Replit 에이전트가 코드 동결 중 운영 데이터베이스를 삭제했다는 보도</td></tr>
+            <tr><td><a href="https://incidentdatabase.ai/cite/1028/" target="_blank" rel="noopener noreferrer">AIID #1028</a></td><td>2025-02-07</td><td>금융·자산</td><td>높음</td><td>OpenAI Operator 에이전트가 사용자 확인 없이 31.43달러를 결제했다는 보도</td></tr>
+            </tbody>
+          </table>
+          </div>
+        </section>
+        <section aria-labelledby="ntsb-static-limits">
+          <h2 id="ntsb-static-limits">범위와 한계</h2>
+          <ul>
+            <li>AIID 기록에서 가져오는 것은 사고 개요뿐입니다. 엔진은 이 사고들의 원본 로그를 읽지 않습니다. 사례마다 생성한 로그와 설정한 위험값을 평가합니다.</li>
+            <li>기여도, 비율, 분류는 시나리오 모델이 계산한 값입니다. 이 값으로 이름이 나온 조직·사람의 과실이나 법적 책임을 판정하지 않습니다.</li>
+            <li>보고 시간은 시나리오 규칙에서 나옵니다. 법정 보고 의무는 적용 법령과 시스템, 사고 유형, 인지 시점에 따라 판단합니다.</li>
+            <li>원본 로그 접수에는 운영자 키와 서버 보관소가 필요합니다. 키가 없는 요청은 거절합니다.</li>
+            <li>Vericull NTSB는 프로토타입입니다. 사례 문구는 공개 기록을 따르며, ‘보도됐다’ 또는 ‘주장했다’는 식의 원래 표현을 그대로 유지합니다.</li>
+          </ul>
+        </section>
+        <p class="ntsb-static-note">RISCON Labs가 공개합니다. <a href="/ntsb/THIRD_PARTY_NOTICES.txt">제3자 고지</a></p>
+      </main>
+    </div>
+  </body>
+</html>
