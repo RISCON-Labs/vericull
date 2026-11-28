@@ -22,7 +22,7 @@ jobs:
           - label: noble-clang
             os: ubuntu-24.04
             version: '24.04'
-            compiler: clang-18
+            compiler: vericull-clang18-c11
     runs-on: ${{ matrix.os }}
     env:
       BUILD_CC: ${{ matrix.compiler }}
@@ -46,13 +46,14 @@ jobs:
           test "$(uname -m)" = x86_64
           . /etc/os-release
           test "$VERSION_ID" = "$UBUNTU_RELEASE"
-          "$BUILD_CC" --version
+          PATH="$GITHUB_WORKSPACE/provenance:$PATH" "$BUILD_CC" --version
 
       - name: Build twice and verify the archived inputs
         id: build
         shell: bash
         run: |
           set -euo pipefail
+          export PATH="$GITHUB_WORKSPACE/provenance:$PATH"
           out="$RUNNER_TEMP/vericull-native"
           python3 -I -B source/tools/build_v5_release.py --repo-root source --cc "$BUILD_CC" --skip-worker --require-clean --out-dir "$out"
           python3 -I -B source/tools/build_v5_release.py --repo-root source --cc "$BUILD_CC" --skip-worker --verify "$out/vericull-v5-repro-manifest.json"

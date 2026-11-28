@@ -1,0 +1,3 @@
+#!/bin/sh
+# Preserve the source-level memcmp import in the Linux ELF.
+exec clang-18 -fno-builtin-memcmp -fno-builtin-bcmp "$@"
