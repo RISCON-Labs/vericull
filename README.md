@@ -389,6 +389,9 @@ endpoint list them.
   unbalanced quote, and (c) any C/C++ receipt containing identifier-adjacent `'` or `??/` trigraphs
   (all eight representative counterexamples are pinned with 3-engine `sweep_digest_hex` parity in
   `tests/counterexamples.test.mjs` test 9 and `native/example_c_smoke.c`; see [`KNOWN-LIMITATIONS.md` §6.6 #17](./KNOWN-LIMITATIONS.md#66-errata-and-retained-wording-in-sealed-v401-artifacts-tracked-for-v500-reseal)).
+  The same rule applies to v5.0.0 receipts. The v5 engine (ABI 500, `adjudicate-v5`) reproduces
+  the `case'"':` counterexample and returns `VERIFIED_STATIC_INVARIANT` for a false absence claim;
+  see [Scope of the v5 candidate](./KNOWN-LIMITATIONS.md#scope-of-the-v5-candidate).
 - A needle is a byte pattern. An absence claim does not see through a line splice, a macro, a
   token paste or an equivalent spelling (`{16'hDEAD,16'hBEEF}`, `32'd3735928559`).
 - `rtl-prove` checks the submitted needles and counts structural patterns. It is not formal

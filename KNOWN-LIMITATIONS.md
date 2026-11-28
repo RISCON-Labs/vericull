@@ -9,6 +9,16 @@ sources recovered from the pinned SDK and two kits, and runs the v4 tests there.
 The original negative controls operate on mutable copies of the recovered data.
 The following publication issues remain open.
 
+- The lexical blind spots listed under `LIM-02` and in section 6.6 item 17 are
+  not fixed in v5.0.0. They apply to the v5 engine (ABI 500) as well as to
+  v4.0.x. Checked on this tree on 2026-11-29 with `adjudicate-v5`: for the C
+  source `case'"': puts("//"); if (n > cap) return; memcpy(dst, src, n);` with
+  `has_static_invariant=1`, a passing positive anchor and the absence claim
+  `if (n > cap)`, the result is `VERIFIED_STATIC_INVARIANT` although the bounds
+  check is present. With `case 34:` in place of `case'"':` the same input
+  returns `CULLED_UNANCHORED_CLAIM`. The relying-party rule labelled `v4.0.x`
+  in those sections applies unchanged to v5.0.0 receipts. Section 6.6 is titled
+  "tracked for v5.0.0 reseal"; v5.0.0 did not change this behaviour.
 - The v4-compatible core and historical CLI retain 4.0.0 strings. The v5
   distribution version is 5.0.0. The live core, CLI and browser verifier are
   bound by the v5 Merkle dossier. Changing these files requires publisher

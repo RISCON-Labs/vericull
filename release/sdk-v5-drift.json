@@ -10,7 +10,7 @@
     {
       "path": "README.md",
       "signed_sha256": "e9282d7ace259cca51ae1023923f41b0b192d25f66ffc8d018377d09ec652696",
-      "current_sha256": "34c45cbada2e7a51a55d36579eb0a8695cf5bc699e77d4b1fefe9f931662e2b0",
+      "current_sha256": "9e15d0cd421b184251ed819fa281ee63ea4519db90cf3b6dc798ff649c92330e",
       "reason": "Describe the v5 distribution, archived v4 checks and current checkout commands."
     },
     {
