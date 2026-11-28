@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GitHub Actions, 에어갭 서명, KASAN 및 RTL 연동 가이드 — Vericull v4.0</title>
+  <title>GitHub Actions, 에어갭 서명, KASAN 및 RTL 연동 가이드 — Vericull v5.0</title>
   <meta name="description" content="SHA-256으로 고정한 vericull_cli.py를 GitHub Actions PR 게이트, 폐쇄망 GitLab CI, 다회 실행 KASAN 하네스, Verilog RTL 회귀 흐름에 연결합니다.">
   <link rel="canonical" href="https://vericull.risconlabs.com/ko/integrations/">
   <link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/integrations/">
   <link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/integrations/">
   <link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/integrations/">
-  <meta property="og:title" content="GitHub Actions, 에어갭 서명, KASAN 및 RTL 연동 가이드 — Vericull v4.0">
+  <meta property="og:title" content="GitHub Actions, 에어갭 서명, KASAN 및 RTL 연동 가이드 — Vericull v5.0">
   <meta property="og:description" content="SHA-256으로 고정한 vericull_cli.py를 GitHub Actions PR 게이트, 폐쇄망 GitLab CI, 다회 실행 KASAN 하네스, Verilog RTL 회귀 흐름에 연결합니다.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vericull.risconlabs.com/ko/integrations/">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://vericull.risconlabs.com/ko/integrations/","url":"https://vericull.risconlabs.com/ko/integrations/","name":"GitHub Actions, 에어갭 서명, KASAN 및 RTL 연동 가이드 | Vericull v4.0","description":"SHA-256으로 고정한 vericull_cli.py를 GitHub Actions PR 게이트, 폐쇄망 GitLab CI, 다회 실행 KASAN 하네스, Verilog RTL 회귀 흐름에 연결합니다.","inLanguage":"ko","isPartOf":{"@type":"WebSite","@id":"https://vericull.risconlabs.com/#website","url":"https://vericull.risconlabs.com/","name":"Vericull"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://vericull.risconlabs.com/ko/integrations/","url":"https://vericull.risconlabs.com/ko/integrations/","name":"GitHub Actions, 에어갭 서명, KASAN 및 RTL 연동 가이드 | Vericull v5.0","description":"SHA-256으로 고정한 vericull_cli.py를 GitHub Actions PR 게이트, 폐쇄망 GitLab CI, 다회 실행 KASAN 하네스, Verilog RTL 회귀 흐름에 연결합니다.","inLanguage":"ko","isPartOf":{"@type":"WebSite","@id":"https://vericull.risconlabs.com/#website","url":"https://vericull.risconlabs.com/","name":"Vericull"}}</script>
   <link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/red-hat-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -40,7 +40,7 @@
       </nav>
       <div class="nav-right">
         <a class="ghost-link nav-ntsb nav-product" href="/ko/ntsb/" aria-label="Vericull NTSB">NTSB</a>
-        <a class="ghost-link nav-release" href="/ko/downloads/">OSS v4.0</a>
+        <a class="ghost-link nav-release" href="/ko/downloads/">OSS v5.0</a>
         <a class="btn btn-primary btn-compact nav-cta" href="/ko/pilot/">무료 CI 키</a>
         <details class="site-menu" id="site-menu">
           <summary class="site-menu-toggle">전체 메뉴</summary>
@@ -91,7 +91,7 @@
                 </p>
                 <p class="site-menu-kicker">시작</p>
                 <p><a class="btn btn-primary btn-compact" href="/ko/pilot/">무료 CI 키</a></p>
-                <p><a class="ghost-link" href="/ko/downloads/">OSS v4.0 · MIT OR Apache-2.0</a></p>
+                <p><a class="ghost-link" href="/ko/downloads/">OSS v5.0 · MIT OR Apache-2.0</a></p>
                 <p class="site-menu-kicker">RISCON LABS</p>
                 <p><a class="ghost-link" href="https://risconlabs.com/systems?lang=ko" target="_blank" rel="noopener noreferrer">전체 연구 사이트</a></p>
               </div>
@@ -108,7 +108,7 @@
     <section class="subpage-hero" aria-labelledby="int-title">
       <div class="wrap">
         <p class="eyebrow">오픈소스 파이프라인 어댑터 · <span class="ember-inline">PIP INSTALL . · PYTHON3 -I · EXIT 0 / EXIT 2</span></p>
-        <h1 class="subpage-title" id="int-title">CI 러너, RTL 회귀 테스트, 새니타이저 랩에 Vericull v4.0을 연결하세요.</h1>
+        <h1 class="subpage-title" id="int-title">CI 러너, RTL 회귀 테스트, 새니타이저 랩에 Vericull v5.0을 연결하세요.</h1>
         <p class="serif-lead">
           외부 패키지 없이 pip install . 로 설치하거나 단일 파일 vericull_cli.py를 python3 -I 격리 모드로 <span class="ko-keep">실행할 수 있습니다.</span>
         </p>

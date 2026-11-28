@@ -81,7 +81,7 @@ def menu_panel(lang: str, active: str, en_href: str, ko_href: str) -> str:
                 </p>
                 <p class="site-menu-kicker">{L("START", "시작")}</p>
                 <p><a class="btn btn-primary btn-compact" href="{p}/pilot/">{L("Free CI Key", "무료 CI 키")}</a></p>
-                <p><a class="ghost-link" href="{p}/downloads/">OSS v4.0 · MIT OR Apache-2.0</a></p>
+                <p><a class="ghost-link" href="{p}/downloads/">OSS v5.0 · MIT OR Apache-2.0</a></p>
                 <p class="site-menu-kicker">RISCON LABS</p>
                 <p><a class="ghost-link" href="https://risconlabs.com/systems?lang={lang}" target="_blank" rel="noopener noreferrer">{L("All research sites", "전체 연구 사이트")}</a></p>
               </div>

@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vericull v4.0 — 오픈소스 근거 게이트, RTL 검사 &amp; 5대 서비스 스위트</title>
+  <title>Vericull v5.0 — 오픈소스 근거 게이트, RTL 검사 &amp; 5대 서비스 스위트</title>
   <meta name="description" content="소스 구간 검사, VCSF-36 64-트리 분류기, RTL 검사, Ed25519 영수증을 갖춘 오픈소스 근거 게이트.">
   <link rel="canonical" href="https://vericull.risconlabs.com/ko/">
   <link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/">
   <link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/">
   <link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/">
-  <meta property="og:title" content="Vericull v4.0 — 오픈소스 근거 게이트, RTL 검사 &amp; 5대 서비스 스위트">
+  <meta property="og:title" content="Vericull v5.0 — 오픈소스 근거 게이트, RTL 검사 &amp; 5대 서비스 스위트">
   <meta property="og:description" content="소스 구간 검사, VCSF-36 64-트리 분류기, RTL 검사, Ed25519 영수증을 갖춘 오픈소스 근거 게이트.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vericull.risconlabs.com/ko/">
@@ -40,7 +40,7 @@
       </nav>
       <div class="nav-right">
         <a class="ghost-link nav-ntsb nav-product" href="/ko/ntsb/" aria-label="Vericull NTSB">NTSB</a>
-        <a class="ghost-link nav-release" href="/ko/downloads/">OSS v4.0</a>
+        <a class="ghost-link nav-release" href="/ko/downloads/">OSS v5.0</a>
         <a class="btn btn-primary btn-compact nav-cta" href="/ko/pilot/">무료 CI 키</a>
         <details class="site-menu" id="site-menu">
           <summary class="site-menu-toggle">전체 메뉴</summary>
@@ -91,7 +91,7 @@
                 </p>
                 <p class="site-menu-kicker">시작</p>
                 <p><a class="btn btn-primary btn-compact" href="/ko/pilot/">무료 CI 키</a></p>
-                <p><a class="ghost-link" href="/ko/downloads/">OSS v4.0 · MIT OR Apache-2.0</a></p>
+                <p><a class="ghost-link" href="/ko/downloads/">OSS v5.0 · MIT OR Apache-2.0</a></p>
                 <p class="site-menu-kicker">RISCON LABS</p>
                 <p><a class="ghost-link" href="https://risconlabs.com/systems?lang=ko" target="_blank" rel="noopener noreferrer">전체 연구 사이트</a></p>
               </div>
@@ -385,7 +385,7 @@
           <p class="eyebrow">01 · 7-모드 렉서 분류기 &amp; VCND 오토마톤</p>
           <h2 class="heading-lg" id="feat-1-title">모든 클레임은 주석이나 문자열이 아닌 실제 활성 코드 바이트에 고정되어야 합니다.</h2>
           <p class="serif-prose">
-            단순 4-상태 파서는 C 문자 리터럴('"'), 역슬래시 개행(// \\n) 주석, Rust 라이프타임(<'a, 'b>), Rust r#"..."# 및 C++11 R"delim(...)delim" 원시 문자열에서 오작동합니다. Vericull v4.0의 7-모드 바이트 분류기는 기준 사건 기록, 480건 코퍼스, 고정 반례에서 <span class="ko-keep">C++17·Python·JS</span> 모두 같은 구간을 반환합니다. 한도는 VERICULL_MAX_CLAIMS = 32입니다. 존재 확인 클레임은 문자열 리터럴 밖에 바이트가 하나 이상 있어야 성립하고, 부재(ABSENT=1) 클레임은 주석 밖에 <span class="ko-keep">한 번이</span>라도 나타나면 실패합니다.
+            단순 4-상태 파서는 C 문자 리터럴('"'), 역슬래시 개행(// \\n) 주석, Rust 라이프타임(<'a, 'b>), Rust r#"..."# 및 C++11 R"delim(...)delim" 원시 문자열에서 오작동합니다. Vericull v5.0의 7-모드 바이트 분류기는 기준 사건 기록, 480건 코퍼스, 고정 반례에서 <span class="ko-keep">C++17·Python·JS</span> 모두 같은 구간을 반환합니다. 한도는 VERICULL_MAX_CLAIMS = 32입니다. 존재 확인 클레임은 문자열 리터럴 밖에 바이트가 하나 이상 있어야 성립하고, 부재(ABSENT=1) 클레임은 주석 밖에 <span class="ko-keep">한 번이</span>라도 나타나면 실패합니다.
           </p>
           <div class="editorial-points">
             <p class="editorial-point">
@@ -579,7 +579,7 @@
           <p class="eyebrow">04 · 오픈소스 배포본 · MIT OR APACHE-2.0</p>
           <h2 class="heading-lg" id="oss-title">오픈소스 CLI와 네이티브 SDK.</h2>
           <p class="serif-prose">
-            Vericull v4.0의 모든 구성요소(include/vericull_core.h, native/vericull_core.cpp, vericull Python 패키지, 480건 코퍼스, Suite 5대 서비스 전체)는 
+            Vericull v5.0의 모든 구성요소(include/vericull_core.h, native/vericull_core.cpp, vericull Python 패키지, 480건 코퍼스, Suite 5대 서비스 전체)는 
             <a href="/LICENSE.txt"><code>MIT OR Apache-2.0</code></a>
              듀얼 라이선스로 공개됩니다.
           </p>

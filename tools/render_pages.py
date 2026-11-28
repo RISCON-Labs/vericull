@@ -581,7 +581,7 @@ def nav_block(lang: str, active: str, counterpart_href: str) -> str:
       </nav>
       <div class="nav-right{" has-domain" if domain_link else ""}">
         <a class="ghost-link nav-ntsb nav-product" href="{p}/ntsb/" aria-label="Vericull NTSB">NTSB</a>{domain_link}
-        <a class="ghost-link nav-release" href="{p}/downloads/">OSS v4.0</a>
+        <a class="ghost-link nav-release" href="{p}/downloads/">OSS v5.0</a>
         <a class="btn btn-primary btn-compact nav-cta" href="{p}/pilot/">{cta_label}</a>
         {site_extra.menu_panel(lang, active, en_href, ko_href)}
       </div>
@@ -939,9 +939,9 @@ def render_home(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
     )
 
     title = (
-        "Vericull v4.0 — 오픈소스 근거 게이트, RTL 검사 & 5대 서비스 스위트"
+        "Vericull v5.0 — 오픈소스 근거 게이트, RTL 검사 & 5대 서비스 스위트"
         if is_ko
-        else "Vericull v4.0 — Open-Source Evidence Gate, RTL Checks & 5-Service Suite"
+        else "Vericull v5.0 — Open-Source Evidence Gate, RTL Checks & 5-Service Suite"
     )
     desc = (
         "소스 구간 검사, VCSF-36 64-트리 분류기, RTL 검사, Ed25519 영수증을 갖춘 오픈소스 근거 게이트."
@@ -1233,7 +1233,7 @@ def render_home(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
           <p class="eyebrow">{"01 · 7-MODE LEXICAL CLASSIFIER &amp; VCND AUTOMATON" if not is_ko else "01 · 7-모드 렉서 분류기 &amp; VCND 오토마톤"}</p>
           <h2 class="heading-lg" id="feat-1-title">{"Every claim must anchor to active code bytes — never comments or raw literals." if not is_ko else "모든 클레임은 주석이나 문자열이 아닌 실제 활성 코드 바이트에 고정되어야 합니다."}</h2>
           <p class="serif-prose">
-            {"Simple 4-state lexers break on C char literals ('\"'), backslash-newline spliced // comments, Rust lifetimes (<'a, 'b>), Rust r#\"...\"# raw strings, or C++11 R\"delim(...)delim\" literals. Vericull v4.0's 7-mode byte classifier returns the same spans in C++17, Python and JS on the reference dossiers, the 480-record corpus and the pinned counterexamples, up to VERICULL_MAX_CLAIMS = 32. A positive claim needs at least one byte outside string literals; an absence claim fails on any occurrence outside comments." if not is_ko else "단순 4-상태 파서는 C 문자 리터럴('\"'), 역슬래시 개행(// \\\\n) 주석, Rust 라이프타임(<'a, 'b>), Rust r#\"...\"# 및 C++11 R\"delim(...)delim\" 원시 문자열에서 오작동합니다. Vericull v4.0의 7-모드 바이트 분류기는 기준 사건 기록, 480건 코퍼스, 고정 반례에서 C++17·Python·JS 모두 같은 구간을 반환합니다. 한도는 VERICULL_MAX_CLAIMS = 32입니다. 존재 확인 클레임은 문자열 리터럴 밖에 바이트가 하나 이상 있어야 성립하고, 부재(ABSENT=1) 클레임은 주석 밖에 한 번이라도 나타나면 실패합니다."}
+            {"Simple 4-state lexers break on C char literals ('\"'), backslash-newline spliced // comments, Rust lifetimes (<'a, 'b>), Rust r#\"...\"# raw strings, or C++11 R\"delim(...)delim\" literals. Vericull v5.0's 7-mode byte classifier returns the same spans in C++17, Python and JS on the reference dossiers, the 480-record corpus and the pinned counterexamples, up to VERICULL_MAX_CLAIMS = 32. A positive claim needs at least one byte outside string literals; an absence claim fails on any occurrence outside comments." if not is_ko else "단순 4-상태 파서는 C 문자 리터럴('\"'), 역슬래시 개행(// \\\\n) 주석, Rust 라이프타임(<'a, 'b>), Rust r#\"...\"# 및 C++11 R\"delim(...)delim\" 원시 문자열에서 오작동합니다. Vericull v5.0의 7-모드 바이트 분류기는 기준 사건 기록, 480건 코퍼스, 고정 반례에서 C++17·Python·JS 모두 같은 구간을 반환합니다. 한도는 VERICULL_MAX_CLAIMS = 32입니다. 존재 확인 클레임은 문자열 리터럴 밖에 바이트가 하나 이상 있어야 성립하고, 부재(ABSENT=1) 클레임은 주석 밖에 한 번이라도 나타나면 실패합니다."}
           </p>
           <div class="editorial-points">
             <p class="editorial-point">
@@ -1393,7 +1393,7 @@ def render_home(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
           <p class="eyebrow">{"04 · OPEN-SOURCE DISTRIBUTIONS · MIT OR APACHE-2.0" if not is_ko else "04 · 오픈소스 배포본 · MIT OR APACHE-2.0"}</p>
           <h2 class="heading-lg" id="oss-title">{"Open-source CLI and native SDK." if not is_ko else "오픈소스 CLI와 네이티브 SDK."}</h2>
           <p class="serif-prose">
-            {"Every component of Vericull v4.0 — include/vericull_core.h, native/vericull_core.cpp, the vericull Python package, the 480-record corpus, and all 5 Suite services — is dual-licensed under " if not is_ko else "Vericull v4.0의 모든 구성요소(include/vericull_core.h, native/vericull_core.cpp, vericull Python 패키지, 480건 코퍼스, Suite 5대 서비스 전체)는 "}
+            {"Every component of Vericull v5.0 — include/vericull_core.h, native/vericull_core.cpp, the vericull Python package, the 480-record corpus, and all 5 Suite services — is dual-licensed under " if not is_ko else "Vericull v5.0의 모든 구성요소(include/vericull_core.h, native/vericull_core.cpp, vericull Python 패키지, 480건 코퍼스, Suite 5대 서비스 전체)는 "}
             <a href="/LICENSE.txt"><code>MIT OR Apache-2.0</code></a>
             {"." if not is_ko else " 듀얼 라이선스로 공개됩니다."}
           </p>
@@ -1796,14 +1796,14 @@ def render_docs(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
     abi_version = macros.splitlines()[0].split()[-1].removesuffix("u")
     abi_excerpt = html.escape(macros + "\n\n" + signature)
     title = (
-        "기술 사양, VCSF-36 분류기, 5대 스위트 API 및 C11 ABI — Vericull v4.0"
+        "기술 사양, VCSF-36 분류기, 5대 스위트 API 및 C11 ABI — Vericull v5.0"
         if is_ko
-        else "Technical Docs, VCSF-36 Classifier, 5-Service API & C11 ABI — Vericull v4.0"
+        else "Technical Docs, VCSF-36 Classifier, 5-Service API & C11 ABI — Vericull v5.0"
     )
     desc = (
-        "Vericull v4.0 오픈소스 사양서: 7-모드 렉서 아호-코라식 바이트 클레임, VCSF-36 64-트리 GBDT, VCPC 4-스코프 카탈로그, VC-R04 Wilson 게이트, Edge REST 엔드포인트 14개, C11 ABI."
+        "Vericull v5.0 오픈소스 사양서: 7-모드 렉서 아호-코라식 바이트 클레임, VCSF-36 64-트리 GBDT, VCPC 4-스코프 카탈로그, VC-R04 Wilson 게이트, Edge REST 엔드포인트 14개, C11 ABI."
         if is_ko
-        else "Open-source specification for Vericull v4.0: 7-mode lexical Aho-Corasick claims, VCSF-36 64-tree GBDT, VCPC 4-scope catalog, VC-R04 Wilson gate, 14 Edge REST endpoints, and C11 ABI."
+        else "Open-source specification for Vericull v5.0: 7-mode lexical Aho-Corasick claims, VCSF-36 64-tree GBDT, VCPC 4-scope catalog, VC-R04 Wilson gate, 14 Edge REST endpoints, and C11 ABI."
     )
     return f"""{head_block(lang, title, desc, "/docs/", "/ko/docs/", pretendard_href)}
 {nav_block(lang, "docs", "/docs/" if is_ko else "/ko/docs/")}
@@ -1891,7 +1891,7 @@ def render_docs(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
             <p class="eyebrow">{"04 · 14 EDGE REST ENDPOINTS" if not is_ko else "04 · EDGE REST 엔드포인트 14개"}</p>
             <h2 class="heading-lg" id="h-api">{"Core adjudication, SARIF gating, KV keys, and all 5 Vericull Suite services." if not is_ko else "핵심 판정, SARIF 게이트, KV 키, Vericull Suite 5대 서비스 전체."}</h2>
             <div class="ledger-scroll" role="region" aria-label="{"Edge REST endpoint table" if not is_ko else "Edge REST 엔드포인트 표"}">
-              <table class="seal-ledger" aria-label="{"Vericull v4.0 Edge REST endpoints" if not is_ko else "Vericull v4.0 Edge REST 엔드포인트"}">
+              <table class="seal-ledger" aria-label="{"Vericull v5.0 Edge REST endpoints" if not is_ko else "Vericull v5.0 Edge REST 엔드포인트"}">
                 <thead>
                   <tr>
                     <th scope="col">{"Method &amp; Path" if not is_ko else "메서드·경로"}</th>
@@ -1952,9 +1952,9 @@ def render_integrations(lang: str, manifest: dict, pretendard_href: str) -> str:
     cli_sha = manifest["artifacts"]["vericull_cli.py"]["sha256"]
     dos_sha = manifest["artifacts"]["forensic-dossiers.json"]["sha256"]
     title = (
-        "GitHub Actions, 에어갭 서명, KASAN 및 RTL 연동 가이드 — Vericull v4.0"
+        "GitHub Actions, 에어갭 서명, KASAN 및 RTL 연동 가이드 — Vericull v5.0"
         if is_ko
-        else "GitHub Actions, Air-Gap Signing, KASAN & RTL Integrations — Vericull v4.0"
+        else "GitHub Actions, Air-Gap Signing, KASAN & RTL Integrations — Vericull v5.0"
     )
     desc = (
         "SHA-256으로 고정한 vericull_cli.py를 GitHub Actions PR 게이트, 폐쇄망 GitLab CI, 다회 실행 KASAN 하네스, Verilog RTL 회귀 흐름에 연결합니다."
@@ -1968,7 +1968,7 @@ def render_integrations(lang: str, manifest: dict, pretendard_href: str) -> str:
     <section class="subpage-hero" aria-labelledby="int-title">
       <div class="wrap">
         <p class="eyebrow">{"OPEN-SOURCE PIPELINE ADAPTERS · " if not is_ko else "오픈소스 파이프라인 어댑터 · "}<span class="ember-inline">PIP INSTALL . · PYTHON3 -I · EXIT 0 / EXIT 2</span></p>
-        <h1 class="subpage-title" id="int-title">{"Wire Vericull v4.0 into CI runners, RTL regressions, and sanitizer labs." if not is_ko else "CI 러너, RTL 회귀 테스트, 새니타이저 랩에 Vericull v4.0을 연결하세요."}</h1>
+        <h1 class="subpage-title" id="int-title">{"Wire Vericull v5.0 into CI runners, RTL regressions, and sanitizer labs." if not is_ko else "CI 러너, RTL 회귀 테스트, 새니타이저 랩에 Vericull v5.0을 연결하세요."}</h1>
         <p class="serif-lead">
           {"Install via pip install . or vendor the single-file vericull_cli.py under python3 -I with zero external packages." if not is_ko else "외부 패키지 없이 pip install . 로 설치하거나 단일 파일 vericull_cli.py를 python3 -I 격리 모드로 실행할 수 있습니다."}
         </p>
@@ -2814,9 +2814,9 @@ def render_pilot(lang: str, pretendard_href: str) -> str:
     }
     reg_json = json.dumps(reg_strings, ensure_ascii=False, indent=2)
     title = (
-        "무료 오픈소스 CI 키 발급 & 엔클레이브 검증키 레지스트리 — Vericull v4.0"
+        "무료 오픈소스 CI 키 발급 & 엔클레이브 검증키 레지스트리 — Vericull v5.0"
         if is_ko
-        else "Free Open-Source CI Keys & Enclave Verifier Key Registry — Vericull v4.0"
+        else "Free Open-Source CI Keys & Enclave Verifier Key Registry — Vericull v5.0"
     )
     desc = (
         "30일·500회 무료 Ed25519 vc_oss_ Bearer 키를 발급하거나, 자체 호스팅 엔클레이브의 Ed25519 검증 키를 VERICULL-ATTEST-V4로 등록합니다."
@@ -2833,7 +2833,7 @@ def render_pilot(lang: str, pretendard_href: str) -> str:
         <p class="eyebrow">{"FREE PUBLIC OPEN-SOURCE INFRASTRUCTURE · " if not is_ko else "무료 공개 오픈소스 인프라 · "}<span class="ember-inline">CLOUDFLARE KV + RFC 8032 ED25519</span></p>
         <h1 class="subpage-title" id="pilot-title">{"Issue a free 500-call CI/Suite key, or register your enclave verifier key." if not is_ko else "무료 500회 CI·스위트 키를 발급하거나 자체 엔클레이브 검증키를 등록하세요."}</h1>
         <p class="serif-lead">
-          {"The Vericull v4.0 engine, CLI and Worker sources are open-source (" if not is_ko else "Vericull v4.0의 엔진·CLI·Worker 소스는 유료 과금 계층이 없는 오픈소스("}
+          {"The Vericull v5.0 engine, CLI and Worker sources are open-source (" if not is_ko else "Vericull v5.0의 엔진·CLI·Worker 소스는 유료 과금 계층이 없는 오픈소스("}
           <a href="/LICENSE.txt"><code>MIT OR Apache-2.0</code></a>
           {") with zero commercial tiers. Mint a free 30-day vc_oss_... Bearer token for Edge-signed PR or Suite receipts, or register a self-generated Ed25519 public key." if not is_ko else ")입니다. Edge가 서명하는 PR·Suite 영수증에 쓸 30일짜리 무료 vc_oss_... Bearer 토큰을 발급하거나, 자체 생성한 Ed25519 공개키를 등록하세요."}
         </p>
@@ -3017,7 +3017,7 @@ def render_404() -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>404 — Vericull v4.0</title>
+  <title>404 — Vericull v5.0</title>
   {FAVICON_ICO_LINK}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles/site.css">
@@ -3026,7 +3026,7 @@ def render_404() -> str:
   <main class="wrap feature-band" id="main-content">
     <p class="eyebrow">404 · VCND_SPAN_NOT_FOUND</p>
     <h1 class="heading-lg">The requested byte path is absent on disk.</h1>
-    <p class="serif-prose">Return to the open-source Vericull v4.0 Workbench &amp; 5-Service Suite, or switch to the Korean mirror.</p>
+    <p class="serif-prose">Return to the open-source Vericull v5.0 Workbench &amp; 5-Service Suite, or switch to the Korean mirror.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="/">Open the Workbench</a>
       <a class="btn btn-secondary" href="/suite/">5-Service Suite →</a>

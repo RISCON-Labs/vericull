@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Technical Docs, VCSF-36 Classifier, 5-Service API &amp; C11 ABI — Vericull v4.0</title>
-  <meta name="description" content="Open-source specification for Vericull v4.0: 7-mode lexical Aho-Corasick claims, VCSF-36 64-tree GBDT, VCPC 4-scope catalog, VC-R04 Wilson gate, 14 Edge REST endpoints, and C11 ABI.">
+  <title>Technical Docs, VCSF-36 Classifier, 5-Service API &amp; C11 ABI — Vericull v5.0</title>
+  <meta name="description" content="Open-source specification for Vericull v5.0: 7-mode lexical Aho-Corasick claims, VCSF-36 64-tree GBDT, VCPC 4-scope catalog, VC-R04 Wilson gate, 14 Edge REST endpoints, and C11 ABI.">
   <link rel="canonical" href="https://vericull.risconlabs.com/docs/">
   <link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/docs/">
   <link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/docs/">
   <link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/docs/">
-  <meta property="og:title" content="Technical Docs, VCSF-36 Classifier, 5-Service API &amp; C11 ABI — Vericull v4.0">
-  <meta property="og:description" content="Open-source specification for Vericull v4.0: 7-mode lexical Aho-Corasick claims, VCSF-36 64-tree GBDT, VCPC 4-scope catalog, VC-R04 Wilson gate, 14 Edge REST endpoints, and C11 ABI.">
+  <meta property="og:title" content="Technical Docs, VCSF-36 Classifier, 5-Service API &amp; C11 ABI — Vericull v5.0">
+  <meta property="og:description" content="Open-source specification for Vericull v5.0: 7-mode lexical Aho-Corasick claims, VCSF-36 64-tree GBDT, VCPC 4-scope catalog, VC-R04 Wilson gate, 14 Edge REST endpoints, and C11 ABI.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vericull.risconlabs.com/docs/">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://vericull.risconlabs.com/docs/","url":"https://vericull.risconlabs.com/docs/","name":"Technical Docs, VCSF-36 Classifier, 5-Service API \u0026 C11 ABI | Vericull v4.0","description":"Open-source specification for Vericull v4.0: 7-mode lexical Aho-Corasick claims, VCSF-36 64-tree GBDT, VCPC 4-scope catalog, VC-R04 Wilson gate, 14 Edge REST endpoints, and C11 ABI.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://vericull.risconlabs.com/#website","url":"https://vericull.risconlabs.com/","name":"Vericull"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://vericull.risconlabs.com/docs/","url":"https://vericull.risconlabs.com/docs/","name":"Technical Docs, VCSF-36 Classifier, 5-Service API \u0026 C11 ABI | Vericull v5.0","description":"Open-source specification for Vericull v5.0: 7-mode lexical Aho-Corasick claims, VCSF-36 64-tree GBDT, VCPC 4-scope catalog, VC-R04 Wilson gate, 14 Edge REST endpoints, and C11 ABI.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://vericull.risconlabs.com/#website","url":"https://vericull.risconlabs.com/","name":"Vericull"}}</script>
   <link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/red-hat-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,7 +39,7 @@
       </nav>
       <div class="nav-right">
         <a class="ghost-link nav-ntsb nav-product" href="/ntsb/" aria-label="Vericull NTSB">NTSB</a>
-        <a class="ghost-link nav-release" href="/downloads/">OSS v4.0</a>
+        <a class="ghost-link nav-release" href="/downloads/">OSS v5.0</a>
         <a class="btn btn-primary btn-compact nav-cta" href="/pilot/">Free CI Key</a>
         <details class="site-menu" id="site-menu">
           <summary class="site-menu-toggle">Menu</summary>
@@ -90,7 +90,7 @@
                 </p>
                 <p class="site-menu-kicker">START</p>
                 <p><a class="btn btn-primary btn-compact" href="/pilot/">Free CI Key</a></p>
-                <p><a class="ghost-link" href="/downloads/">OSS v4.0 · MIT OR Apache-2.0</a></p>
+                <p><a class="ghost-link" href="/downloads/">OSS v5.0 · MIT OR Apache-2.0</a></p>
                 <p class="site-menu-kicker">RISCON LABS</p>
                 <p><a class="ghost-link" href="https://risconlabs.com/systems?lang=en" target="_blank" rel="noopener noreferrer">All research sites</a></p>
               </div>
@@ -187,7 +187,7 @@
             <p class="eyebrow">04 · 14 EDGE REST ENDPOINTS</p>
             <h2 class="heading-lg" id="h-api">Core adjudication, SARIF gating, KV keys, and all 5 Vericull Suite services.</h2>
             <div class="ledger-scroll" role="region" aria-label="Edge REST endpoint table">
-              <table class="seal-ledger" aria-label="Vericull v4.0 Edge REST endpoints">
+              <table class="seal-ledger" aria-label="Vericull v5.0 Edge REST endpoints">
                 <thead>
                   <tr>
                     <th scope="col">Method &amp; Path</th>
