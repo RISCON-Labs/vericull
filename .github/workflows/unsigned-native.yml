@@ -10,7 +10,23 @@ permissions: {}
 jobs:
   native:
     if: github.repository == 'RISCON-Labs/vericull' && github.ref == 'refs/heads/evidence/v5.0.1-native'
-    runs-on: ubuntu-24.04
+    name: Native build (${{ matrix.label }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: jammy-gcc
+            os: ubuntu-22.04
+            version: '22.04'
+            compiler: gcc
+          - label: noble-clang
+            os: ubuntu-24.04
+            version: '24.04'
+            compiler: clang-18
+    runs-on: ${{ matrix.os }}
+    env:
+      BUILD_CC: ${{ matrix.compiler }}
+      UBUNTU_RELEASE: ${{ matrix.version }}
     timeout-minutes: 12
     permissions:
       contents: read
@@ -28,7 +44,9 @@ jobs:
           python3 -I -B provenance/verify_source.py --source source --proof provenance/candidate-inputs.json --output "$RUNNER_TEMP/source-membership.json"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(uname -m)" = x86_64
-          grep -Fxq 'VERSION_ID="24.04"' /etc/os-release
+          . /etc/os-release
+          test "$VERSION_ID" = "$UBUNTU_RELEASE"
+          "$BUILD_CC" --version
 
       - name: Build twice and verify the archived inputs
         id: build
@@ -36,8 +54,8 @@ jobs:
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/vericull-native"
-          python3 -I -B source/tools/build_v5_release.py --repo-root source --cc gcc --skip-worker --require-clean --out-dir "$out"
-          python3 -I -B source/tools/build_v5_release.py --repo-root source --cc gcc --skip-worker --verify "$out/vericull-v5-repro-manifest.json"
+          python3 -I -B source/tools/build_v5_release.py --repo-root source --cc "$BUILD_CC" --skip-worker --require-clean --out-dir "$out"
+          python3 -I -B source/tools/build_v5_release.py --repo-root source --cc "$BUILD_CC" --skip-worker --verify "$out/vericull-v5-repro-manifest.json"
           cd "$out"
           sha256sum --check SHA256SUMS.txt
           echo 'f5ce5ca9ff9ada976354183ec4cff9c8bf55b34457947c13115a3aa32261ebf5  vericull-v5-repro-kit.tar.gz' | sha256sum --check -
@@ -63,6 +81,6 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: vericull-v501-unsigned-native
+          name: vericull-v501-unsigned-native-${{ matrix.label }}
           if-no-files-found: error
           path: ${{ runner.temp }}/vericull-native/
