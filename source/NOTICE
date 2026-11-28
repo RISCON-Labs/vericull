@@ -1,0 +1,171 @@
+Vericull
+Copyright (c) 2026 RISCON Co., Ltd. and Vericull Contributors
+
+This product is dual-licensed under MIT OR Apache-2.0 (see LICENSE-MIT and
+LICENSE-APACHE). This file is the NOTICE file referred to in Section 4(d) of
+the Apache License, Version 2.0. It was added for the v4.0.1 public clean-room
+export and is not one of the 37 Ed25519-signed artifacts. Because
+pyproject.toml is SHA-256-pinned in public/audit/phase10-diversity-sbom-report.json
+and omits this post-seal NOTICE file from its wheel license-files list, v4.0.1
+is distributed from this source repository rather than as a standalone
+Apache-2.0 Python wheel; wheel distribution including NOTICE is withheld until
+the signed v5.0.0 release (see KNOWN-LIMITATIONS.md section 6.5).
+
+THIRD_PARTY_NOTICES.txt holds the full third-party notices (the 0 Labs
+conceptual-lineage acknowledgement and the complete SIL Open Font License 1.1
+text). That file is kept byte-identical to the v4.0.0 seal because its SHA-256
+(fa9cd3309dcbd0bdd405938badd8bf5e6498ee85f341abebf95cb161bd9aea95) is pinned
+by two signed artifacts (public/audit/phase10-diversity-sbom-report.json and
+public/releases/manifest.json). The attributions below are stated here for
+that reason, and add to it.
+
+------------------------------------------------------------------------------
+1. Conceptual lineage: 0 Labs (0sec-labs/0)
+------------------------------------------------------------------------------
+
+0
+Copyright 2026 0 Labs
+https://github.com/0sec-labs/0 (MIT OR Apache-2.0)
+
+Acknowledged voluntarily as a conceptual reference. No file in Vericull v4.0.1
+is copied from or a modification of 0 Labs source code, and Vericull v4 runs
+without the 0 Labs runtime. The signed THIRD_PARTY_NOTICES.txt reproduces the
+upstream notices voluntarily; its mention of Apache-2.0 Section 4(b) is not a
+statement that any file in Vericull is a modified derivative of 0 Labs code.
+Full notice: THIRD_PARTY_NOTICES.txt, section 1.
+
+------------------------------------------------------------------------------
+2. Self-hosted web fonts: public/fonts/* (SIL Open Font License 1.1)
+------------------------------------------------------------------------------
+
+Every font file under public/fonts/ is third-party Font Software licensed
+under the SIL Open Font License, Version 1.1. These files are NOT covered by
+MIT OR Apache-2.0. The full license text and the upstream copyright notices
+are in public/fonts/OFL.txt (also reproduced in THIRD_PARTY_NOTICES.txt,
+section 2).
+
+  public/fonts/public-sans-latin-wght-normal.woff2
+    Public Sans
+    Copyright 2015 The Public Sans Project Authors
+    https://github.com/uswds/public-sans
+
+  public/fonts/eb-garamond-latin-400-normal.woff2
+  public/fonts/eb-garamond-latin-400-italic.woff2
+    EB Garamond
+    Copyright 2017 The EB Garamond Project Authors
+    https://github.com/octaviopardo/EBGaramond12
+
+  public/fonts/red-hat-mono-latin-400-normal.woff2
+  public/fonts/red-hat-mono-latin-500-normal.woff2
+    Red Hat Mono
+    Copyright 2024 The Red Hat Project Authors
+    https://github.com/RedHatOfficial/RedHatFont
+
+  public/fonts/pretendard-ko-10de70955c.woff2
+    Korean webfont subset based on Pretendard
+    Copyright (c) 2023 Kil Hyung-jin (https://github.com/orioncactus/pretendard)
+    The upstream license includes the following copyright and reserved names.
+    Copyright (c) 2021, Kil Hyung-jin, with Reserved Font Name 'Pretendard'.
+    Copyright 2014-2021 Adobe, with Reserved Font Name 'Source'.
+    Copyright (c) 2016 The Inter Project Authors, with Reserved Font Name
+    'Inter'.
+    Copyright 2021 The M+ FONTS Project Authors, with Reserved Font Name
+    'M PLUS 1'.
+
+  public/ntsb/fonts/*
+    The NTSB pages carry their own copies under the same license, with the
+    same notice in public/ntsb/fonts/OFL.txt: byte-identical copies of the
+    Public Sans, EB Garamond (400 normal) and Red Hat Mono files above, and
+    ai-ntsb-ko.woff2, a Korean webfont subset based on Pretendard (same
+    copyright and reserved names as above).
+
+The files are Latin and Korean subsets in WOFF2 format. Under the OFL they may
+be redistributed with this software but may not be sold by themselves, and
+they stay under the OFL.
+
+------------------------------------------------------------------------------
+3. Test corpus provenance: corpus/spub-cwe-owasp-juliet-cve.v1.json
+------------------------------------------------------------------------------
+
+The 72-case S-PUB corpus is authored by RISCON Co., Ltd. and is licensed under
+MIT OR Apache-2.0 with the rest of this repository.
+
+  - Each case is a short, self-contained, idiomatic reconstruction of a
+    publicly documented weakness pattern, written for this corpus. The corpus
+    records this as provenance.fixture_origin =
+    "reconstructed_idiomatic_fixtures_mapped_to_primary_standards".
+  - No upstream source tarball, patch file or test-suite file is
+    redistributed (provenance.upstream_tarballs_redistributed = false). The
+    corpus contains no code copied from GPL-licensed or otherwise
+    copyleft-licensed projects, and none from the NIST Juliet Test Suite
+    distribution.
+  - The public standards are cited as identifiers and reference URLs only.
+    Case counts by cited source: NIST Juliet Test Suite 26 (samate.nist.gov),
+    NVD CVE records 24 (nvd.nist.gov), OWASP Top 10 categories mapped to CWE
+    14, MITRE CWE entries 8 (cwe.mitre.org).
+  - CVE and CWE are trademarks of The MITRE Corporation. OWASP is a trademark
+    of the OWASP Foundation. Citing these identifiers does not imply
+    endorsement by MITRE, NIST or the OWASP Foundation.
+  - The cases are dry-lab fixtures (accreditation_status =
+    NOT_ACCREDITED_DRY_LAB_ONLY, field_exploit_execution = 0). They are not
+    exploits for the cited CVEs.
+
+The other corpora in corpus/ (vericull_benchmark_v4.jsonl,
+adversarial-evasion-256.v1.json, adversarial-redteam-512.v1.json) are synthetic
+records generated by tools in this repository and carry no third-party code.
+
+------------------------------------------------------------------------------
+4. Sealed v4.0.0 kit archives (public/releases/*.tar.gz)
+------------------------------------------------------------------------------
+
+The signed v4.0.0 Open Refutation Kit (`vericull-refutation-kit-20261123-20674f12.tar.gz`,
+19 checksummed payload files plus `KIT_SHA256SUMS.txt` = 20 regular files) and Witness Kit
+(`vericull-witness-kit-v4.tar.gz`, 12 outer checksummed payload files plus `KIT_SHA256SUMS.txt`
+= 13 outer regular files) are bound byte-identical under the v4.0.0 and v4.0.1 assurance
+manifests:
+  - The Open Refutation Kit contains exclusively first-party RISCON Co., Ltd. files licensed under
+    `MIT OR Apache-2.0` (source scripts carry `SPDX-License-Identifier: MIT OR Apache-2.0` headers
+    while `package.json` carries `"license": "MIT OR Apache-2.0"`). Its top-level tarball does not
+    embed `LICENSE-MIT`, `LICENSE-APACHE`, or this post-seal `NOTICE`.
+  - The Witness Kit embeds the complete sealed SDK archive (`vericull-oss-sdk-v4.tar.gz`) as one
+    of its 12 outer payload members. The 11 other outer members are first-party RISCON Co., Ltd.
+    files; the nested SDK archive itself already bundles `LICENSE-MIT`, `LICENSE-APACHE`,
+    `THIRD_PARTY_NOTICES.txt`, and `public/fonts/OFL.txt` (SIL OFL 1.1 license text; no `.woff2`
+    font binary is bundled inside the SDK archive), while this post-seal `NOTICE` sits at repository
+    root outside the sealed tarballs.
+Because both archives are cryptographically sealed, full license texts (`LICENSE-MIT`,
+`LICENSE-APACHE`) and this `NOTICE` file sit at repository root alongside the archives rather
+than being inserted post-seal. Standalone web downloads (`public/downloads/`) deliver deterministic
+distribution bundles (`public/releases/bundles/*-dist.tar.gz` with accompanying `.sha256` sidecars)
+containing the unchanged signed inner tarball together with `LICENSE-MIT`, `LICENSE-APACHE`,
+`NOTICE`, and `README-VERIFY.txt`.
+If you redistribute either standalone tarball outside those bundles or this repository, include the
+license notice required by your chosen license (under MIT: the copyright and permission notice from
+`LICENSE-MIT`; under Apache-2.0: `LICENSE-APACHE` and this `NOTICE`). Embedding full license texts
+and `NOTICE` directly at the top level of the signed inner kit tarballs is scheduled for the signed
+v5.0.0 release.
+
+Historical standalone security-evidence archives under `public/downloads/vericull-security-v1*.tar.gz`
+(10 archives: `v1` and `v1.1.0` through `v1.1.8`, each paired with a `.sha256` file; outside the
+37-artifact signed `v4.0.1` manifest) each embed `LICENSE-MIT`, `LICENSE-APACHE`,
+`THIRD_PARTY_NOTICES.txt`, and `SHA256SUMS` directly inside the archive.
+
+------------------------------------------------------------------------------
+5. Bundled web UI assets and component notices (public/licenses/*, public/ntsb/*)
+------------------------------------------------------------------------------
+
+In addition to the web fonts in section 2, the static web pages carry bundled
+third-party UI components governed by their respective permissive licenses
+(NOT solely MIT OR Apache-2.0):
+
+  - `public/licenses/kokonut-ui-MIT.txt`: MIT License notice for UI component
+    styling patterns derived from kokonutUI (Copyright (c) 2025 kokonutUI).
+  - `public/ntsb/THIRD_PARTY_NOTICES.txt`: full upstream license texts and
+    copyright notices (MIT, ISC, and 0BSD) for the third-party JavaScript
+    packages compiled into `public/ntsb/assets/*` (`index-Dmbj-Xpw.js`,
+    `index-DzS03yjn.css`), including React, React DOM, React Router, Radix UI
+    primitives, i18next / react-i18next, lucide-react, aria-hidden,
+    react-remove-scroll, and tslib.
+
+Redistributors of `public/ntsb/assets/*` must retain `public/ntsb/THIRD_PARTY_NOTICES.txt`
+and `public/ntsb/fonts/OFL.txt`.
