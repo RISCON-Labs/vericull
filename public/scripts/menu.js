@@ -1,6 +1,7 @@
 // The Menu panel is a <details> element and opens without this script. This adds what a reader
 // expects of a menu: Escape closes it and returns focus, and so does a click outside it.
 import "./artifact-viewer.js";
+import "./macos-window.js";
 const menu = document.getElementById("site-menu");
 if (menu) {
   const toggle = menu.querySelector("summary");

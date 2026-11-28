@@ -1,0 +1,117 @@
+{
+  "abi_version": 500,
+  "artifacts": {
+    "corpus/real-oss-cve-v2.json": {
+      "bytes": 165366,
+      "sha256": "bde9008c075f40f287f989fede33864f07485c855b34fabd5b3cfe9e2462c2a3"
+    },
+    "docs/audit/VERICULL-V5-AUDIT-PROTOCOL.md": {
+      "bytes": 6162,
+      "sha256": "f2d2d19b8e0dc3fe197b53bdc05d30222a75d30e673366b393dee25b95307c29"
+    },
+    "docs/audit/integration-contract-p17-p20.json": {
+      "bytes": 3626,
+      "sha256": "b325be00b353d522004188bf91f784425f9aca4069a8cd5f89678c45e2ec389e"
+    },
+    "native/vericull-gbdt-v5.json": {
+      "bytes": 25026,
+      "sha256": "0cdc668b1d2bdd0a85d75607b3bc3c69e9cd980d1c079fdfe34154130da3889d"
+    },
+    "public/audit/attestation-chain-v5.json": {
+      "bytes": 11628,
+      "sha256": "e0bb3525d3250b5dddfa04577fd648727981b51d453c6bd8b0a38e5315273524"
+    },
+    "public/audit/audit-defect-ledger-v5.json": {
+      "bytes": 24654,
+      "sha256": "fded942ef5f6012655e91a19682c3bd47d4a7c5175c31a241a4cf758ab55b4bc"
+    },
+    "public/audit/merkle-dossier-v5.json": {
+      "bytes": 68443,
+      "sha256": "f0d4a58a43a2fb95107da629ee730ecfb32c8c78801833301cfd553753245831"
+    },
+    "public/audit/phase17-v5-core-report.json": {
+      "bytes": 7787,
+      "sha256": "c0b551422a7abf8442f30e4c94101b6592955a2b668d1f1340294fea89096867"
+    },
+    "public/audit/phase18-semantic-cve-report.json": {
+      "bytes": 6309,
+      "sha256": "7c4f0467dd88991054afb27066c1aae42243f8aa8ccb0ce8630790db09208b98"
+    },
+    "public/audit/phase19-supply-chain-tee-report.json": {
+      "bytes": 14405,
+      "sha256": "561b9be6c119afd8970cc3291a4b1a567b365b1e8a2f430655e6420b83c84879"
+    },
+    "public/audit/phase19/libvericull_core_v5.so.sigstore.json": {
+      "bytes": 12295,
+      "sha256": "8c20b5d6ca70f682ad7ab0b09d0f612ca3d3255f4e4ad544c6bce60891713cd3"
+    },
+    "public/audit/phase19/slsa-v5-repro-manifest.json": {
+      "bytes": 2143,
+      "sha256": "ffd606b3abc3680313325336a75af20c9bd15425a3cd9fde9c2f866a7ad522c1"
+    },
+    "public/audit/phase19/tee-witness-bundle.json": {
+      "bytes": 8379,
+      "sha256": "25ba019a807344af7d5d61fa16a889713658bf0baa5217d0a49e22303b1bb82e"
+    },
+    "public/audit/phase19/transparency-anchors.json": {
+      "bytes": 19226,
+      "sha256": "cdfa808f8b7f030959c3174a713d4c9557821b0ab204b3c78c4985e034ff04ca"
+    },
+    "public/audit/phase19/vericull-v5-repro-kit.tar.gz.sigstore.json": {
+      "bytes": 12411,
+      "sha256": "ddeb3d3b093a4536ea8e9656cba67fe91027fb4d7291975805d519a47b1a734f"
+    },
+    "public/audit/phase19/vericull-v5-repro-manifest.json.sigstore.json": {
+      "bytes": 12115,
+      "sha256": "ebab35d8b7602629ffd597ac174201bc578589b8c3f8f7d1078bd55d0848d2cc"
+    },
+    "public/audit/phase20-family-gates-report.json": {
+      "bytes": 4552,
+      "sha256": "e067bd01314f7470d67e3bf7f62f768bddf82a57649548d6744ec36731b1d59d"
+    },
+    "public/releases/vericull-oss-sdk-v5.tar.gz": {
+      "bytes": 886901,
+      "sha256": "a026d9e6e300b53c5ce0c97690df386e8e51cb5b6440af38e145fdbb5a5abd55"
+    }
+  },
+  "generated_on": "2026-11-26",
+  "manifesto_anchor": {
+    "author": "Byung Chul (Alex) Lee, Founder, RISCON Labs",
+    "en": "One human audits one ASI. What leads is existence, not capability.",
+    "ko": "하나의 ASI를 하나의 인간이 감사한다. 앞서는 것은 능력이 아니라 존재다."
+  },
+  "provenance": {
+    "accreditation_status": "NOT_ACCREDITED_DRY_LAB_ONLY",
+    "composite_score": "none",
+    "human_auditor_decision": null,
+    "is_human_approval": false
+  },
+  "redaction_disclosure": "Internal model gateway routing aliases and internal operational spend figures in contract metadata are marked '[REDACTED: internal routing]' / '[REDACTED: internal spend]' prior to publication. No code, test, or cryptographic verification logic was changed.",
+  "schema": "vericull.assurance-manifest.v5",
+  "signing": {
+    "algorithm": "Ed25519 (RFC 8032)",
+    "domain": "VERICULL-ASSURANCE-MANIFEST-V5",
+    "ed25519_signature_hex": "e31869d17f16b324cadf7bbd8fa375a71676ea0daf4e0cd4f7d3f40bd3590d7ee72a3334aa01850f851c133568f15ff8d9005dc3ec4a641852f589d612129301",
+    "payload_sha256": "e672708bf79a2a1ae8106e489bb491784cb71f2b10be9f70ea2bf1d364044476",
+    "public_key_fingerprint_sha256": "01805aa7bbb121f13be7eb03b5a541b9ce474a46c4ed73e88a38f9474c976c09",
+    "public_key_hex": "418f3ba915d9efa93729d6db323f307b65ffdf476c7228247320542a2b17e03e",
+    "signature_tier": "SIGNED_RELEASE_KEY"
+  },
+  "supersedes": {
+    "release_lineage_note": "Additive v5.0.0 assurance seal chaining Epochs 17..20 directly off canonical v4.0.1 Epoch 16 (P16-PUBLIC-REDACTION-RESEAL), while preserving 41/42 v4.0.0 Merkle leaves bit-identical to commit 32a17f4.",
+    "v4_0_0_assurance_manifest_sha256": "ef92491e98021de996f77761545c5ddd4c02af2b8720cd71c84efc218919dc21",
+    "v4_0_0_epoch15_chain_head_sha256": "8a54520e090f4f7153632ca99f510a41304ab378dc68db14539eb9fd57341041",
+    "v4_0_0_merkle_root_sha256": "bc6d65cfa98967d7d2add7af202083d4959c199dfebf4f8b74b58a525175e79c",
+    "v4_0_1_assurance_manifest_sha256": "2f62e080924dfdf7276fe5bb4392a9e4cff39a4b3e90fd982b54b66614359ded",
+    "v4_0_1_epoch16_chain_head_sha256": "854ca9224d20f5345deacec184cf38933b4cabd02b151c5936f23915c2ddf6d4",
+    "v4_0_1_h00_audit_report_sha256": "a2a7b26d3a2defecb1714d34a6a22d44c65b6f757a377038080d3f8c88996913",
+    "v4_0_1_merkle_root_sha256": "f661034f76964a17d534b67038d4b103a4f102aeff9009fb66a2c24b2de6bb62",
+    "v4_0_1_redacted_contract_sha256": "0a2940014e8262d3251c15a9a1c468e2650764ae403718cab9cc3da530647fac",
+    "v4_baseline_merkle_root_sha256": "f661034f76964a17d534b67038d4b103a4f102aeff9009fb66a2c24b2de6bb62"
+  },
+  "v5_chain_epochs": "17..20",
+  "v5_chain_head_sha256": "439c6007ab8dc9f36cfd6a27cf0f357cd2198e923fdb25d32957ac4a7cf2ec33",
+  "v5_merkle_leaf_count": 62,
+  "v5_merkle_root_sha256": "8f0f433c6166dad156aa96693ff6f596af5a23fe8757ea0698b4a2fa714a6ad5",
+  "version": "5.0.0"
+}

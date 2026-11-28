@@ -1,8 +1,79 @@
-# Known Limitations: Vericull v4.0.1 (Public Clean-Room Release Candidate)
+# Known limitations for Vericull 5.0.0
 
-This file states what Vericull v4.0.1 does not claim, what a public checkout cannot verify, and
-which hardening gaps are already known and scheduled for v5.0.0. It is written for a reviewer who
-wants the limits before the results.
+## Scope of the v5 candidate
+
+The signed v5 manifest covers 18 artifacts and a 62-leaf Merkle dossier. The
+historical v4.0.1 evidence remains available in the same checkout. The legacy
+verification entry point checks the v5 seal, builds a temporary view using v4
+sources recovered from the pinned SDK and two kits, and runs the v4 tests there.
+The original negative controls operate on mutable copies of the recovered data.
+The following publication issues remain open.
+
+- The v4-compatible core and historical CLI retain 4.0.0 strings. The v5
+  distribution version is 5.0.0. The live core, CLI and browser verifier are
+  bound by the v5 Merkle dossier. Changing these files requires publisher
+  signing of the affected evidence.
+- The browser Ed25519 verifier delegates point validation to WebCrypto. On
+  Node.js 22 the small-order identity vector was accepted by the legacy verifier.
+  Use Node.js 24 or later. Adding an explicit JavaScript point check requires
+  updating both the historical v4 evidence and the v5 seal. The published
+  vector has not been tested across browser engines.
+- Audit provenance. The audit records state which tools and models were used
+  to find defects. Eight entries in the signed defect ledgers name GPT-6.2 Astra
+  with finding dates from 2026-11-21 to 2026-11-23. No service snapshot
+  identifier was recorded. Some source comments name a review round (Astra,
+  Mythos) without a version or a date. Those details were not recorded.
+  Each of the eight entries links to a test or negative control in this
+  repository that runs offline and calls no model. A verdict rests on that
+  check. Naming a tool or model states what was used and does not imply
+  endorsement by its vendor.
+- Signed records are not rewritten. Two test paths,
+  `tests/frontend-astra.test.mjs` and `tests/worker-astra.test.mjs`, carry a
+  review-round label because the signed defect ledgers cite them as
+  reproduction evidence. Verification requires those paths. The next signed
+  release will give them descriptive names and record the old and new paths in
+  its ledger.
+- Model identifiers also appear in the `route-budget` price tables and in the
+  incident scenarios under `public/ntsb/`. Those are product data and reported
+  incident details. Personal names in the records are the publisher's
+  attribution, authors cited in standards and papers, and third-party authors
+  named by license notices.
+- The distributed SDK contains the source files from the v5.0.0 signing date.
+  Nine checkout files have since changed. The [SDK drift ledger](release/sdk-v5-drift.json)
+  records both hashes and the reason for each change. Run
+  `python3 -I -B tools/verify_sdk_v5.py --verify` to replay the signed builder
+  on the archived inputs and check the checkout against the ledger. Use
+  `--write-drift-ledger` to regenerate the ledger, then review the hashes and
+  reasons. The next signed release will bring the archive and checkout together.
+
+- Phase 19 compares the locally built Darwin ABI 500 dylib with the signed
+  digest only on the reference toolchain. The
+  [reference toolchain identifiers](release/phase19-darwin-toolchain.json)
+  are outside the signed manifest. A digest mismatch on that toolchain fails
+  verification. Current hosted macOS runners lack the reference SDK and
+  report `darwin-repro=not-compared` for this item. On every Mac, Phase 19
+  still builds in two directories, compares the two libraries byte for byte,
+  runs the smoke test, checks symbols and linked libraries, and verifies the
+  42 baseline leaves. The committed report records the signed digest. Each
+  run reports its local comparison separately. The next signed release will
+  bind a digest to each supported toolchain.
+- The Phase 18 execution witness is a macOS Seatbelt result. On a
+  GitHub-hosted Ubuntu 24.04 runner the Phase 18 suite does not pass. As
+  provided, the runner has no bubblewrap and the launcher refuses to run (1
+  of 44 tests pass). With bubblewrap installed the isolation probe verifies,
+  but the sandbox cannot start `/usr/bin/clang` because the image links it
+  through `/etc/alternatives`, which the sandbox does not mount. With that
+  link resolved, 32 of 44 tests passed in the first hosted run and 12 failed.
+  The observations are reproduced in
+  [docs/audit/phase18-linux-witness-appendix.md](docs/audit/phase18-linux-witness-appendix.md).
+  The compiler path is resolved in a source file bound by the signed Merkle
+  dossier, so the fix waits for the next signed release.
+
+## Historical v4.0.1 disclosures
+
+The following sections describe v4.0.x results, planned work and packaging
+decisions at the time of the v4.0.1 release. They do not establish that proposed
+v5 changes shipped. The v5 measurements are in the individual phase reports.
 
 Vericull v4.0.1 is an append-only public reseal of private sealed `v4.0.0` (`7182e37`) that
 redacts unpublished internal gateway routing and spend fields in `docs/audit/integration-contract.json`.
@@ -206,7 +277,7 @@ valid.
 - Inspected for this export: Mach-O 64-bit arm64, ad hoc linker signature
   (`Signature=adhoc`, `TeamIdentifier=not set`), install name `@rpath/libvericull_core.dylib`, links
   only `/usr/lib/libc++.1.dylib` and `/usr/lib/libSystem.B.dylib`, and contains 0 local path
-  strings (`/Users/`, `/Volumes/`, `/private/`, `/tmp/`, `/home/`).
+  strings matching the five scanned home, volume and temporary-directory prefixes.
 - Rebuild from source: `make -C native WERROR=-Werror` (Darwin compiler line emitted by `native/Makefile`:
   `c++ -O3 -Wall -Wextra -Werror -std=c++17 -ffp-contract=off -fPIC -I../include -dynamiclib
   -Wl,-install_name,@rpath/libvericull_core.dylib vericull_core.cpp -o libvericull_core.dylib`;
@@ -288,7 +359,7 @@ and refutation kit without resealing, five items are kept byte-identical to comm
   `"version": "4.0.0"` in `v4.0.1` so the sealed Phase 10 SBOM and kit digests remain byte-identical,
   omits `"private": true`, runs `build:releases` without `-B` (if invoked directly, clear
   `vericull/__pycache__` before running `h00_audit.py --verify`), and retains its sealed test-script
-  filenames (`tests/worker-astra.test.mjs`, etc., named after historical review passes). Similarly,
+  filenames (including historical review labels). Similarly,
   `tools/build_corpus.py`, `tools/train_vericull_gbdt.py`, and `tools/sync_standalone_py.py` (sealed
   SDK archive members) plus `tools/run_adversarial_benchmark.py`, `tools/run_external_oracles.py`,
   and `tests/oracle_negative_controls.py` (sealed witness-kit members) are kept byte-identical to
@@ -322,7 +393,7 @@ and refutation kit without resealing, five items are kept byte-identical to comm
   until v5.0.0 updates `pyproject.toml` to SPDX `license` / `project.license-files` including
   `NOTICE` and inspects built wheel metadata/license members in CI before installation.
 - **`manifesto_anchor.author` and `SIMUL Edition 24`:** signed assurance artifacts intentionally
-  carry the RISCON Labs founder attribution (`Byung Chul (Alex) Lee, Founder, RISCON Labs`) and
+  carry the RISCON Labs founder attribution and
   public SIMUL edition identifier (`simul.risconlabs.com`, Edition 24).
 - **`include/vericull_core.h`** (combined header+source digest pinned via `native_source_sha256` in
   signed artifacts and individual header SHA-256 bound transitively via the signed Merkle dossier;
@@ -469,6 +540,14 @@ and tracked for cleanup in the signed `v5.0.0` release:
     | `public/downloads/vericull-security-v1.1.6.tar.gz` | Superseded | `98d6b795133dd5aa7d091a3141bb64c52a23cb7519f51790ed485e57d9fe07df` |
     | `public/downloads/vericull-security-v1.1.7.tar.gz` | Superseded | `e957690399ca02e71d128cb8f9e31da6c435caf9ca47542927a11490ecc72db0` |
     | `public/downloads/vericull-security-v1.1.8.tar.gz` | Latest v1.1.x snapshot | `2194ab2f570f0a3bf123e28dc9d3771536f023ed75f79c50ba8bd8ac3d05a4f8` |
+
+    The package checker pins the compressed v1.1.8 snapshot. Three test-extraction blocks
+    have a new comment label in the checkout. Both original CLI files also shipped in v1.1.7.
+    The checker authenticates that earlier archive, derives the six expected comment lines,
+    and compares both checkout files in full. It independently rebuilds the v1.1.8 USTAR
+    payload using those two original members and the ten other checkout files, compares every
+    tar byte, and checks the published checksum line. Further source changes require a new
+    package version.
 
 12. **Sealed `tests/oracle_negative_controls.py` JS mutation scope and compiler selection (`:75-76, :166`):**
     Because `tests/oracle_negative_controls.py` is a byte-pinned member of the sealed witness

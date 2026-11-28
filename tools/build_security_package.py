@@ -31,6 +31,17 @@ SOURCES = {
     "tests/security-case.test.mjs": "tests/security-case.test.mjs",
 }
 
+# v1.1.8 predates a rename of three test-extraction comments in the checkout.
+# Keep the released archive immutable. Scope the conversion to those blocks.
+FROZEN_NAME = "vericull-security-v1.1.8"
+FROZEN_SHA256 = "2194ab2f570f0a3bf123e28dc9d3771536f023ed75f79c50ba8bd8ac3d05a4f8"
+COMMENT_SOURCE = "vericull-security-v1.1.7"
+COMMENT_SOURCE_SHA256 = "e957690399ca02e71d128cb8f9e31da6c435caf9ca47542927a11490ecc72db0"
+RENAMED_BLOCKS = {
+    "tools/review_security_evidence.mjs": 1,
+    "tools/security_case.mjs": 2,
+}
+
 
 def package_release(manifest=None):
     if manifest is None:
@@ -57,15 +68,37 @@ def tar_payload(name, files):
 
 def checksum_line(archive, payload):
     raw = archive.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    if archive.name == FROZEN_NAME + ".tar.gz" and digest != FROZEN_SHA256:
+        raise ValueError(f"{archive.name} differs from its frozen archive SHA-256.")
     with gzip.GzipFile(fileobj=io.BytesIO(raw), mode="rb") as compressed:
         if compressed.read(len(payload) + 1) != payload:
             raise ValueError(f"{archive.name} differs from the current package sources. Bump the version to package changed sources.")
-    return f"{hashlib.sha256(raw).hexdigest()}  {archive.name}\n".encode("utf-8")
+    return f"{digest}  {archive.name}\n".encode("utf-8")
 
 
 def check_checksum(checksum, expected):
     if checksum.read_bytes() != expected:
         raise ValueError(f"{checksum.name} must match the archive SHA-256 and filename.")
+
+
+def frozen_sources(files):
+    # The previous version contains the same two CLI files. Rebuild independently
+    # of the target archive, including when the target has not been created yet.
+    raw = (OUT / (COMMENT_SOURCE + ".tar.gz")).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != COMMENT_SOURCE_SHA256:
+        raise ValueError("Historical CLI source archive SHA-256 mismatch.")
+    release_files = dict(files)
+    with tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz") as bundle:
+        for path, blocks in RENAMED_BLOCKS.items():
+            original = bundle.extractfile(f"{COMMENT_SOURCE}/{path}").read()
+            # Transform only the trusted original. Compare the entire live file verbatim.
+            current, count = re.subn(rb'^(// </?)[a-z]+(-pure(?: name="[A-Za-z]+")?>)$',
+                                     rb'\g<1>review\2', original, flags=re.MULTILINE)
+            if count != blocks * 2 or files[path] != current:
+                raise ValueError(f"{path} differs from the current package sources. Bump the version to package changed sources.")
+            release_files[path] = original
+    return release_files
 
 
 def install_once(staged, destination):
@@ -84,8 +117,9 @@ def build_release(archive, checksum, payload):
             with staged.open("wb") as destination:
                 with gzip.GzipFile(filename="", fileobj=destination, mode="wb", mtime=0, compresslevel=9) as compressed:
                     compressed.write(payload)
+            staged_checksum = checksum_line(staged, payload)
             if checksum.exists() and not archive.exists():
-                check_checksum(checksum, checksum_line(staged, payload))
+                check_checksum(checksum, staged_checksum)
             install_once(staged, archive)
         expected = checksum_line(archive, payload)
         if not checksum.exists():
@@ -104,6 +138,8 @@ def main():
         _, name = package_release(files["package.json"])
         archive = OUT / f"{name}.tar.gz"
         checksum = OUT / f"{name}.sha256"
+        if name == FROZEN_NAME:
+            files = frozen_sources(files)
         payload = tar_payload(name, files)
         expected = checksum_line(archive, payload) if options.check else build_release(archive, checksum, payload)
         check_checksum(checksum, expected)

@@ -94,6 +94,40 @@ def copy_status(lang: str) -> str:
     return f'<p class="visually-hidden" id="copy-status" role="status" data-copy-failed="{failed}"></p>'
 
 
+def macos_dots(lang: str) -> str:
+    """Interactive macOS traffic-light buttons (Close, Minimize, Zoom) wired by /scripts/macos-window.js."""
+    is_ko = lang == "ko"
+    group_lbl = "창 제어" if is_ko else "Window controls"
+    close_lbl = "창 닫기" if is_ko else "Close window"
+    reopen_lbl = "창 다시 열기" if is_ko else "Reopen window"
+    min_lbl = "창 접기" if is_ko else "Minimize window"
+    exp_lbl = "창 열기" if is_ko else "Expand window"
+    zoom_lbl = "창 확대" if is_ko else "Zoom window"
+    unzoom_lbl = "원래 크기로" if is_ko else "Restore window size"
+    return (
+        f'<div class="macos-dots" role="group" aria-label="{group_lbl}" data-reopen-label="{reopen_lbl}">'
+        f'<button type="button" class="macos-dot macos-dot--close" data-macos-action="close" aria-label="{close_lbl}">'
+        '<span class="macos-dot-disc" aria-hidden="true">'
+        '<svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">'
+        '<path d="M3.6 3.6l4.8 4.8M8.4 3.6L3.6 8.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>'
+        "</svg></span></button>"
+        f'<button type="button" class="macos-dot macos-dot--minimize" data-macos-action="minimize" aria-expanded="true" '
+        f'aria-label="{min_lbl}" data-label-minimize="{min_lbl}" data-label-expand="{exp_lbl}">'
+        '<span class="macos-dot-disc" aria-hidden="true">'
+        '<svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">'
+        '<path d="M3.1 6h5.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'
+        "</svg></span></button>"
+        f'<button type="button" class="macos-dot macos-dot--zoom" data-macos-action="zoom" aria-pressed="false" '
+        f'aria-label="{zoom_lbl}" data-label-zoom="{zoom_lbl}" data-label-unzoom="{unzoom_lbl}">'
+        '<span class="macos-dot-disc" aria-hidden="true">'
+        '<svg class="macos-dot-glyph macos-dot-glyph--enter" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">'
+        '<path d="M3.2 7.1V3.2h3.9zM8.8 4.9v3.9H4.9z" fill="currentColor"/></svg>'
+        '<svg class="macos-dot-glyph macos-dot-glyph--exit" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">'
+        '<path d="M2.6 5.4h2.8V2.6zM9.4 6.6H6.6v2.8z" fill="currentColor"/></svg>'
+        "</span></button></div>"
+    )
+
+
 def hangul(text: str, lang: str) -> str:
     """Korean text inside an English page uses the reader's system font instead of the webfont."""
     return text if lang == "ko" else f'<span class="sys-hangul" lang="ko">{text}</span>'
@@ -107,15 +141,16 @@ def hangul(text: str, lang: str) -> str:
 
 FAVICON_ICO_LINK = '<link rel="icon" href="/favicon.ico" sizes="32x32">'
 # security.txt is served with the same bytes at both addresses, so both are listed as Canonical
-# (RFC 9116 section 2.5.2). There is no Policy field: the site has no vulnerability disclosure policy
-# page to point it at (section 2.5.7).
+# (RFC 9116 section 2.5.2).
 PUBLISHER = {"@type": "Organization", "name": "RISCON Labs", "url": "https://risconlabs.com/"}
 SECURITY_TXT = (
+    "Contact: mailto:security@risconlabs.com\n"
     "Contact: mailto:hello@risconlabs.com\n"
-    "Expires: 2027-11-23T00:00:00Z\n"
+    "Expires: 2027-11-25T00:00:00Z\n"
     "Preferred-Languages: en, ko\n"
     f"Canonical: {ORIGIN}/.well-known/security.txt\n"
     f"Canonical: {ORIGIN}/security.txt\n"
+    f"Policy: {ORIGIN}/security/\n"
 )
 ROBOTS_TXT = f"User-agent: *\nAllow: /\nSitemap: {ORIGIN}/sitemap.xml\n"
 _DASHES = "\u2014\u2013"
@@ -136,22 +171,26 @@ def json_ld_script(data: dict) -> str:
     return f'<script type="application/ld+json">{body}</script>'
 
 
+SDK_ARCHIVE = "vericull-oss-sdk-v5.tar.gz"
+
+
 @functools.lru_cache(maxsize=1)
+def v5_manifest() -> dict:
+    return json.loads((PUB / "audit/v5-assurance-manifest.json").read_text(encoding="utf-8"))
+
+
 def release_version() -> str:
-    return json.loads((PUB / "releases" / "manifest.json").read_text(encoding="utf-8"))["version"]
-
-
-SDK_ARCHIVE = "vericull-oss-sdk-v4.tar.gz"
+    return v5_manifest()["version"]
 
 
 @functools.lru_cache(maxsize=1)
 def sdk_archive_url() -> str:
-    """Address of the source SDK archive, taken from the release manifest and required to be on disk."""
-    manifest = json.loads((PUB / "releases" / "manifest.json").read_text(encoding="utf-8"))
-    path = manifest["artifacts"][SDK_ARCHIVE]["path"]
-    if not path.startswith("/releases/") or not (PUB / path.lstrip("/")).is_file():
-        raise ValueError(f"manifest.json names an SDK archive that is not built: {path}")
-    return ORIGIN + path
+    path = f"releases/{SDK_ARCHIVE}"
+    entry = v5_manifest()["artifacts"][f"public/{path}"]
+    archive = (PUB / path).read_bytes()
+    if len(archive) != entry["bytes"] or hashlib.sha256(archive).hexdigest() != entry["sha256"]:
+        raise ValueError(f"SDK bytes differ from the v5 assurance manifest: {path}")
+    return f"{ORIGIN}/{path}"
 
 
 def page_json_ld(lang: str, title: str, desc: str, en_path: str, ko_path: str) -> dict:
@@ -314,7 +353,7 @@ LLMS_FILES = (
     ("/releases/manifest.json", "release manifest: versions, SHA-256 digests, public key and cross-validation metrics"),
     ("/releases/vericull_cli.py", "single-file CLI"),
     ("/verify/vericull_verify.py", "single-file offline receipt verifier"),
-    ("/releases/vericull-oss-sdk-v4.tar.gz", "source SDK archive"),
+    (f"/releases/{SDK_ARCHIVE}", "v5.0.0 ABI 500 source SDK archive"),
     ("/releases/vericull-sarif-gate.yml", "GitHub Actions workflow for the SARIF gate"),
     ("/data/forensic-dossiers.json", "signed reference bundle (synthetic fixtures)"),
     ("/LICENSE.txt", "license text"),
@@ -347,7 +386,7 @@ def llms_txt(routes: list, written: tuple = ()) -> str:
         f"commands of the CLI ({LOCAL_SUITE_COMMANDS}) sign a receipt with the user's own key when `--key-file` is given "
         "and write an unsigned receipt when it is omitted. `local-sarif` does not accept `--key-file`: it writes a local "
         "report through `--out`, not a signed receipt. "
-        f"Version {manifest['version']}, released {manifest['released_on']}, published by RISCON Labs.",
+        f"Source version {release_version()}. Historical reference bundle {manifest['version']} ({manifest['released_on']}).",
         "",
         "## What it does",
         "",
@@ -605,7 +644,7 @@ def footer_block(lang: str, en_path: str, ko_path: str) -> str:
             </li>
             <li><a href="{p}/docs/">{"기술 사양 및 C11 ABI" if is_ko else "Technical Docs & C11 ABI"}</a></li>
             <li><a href="{p}/integrations/">{"CI 및 샌드박스 연동" if is_ko else "CI & Sandbox Integrations"}</a></li>
-            <li><a href="{p}/downloads/">{"OSS SDK v4.0 다운로드" if is_ko else "OSS SDK v4.0 & Releases"}</a></li>
+            <li><a href="{p}/downloads/">{"OSS SDK v5.0 다운로드" if is_ko else "OSS SDK v5.0 & Releases"}</a></li>
             <li><a href="{p}/pilot/">{"무료 CI 키·검증키 레지스트리" if is_ko else "Free CI Keys & Key Registry"}</a></li>
           </ul>
         </div>
@@ -942,11 +981,7 @@ def render_home(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
         <div class="mockup-stage hero-ide-stage" id="workbench">
           <div class="macos-window" role="region" aria-labelledby="wb-window-title">
             <div class="macos-titlebar">
-              <div class="macos-dots" aria-hidden="true">
-                <span class="macos-dot"></span>
-                <span class="macos-dot"></span>
-                <span class="macos-dot"></span>
-              </div>
+              {macos_dots(lang)}
               <div class="macos-title" id="wb-window-title"{' lang="en"' if is_ko else ""}>vericull-ide v4.0 — 7-Mode VCND · VCSF-36 64t · Tab 06 RTL · Ed25519</div>
               <div class="macos-status" id="wb-bundle-status" role="status">{"Verifying 5 reference dossiers…" if not is_ko else "기준 사건 기록 5건 검증 중…"}</div>
             </div>
@@ -1186,7 +1221,7 @@ def render_home(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
               <h3 class="heading-sm">{"Unified Python & C11 Open-Source SDK" if not is_ko else "통합 Python & C11 오픈소스 SDK"}</h3>
               <p class="body-sm mt-8">{"Install via pip install . or run vericull_cli.py under python3 -I with zero external packages." if not is_ko else "외부 패키지 없이 pip install . 또는 python3 -I vericull_cli.py 단일 파일로 11개 명령을 실행합니다."}</p>
             </div>
-            <a class="btn btn-primary btn-compact" href="{p}/downloads/">{"Download OSS SDK v4 →" if not is_ko else "OSS SDK v4 다운로드 →"}</a>
+            <a class="btn btn-primary btn-compact" href="{p}/downloads/">{"Download OSS SDK v5 →" if not is_ko else "OSS SDK v5 다운로드 →"}</a>
           </article>
         </div>
       </div>
@@ -1216,7 +1251,7 @@ def render_home(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
           <div class="mockup-stage">
             <div class="macos-window">
               <div class="macos-titlebar">
-                <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+                {macos_dots(lang)}
                 <div class="macos-title">vcnd-7mode-inspector — pkg/raft/lease_renew.go</div>
                 <div class="macos-status">{"2/2 PASS · VC-R01 INVARIANT" if not is_ko else "2/2 통과 · VC-R01 불변량"}</div>
               </div>
@@ -1276,7 +1311,7 @@ def render_home(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
           <div class="mockup-stage">
             <div class="macos-window">
               <div class="macos-titlebar">
-                <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+                {macos_dots(lang)}
                 <div class="macos-title">vericull-gbdt-v4-64t — OOF AUROC {auroc_s} · F1 {f1_s}</div>
                 <div class="macos-status">{"Prec " + prec_s + " · Rec " + rec_s if not is_ko else "정밀도 " + prec_s + " · 재현율 " + rec_s}</div>
               </div>
@@ -1324,7 +1359,7 @@ def render_home(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
           <div class="mockup-stage">
             <div class="macos-window">
               <div class="macos-titlebar">
-                <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+                {macos_dots(lang)}
                 <div class="macos-title">vcvd-seal-ledger — VC-R04 (attempts &ge; 4 &amp; wilson_lower &ge; 0.50)</div>
                 <div class="macos-status">{"5/5 SIGNED V4" if not is_ko else "5/5 서명 V4"}</div>
               </div>
@@ -1405,11 +1440,11 @@ def render_home(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
           <article class="rate-row" aria-labelledby="dist-sdk">
             <div>
               <p class="eyebrow">{"MACOS .DYLIB · LINUX .SO · REPRODUCIBLE CORPUS" if not is_ko else "MACOS .DYLIB · LINUX .SO · 재현 가능한 코퍼스"}</p>
-              <h3 class="heading" id="dist-sdk">{"Native C11/C++17 & Corpus SDK v4" if not is_ko else "네이티브 C11/C++17 & 코퍼스 SDK v4"}</h3>
+              <h3 class="heading" id="dist-sdk">{"Native C11/C++17 & Corpus SDK v5" if not is_ko else "네이티브 C11/C++17 & 코퍼스 SDK v5"}</h3>
               <p class="rate-price mt-12">MIT / Apache-2.0 <span class="body-sm">{"· Source Tarball" if not is_ko else "· 소스 아카이브"}</span></p>
               <p class="rate-price-sub">{"Source archive verified with make corpus train test after extraction" if not is_ko else "압축 해제 후 make corpus train test로 검증한 소스 아카이브"}</p>
               <div class="cta-row">
-                <a class="btn btn-secondary btn-compact" href="{p}/downloads/">{"Download OSS SDK v4 →" if not is_ko else "OSS SDK v4 다운로드 →"}</a>
+                <a class="btn btn-secondary btn-compact" href="{p}/downloads/">{"Download OSS SDK v5 →" if not is_ko else "OSS SDK v5 다운로드 →"}</a>
               </div>
             </div>
             <ul class="rate-deliverables">
@@ -1666,7 +1701,7 @@ def render_suite(lang: str, manifest: dict, pretendard_href: str) -> str:
         <div class="mockup-stage" id="suite-workbench">
           <div class="macos-window">
             <div class="macos-titlebar">
-              <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+              {macos_dots(lang)}
               <div class="macos-title" id="suite-service-badge">{"AUDIT" if not is_ko else "감사"} · VERICULL-SUITE-V4</div>
               <div class="macos-status" id="suite-endpoint-label">POST /api/v1/suite/audit</div>
             </div>
@@ -1805,7 +1840,7 @@ def render_docs(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
             <div class="mockup-stage">
               <div class="macos-window">
                 <div class="macos-titlebar">
-                  <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+                  {macos_dots(lang)}
                   <div class="macos-title">vcnd-v4-claim-schema.json — SARIF 2.1.0 properties.claims</div>
                   {copy_button("code-vcnd", lang)}
                 </div>
@@ -1843,7 +1878,7 @@ def render_docs(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
             <div class="mockup-stage">
               <div class="macos-window">
                 <div class="macos-titlebar">
-                  <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+                  {macos_dots(lang)}
                   <div class="macos-title">{"VERICULL-VCVD-V4 — Canonical UTF-8 preimage signed by RFC 8032 Ed25519" if not is_ko else "VERICULL-VCVD-V4 — RFC 8032 Ed25519로 서명하는 정규 UTF-8 원문"}</div>
                   {copy_button("code-vcvd", lang)}
                 </div>
@@ -1890,7 +1925,7 @@ def render_docs(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
             <div class="mockup-stage">
               <div class="macos-window">
                 <div class="macos-titlebar">
-                  <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+                  {macos_dots(lang)}
                   <div class="macos-title">{"include/vericull_core.h — ABI v" + abi_version + " excerpt" if not is_ko else "include/vericull_core.h — ABI v" + abi_version + " 발췌"}</div>
                   {copy_button("code-abi", lang)}
                 </div>
@@ -1957,7 +1992,7 @@ def render_integrations(lang: str, manifest: dict, pretendard_href: str) -> str:
             <div class="mockup-stage">
               <div class="macos-window">
                 <div class="macos-titlebar">
-                  <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+                  {macos_dots(lang)}
                   <div class="macos-title">.github/workflows/vericull-sarif-gate.yml</div>
                   {copy_button("code-gh", lang)}
                 </div>
@@ -1982,7 +2017,7 @@ python3 -I "$RUNNER_TEMP/vericull_cli.py" local-sarif --sarif "$RUNNER_TEMP/veri
             <div class="mockup-stage">
               <div class="macos-window">
                 <div class="macos-titlebar">
-                  <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+                  {macos_dots(lang)}
                   <div class="macos-title">offline-enclave-sign.sh</div>
                   {copy_button("code-gl", lang)}
                 </div>
@@ -1999,7 +2034,7 @@ python3 -I vericull_cli.py verify signed-audit.json --key "$(python3 -c 'import 
             <div class="mockup-stage">
               <div class="macos-window">
                 <div class="macos-titlebar">
-                  <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+                  {macos_dots(lang)}
                   <div class="macos-title">rtl-invariant-gate.sh</div>
                   {copy_button("code-rtl", lang)}
                 </div>
@@ -2020,7 +2055,7 @@ python3 -I vericull_cli.py verify signed-audit.json --key "$(python3 -c 'import 
             <div class="mockup-stage">
               <div class="macos-window">
                 <div class="macos-titlebar">
-                  <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+                  {macos_dots(lang)}
                   <div class="macos-title">audit-sanitizer-logs.sh</div>
                   {copy_button("code-qemu", lang)}
                 </div>
@@ -2264,6 +2299,21 @@ def h00_assurance_row(lang: str) -> str:
         )
         meta = f"assurance-manifest.json · SHA-256: {aman_sha} · h00-audit-report.json · SHA-256: {h00_sha}"
 
+    bundle_records = []
+    bundle_actions = []
+    for inner in ("vericull-witness-kit-v4.tar.gz", "vericull-refutation-kit-20261123-20674f12.tar.gz"):
+        outer = inner.removesuffix(".tar.gz") + "-dist.tar.gz"
+        outer_sha = hashlib.sha256((PUB / "releases" / "bundles" / outer).read_bytes()).hexdigest()
+        inner_sha = aman["artifacts"]["public/releases/" + inner]["sha256"]
+        inner_label = "내부 서명" if lang == "ko" else "signed inner kit"
+        bundle_records.append(f"<code>{outer}</code> SHA-256 <code>{outer_sha}</code> "
+                              f"({inner_label} <code>{inner}</code> SHA-256 <code>{inner_sha}</code>)")
+        for name in (outer, outer + ".sha256"):
+            bundle_actions.append(f'<a class="btn btn-secondary btn-compact" href="/releases/bundles/{name}" '
+                                  f'download="{name}">{name}</a>')
+    bundle_note = ("서명 키트, 라이선스 및 NOTICE를 포함한 단독 배포 번들" if lang == "ko"
+                   else "Standalone kit distribution bundles with the signed kit, licenses and NOTICE")
+    bundle_links = "\n              ".join(bundle_actions)
     return f"""<article class="release-row" id="pkg-h00-assurance" aria-labelledby="t-h00-assurance">
             <div>
               <p class="eyebrow">{eyebrow}</p>
@@ -2272,8 +2322,14 @@ def h00_assurance_row(lang: str) -> str:
               <p class="body-sm mt-8">{second}</p>
               <p class="body-sm mt-8">{third}</p>
               <p class="release-meta">{meta}</p>
+              <p class="release-meta">{bundle_note} · {" · ".join(bundle_records)}</p>
+              <p class="release-meta">v5.0.0 · merkle-dossier-v5.json ({v5_manifest()["v5_merkle_leaf_count"]} leaves) · Root: {v5_manifest()["v5_merkle_root_sha256"]} · attestation-chain-v5.json (Epochs {v5_manifest()["v5_chain_epochs"]}) · Head: {v5_manifest()["v5_chain_head_sha256"]}</p>
             </div>
             <div class="release-actions">
+              <a class="btn btn-secondary btn-compact" href="/audit/v5-assurance-manifest.json" download="v5-assurance-manifest.json">v5-assurance-manifest.json</a>
+              <a class="btn btn-secondary btn-compact" href="/audit/merkle-dossier-v5.json" download="merkle-dossier-v5.json">merkle-dossier-v5.json</a>
+              <a class="btn btn-secondary btn-compact" href="/audit/attestation-chain-v5.json" download="attestation-chain-v5.json">attestation-chain-v5.json</a>
+              <a class="btn btn-secondary btn-compact" href="/audit/audit-defect-ledger-v5.json" download="audit-defect-ledger-v5.json">audit-defect-ledger-v5.json</a>
               <a class="btn btn-secondary btn-compact" href="/audit/assurance-manifest.json" download="assurance-manifest.json">assurance-manifest.json</a>
               <a class="btn btn-secondary btn-compact" href="/audit/h00-audit-report.json" download="h00-audit-report.json">h00-audit-report.json</a>
               <a class="btn btn-secondary btn-compact" href="/audit/external-oracles-report.json" download="external-oracles-report.json">external-oracles-report.json</a>
@@ -2298,6 +2354,7 @@ def h00_assurance_row(lang: str) -> str:
               <a class="btn btn-secondary btn-compact" href="/audit/audit-defect-ledger.json" download="audit-defect-ledger.json">audit-defect-ledger.json</a>
               <a class="btn btn-secondary btn-compact" href="/audit/assurance-matrix.json" download="assurance-matrix.json">assurance-matrix.json</a>
               <a class="btn btn-secondary btn-compact" href="/audit/cloud-runs.json" download="cloud-runs.json">cloud-runs.json</a>
+              {bundle_links}
               <a class="btn btn-secondary btn-compact" href="/releases/vericull-witness-kit-v4.tar.gz" download="vericull-witness-kit-v4.tar.gz">vericull-witness-kit-v4.tar.gz</a>
               <a class="btn btn-secondary btn-compact" href="/releases/vericull-refutation-kit-20261123-20674f12.tar.gz" download="vericull-refutation-kit-20261123-20674f12.tar.gz">vericull-refutation-kit-20261123-20674f12.tar.gz</a>
             </div>
@@ -2326,13 +2383,14 @@ def render_downloads(lang: str, manifest: dict, pretendard_href: str) -> str:
         '<code>native_source_sha256</code> is the combined digest <code>SHA-256(include/vericull_core.h + "\\n" + native/vericull_core.cpp)</code>: the header bytes, one newline byte, then the source bytes. It is not the SHA-256 of <code>vericull_core.cpp</code> alone, and it equals neither file hash below.',
         '<code>native_source_sha256</code>은 <code>SHA-256(include/vericull_core.h + "\\n" + native/vericull_core.cpp)</code>로 계산한 결합 해시입니다. 헤더 바이트, 개행 문자(0x0A) 1바이트, 소스 바이트를 차례로 이어 계산합니다. <code>vericull_core.cpp</code> 한 파일의 SHA-256이 아니며, 아래 두 파일 해시와도 다릅니다.',
     )
-    sdk_sha = arts["vericull-oss-sdk-v4.tar.gz"]["sha256"]
+    sdk = v5_manifest()["artifacts"][f"public/releases/{SDK_ARCHIVE}"]
+    sdk_sha = sdk["sha256"]
     manifest_sha = hashlib.sha256((PUB / "releases/manifest.json").read_bytes()).hexdigest()
     p = "/ko" if is_ko else ""
     title = (
-        "오픈소스 다운로드, 11-명령 CLI & C11/C++17 SDK v4.0.0 — Vericull"
+        "오픈소스 다운로드, 11-명령 CLI & C11/C++17 SDK v5.0.0 — Vericull"
         if is_ko
-        else "Open-Source Downloads, 11-Command CLI & C11/C++17 SDK v4.0.0 — Vericull"
+        else "Open-Source Downloads, 11-Command CLI & C11/C++17 SDK v5.0.0 — Vericull"
     )
     desc = (
         "CLI, C11/C++17 소스 SDK, 공개 헤더, 서명된 v4 기준 번들을 내려받을 수 있습니다. SHA-256 해시를 함께 제공합니다."
@@ -2347,7 +2405,7 @@ def render_downloads(lang: str, manifest: dict, pretendard_href: str) -> str:
     <section class="subpage-hero" aria-labelledby="dl-title">
       <div class="wrap">
         <p class="eyebrow">{"OPEN-SOURCE RELEASE HUB · " if not is_ko else "오픈소스 릴리스 허브 · "}<span class="ember-inline">{"VERSION 4.0.0 · MIT OR APACHE-2.0" if not is_ko else "버전 4.0.0 · MIT OR APACHE-2.0"}</span></p>
-        <h1 class="subpage-title" id="dl-title">{"Pure-stdlib 11-command CLI, C11/C++17 SDK v4, and signed reference bundles." if not is_ko else "표준 라이브러리 11-명령 CLI, C11/C++17 SDK v4 및 서명된 기준 번들."}</h1>
+        <h1 class="subpage-title" id="dl-title">{"Pure-stdlib 11-command CLI, C11/C++17 SDK v5, and signed reference bundles." if not is_ko else "표준 라이브러리 11-명령 CLI, C11/C++17 SDK v5 및 서명된 기준 번들."}</h1>
         <p class="serif-lead">
           {"Vericull source uses" if not is_ko else "Vericull 소스에는"}
           <a href="/LICENSE.txt"><code>MIT OR Apache-2.0</code></a>{". The signed reference bundle verifies offline with Ed25519 public key" if not is_ko else " 라이선스가 적용됩니다. 서명된 기준 번들은 다음 Ed25519 공개키로 오프라인에서 검증할 수 있습니다."}
@@ -2380,15 +2438,16 @@ def render_downloads(lang: str, manifest: dict, pretendard_href: str) -> str:
           <article class="release-row" id="pkg-sdk" aria-labelledby="t-sdk">
             <div>
               <p class="eyebrow">{"C11 / C++17 / PYTHON SOURCE SDK" if not is_ko else "C11 / C++17 / PYTHON 소스 SDK"}</p>
-              <h2 class="heading" id="t-sdk"><code>vericull-oss-sdk-v4.tar.gz</code> {"— Full Open-Source &amp; Enclave SDK v4" if not is_ko else "— 전체 오픈소스 &amp; 엔클레이브 SDK v4"}</h2>
+              <h2 class="heading" id="t-sdk"><code>vericull-oss-sdk-v5.tar.gz</code> {"— Full Open-Source &amp; Enclave SDK v5" if not is_ko else "— 전체 오픈소스 &amp; 엔클레이브 SDK v5"}</h2>
               <p class="body-sm mt-8">
-                {"Includes the native core, Python package with reference data, synthetic corpus, GBDT trainer, licenses, and SHA256SUMS.txt." if not is_ko else "네이티브 코어, 참조 데이터가 포함된 Python 패키지, 합성 코퍼스, GBDT 학습기, 라이선스, SHA256SUMS.txt를 제공합니다."}
+                {"Includes the ABI 500 C11 engine, Python and JavaScript verifiers, Worker source, licenses and SHA256SUMS.txt." if not is_ko else "ABI 500 C11 엔진, Python·JavaScript 검증기, Worker 소스, 라이선스와 SHA256SUMS.txt가 들어 있습니다."}
               </p>
-              <p class="release-meta">{meta_line("vericull-oss-sdk-v4.tar.gz")}</p>
+              <p class="release-meta">{sdk["bytes"]:,} bytes · SHA-256: {sdk_sha}</p>
+              <p class="body-sm mt-8">{L("The archived v4 SDK remains available for historical verification. Its Worker includes a legacy default origin.", "보관된 v4 SDK는 과거 검증 자료입니다. 당시 Worker에는 기본 서비스 주소가 들어 있습니다.")}</p>
             </div>
             <div class="release-actions">
-              <a class="btn btn-primary btn-compact" href="/releases/vericull-oss-sdk-v4.tar.gz" download="vericull-oss-sdk-v4.tar.gz">{"Download OSS SDK v4 (.tar.gz)" if not is_ko else "OSS SDK v4 (.tar.gz) 다운로드"}</a>
-              <span class="mono text-ash">make corpus train test</span>
+              <a class="btn btn-primary btn-compact" href="/releases/vericull-oss-sdk-v5.tar.gz" download="vericull-oss-sdk-v5.tar.gz">{"Download OSS SDK v5 (.tar.gz)" if not is_ko else "OSS SDK v5 (.tar.gz) 다운로드"}</a>
+              <span class="mono text-ash">ABI 500</span>
             </div>
           </article>
 
@@ -2498,14 +2557,14 @@ def render_downloads(lang: str, manifest: dict, pretendard_href: str) -> str:
         <div class="mockup-stage mt-24">
           <div class="macos-window">
             <div class="macos-titlebar">
-              <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+              {macos_dots(lang)}
               <div class="macos-title">{"Verify SHA-256, compile C11/C++17 (-Werror), and verify all 5 dossiers + 5 Suite services" if not is_ko else "SHA-256 확인, C11/C++17 컴파일 (-Werror), 사건 기록 5건과 스위트 서비스 5종 검증"}</div>
               {copy_button("code-verify-sdk", lang)}
             </div>
-            <pre class="pre-code" {code_region("code-verify-sdk", lang)}>curl -fsSLO https://vericull.risconlabs.com/releases/vericull-oss-sdk-v4.tar.gz &amp;&amp;
-echo "{sdk_sha}  vericull-oss-sdk-v4.tar.gz" | shasum -a 256 -c - &amp;&amp;
-tar -xzf vericull-oss-sdk-v4.tar.gz &amp;&amp;
-cd vericull-oss-sdk-v4 &amp;&amp; make test</pre>
+            <pre class="pre-code" {code_region("code-verify-sdk", lang)}>curl -fsSLO https://vericull.risconlabs.com/releases/vericull-oss-sdk-v5.tar.gz &amp;&amp;
+echo "{sdk_sha}  vericull-oss-sdk-v5.tar.gz" | shasum -a 256 -c - &amp;&amp;
+tar -xzf vericull-oss-sdk-v5.tar.gz &amp;&amp;
+cd vericull-oss-sdk-v5 &amp;&amp; make test</pre>
           </div>
         </div>
       </div>
@@ -2786,7 +2845,7 @@ def render_pilot(lang: str, pretendard_href: str) -> str:
         <div class="mockup-stage" id="token-form-window">
           <div class="macos-window">
             <div class="macos-titlebar">
-              <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+              {macos_dots(lang)}
               <div class="macos-title">POST /api/v1/tokens/issue — VERICULL-TOKEN-V4</div>
               <span class="mono text-ash">{"500 CALLS · FREE" if not is_ko else "500회 · 무료"}</span>
             </div>
@@ -2855,7 +2914,7 @@ def render_pilot(lang: str, pretendard_href: str) -> str:
         <div class="mockup-stage" id="attest-form-window">
           <div class="macos-window">
             <div class="macos-titlebar">
-              <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+              {macos_dots(lang)}
               <div class="macos-title">POST /api/v1/attestations — VERICULL-ATTEST-V4</div>
               <span class="mono text-ash">{"VC-OSS RECEIPT" if not is_ko else "VC-OSS 영수증"}</span>
             </div>

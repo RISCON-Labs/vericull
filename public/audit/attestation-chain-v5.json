@@ -1,0 +1,259 @@
+{
+  "accreditation_status": "NOT_ACCREDITED_DRY_LAB_ONLY",
+  "chain_head_sha256": "439c6007ab8dc9f36cfd6a27cf0f357cd2198e923fdb25d32957ac4a7cf2ec33",
+  "composite_score": "none",
+  "entries": [
+    {
+      "artifacts": {
+        "include/vericull_core_v5.h": {
+          "bytes": 16405,
+          "sha256": "595d21df21d0468a5fec5672a5d76c80dd37c67564221cbb3844ba00c6a95e85"
+        },
+        "native/vericull_core_v5.c": {
+          "bytes": 13244,
+          "sha256": "be7ded622ad72f465824ddd9037cd75c25fc32834f2acb9523fc4cc0e9a2600e"
+        },
+        "public/audit/phase17-v5-core-report.json": {
+          "bytes": 7787,
+          "sha256": "c0b551422a7abf8442f30e4c94101b6592955a2b668d1f1340294fea89096867"
+        },
+        "public/scripts/verifier-core-v5-audit.js": {
+          "bytes": 11437,
+          "sha256": "00e2458b0423de4032c08032df884f849135f59ecf1e4d81a7229c2c5fbb9b01"
+        },
+        "public/scripts/verifier-core-v5-features.js": {
+          "bytes": 12076,
+          "sha256": "1b05f487326ed76333dca8545b679fc2206114bb56c00fac927206d3e75cede0"
+        },
+        "public/scripts/verifier-core-v5-lex.js": {
+          "bytes": 14073,
+          "sha256": "051d2b6b248b75403352c6c7d3dc04f88c5821bc266e865483c76a78ff445fad"
+        },
+        "public/scripts/verifier-core-v5-lexaux.js": {
+          "bytes": 15403,
+          "sha256": "6810cb86aeb4f742a31901e8f16ec5d7ad5e493ce4102046a9810d353e13c73b"
+        },
+        "public/scripts/verifier-core-v5-receipt.js": {
+          "bytes": 16999,
+          "sha256": "03647117d0f4d0a375ad1375d6d2563bb00c0e15fa926f2f34b11ddee21410e1"
+        },
+        "public/scripts/verifier-core-v5.js": {
+          "bytes": 54611,
+          "sha256": "d6a5e50fc7ef0b20eea02edfaed02a7d76b8cb57482f2882360670965067f767"
+        },
+        "public/scripts/verifier-core.js": {
+          "bytes": 164698,
+          "sha256": "ec13a5effe76217ea74f47e75cf23c8d0fcae9b4c5b5593f4ab11bc9b5fde68e"
+        },
+        "vericull/core.py": {
+          "bytes": 104048,
+          "sha256": "ac2b4d49cec10e8da6348e181e89a05582a31f39276f475a707ccc6fde9fe402"
+        },
+        "vericull/core_v5.py": {
+          "bytes": 11273,
+          "sha256": "ba783e8a5118ae08fe5e263f69e1d0ec232d9a630bd2a956edd2cd00af6fcb2c"
+        },
+        "vericull/core_v5_adjudicate.py": {
+          "bytes": 28889,
+          "sha256": "7cff1ec6906a28e8898c0e0c9aa6853657f2c7d1146849c86b63233cf7d51909"
+        },
+        "vericull/core_v5_features.py": {
+          "bytes": 11159,
+          "sha256": "5a60fedc5926ebcc1b1d8b6fe396bc800eda0da2d75ed68cd7775c8ac5fc052e"
+        },
+        "vericull/core_v5_lex.py": {
+          "bytes": 14136,
+          "sha256": "03fc3daa32525e6ba4df935e87028287cfa48be7656d4e20cb522e7272330134"
+        },
+        "vericull/core_v5_lexaux.py": {
+          "bytes": 15124,
+          "sha256": "5927571888ee8f586be42e67a60a1d5190846b7c3af307c193e90fb16e0401de"
+        },
+        "vericull/core_v5_native.py": {
+          "bytes": 13837,
+          "sha256": "ad41f51c2f10b8a8bb6957cda78cc973d298018ff9447edef0ec09bc0779459d"
+        },
+        "vericull/core_v5_receipt.py": {
+          "bytes": 16786,
+          "sha256": "f979400c37f13e68df074aef1c67c04b9a0285e9d2f22b42a7b395545bd37948"
+        },
+        "vericull/core_v5_source.py": {
+          "bytes": 3207,
+          "sha256": "05b75cb6d6c1d6ab5cdf9398fbcb73225570b9f5302c238b92e3a5bc829138c1"
+        },
+        "vericull/core_v5_sweep.py": {
+          "bytes": 23826,
+          "sha256": "1d16db858215411d06bc3859ea1ad335c06eea27edeb796d4e39a4ce004000a9"
+        }
+      },
+      "entry_sha256": "f4073ccf03f964c76683186c3971fabc84c870ac1832a269b4473144bb2fa26e",
+      "epoch_id": "P17-ABI500-CORE",
+      "human_auditor_decision": null,
+      "is_human_approval": false,
+      "ledger_seq": 17,
+      "prev_entry_sha256": "854ca9224d20f5345deacec184cf38933b4cabd02b151c5936f23915c2ddf6d4",
+      "recorded_on": "2026-11-26",
+      "summary": "Phase 17: pure ISO C11 ABI 500 core (0 libm/C++), exact integer Wilson quorum, Cody-Waite deterministic sigmoid, micro-dollar strings, and receipt v5 (closes LIM-04/05/07/08/12)"
+    },
+    {
+      "artifacts": {
+        "corpus/real-oss-cve-v2.json": {
+          "bytes": 165366,
+          "sha256": "bde9008c075f40f287f989fede33864f07485c855b34fabd5b3cfe9e2462c2a3"
+        },
+        "native/vericull-gbdt-v5.json": {
+          "bytes": 25026,
+          "sha256": "0cdc668b1d2bdd0a85d75607b3bc3c69e9cd980d1c079fdfe34154130da3889d"
+        },
+        "public/audit/phase18-semantic-cve-report.json": {
+          "bytes": 6309,
+          "sha256": "7c4f0467dd88991054afb27066c1aae42243f8aa8ccb0ce8630790db09208b98"
+        },
+        "vericull/cve_pack.py": {
+          "bytes": 38412,
+          "sha256": "6856ac374b4bda9e5b6f9f656c0a5624d8876a4a0ab5b5f5e6da416bf9a297e7"
+        },
+        "vericull/exec_witness.py": {
+          "bytes": 88326,
+          "sha256": "d1b7e97ca7d414f21aa7d5ece58931563811f9092f572945de64a63ce97cf847"
+        },
+        "vericull/semantic.py": {
+          "bytes": 801858,
+          "sha256": "d40de6c243faec885f936c34827ad3c73fcfedc24b7bd603d7af5406f80c08cd"
+        }
+      },
+      "entry_sha256": "6049537ef45164cd2f8c82278df2c869bf5df6bdd06d71df22b53e8e4a119014",
+      "epoch_id": "P18-SEMANTIC-WITNESS",
+      "human_auditor_decision": null,
+      "is_human_approval": false,
+      "ledger_seq": 18,
+      "prev_entry_sha256": "f4073ccf03f964c76683186c3971fabc84c870ac1832a269b4473144bb2fa26e",
+      "recorded_on": "2026-11-26",
+      "summary": "Phase 18: Track 2 multi-language semantic AST/CFG analyzer, deny-default zero-egress execution witness, compiled OSS CVE v2 corpus & GBDT v5 router, CVE pack verifier (closes LIM-01/02/09/10/11)"
+    },
+    {
+      "artifacts": {
+        ".github/workflows/slsa-release.yml": {
+          "bytes": 6628,
+          "sha256": "306ccfbf94ee86089222b998062484b15ce02cef80e7443f66d63777662a7d22"
+        },
+        "clouds/confidential/verify_tee_quote.py": {
+          "bytes": 45587,
+          "sha256": "9f5d71200d772b2cb690d85c3fe3894705a1419c4d3e86fafc591e39781cdc9b"
+        },
+        "public/audit/phase19-supply-chain-tee-report.json": {
+          "bytes": 14405,
+          "sha256": "561b9be6c119afd8970cc3291a4b1a567b365b1e8a2f430655e6420b83c84879"
+        },
+        "public/audit/phase19/libvericull_core_v5.so.sigstore.json": {
+          "bytes": 12295,
+          "sha256": "8c20b5d6ca70f682ad7ab0b09d0f612ca3d3255f4e4ad544c6bce60891713cd3"
+        },
+        "public/audit/phase19/slsa-v5-repro-manifest.json": {
+          "bytes": 2143,
+          "sha256": "ffd606b3abc3680313325336a75af20c9bd15425a3cd9fde9c2f866a7ad522c1"
+        },
+        "public/audit/phase19/tee-witness-bundle.json": {
+          "bytes": 8379,
+          "sha256": "25ba019a807344af7d5d61fa16a889713658bf0baa5217d0a49e22303b1bb82e"
+        },
+        "public/audit/phase19/transparency-anchors.json": {
+          "bytes": 19226,
+          "sha256": "cdfa808f8b7f030959c3174a713d4c9557821b0ab204b3c78c4985e034ff04ca"
+        },
+        "public/audit/phase19/vericull-v5-repro-kit.tar.gz.sigstore.json": {
+          "bytes": 12411,
+          "sha256": "ddeb3d3b093a4536ea8e9656cba67fe91027fb4d7291975805d519a47b1a734f"
+        },
+        "public/audit/phase19/vericull-v5-repro-manifest.json.sigstore.json": {
+          "bytes": 12115,
+          "sha256": "ebab35d8b7602629ffd597ac174201bc578589b8c3f8f7d1078bd55d0848d2cc"
+        }
+      },
+      "entry_sha256": "61a3743c751ea22bebbc966f22ecdd104403dbf0580eb4a50b747a4654c953e6",
+      "epoch_id": "P19-SLSA-TEE-ANCHORS",
+      "human_auditor_decision": null,
+      "is_human_approval": false,
+      "ledger_seq": 19,
+      "prev_entry_sha256": "6049537ef45164cd2f8c82278df2c869bf5df6bdd06d71df22b53e8e4a119014",
+      "recorded_on": "2026-11-26",
+      "summary": "Phase 19: SLSA v1.0 provenance, 2-builder bit-identical x86-64 ELF reproducibility, Azure SEV-SNP CVM TEE witness, and offline triple transparency anchors (closes LIM-03/06)"
+    },
+    {
+      "artifacts": {
+        "docs/audit/VERICULL-V5-AUDIT-PROTOCOL.md": {
+          "bytes": 6162,
+          "sha256": "f2d2d19b8e0dc3fe197b53bdc05d30222a75d30e673366b393dee25b95307c29"
+        },
+        "public/audit/audit-defect-ledger-v5.json": {
+          "bytes": 24654,
+          "sha256": "fded942ef5f6012655e91a19682c3bd47d4a7c5175c31a241a4cf758ab55b4bc"
+        },
+        "public/audit/phase20-family-gates-report.json": {
+          "bytes": 4552,
+          "sha256": "e067bd01314f7470d67e3bf7f62f768bddf82a57649548d6744ec36731b1d59d"
+        },
+        "src/family-gates.js": {
+          "bytes": 63623,
+          "sha256": "7143ffb558d1936daddff1aa54e327b688536200fb69f8f4e0cd4577918c3647"
+        },
+        "src/ntsb.js": {
+          "bytes": 4759,
+          "sha256": "1096f56110bd273fbc2f17e35abb013e5fe6b4da12d4954cf2822b5e7fcd3fa8"
+        },
+        "src/token-store.js": {
+          "bytes": 6803,
+          "sha256": "bd3f7bcb13676101a2c215c40dabd6257ea1e2c7b65296e716d6def77f0e6425"
+        },
+        "src/worker.js": {
+          "bytes": 123180,
+          "sha256": "f068c753a4dd7b6d10b83413568ede34941ddc01c41f11915f43431ef798089d"
+        },
+        "vericull/calc_gate.py": {
+          "bytes": 20650,
+          "sha256": "f0ac74393af5db82a044f0c05d4f16ac0f49b9db1a1818d7f4191884db5569b8"
+        },
+        "vericull/family_gates.py": {
+          "bytes": 59251,
+          "sha256": "a73d993bea91e8581e47ddfe6bf1b97c9d91d6d13f465f994e0f757ed67ae8af"
+        },
+        "vericull/mcp_server.py": {
+          "bytes": 29596,
+          "sha256": "f22664bccdfdf818aad1e81a0688e27139b7c4254726d5cabfeb82e8bd572b20"
+        }
+      },
+      "entry_sha256": "439c6007ab8dc9f36cfd6a27cf0f357cd2198e923fdb25d32957ac4a7cf2ec33",
+      "epoch_id": "P20-FAMILY-GATES-V5",
+      "human_auditor_decision": null,
+      "is_human_approval": false,
+      "ledger_seq": 20,
+      "prev_entry_sha256": "61a3743c751ea22bebbc966f22ecdd104403dbf0580eb4a50b747a4654c953e6",
+      "recorded_on": "2026-11-26",
+      "summary": "Phase 20: 7 RISCON security-by-business gates (Python<->JS parity), ABI 500 calc-gate, pure-stdlib STDIO MCP server, Worker v5 security hardening, and Epoch 17-20 v5 assurance reseal"
+    }
+  ],
+  "entry_count": 4,
+  "field_exploit_execution": 0,
+  "generated_on": "2026-11-26",
+  "human_auditor_decision": null,
+  "is_human_approval": false,
+  "machine_gate_verdict": "REQUIRES_HUMAN_AUDIT",
+  "manifesto_anchor": {
+    "author": "Byung Chul (Alex) Lee, Founder, RISCON Labs",
+    "en": "One human audits one ASI. What leads is existence, not capability.",
+    "ko": "하나의 ASI를 하나의 인간이 감사한다. 앞서는 것은 능력이 아니라 존재다."
+  },
+  "prior_v4_0_0_epoch15_head_sha256": "8a54520e090f4f7153632ca99f510a41304ab378dc68db14539eb9fd57341041",
+  "prior_v4_chain_head_sha256": "854ca9224d20f5345deacec184cf38933b4cabd02b151c5936f23915c2ddf6d4",
+  "prior_v4_entry_count": 16,
+  "schema": "vericull.attestation-chain.v5",
+  "signing": {
+    "algorithm": "Ed25519 (RFC 8032)",
+    "domain": "VERICULL-ATTESTATION-CHAIN-V5",
+    "ed25519_signature_hex": "7db422c48482465fca88d3733d8c9a9752c8c285d5d894eac501f2ce15c091dcfb7ee6f8f9398e16025d4ce16367ba566ab6ac389c5cef76df9f97d8d460240b",
+    "payload_sha256": "6a15f25e4675b4cb9c97f7f45477144b24417cfcffc127d00d8b01f06601f8fb",
+    "public_key_fingerprint_sha256": "01805aa7bbb121f13be7eb03b5a541b9ce474a46c4ed73e88a38f9474c976c09",
+    "public_key_hex": "418f3ba915d9efa93729d6db323f307b65ffdf476c7228247320542a2b17e03e",
+    "signature_tier": "SIGNED_RELEASE_KEY"
+  }
+}

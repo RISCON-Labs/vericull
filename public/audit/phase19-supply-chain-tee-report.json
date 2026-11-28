@@ -1,0 +1,375 @@
+{
+  "accreditation_status": "NOT_ACCREDITED_DRY_LAB_ONLY",
+  "azure_cleanup_check": {
+    "checked": false
+  },
+  "baseline_merkle_freeze": {
+    "baseline_commit": "32a17f4",
+    "diff_lines": 0,
+    "immutable_v4_leaves_count": 41,
+    "leaves_count": 42,
+    "merkle_root_sha256": "f661034f76964a17d534b67038d4b103a4f102aeff9009fb66a2c24b2de6bb62",
+    "redacted_metadata_leaves": [
+      "docs/audit/integration-contract.json"
+    ],
+    "v4_0_0_merkle_root_sha256": "bc6d65cfa98967d7d2add7af202083d4959c199dfebf4f8b74b58a525175e79c"
+  },
+  "composite_score": "none",
+  "confidential_tee_witness": {
+    "location": "eastus",
+    "negative_controls": {
+      "NC-36": {
+        "error_code": "TEE_E_SNP_SIG",
+        "expected_codes": [
+          "TEE_E_SNP_SIG"
+        ],
+        "passed": true,
+        "refused": true
+      },
+      "NC-37": {
+        "error_code": "TEE_E_RTDATA_HASH",
+        "expected_codes": [
+          "TEE_E_RTDATA_HASH"
+        ],
+        "passed": true,
+        "refused": true
+      },
+      "NC-38": {
+        "error_code": "TEE_E_VCEK_CHAIN",
+        "expected_codes": [
+          "TEE_E_VCEK_CHAIN"
+        ],
+        "passed": true,
+        "refused": true
+      },
+      "NC-39": {
+        "error_code": "TEE_E_BINDING_MISMATCH",
+        "expected_codes": [
+          "TEE_E_BINDING_MISMATCH"
+        ],
+        "passed": true,
+        "refused": true
+      },
+      "NC-40a_debug_policy": {
+        "error_code": "TEE_E_SNP_DEBUG_POLICY",
+        "expected_codes": [
+          "TEE_E_SNP_DEBUG_POLICY"
+        ],
+        "passed": true,
+        "refused": true
+      },
+      "NC-40b_vtpm_sig": {
+        "error_code": "TEE_E_QSIG_VERIFY",
+        "expected_codes": [
+          "TEE_E_QSIG_VERIFY"
+        ],
+        "passed": true,
+        "refused": true
+      }
+    },
+    "provider": "azure-confidential-vm",
+    "verification": {
+      "ak": {
+        "ak_rsa_bits": 2048,
+        "ak_spki_sha256": "64d4d9c585304f24367800d02196c2001ea2ca3b70ca045d585f4b0586f8f4f6",
+        "secure_boot": true,
+        "tpm_enabled": true,
+        "vm_unique_id_present": true
+      },
+      "amd_generation": "Milan",
+      "binary_sha256": "bb60091169a79ca54e22707559323aa6301fd2c8a9fe67ec773deb84fc1d1cd8",
+      "binding_digest_sha256": "ed6da81f2fabb0afc6433066cda77c6bcc5c32e656cb8a05b9335948575620e4",
+      "hcl": {
+        "hcl_version": 2,
+        "payload_size": 2469,
+        "runtime_data_bytes": 1233,
+        "var_data_version": 1
+      },
+      "kit_sha256": "55ffb134d88703b7636a44252c1aae3f361c615e5feec0834a48609d969800e6",
+      "receipt_sha256": "bdc979573a933ee34f1d4aeeb3432cea4d870d25af5ad51ec4409ff869876998",
+      "schema": "vericull.tee-witness.v1",
+      "snp": {
+        "chip_id_sha256": "5e2701ddbd091d7acedcec48253e890a189d7ea9271ec423fc9f5ade0c5d05d1",
+        "current_tcb_hex": "0xe118000000000004",
+        "debug_disabled": true,
+        "guest_svn": 3,
+        "launch_measurement_pinned": true,
+        "measurement_sha384": "6587d41e46995d71808f7d92d859e0ed093bea3c55a342c866a20cd1a213ae4e20241bdbc44d5255222da65cce1c7f48",
+        "platform_info_hex": "0x0000000000000025",
+        "policy_hex": "0x000000000003001f",
+        "reported_tcb_fields": {
+          "boot_loader": 4,
+          "microcode": 219,
+          "snp": 24,
+          "tee": 0
+        },
+        "reported_tcb_hex": "0xdb18000000000004",
+        "runtime_data_sha256": "5a260a1fc647b18bb84dcc946f5c3e22a54c18f431dc790af2f41d631377fee6",
+        "signature_algo": "ecdsa-p384-sha384",
+        "version": 3,
+        "vmpl": 0
+      },
+      "vcek": {
+        "amd_generation": "Milan",
+        "vcek_fingerprint_sha256": "0f7670ccb1888cfeaecdeb4e16e83506cb750118299fb36c6ce79da3524188bf",
+        "vcek_hwid_bound": true,
+        "vcek_issuer": "OU=Engineering, C=US, L=Santa Clara, ST=CA, O=Advanced Micro Devices, CN=SEV-Milan",
+        "vcek_product_name": "Milan-B0",
+        "vcek_subject": "OU=Engineering, C=US, L=Santa Clara, ST=CA, O=Advanced Micro Devices, CN=SEV-VCEK",
+        "vcek_tcb_bound": true
+      },
+      "verified": true,
+      "vtpm_quote": {
+        "extra_data_sha256_hex": "ed6da81f2fabb0afc6433066cda77c6bcc5c32e656cb8a05b9335948575620e4",
+        "pcr_appraisal_scope": "pcr_bank_and_mask_verified_without_uefi_event_log",
+        "pcr_banks": [
+          {
+            "hash_alg_hex": "0x000b",
+            "pcr_mask_hex": "ff0000"
+          }
+        ],
+        "pcr_digest_sha256": "67d2639095e8e25abbcf0436ace5f0fa2239122c0a4d52675440d0ae810d5a53",
+        "pcr_policy_verified": true,
+        "signature_alg": "rsassa-pkcs1v15-sha256",
+        "signature_bytes": 256
+      }
+    },
+    "vm_size": "Standard_DC2as_v5"
+  },
+  "human_auditor_decision": null,
+  "is_human_approval": false,
+  "limitations_addressed": [
+    "LIM-03",
+    "LIM-06"
+  ],
+  "phase": 19,
+  "schema": "vericull.phase19-supply-chain-tee.v1",
+  "slsa_provenance": {
+    "bundles": {
+      "kit": {
+        "bundle": "vericull-v5-repro-kit.tar.gz.sigstore.json",
+        "fulcio_chain_verified": true,
+        "fulcio_san_uri": "https://github.com/RISCON-Labs/vericull/.github/workflows/slsa-release.yml@refs/heads/main",
+        "git_commit": "23b0aedf85b8492e93c3e73c35d6b5bcb367bb5a",
+        "invocation_id": "https://github.com/RISCON-Labs/vericull/actions/runs/45757320472/attempts/1",
+        "rekor_integrated_time": 1795668405,
+        "rekor_log_index": 4118652922,
+        "rekor_root_hash": "db8d7977bb5cc09cc783f3f7b1f8c74c35d954bee14295aaed5c69fe2738ec6c",
+        "rekor_tree_size": 3996748674,
+        "release_ref": "refs/heads/main",
+        "runner_environment": "github-hosted",
+        "subject_name": "vericull-v5-repro-kit.tar.gz",
+        "subject_sha256": "55ffb134d88703b7636a44252c1aae3f361c615e5feec0834a48609d969800e6",
+        "verified": true
+      },
+      "linux_so": {
+        "bundle": "libvericull_core_v5.so.sigstore.json",
+        "fulcio_chain_verified": true,
+        "fulcio_san_uri": "https://github.com/RISCON-Labs/vericull/.github/workflows/slsa-release.yml@refs/heads/main",
+        "git_commit": "23b0aedf85b8492e93c3e73c35d6b5bcb367bb5a",
+        "invocation_id": "https://github.com/RISCON-Labs/vericull/actions/runs/45757320472/attempts/1",
+        "rekor_integrated_time": 1795668406,
+        "rekor_log_index": 4118652972,
+        "rekor_root_hash": "39ed2115beb6add985aca175c9105a7b02b879f78cade74cf6d3943df98c5aa4",
+        "rekor_tree_size": 3996748713,
+        "release_ref": "refs/heads/main",
+        "runner_environment": "github-hosted",
+        "subject_name": "libvericull_core_v5.so",
+        "subject_sha256": "bb60091169a79ca54e22707559323aa6301fd2c8a9fe67ec773deb84fc1d1cd8",
+        "verified": true
+      },
+      "manifest": {
+        "bundle": "vericull-v5-repro-manifest.json.sigstore.json",
+        "fulcio_chain_verified": true,
+        "fulcio_san_uri": "https://github.com/RISCON-Labs/vericull/.github/workflows/slsa-release.yml@refs/heads/main",
+        "git_commit": "23b0aedf85b8492e93c3e73c35d6b5bcb367bb5a",
+        "invocation_id": "https://github.com/RISCON-Labs/vericull/actions/runs/45757320472/attempts/1",
+        "rekor_integrated_time": 1795668407,
+        "rekor_log_index": 4118652998,
+        "rekor_root_hash": "7392b140c1c3e50c14c52168c102af23320ce0506e03884c5b90b399e1956a34",
+        "rekor_tree_size": 3996748737,
+        "release_ref": "refs/heads/main",
+        "runner_environment": "github-hosted",
+        "subject_name": "vericull-v5-repro-manifest.json",
+        "subject_sha256": "ffd606b3abc3680313325336a75af20c9bd15425a3cd9fde9c2f866a7ad522c1",
+        "verified": true
+      }
+    },
+    "level": "SLSA Build Provenance v1.0 (GitHub-hosted OIDC Fulcio + Public Rekor)",
+    "negative_control_forged_fulcio_cert_refused": true,
+    "negative_control_wrong_subject_refused": true,
+    "release_ref": "refs/heads/main",
+    "repo_url": "https://github.com/RISCON-Labs/vericull",
+    "workflow": ".github/workflows/slsa-release.yml"
+  },
+  "status": "PASS",
+  "transparency_anchors": {
+    "negative_controls": {
+      "NC-TR-01_rekor_set": {
+        "error_code": "ANCHOR_E_REKOR_SET",
+        "passed": true,
+        "refused": true
+      },
+      "NC-TR-02_rekor_inclusion": {
+        "error_code": "ANCHOR_E_REKOR_INCLUSION",
+        "passed": true,
+        "refused": true
+      },
+      "NC-TR-03_rekor_checkpoint": {
+        "error_code": "ANCHOR_E_REKOR_CHECKPOINT",
+        "passed": true,
+        "refused": true
+      },
+      "NC-TR-04_payload_tamper": {
+        "error_code": "ANCHOR_E_REKOR_PAYLOAD",
+        "passed": true,
+        "refused": true
+      },
+      "NC-TR-05_digicert_wrong_digest": {
+        "error_code": "ANCHOR_E_TSA_VERIFY",
+        "passed": true,
+        "refused": true
+      },
+      "NC-TR-05_freetsa_wrong_digest": {
+        "error_code": "ANCHOR_E_TSA_VERIFY",
+        "passed": true,
+        "refused": true
+      },
+      "NC-TR-06_trust_pin_tamper": {
+        "error_code": "ANCHOR_E_TRUST_PIN",
+        "passed": true,
+        "refused": true
+      }
+    },
+    "verification": {
+      "payload_sha256": "8369155a0f8ac399211a04aeece7819f3b6ba486ded19e820ddfe3d88108a7da",
+      "public_anchors_verified": true,
+      "rekor": {
+        "integrated_time": 1795691885,
+        "log_index": 4124770735,
+        "publisher_fingerprint_sha256": "01805aa7bbb121f13be7eb03b5a541b9ce474a46c4ed73e88a38f9474c976c09",
+        "root_hash": "901af2c5ce5f849e9087cc69cc3b1cafe808779d4666a29f6d1285207134df14",
+        "tree_size": 4002866517,
+        "uuid": "108e9186e8c5677a0816c067886c328447ed10f801dec1ba6c9da3643c9e921b8ce0126d9c1c67a2",
+        "verified": true
+      },
+      "rfc3161_tsa": {
+        "digicert": {
+          "gen_time_utc": "2026-11-26T11:18:06Z",
+          "tsa": "digicert",
+          "tsr_sha256": "484b5b7ad519178e888df0eacfe5a22d2ac5709174875f143a58ce1c71f422aa",
+          "verified": true
+        },
+        "freetsa": {
+          "gen_time_utc": "2026-11-26T11:18:05Z",
+          "tsa": "freetsa",
+          "tsr_sha256": "a2ebf99425edfed08be2a2a1f94cad01ef8b5d88a101f5c53569ba25456b01f4",
+          "verified": true
+        }
+      },
+      "riscon_silrok": {
+        "declared_payload_sha256": "8369155a0f8ac399211a04aeece7819f3b6ba486ded19e820ddfe3d88108a7da",
+        "note": "Local operator seal log reference only; no embedded cryptographic inclusion proof is present in the public bundle. Public offline cryptographic verification covers Rekor, FreeTSA, and DigiCert.",
+        "receipt_id": "S-20261126-0567",
+        "status": "unverified_external_reference",
+        "verified": false
+      },
+      "schema": "vericull.transparency-anchors.v1",
+      "unverified_external_references": [
+        "riscon_silrok"
+      ],
+      "verified": true,
+      "verified_anchor_count": 3,
+      "verified_anchors": [
+        "rekor",
+        "freetsa",
+        "digicert"
+      ]
+    }
+  },
+  "two_builder_reproducibility": {
+    "kit_sha256_local_and_ci_and_cvm": "55ffb134d88703b7636a44252c1aae3f361c615e5feec0834a48609d969800e6",
+    "linux_x86_64_so_sha256_azure_sev_snp_cvm": "bb60091169a79ca54e22707559323aa6301fd2c8a9fe67ec773deb84fc1d1cd8",
+    "linux_x86_64_so_sha256_github_actions": "bb60091169a79ca54e22707559323aa6301fd2c8a9fe67ec773deb84fc1d1cd8",
+    "local_darwin_arm64_dylib_sha256_anchored": "cc87845d69fb04f76482685578565d513b2b8a82f19f52dafd003f85f5fb1465",
+    "slsa_manifest_raw_sha256": "ffd606b3abc3680313325336a75af20c9bd15425a3cd9fde9c2f866a7ad522c1",
+    "source_date_epoch": 1794355200,
+    "tee_bundle_raw_sha256": "25ba019a807344af7d5d61fa16a889713658bf0baa5217d0a49e22303b1bb82e",
+    "two_builder_bit_identical": true
+  },
+  "worker_bundle_proof": {
+    "config": "wrangler.example.json",
+    "excluded_non_deployed_files": [
+      "README.md",
+      "*.map"
+    ],
+    "file_count": 1,
+    "files": {
+      "worker.js": {
+        "bytes": 413410,
+        "sha256": "02797ab99f271f588aa6a565e381a397529b0fbed1600e2b008daa1bdcdc8883"
+      }
+    },
+    "repro_self_check_identical": true,
+    "source_inputs": {
+      "public/scripts/verifier-core-v5-audit.js": {
+        "bytes": 11437,
+        "sha256": "00e2458b0423de4032c08032df884f849135f59ecf1e4d81a7229c2c5fbb9b01"
+      },
+      "public/scripts/verifier-core-v5-features.js": {
+        "bytes": 12076,
+        "sha256": "1b05f487326ed76333dca8545b679fc2206114bb56c00fac927206d3e75cede0"
+      },
+      "public/scripts/verifier-core-v5-lex.js": {
+        "bytes": 14073,
+        "sha256": "051d2b6b248b75403352c6c7d3dc04f88c5821bc266e865483c76a78ff445fad"
+      },
+      "public/scripts/verifier-core-v5-lexaux.js": {
+        "bytes": 15403,
+        "sha256": "6810cb86aeb4f742a31901e8f16ec5d7ad5e493ce4102046a9810d353e13c73b"
+      },
+      "public/scripts/verifier-core-v5-receipt.js": {
+        "bytes": 16999,
+        "sha256": "03647117d0f4d0a375ad1375d6d2563bb00c0e15fa926f2f34b11ddee21410e1"
+      },
+      "public/scripts/verifier-core-v5.js": {
+        "bytes": 54611,
+        "sha256": "d6a5e50fc7ef0b20eea02edfaed02a7d76b8cb57482f2882360670965067f767"
+      },
+      "public/scripts/verifier-core.js": {
+        "bytes": 164698,
+        "sha256": "ec13a5effe76217ea74f47e75cf23c8d0fcae9b4c5b5593f4ab11bc9b5fde68e"
+      },
+      "src/family-gates.js": {
+        "bytes": 63623,
+        "sha256": "7143ffb558d1936daddff1aa54e327b688536200fb69f8f4e0cd4577918c3647"
+      },
+      "src/ntsb.js": {
+        "bytes": 4759,
+        "sha256": "1096f56110bd273fbc2f17e35abb013e5fe6b4da12d4954cf2822b5e7fcd3fa8"
+      },
+      "src/request-body.js": {
+        "bytes": 1067,
+        "sha256": "30e8ae9b60d05a23f9c78ea06221a0063d5b368b227dcd8bd163ed4228152ebe"
+      },
+      "src/sarif.js": {
+        "bytes": 13287,
+        "sha256": "b84bcaca002f181e57b714773874f7c36c384821668bb99b411445003d725d46"
+      },
+      "src/token-store.js": {
+        "bytes": 6803,
+        "sha256": "bd3f7bcb13676101a2c215c40dabd6257ea1e2c7b65296e716d6def77f0e6425"
+      },
+      "src/worker.js": {
+        "bytes": 123180,
+        "sha256": "f068c753a4dd7b6d10b83413568ede34941ddc01c41f11915f43431ef798089d"
+      },
+      "wrangler.example.json": {
+        "bytes": 703,
+        "sha256": "d77cfd5988ab5d4b329ca8987470bab2b34eb819a56b1eb1ed73b439cf69c65c"
+      }
+    },
+    "worker_bundle_manifest_sha256": "4e91db80f804b0c602c407be3a069e6a8a1c0ef95a657b7f29b9b5718cd10eb9",
+    "wrangler_version": "4.168.0"
+  }
+}

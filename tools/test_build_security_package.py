@@ -10,7 +10,7 @@ import sys
 import tempfile
 import unittest
 
-from build_security_package import SOURCES
+from build_security_package import COMMENT_SOURCE, FROZEN_NAME, SITE, SOURCES
 
 
 class SecurityPackageReleaseTest(unittest.TestCase):
@@ -77,6 +77,47 @@ class SecurityPackageReleaseTest(unittest.TestCase):
         self.run_builder("--check")
         self.assertEqual(self.archive.read_bytes(), raw)
         self.assertEqual(self.checksum.read_text(encoding="utf-8"), f"{hashlib.sha256(raw).hexdigest()}  {self.archive.name}\n")
+
+    def use_frozen_fixture(self):
+        root = self.builder.parent.parent
+        for source in SOURCES.values():
+            shutil.copyfile(SITE / source, root / source)
+        self.archive = self.archive.with_name(FROZEN_NAME + ".tar.gz")
+        self.checksum = self.checksum.with_name(FROZEN_NAME + ".sha256")
+        for path in (self.archive, self.checksum, self.archive.with_name(COMMENT_SOURCE + ".tar.gz")):
+            shutil.copyfile(SITE / "public/downloads" / path.name, path)
+        self.run_builder("--check")
+        return root
+
+    def test_frozen_release_rejects_changes_inside_and_outside_renamed_blocks(self):
+        root = self.use_frozen_fixture()
+        for path, old, new in (
+            ("tools/security_case.mjs", b"// </review-pure>", b"// </other-pure>"),
+            ("tools/review_security_evidence.mjs", b"function reviewExitCode", b"function otherExitCode"),
+            (SOURCES["README.md"], b"SHA256SUMS", b"SHA256SUMx"),
+        ):
+            with self.subTest(path=path):
+                target = root / path
+                original = target.read_bytes()
+                self.assertIn(old, original)
+                target.write_bytes(original.replace(old, new, 1))
+                self.assertIn("differs from the current package sources",
+                              self.run_builder("--check", succeeds=False).stderr)
+                target.write_bytes(original)
+
+    def test_frozen_release_rejects_repacked_archive_even_with_matching_sidecar(self):
+        self.use_frozen_fixture()
+        raw = gzip.compress(gzip.decompress(self.archive.read_bytes()), compresslevel=1, mtime=0)
+        self.archive.write_bytes(raw)
+        self.checksum.write_text(f"{hashlib.sha256(raw).hexdigest()}  {self.archive.name}\n", encoding="utf-8")
+        self.assertIn("frozen archive SHA-256", self.run_builder("--check", succeeds=False).stderr)
+
+    def test_frozen_release_rejects_changed_historical_source(self):
+        self.use_frozen_fixture()
+        source = self.archive.with_name(COMMENT_SOURCE + ".tar.gz")
+        source.write_bytes(source.read_bytes() + b"x")
+        self.assertIn("Historical CLI source archive SHA-256 mismatch",
+                      self.run_builder("--check", succeeds=False).stderr)
 
 
 if __name__ == "__main__":

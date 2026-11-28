@@ -15,7 +15,7 @@
   <meta property="og:url" content="https://vericull.risconlabs.com/ko/">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://vericull.risconlabs.com/#website","url":"https://vericull.risconlabs.com/","name":"Vericull","description":"소스 구간 검사, VCSF-36 64-트리 분류기, RTL 검사, Ed25519 영수증을 갖춘 오픈소스 근거 게이트.","inLanguage":["en","ko"],"publisher":{"@type":"Organization","name":"RISCON Labs","url":"https://risconlabs.com/"}},{"@type":"SoftwareApplication","@id":"https://vericull.risconlabs.com/#software","name":"Vericull","url":"https://vericull.risconlabs.com/ko/","description":"소스 구간 검사, VCSF-36 64-트리 분류기, RTL 검사, Ed25519 영수증을 갖춘 오픈소스 근거 게이트.","inLanguage":"ko","applicationCategory":"SecurityApplication","operatingSystem":"Linux, macOS, Windows","softwareRequirements":"Python 3.9 or later for the CLI, or a current web browser for the workbench","softwareVersion":"4.0.0","license":"https://vericull.risconlabs.com/LICENSE.txt","downloadUrl":"https://vericull.risconlabs.com/releases/vericull-oss-sdk-v4.tar.gz","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"RISCON Labs","url":"https://risconlabs.com/"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://vericull.risconlabs.com/#website","url":"https://vericull.risconlabs.com/","name":"Vericull","description":"소스 구간 검사, VCSF-36 64-트리 분류기, RTL 검사, Ed25519 영수증을 갖춘 오픈소스 근거 게이트.","inLanguage":["en","ko"],"publisher":{"@type":"Organization","name":"RISCON Labs","url":"https://risconlabs.com/"}},{"@type":"SoftwareApplication","@id":"https://vericull.risconlabs.com/#software","name":"Vericull","url":"https://vericull.risconlabs.com/ko/","description":"소스 구간 검사, VCSF-36 64-트리 분류기, RTL 검사, Ed25519 영수증을 갖춘 오픈소스 근거 게이트.","inLanguage":"ko","applicationCategory":"SecurityApplication","operatingSystem":"Linux, macOS, Windows","softwareRequirements":"Python 3.9 or later for the CLI, or a current web browser for the workbench","softwareVersion":"5.0.0","license":"https://vericull.risconlabs.com/LICENSE.txt","downloadUrl":"https://vericull.risconlabs.com/releases/vericull-oss-sdk-v5.tar.gz","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"RISCON Labs","url":"https://risconlabs.com/"}}]}</script>
   <link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/red-hat-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,7 +25,7 @@
 <body>
   <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
 
-  <header class="site-nav has-domain">
+  <header class="site-nav">
     <div class="wrap nav-inner">
       <a class="brand" href="/ko/">
         <span class="brand-aperture" aria-hidden="true"></span>
@@ -38,9 +38,8 @@
         <a href="/ko/suite/">5대 서비스</a>
         <a href="/ko/docs/">기술 사양</a>
       </nav>
-      <div class="nav-right has-domain">
+      <div class="nav-right">
         <a class="ghost-link nav-ntsb nav-product" href="/ko/ntsb/" aria-label="Vericull NTSB">NTSB</a>
-        <a class="ghost-link nav-ntsb nav-product" href="/ko/domainre/" aria-label="Vericull Domain">DOMAIN</a>
         <a class="ghost-link nav-release" href="/ko/downloads/">OSS v4.0</a>
         <a class="btn btn-primary btn-compact nav-cta" href="/ko/pilot/">무료 CI 키</a>
         <details class="site-menu" id="site-menu">
@@ -72,15 +71,6 @@
             <ul class="site-menu-list">
               <li><a href="/ko/ntsb/"><strong>조사 워크벤치</strong><span>사고 로그를 보존하고 근거를 확인해 분석을 재현합니다.</span></a></li>
               <li><a href="/ko/ntsb/#intake"><strong>사고 접수</strong><span>조사할 사고의 로그를 접수합니다.</span></a></li>
-            </ul>
-          </section>
-          <section class="site-menu-section">
-            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL DOMAIN</span> 실행 파일 역설계</h2>
-            <ul class="site-menu-list">
-              <li><a href="/ko/domainre/"><strong>분석기</strong><span>Mach-O arm64 프로그램을 브라우저 안에서 분석합니다. 파일은 브라우저 밖으로 전송되지 않습니다.</span></a></li>
-              <li><a href="/ko/domainre/how/"><strong>분석 방법</strong><span>분석기 네 가지와 등급 체계, 봉인 방식, 브라우저 실행 환경을 설명합니다.</span></a></li>
-              <li><a href="/ko/domainre/record/"><strong>실측 기록</strong><span>엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지 측정한 기록입니다.</span></a></li>
-              <li><a href="/ko/domainre/limits/"><strong>범위와 한계</strong><span>분석 범위, 판정 유보 항목, 미지원 범위를 안내합니다.</span></a></li>
             </ul>
           </section>
           <section class="site-menu-section">
@@ -143,11 +133,7 @@
         <div class="mockup-stage hero-ide-stage" id="workbench">
           <div class="macos-window" role="region" aria-labelledby="wb-window-title">
             <div class="macos-titlebar">
-              <div class="macos-dots" aria-hidden="true">
-                <span class="macos-dot"></span>
-                <span class="macos-dot"></span>
-                <span class="macos-dot"></span>
-              </div>
+              <div class="macos-dots" role="group" aria-label="창 제어" data-reopen-label="창 다시 열기"><button type="button" class="macos-dot macos-dot--close" data-macos-action="close" aria-label="창 닫기"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.6 3.6l4.8 4.8M8.4 3.6L3.6 8.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--minimize" data-macos-action="minimize" aria-expanded="true" aria-label="창 접기" data-label-minimize="창 접기" data-label-expand="창 열기"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.1 6h5.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--zoom" data-macos-action="zoom" aria-pressed="false" aria-label="창 확대" data-label-zoom="창 확대" data-label-unzoom="원래 크기로"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph macos-dot-glyph--enter" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.2 7.1V3.2h3.9zM8.8 4.9v3.9H4.9z" fill="currentColor"/></svg><svg class="macos-dot-glyph macos-dot-glyph--exit" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.6 5.4h2.8V2.6zM9.4 6.6H6.6v2.8z" fill="currentColor"/></svg></span></button></div>
               <div class="macos-title" id="wb-window-title" lang="en">vericull-ide v4.0 — 7-Mode VCND · VCSF-36 64t · Tab 06 RTL · Ed25519</div>
               <div class="macos-status" id="wb-bundle-status" role="status">기준 사건 기록 5건 검증 중…</div>
             </div>
@@ -387,7 +373,7 @@
               <h3 class="heading-sm">통합 Python & C11 오픈소스 SDK</h3>
               <p class="body-sm mt-8">외부 패키지 없이 pip install . 또는 python3 -I vericull_cli.py 단일 파일로 11개 명령을 실행합니다.</p>
             </div>
-            <a class="btn btn-primary btn-compact" href="/ko/downloads/">OSS SDK v4 다운로드 →</a>
+            <a class="btn btn-primary btn-compact" href="/ko/downloads/">OSS SDK v5 다운로드 →</a>
           </article>
         </div>
       </div>
@@ -417,7 +403,7 @@
           <div class="mockup-stage">
             <div class="macos-window">
               <div class="macos-titlebar">
-                <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+                <div class="macos-dots" role="group" aria-label="창 제어" data-reopen-label="창 다시 열기"><button type="button" class="macos-dot macos-dot--close" data-macos-action="close" aria-label="창 닫기"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.6 3.6l4.8 4.8M8.4 3.6L3.6 8.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--minimize" data-macos-action="minimize" aria-expanded="true" aria-label="창 접기" data-label-minimize="창 접기" data-label-expand="창 열기"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.1 6h5.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--zoom" data-macos-action="zoom" aria-pressed="false" aria-label="창 확대" data-label-zoom="창 확대" data-label-unzoom="원래 크기로"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph macos-dot-glyph--enter" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.2 7.1V3.2h3.9zM8.8 4.9v3.9H4.9z" fill="currentColor"/></svg><svg class="macos-dot-glyph macos-dot-glyph--exit" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.6 5.4h2.8V2.6zM9.4 6.6H6.6v2.8z" fill="currentColor"/></svg></span></button></div>
                 <div class="macos-title">vcnd-7mode-inspector — pkg/raft/lease_renew.go</div>
                 <div class="macos-status">2/2 통과 · VC-R01 불변량</div>
               </div>
@@ -477,7 +463,7 @@
           <div class="mockup-stage">
             <div class="macos-window">
               <div class="macos-titlebar">
-                <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+                <div class="macos-dots" role="group" aria-label="창 제어" data-reopen-label="창 다시 열기"><button type="button" class="macos-dot macos-dot--close" data-macos-action="close" aria-label="창 닫기"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.6 3.6l4.8 4.8M8.4 3.6L3.6 8.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--minimize" data-macos-action="minimize" aria-expanded="true" aria-label="창 접기" data-label-minimize="창 접기" data-label-expand="창 열기"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.1 6h5.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--zoom" data-macos-action="zoom" aria-pressed="false" aria-label="창 확대" data-label-zoom="창 확대" data-label-unzoom="원래 크기로"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph macos-dot-glyph--enter" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.2 7.1V3.2h3.9zM8.8 4.9v3.9H4.9z" fill="currentColor"/></svg><svg class="macos-dot-glyph macos-dot-glyph--exit" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.6 5.4h2.8V2.6zM9.4 6.6H6.6v2.8z" fill="currentColor"/></svg></span></button></div>
                 <div class="macos-title">vericull-gbdt-v4-64t — OOF AUROC 0.9946 · F1 0.9500</div>
                 <div class="macos-status">정밀도 0.9500 · 재현율 0.9500</div>
               </div>
@@ -525,7 +511,7 @@
           <div class="mockup-stage">
             <div class="macos-window">
               <div class="macos-titlebar">
-                <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+                <div class="macos-dots" role="group" aria-label="창 제어" data-reopen-label="창 다시 열기"><button type="button" class="macos-dot macos-dot--close" data-macos-action="close" aria-label="창 닫기"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.6 3.6l4.8 4.8M8.4 3.6L3.6 8.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--minimize" data-macos-action="minimize" aria-expanded="true" aria-label="창 접기" data-label-minimize="창 접기" data-label-expand="창 열기"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.1 6h5.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--zoom" data-macos-action="zoom" aria-pressed="false" aria-label="창 확대" data-label-zoom="창 확대" data-label-unzoom="원래 크기로"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph macos-dot-glyph--enter" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.2 7.1V3.2h3.9zM8.8 4.9v3.9H4.9z" fill="currentColor"/></svg><svg class="macos-dot-glyph macos-dot-glyph--exit" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.6 5.4h2.8V2.6zM9.4 6.6H6.6v2.8z" fill="currentColor"/></svg></span></button></div>
                 <div class="macos-title">vcvd-seal-ledger — VC-R04 (attempts &ge; 4 &amp; wilson_lower &ge; 0.50)</div>
                 <div class="macos-status">5/5 서명 V4</div>
               </div>
@@ -640,11 +626,11 @@
           <article class="rate-row" aria-labelledby="dist-sdk">
             <div>
               <p class="eyebrow">MACOS .DYLIB · LINUX .SO · 재현 가능한 코퍼스</p>
-              <h3 class="heading" id="dist-sdk">네이티브 C11/C++17 & 코퍼스 SDK v4</h3>
+              <h3 class="heading" id="dist-sdk">네이티브 C11/C++17 & 코퍼스 SDK v5</h3>
               <p class="rate-price mt-12">MIT / Apache-2.0 <span class="body-sm">· 소스 아카이브</span></p>
               <p class="rate-price-sub">압축 해제 후 make corpus train test로 검증한 소스 아카이브</p>
               <div class="cta-row">
-                <a class="btn btn-secondary btn-compact" href="/ko/downloads/">OSS SDK v4 다운로드 →</a>
+                <a class="btn btn-secondary btn-compact" href="/ko/downloads/">OSS SDK v5 다운로드 →</a>
               </div>
             </div>
             <ul class="rate-deliverables">
@@ -728,7 +714,7 @@
             </li>
             <li><a href="/ko/docs/">기술 사양 및 C11 ABI</a></li>
             <li><a href="/ko/integrations/">CI 및 샌드박스 연동</a></li>
-            <li><a href="/ko/downloads/">OSS SDK v4.0 다운로드</a></li>
+            <li><a href="/ko/downloads/">OSS SDK v5.0 다운로드</a></li>
             <li><a href="/ko/pilot/">무료 CI 키·검증키 레지스트리</a></li>
           </ul>
         </div>

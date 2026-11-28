@@ -24,7 +24,7 @@ const hex = (address) => formatAddress(address);
 const size = (bytes) => (bytes >= 1048576 ? `${num(Math.round(bytes / 104857.6) / 10)} MB` : fill(S.bytes, { count: num(bytes) }));
 const say = (text) => { els.status.textContent = text; };
 
-// <astra-pure name="formatAddress">
+// <review-pure name="formatAddress">
 // A 64-bit address as hexadecimal without passing it through an IEEE-754 Number. The engine
 // worker hands over addresses beyond Number.MAX_SAFE_INTEGER as decimal strings (and a report may
 // carry "0x..." strings or BigInts); safe integers arrive as numbers. Anything that is not an
@@ -37,7 +37,7 @@ function formatAddress(address) {
   if (value === null || value < 0n) return String(address);
   return `0x${value.toString(16)}`;
 }
-// </astra-pure>
+// </review-pure>
 
 function el(tag, text, attrs) {
   const node = document.createElement(tag);
@@ -165,7 +165,7 @@ function showReport(report, seconds) {
   $("vd-result-title").focus();
 }
 
-// <astra-pure name="createStartup">
+// <review-pure name="createStartup">
 // P3-N6: the startup promise of one worker with a single settle. The first of ready, an engine
 // error, drop() or the timeout wins; later calls do nothing, and the timer is cleared whichever
 // way it ends. The promise is never left pending.
@@ -198,7 +198,7 @@ function createStartup(timeoutMs, timeoutError) {
     isOpen: () => open,
   };
 }
-// </astra-pure>
+// </review-pure>
 
 function busy(on) {
   els.file.disabled = on || !manifest;

@@ -1,5 +1,4 @@
-// Round-5 regression tests. One test per finding ID from the GPT-6.2 Astra Round-5 reports
-// (vericull_r5_astra_turn1.md and vericull_r5_astra_turn2.md). Each test fails on the Round-4 code.
+// Round-5 regression tests. Each case targets behavior present in Round 4.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -32,15 +31,15 @@ const read = (rel) => readFileSync(join(SITE, rel), "utf8");
 function py(code) {
   const run = spawnSync(
     "python3",
-    ["-I", "-c", `import json, sys\nsys.path.insert(0, ${JSON.stringify(SITE)})\nsys.path.insert(0, ${JSON.stringify(join(SITE, "tools"))})\nfrom vericull import core, suite, cli\n${code}`],
+    ["-I", "-B", "-c", `import json, sys\nsys.path.insert(0, ${JSON.stringify(SITE)})\nsys.path.insert(0, ${JSON.stringify(join(SITE, "tools"))})\nfrom vericull import core, suite, cli\n${code}`],
     { cwd: SITE, encoding: "utf8" }
   );
   assert.equal(run.status, 0, `python exited ${run.status}:\n${run.stderr}`);
   return JSON.parse(run.stdout);
 }
 function pure(rel, name) {
-  const m = new RegExp(`// <astra-pure name="${name}">([\\s\\S]*?)// </astra-pure>`).exec(read(rel));
-  assert.ok(m, `${rel} has no astra-pure block ${name}`);
+  const m = new RegExp(`// <review-pure name="${name}">([\\s\\S]*?)// </review-pure>`).exec(read(rel));
+  assert.ok(m, `${rel} has no review-pure block ${name}`);
   return new Function(`${m[1]}\nreturn ${name};`)();
 }
 
@@ -380,7 +379,7 @@ test("R5 R3-10 / R5-10 / R4-14 / R5-17 release builder: journaled promotion, ver
 
 test("R5-8 the preset gate rebuilds the signed digest under the preset's own schema", () => {
   const expectedPresetReceiptDigest = pure("tools/check_site.mjs", "expectedPresetReceiptDigest");
-  const sha = (buf) => spawnSync("python3", ["-I", "-c", "import hashlib,sys;print(hashlib.sha256(sys.stdin.buffer.read()).hexdigest())"], { input: buf, encoding: "utf8" }).stdout.trim();
+  const sha = (buf) => spawnSync("python3", ["-I", "-B", "-c", "import hashlib,sys;print(hashlib.sha256(sys.stdin.buffer.read()).hexdigest())"], { input: buf, encoding: "utf8" }).stdout.trim();
   const entries = [...DOC.rtl_presets.map((r) => ["rtl-prove", r]), ...Object.entries(DOC.suite_presets)];
   assert.equal(entries.length >= 6, true);
   for (const [svc, entry] of entries) {

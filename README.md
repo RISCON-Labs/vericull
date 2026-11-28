@@ -1,21 +1,31 @@
-# Vericull v4.0.1
+# Vericull v5.0.0
 
 ![CI](https://github.com/RISCON-Labs/vericull/actions/workflows/ci.yml/badge.svg)
-![Version 4.0.1](https://img.shields.io/badge/version-4.0.1-blue)
+![Version 5.0.0](https://img.shields.io/badge/version-5.0.0-blue)
 ![License MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-green)
-![Signed artifacts 37](https://img.shields.io/badge/Ed25519--signed%20artifacts-37-informational)
+![v4 signed artifacts 37](https://img.shields.io/badge/Ed25519--signed%20artifacts-37-informational)
 ![Status NOT_ACCREDITED_DRY_LAB_ONLY](https://img.shields.io/badge/status-NOT__ACCREDITED__DRY__LAB__ONLY-lightgrey)
 
-**Vericull is a deterministic evidence gate for findings made by scanners and language models.** A finding says "this line is vulnerable" and cites source bytes. Vericull reads those bytes itself, decides whether the claim is supported, and signs the decision with Ed25519. A refusal is signed too. No language model runs inside the gate.
+**Vericull is a deterministic evidence gate for findings made by scanners and language models.** A finding says "this line is vulnerable" and cites source bytes. Vericull reads those bytes itself and decides whether the claim is supported. The Edge service signs the decision with Ed25519, and a refusal is signed too. The local commands return a decision or receipt, and the suite CLI signs it when given a signing key. No language model runs inside the gate.
 
 This repository is the open-source verification core of Vericull, the audit organization of [RISCON Labs](https://risconlabs.com/overview). RISCON Labs runs research groups in medicine, law, defense, energy and finance, and works under one premise stated by its founder:
 
 > **One human audits one ASI. What leads is existence, not capability.**
-> Byung Chul (Alex) Lee, Founder, RISCON Labs
+> Founder, RISCON Labs
 
 One auditor cannot reread everything a machine produces. The auditor needs a gate whose verdicts anyone can recompute on another machine without trusting the publisher. This repository is that gate, together with the evidence that it reproduces.
 
-## What is here
+## Changes since v4.0.1
+
+The v5 source tree adds an ISO C11 engine with ABI 500, a semantic evidence evaluator, recorded build provenance and seven business-specific evidence gates. The v5 manifest names 18 artifacts. Its Merkle dossier contains 62 leaves, and its four attestation entries extend the v4.0.1 checkpoint at epoch 16. See the [phase records](./CHANGELOG.md) and [protocol](./docs/audit/VERICULL-V5-AUDIT-PROTOCOL.md).
+
+The Phase 18 fixtures are locally written minimal reproductions of public CVE and CWE patterns. Each fixture supplies a claim and a runnable harness. Vericull runs the harness and checks the resulting signed witness.
+
+Vericull identified 0/24 positives from source on the 48-case project holdout and 23/24 with signed witnesses. In 31 of those 48 cases a normalized template also occurred in training. On a separate 24-case holdout without template overlap, Vericull identified 0/12 positives from source and 12/12 with signed witnesses.
+
+The SDK archives and historical evidence carry their own versions and hashes. The public checkout incorporates later documentation and CI corrections. See [known limitations](./KNOWN-LIMITATIONS.md) for differences between the checkout and the sealed distributions.
+
+## Retained v4 baseline
 
 | Part | What it is |
 |---|---|
@@ -33,15 +43,20 @@ One auditor cannot reread everything a machine produces. The auditor needs a gat
 
 ```bash
 git clone https://github.com/RISCON-Labs/vericull && cd vericull
+python3 -B -m vericull verify public/data/forensic-dossiers.json
 make verify-all
 ```
 
-The run takes about ten minutes on a laptop. It builds the native engine from source, replays every check, and ends with `"verify": "ok"`, 7 of 7 pillars passing, and the negative-control suite at 30 pass, 0 fail, 1 documented skip. Hosted CI runs the same checks on Ubuntu 24.04 with GCC and with Clang, and on macOS arm64.
+The first command needs only Python. It takes about a second and ends with `VERIFIED 5 dossiers`. The second is the full verification and takes about ten minutes on a laptop. It needs permission to start `sandbox-exec` on macOS or an unprivileged user namespace on Linux, so it does not run inside most containers.
+
+`make verify-all` verifies the recorded Phase 18 evidence. The published witness run used macOS Seatbelt. Hosted Linux observations, including a stock runner where the launcher refuses to run, are reproduced in [docs/audit/phase18-linux-witness-appendix.md](docs/audit/phase18-linux-witness-appendix.md). If your Mac's toolchain differs from the one used at signing, Phase 19 reports `darwin-repro=not-compared` and leaves the Darwin byte comparison unverified.
+
+The v4 baseline checks include the seven H-00 pillars and the documented clean-room negative-control contract (30 passes and one skip). The workflow defines Linux GCC, Linux Clang and macOS jobs. A result for a given checkout requires running that revision.
 
 ## What it does not claim
 
 - The classifier scores are measured on 480 generated fixtures. They show that the model recovers the generator's labelling rules. They are not field accuracy.
-- The gate does not observe test runs. Attempt and pass counts are reported by the submitter, and the gate refuses impossible counts.
+- The v4 gate uses the attempt and pass counts reported by the submitter. It rejects impossible counts.
 - A passing run means the checks reproduce. It is not an accreditation: every report carries `machine_gate_verdict: REQUIRES_HUMAN_AUDIT` and leaves the human decision empty.
 - Known limits are listed in [`KNOWN-LIMITATIONS.md`](./KNOWN-LIMITATIONS.md), including lexer blind spots and a WebCrypto difference between Node.js versions.
 
@@ -57,13 +72,15 @@ One person directs, audits and releases Vericull. Model agents from several mode
 - **License**: Dual-licensed under **`MIT OR Apache-2.0`** ([`LICENSE-MIT`](./LICENSE-MIT) / [`LICENSE-APACHE`](./LICENSE-APACHE))
 - **Runtime Dependencies**: offline verification and adjudication need **zero** external Python packages (pure stdlib), a standard C11 / C++17 toolchain, and native WebCrypto / ES Modules. Inside a checkout, pass `-B` to prevent `__pycache__` writes: the standalone single-file scripts (`vericull_cli.py`, `vericull_verify.py`) run isolated with `python3 -I -B`, and the uninstalled package in an unpacked checkout runs with `python3 -B -m vericull` without `-I` (installed `.venv/bin/vericull` entry points import from `.venv` site-packages; see Quickstart). Production key generation and signing (`keygen`, `sign`, and signing a receipt with `--key-file`) are the one exception: they require the `cryptography` package installed in that Python environment and fail closed with `SigningProviderError` when it is absent
 
-Repository: `RISCON-Labs/vericull`. This is the public clean-room release candidate for **`v4.0.1`** (append-only reseal of private sealed `v4.0.0` commit `7182e37`; as a publisher release-process step, the public GitHub tag `v4.0.1` is created only after all three hosted CI `verify` legs pass, and tag push triggers `release-checkpoint-gate` requiring external `vars.VERICULL_PRIOR_ATTESTATION_HEAD`). Among the 37 direct Ed25519-signed assurance-manifest entries, 5 changed to redact unpublished internal gateway routing strings and internal USD spend fields in `docs/audit/integration-contract.json` (`integration-contract.json`, `merkle-dossier.json`, `phase9-cleanroom-merkle-report.json`, `attestation-chain.json`, and `h00-audit-report.json`), while the other 32 direct manifest entries remain byte-identical to `7182e37`; engine sources (`include/vericull_core.h`, `native/vericull_core.cpp`), the trained GBDT model (`native/vericull-gbdt-v4.json`), remaining corpora, and `public/audit/libvericull_core.dylib` are bound transitively via Merkle leaves and SHA-256 pins inside signed artifacts and likewise remain byte-identical to `7182e37` (see signed-wording erratum in [`KNOWN-LIMITATIONS.md` §6.6](./KNOWN-LIMITATIONS.md#66-errata-and-retained-wording-in-sealed-v401-artifacts-tracked-for-v500-reseal)). Unsigned public-export packaging, verifier hardening, and tests also changed (listed below and in [`CHANGELOG.md`](./CHANGELOG.md)). Once published, GitHub will tag `v4.0.1` and intentionally not tag `v4.0.0`. Cite the `v4.0.1` tag, not `main`: `main` will move to `v5.0.0` (see the mapping table).
+This is the source preparation tree for v5.0.0, based on the v4.0.1 public verification track.
 
 ---
 
 ## Verify this checkout offline
 
-Requirements: run as a **non-root user** (`make verify-all` fails closed under UID 0 so the unreadable-directory negative control in `NC-29b` is enforced); configured for Python 3.12 and Node.js 24 in `.github/workflows/ci.yml` (Ubuntu 24.04 GCC/Clang and macOS 15 AppleClang; hosted CI executes on repository push before public release; minimum target: Python 3.11+ standard library only, Node.js 24+ for `make verify-all` (on Node.js 20/22 the O1 small-order negative vector is accepted by the runtime WebCrypto and the gate fails closed; see `KNOWN-LIMITATIONS.md` §6.6 #19; `package.json` keeps `engines.node >=20.0.0` because it is hash-pinned); `pyproject.toml` keeps `>=3.9` to preserve the signed Phase 10 SBOM hash), a C11/C++17 compiler, `make`, `git`, `bash`, `tar`, `nm`, `z3` (for Phase 11 live `QF_BV` theorem checks inside `negative-controls.test.mjs`), and `sandbox-exec` (macOS; native Apple Silicon `arm64` is required to load the checked-in `arm64` dylib for full 4-runtime replay, whereas Intel macOS and Linux run the documented `ok_partial_platform` fresh source-build replay) or `unshare` with unprivileged user namespaces (Linux, for Phase 13 containment drills). No network access and no third-party Python package. (`make lint-workflow` is a separate publisher-only helper that parses `.github/workflows/ci.yml` and needs Ruby's stdlib `yaml` or PyYAML; `make verify-all` does not run it.)
+Run as a non-root user so the unreadable-directory control NC-29b can enforce its filesystem check. The CI matrix configures Python 3.12 and Node.js 24 on Ubuntu GCC/Clang and macOS 15 AppleClang. Use Node.js 24 or later for the verifier. Older WebCrypto runtimes accepted the small-order test vector described in `KNOWN-LIMITATIONS.md` §6.6 #19.
+
+For offline verification, provision a C11/C++17 toolchain, Clang with the wasm32 target, Z3, OpenSSL 3, make, Git, Bash, tar and nm. The recorded Worker dry run requires Wrangler 4.168.0 available to `npx --no-install`. The isolation controls require Seatbelt on macOS or unprivileged user namespaces on Linux. The v4 replay checks the preserved arm64 library on Apple Silicon and builds from source on other supported hosts. The Python checks use the standard library. `make lint-workflow` also requires Ruby YAML or PyYAML.
 
 ```bash
 make verify-all                                    # builds native from source, runs all checks below, cleans up
@@ -73,15 +90,15 @@ Or run individual verification components after building the native library:
 
 ```bash
 make native                                                  # builds native/libvericull_core.{dylib,so} from source
-python3 -I -B tools/h00_audit.py --verify                    # 7 pillars + Ed25519-signed 37-artifact manifest
-python3 -I -B tools/check_nc_tap.py --expect-state absent    # release negative-control gate (enforces 31-control roster + sole NC-21b skip)
+python3 -I -B tools/v4_baseline_archive.py -- python3 -I -B tools/h00_audit.py --verify
+python3 -I -B tools/v4_baseline_archive.py -- python3 -I -B tools/check_nc_tap.py --expect-state absent
 ```
 
 *(Raw `node --test tests/negative-controls.test.mjs` is diagnostic only: it does not enforce the 31-control roster, terminal TAP counts, or sole `NC-21b` skip-reason contract checked by `tools/check_nc_tap.py --expect-state absent`.)*
 
 *(Pass `-B` whenever running Python inside a checkout: `h00_audit.py --verify` fails closed if `__pycache__` or `*.pyc` exists under `vericull/`, `tools/`, `clouds/`, or `tests/`, and compiles helper modules directly from source bytes. If you ran Python without `-B`, remove those `__pycache__` directories before running `make verify-all`.)*
 
-Results measured locally on this export (macOS arm64, Apple clang 21.0.0, 2026-11-26, plain directory and a fresh `git init` clone alike; the GitHub Actions Ubuntu 24.04 GCC/Clang and `macos-15` matrix in `.github/workflows/ci.yml` executes on repository push):
+Historical v4.0.1 results measured (macOS arm64, Apple clang 21.0.0, 2026-11-26, plain directory and a fresh `git init` clone alike; the GitHub Actions Ubuntu 24.04 GCC/Clang and `macos-15` matrix in `.github/workflows/ci.yml` executes on repository push):
 
 | Step | Result |
 |---|---|
@@ -103,7 +120,7 @@ The H-00 result keeps `machine_gate_verdict: REQUIRES_HUMAN_AUDIT`, `composite_s
 |---|---|---|---|---|
 | **v4.0.0** | Superseded private/site baseline (superseded manifest SHA-256 `ef92491e…dc21`, excluded from this public export; Epochs 1–15 and all 3 sealed tarballs hold zero `integration-contract.json` entries, though any pre-cutover download of `v4.0.0` `assurance-manifest.json` or `merkle-dossier.json` from the live site would have carried the pre-redaction digest; not tagged on GitHub) | Phase 1 to 16 | Epoch 1 to 15 | C++17 engine behind a C11 header, ABI 401 and 402 |
 | **v4.0.1** | Sealed release candidate (staged for tag `v4.0.1` after 3-leg hosted CI passes; supersedes `v4.0.0` with 1-file source redaction: 5 of 37 signed artifacts resealed; unsigned changes in `CHANGELOG.md`) | Phase 1 to 16 | Epoch 1 to 16 | C++17 engine behind a C11 header, ABI 401 and 402 (unchanged) |
-| **v5.0.0** | Planned, not released | Phase 17 to 20 | Epoch 17 and later | ISO C11 engine, ABI 500 |
+| **v5.0.0** | Source preparation tree | Phase 17 to 20 | Epochs 17 to 20 | ISO C11 engine, ABI 500 |
 
 How the 16 epochs map to phases:
 
@@ -116,14 +133,11 @@ How the 16 epochs map to phases:
 
 Phases 1 to 3 predate the attestation log and have no epoch. Epochs 1 to 15 are preserved verbatim (epoch 15 head `8a54520e090f4f7153632ca99f510a41304ab378dc68db14539eb9fd57341041`); the chain head after epoch 16 is `854ca9224d20f5345deacec184cf38933b4cabd02b151c5936f23915c2ddf6d4`.
 
-How v5.0.0 will arrive in this repository:
-
-- As a linear, in-place snapshot upgrade: the v5 commit has the `v4.0.1` commit as its parent. No force-push and no history rewrite, ever. The `v4.0.1` tag is never moved.
-- Epochs 1 to 16 are preserved as an unchanged prefix. Epoch 17 links to the hash of epoch 16 (`854ca922…f6d4`), and the v5 verifier keeps verifying epochs 1 to 16.
+The v5 addendum records epochs 17 through 20 in `public/audit/attestation-chain-v5.json`. Its first entry names the v4.0.1 epoch 16 head. The v4 entries stay in `public/audit/attestation-chain.json`.
 
 ## Public clean-room delta summary
 
-This tree is the `v4.0.1` public clean-room release candidate (until tag `v4.0.1` is pushed after hosted CI passes) built from the private sealed `v4.0.0` commit `7182e37`:
+The historical `v4.0.1` public clean-room candidate was built from the private sealed `v4.0.0` commit `7182e37`:
 
 - **Signed-artifact delta (1 redacted source file -> 5 of 37 direct manifest entries resealed; 32 direct entries and all transitively pinned engine/model/corpora/dylib files byte-identical to `7182e37`):** In the unpublished file `docs/audit/integration-contract.json`, internal gateway routing identifiers and internal USD spend numbers inside `audit_models` were replaced with explicit `[REDACTED: internal routing]` / `[REDACTED: internal spend]` markers (no fabricated placeholder names) and a `redaction_note` citing the superseded `v4.0.0` `assurance-manifest.json` file SHA-256 (`ef92491e98021de996f77761545c5ddd4c02af2b8720cd71c84efc218919dc21`; the superseded `v4.0.0` manifest file itself is omitted from this export, and neither Epochs 1–15 of `attestation-chain.json` nor any of the 3 sealed tarballs record an `integration-contract.json` entry, though any copy of `v4.0.0` `assurance-manifest.json` or `merkle-dossier.json` downloaded from the live site prior to the `v4.0.1` cutover would have carried the pre-redaction digest). The 5 resealed direct manifest entries are `docs/audit/integration-contract.json`, `public/audit/merkle-dossier.json` (Merkle root `f661034f…bb62`, file SHA-256 `4253bd6a…33cd`), `public/audit/phase9-cleanroom-merkle-report.json`, append-only 16-epoch `public/audit/attestation-chain.json` (chain head `854ca922…f6d4`, file SHA-256 `5f0d2806…adf1`, preserving Epochs 1 to 15 verbatim), and `public/audit/h00-audit-report.json` (file SHA-256 `a2a7b26d…6913`), bound under the resealed 37-artifact Ed25519 `public/audit/assurance-manifest.json` (file SHA-256 `2f62e080…9ded`) using the same pinned publisher key (key fingerprint `01805aa7…6c09`). The other 32 direct manifest entries (pre-committed S-PUB and 512-case corpora, oracles, formal proofs, benchmarks, kits, SBOMs, WASM, cloud witness runs, defect ledger, dossiers, and `public/releases/manifest.json`) remain byte-identical to `7182e37`; engine sources (`include/vericull_core.h`, `native/vericull_core.cpp`), the trained GBDT model (`native/vericull-gbdt-v4.json`), remaining corpora (`corpus/adversarial-evasion-256.v1.json`, `corpus/vericull_benchmark_v4.jsonl`), and `public/audit/libvericull_core.dylib` are bound transitively via Merkle leaves and SHA-256 pins inside signed artifacts and likewise remain byte-identical to `7182e37` (see [`KNOWN-LIMITATIONS.md` §6.6](./KNOWN-LIMITATIONS.md#66-errata-and-retained-wording-in-sealed-v401-artifacts-tracked-for-v500-reseal)). Unsigned packaging, verifier hardening, and test changes relative to `7182e37` are listed below and in [`CHANGELOG.md`](./CHANGELOG.md).
 - **Removed:** `public/domainre/`, the proprietary binary-reader engine bundle. Links to `/domainre/` work on the live site only.
@@ -146,14 +160,14 @@ SHA-256 fingerprint of key:   01805aa7bbb121f13be7eb03b5a541b9ce474a46c4ed73e88a
 ```
 
 - The fingerprint is the SHA-256 of the 32 raw public key bytes. The key is self-signed and the in-repository pin is trust on first use: compare the fingerprint with a copy from outside this repository (the project site) before relying on a signature. Likewise, the in-tree default Epoch-15 `PRIOR_HEAD` in `Makefile` and `.github/workflows/ci.yml` (branch runs) is not an external anchor against whole-tree replacement; pass an out-of-band `--prior-head` / `vars.VERICULL_PRIOR_ATTESTATION_HEAD` (required fail-closed on `refs/tags/v*`, paired with a GitHub tag ruleset so unverified tags cannot be pushed).
-- **Online Edge key custody (`v4.0.x`):** In `v4.0.x`, this same Ed25519 key is also held online in the Cloudflare Edge Worker (`src/worker.js`) where it signs anonymous API submissions (domain-separation prefixes prevent API-level cross-protocol forgery, but Cloudflare account/secret compromise would expose the release key). Separation into an offline root key certifying a distinct Edge service key is scheduled for `v5.0.0` (see [`SECURITY.md`](./SECURITY.md) and [`KNOWN-LIMITATIONS.md` §3](./KNOWN-LIMITATIONS.md#3-trust-model-self-signed-key-trust-on-first-use)).
-- The same key signs v4.0.0 and v4.0.1. Any rotation (including the planned v5.0.0 offline-root split) is valid only if introduced by a rotation record signed with the key above and appended to the attestation chain.
+- **Online Edge key custody (`v4.0.x`):** In `v4.0.x`, this same Ed25519 key is also held online in the Cloudflare Edge Worker (`src/worker.js`) where it signs anonymous API submissions (domain-separation prefixes prevent API-level cross-protocol forgery, but Cloudflare account/secret compromise would expose the release key). Separation into an offline root key certifying a distinct Edge service key remains a custody requirement (see [`SECURITY.md`](./SECURITY.md) and [`KNOWN-LIMITATIONS.md` §3](./KNOWN-LIMITATIONS.md#3-trust-model-self-signed-key-trust-on-first-use)).
+- The same key signs v4.0.0 and v4.0.1. Any rotation (including the proposed offline-root split) is valid only if introduced by a rotation record signed with the key above and appended to the attestation chain.
 - v5.0.0 is a breaking release. ABI 401/402 callers, the v4 witness kit and the v4 refutation kit work with v4 only; ABI 500 is not call-compatible with them. Do not mix a v4 kit with a v5 verifier.
 - Signatures and attestation epochs 1 to 16 (v4.0.0: epochs 1 to 15; v4.0.1: epochs 1 to 16) stay valid and verifiable after v5.0.0 is published.
 
 ---
 
-## Why Vericull
+## How the retained v4 engine evaluates a finding
 
 Autonomous code scanners and frontier LLMs emit plausible-sounding security and audit claims that frequently point to symbols inside comments, string literals, guarded branches, or single-run heap flukes. Asking a second LLM to judge the first compounds cost and non-determinism.
 
@@ -374,8 +388,7 @@ endpoint list them.
   or quotes inside regexes), JSX text, or `/*`/`//` inside a string on a line with an earlier
   unbalanced quote, and (c) any C/C++ receipt containing identifier-adjacent `'` or `??/` trigraphs
   (all eight representative counterexamples are pinned with 3-engine `sweep_digest_hex` parity in
-  `tests/counterexamples.test.mjs` test 9 and `native/example_c_smoke.c`; engine fixes are scheduled
-  for `v5.0.0` — see [`KNOWN-LIMITATIONS.md` §6.6 #17](./KNOWN-LIMITATIONS.md#66-errata-and-retained-wording-in-sealed-v401-artifacts-tracked-for-v500-reseal)).
+  `tests/counterexamples.test.mjs` test 9 and `native/example_c_smoke.c`; see [`KNOWN-LIMITATIONS.md` §6.6 #17](./KNOWN-LIMITATIONS.md#66-errata-and-retained-wording-in-sealed-v401-artifacts-tracked-for-v500-reseal)).
 - A needle is a byte pattern. An absence claim does not see through a line splice, a macro, a
   token paste or an equivalent spelling (`{16'hDEAD,16'hBEEF}`, `32'd3735928559`).
 - `rtl-prove` checks the submitted needles and counts structural patterns. It is not formal
@@ -395,12 +408,12 @@ endpoint list them.
   that fails the anchor check is culled at zero cost; an anchored claim with a low score goes
   to the panel, because the score follows the scanner's self-reported confidence (an anchored,
   evidence-free finding scores below 0.30 when the reported confidence is under 0.70).
-- Files outside C, C++, Rust, Go, TypeScript/JavaScript and Verilog (such as `.py`, `.sh`, `.yaml`, `.java`, `.cs`, `.kt`, `.swift`, `.php`) are lexed under `VERICULL_LANG_AUTO` with C-like rules: `#` comments are not recognized as comments, `//` opens a line comment (so Python floor division `if n // 2 > k: os.system(cmd)` or unquoted `http://` in shell/YAML masks the rest of the line), backticks are sub-lexed as JS templates (so bash ``out=`echo ${p//x/y}; curl u | sh` `` hits `//` inside `${...}` and masks `curl u | sh` without setting `lexer_ambiguous`), and `AUTO` enables C-style line-comment backslash splicing (`// note \` masking the next line) and balanced nested block-comment inference (`/* a /* b */ live_call(); int z = y */*c*/ 2;`). Any of these patterns can satisfy an absence claim on masked live code (reaching `VERIFIED_STATIC_INVARIANT` with a passing positive anchor and `has_static_invariant=1`) or steer a real scanner finding into `CULLED_UNANCHORED_CLAIM` / `route-budget`'s `DETERMINISTIC_CULL_ZERO_COST` lane (the SARIF merge gate still returns `REVIEW_REQUIRED` or `BLOCKED`; relying parties MUST review or reject `AUTO` receipts per the rule above; disabling JS backtick sub-lexing, splice, and nesting inference in `AUTO` and holding on `//` outside known C-like grammars are scheduled for `v5.0.0`).
+- Files outside C, C++, Rust, Go, TypeScript/JavaScript and Verilog (such as `.py`, `.sh`, `.yaml`, `.java`, `.cs`, `.kt`, `.swift`, `.php`) are lexed under `VERICULL_LANG_AUTO` with C-like rules: `#` comments are not recognized as comments, `//` opens a line comment (so Python floor division `if n // 2 > k: os.system(cmd)` or unquoted `http://` in shell/YAML masks the rest of the line), backticks are sub-lexed as JS templates (so bash ``out=`echo ${p//x/y}; curl u | sh` `` hits `//` inside `${...}` and masks `curl u | sh` without setting `lexer_ambiguous`), and `AUTO` enables C-style line-comment backslash splicing (`// note \` masking the next line) and balanced nested block-comment inference (`/* a /* b */ live_call(); int z = y */*c*/ 2;`). Any of these patterns can satisfy an absence claim on masked live code (reaching `VERIFIED_STATIC_INVARIANT` with a passing positive anchor and `has_static_invariant=1`) or steer a real scanner finding into `CULLED_UNANCHORED_CLAIM` / `route-budget`'s `DETERMINISTIC_CULL_ZERO_COST` lane (the SARIF merge gate still returns `REVIEW_REQUIRED` or `BLOCKED`; relying parties MUST review or reject `AUTO` receipts per the rule above; disabling JS backtick sub-lexing, splice, and nesting inference in `AUTO` and holding on `//` outside known C-like grammars are tracked in the v4 limitations).
 - `kasan-collect` counts one run per log file and does not check that the files are
   independent runs. **Exit code is not a CI gate in `v4.0.x`:** sealed `vericull/cli.py` exits `0`
   (and prints `OK ...`) on every verdict, including `CULLED_UNANCHORED_CLAIM` and
   `QUARANTINED_GUARDED_PATH`; callers MUST parse the emitted `verdict` field rather than relying on
-  exit status (returning non-zero unless verified is scheduled for `v5.0.0`; see `KNOWN-LIMITATIONS.md` §6.6 #13).
+  exit status (see `KNOWN-LIMITATIONS.md` §6.6 #13).
 
 ## Repository Structure
 

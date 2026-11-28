@@ -53,7 +53,7 @@ function py(code, extraEnv = {}) {
     `import sys, json\nsys.path.insert(0, ${JSON.stringify(SITE)})\n` +
     `from vericull import core, suite\n` +
     `DOC = json.load(open(${JSON.stringify(DOSSIERS_PATH)}, encoding="utf-8"))\n`;
-  const res = spawnSync("python3", ["-I", "-c", prelude + code], {
+  const res = spawnSync("python3", ["-I", "-B", "-c", prelude + code], {
     cwd: SITE,
     encoding: "utf8",
     env: { ...process.env, ...extraEnv },
@@ -248,7 +248,7 @@ out["test_mode_verifies"] = core.ed25519_verify(pub, b"m", sig)
 out["sig"] = sig.hex()
 print(json.dumps(out))
 `;
-  const off = py(code, { VERICULL_PURE_PYTHON_ED25519: "1" });
+  const off = py(code, { VERICULL_PURE_PYTHON_ED25519: "1", VERICULL_TEST_KEY_PURE_PYTHON_SECRET_OPS: "" });
   assert.deepEqual(
     [off.sign, off.pub, off.keypair],
     ["refused:VC-K01 refused", "refused:VC-K01 refused", "refused:VC-K01 refused"]
@@ -270,7 +270,7 @@ for fn in (lambda: core.ed25519_sign(bytes(32), b"m"), lambda: core.ed25519_pubk
     except core.SigningProviderError as e:
         res.append(type(e.__cause__).__name__)
 print(json.dumps(res))
-`);
+`, { VERICULL_TEST_KEY_PURE_PYTHON_SECRET_OPS: "" });
   assert.deepEqual(failing, ["RuntimeError", "RuntimeError"]);
 
   // The env test-key mode and the provider (when installed) produce the same RFC 8032 bytes.
@@ -283,7 +283,7 @@ print(json.dumps(res))
   const provider = py(`
 p = core._vetted_ed25519_provider()
 print(json.dumps(None if p is None else core.ed25519_sign(bytes(range(32)), b"m").hex()))
-`);
+`, { VERICULL_TEST_KEY_PURE_PYTHON_SECRET_OPS: "" });
   if (provider !== null) assert.equal(provider, off.sig);
 });
 

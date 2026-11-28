@@ -30,7 +30,7 @@ the signed security case gate, which checks the signature, replays the evidence 
     --expected-organization ORG --expected-subject-sha256 HASH
 `;
 
-// <astra-pure name="reviewExitCode">
+// <review-pure name="reviewExitCode">
 // Exit status for a completed review summary (P3-N12). Rejected artifacts always give 1. With
 // enforce, anything but "evidence_recorded" gives 2 (review_required, high/critical findings,
 // a missing artifact).
@@ -40,7 +40,7 @@ function reviewExitCode(summary, enforce) {
   if (!enforce) return 0;
   return summary && summary.status === "evidence_recorded" ? 0 : 2;
 }
-// </astra-pure>
+// </review-pure>
 
 async function readArtifact(path) {
   if (!(await stat(path)).isFile()) throw new SecurityEvidenceError("not_regular_file");

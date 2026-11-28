@@ -24,7 +24,7 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <header class="site-nav has-domain">
+  <header class="site-nav">
     <div class="wrap nav-inner">
       <a class="brand" href="/">
         <span class="brand-aperture" aria-hidden="true"></span>
@@ -37,9 +37,8 @@
         <a href="/suite/">5-Service Suite</a>
         <a href="/docs/">Docs</a>
       </nav>
-      <div class="nav-right has-domain">
+      <div class="nav-right">
         <a class="ghost-link nav-ntsb nav-product" href="/ntsb/" aria-label="Vericull NTSB">NTSB</a>
-        <a class="ghost-link nav-ntsb nav-product" href="/domainre/" aria-label="Vericull Domain">DOMAIN</a>
         <a class="ghost-link nav-release" href="/downloads/">OSS v4.0</a>
         <a class="btn btn-primary btn-compact nav-cta" href="/pilot/">Free CI Key</a>
         <details class="site-menu" id="site-menu">
@@ -71,15 +70,6 @@
             <ul class="site-menu-list">
               <li><a href="/ntsb/"><strong>Investigation console</strong><span>Preserve incident logs, inspect the evidence and replay the analysis.</span></a></li>
               <li><a href="/ntsb/#intake"><strong>Report an incident</strong><span>Hand in the logs of an incident for investigation.</span></a></li>
-            </ul>
-          </section>
-          <section class="site-menu-section">
-            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL DOMAIN</span> Executable reverse engineering</h2>
-            <ul class="site-menu-list">
-              <li><a href="/domainre/"><strong>Reader</strong><span>Read a Mach-O arm64 program in this browser. The file does not leave it.</span></a></li>
-              <li><a href="/domainre/how/"><strong>How it reads</strong><span>Four readers, the grades they give, the seal, and what runs in your browser.</span></a></li>
-              <li><a href="/domainre/record/"><strong>Measured record</strong><span>How often each grade was right, on programs the engine had never seen.</span></a></li>
-              <li><a href="/domainre/limits/"><strong>Scope and limits</strong><span>What it reads, what it leaves open, and what it does not do.</span></a></li>
             </ul>
           </section>
           <section class="site-menu-section">
@@ -131,7 +121,7 @@
         <div class="mockup-stage" id="token-form-window">
           <div class="macos-window">
             <div class="macos-titlebar">
-              <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+              <div class="macos-dots" role="group" aria-label="Window controls" data-reopen-label="Reopen window"><button type="button" class="macos-dot macos-dot--close" data-macos-action="close" aria-label="Close window"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.6 3.6l4.8 4.8M8.4 3.6L3.6 8.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--minimize" data-macos-action="minimize" aria-expanded="true" aria-label="Minimize window" data-label-minimize="Minimize window" data-label-expand="Expand window"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.1 6h5.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--zoom" data-macos-action="zoom" aria-pressed="false" aria-label="Zoom window" data-label-zoom="Zoom window" data-label-unzoom="Restore window size"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph macos-dot-glyph--enter" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.2 7.1V3.2h3.9zM8.8 4.9v3.9H4.9z" fill="currentColor"/></svg><svg class="macos-dot-glyph macos-dot-glyph--exit" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.6 5.4h2.8V2.6zM9.4 6.6H6.6v2.8z" fill="currentColor"/></svg></span></button></div>
               <div class="macos-title">POST /api/v1/tokens/issue — VERICULL-TOKEN-V4</div>
               <span class="mono text-ash">500 CALLS · FREE</span>
             </div>
@@ -200,7 +190,7 @@
         <div class="mockup-stage" id="attest-form-window">
           <div class="macos-window">
             <div class="macos-titlebar">
-              <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+              <div class="macos-dots" role="group" aria-label="Window controls" data-reopen-label="Reopen window"><button type="button" class="macos-dot macos-dot--close" data-macos-action="close" aria-label="Close window"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.6 3.6l4.8 4.8M8.4 3.6L3.6 8.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--minimize" data-macos-action="minimize" aria-expanded="true" aria-label="Minimize window" data-label-minimize="Minimize window" data-label-expand="Expand window"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.1 6h5.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--zoom" data-macos-action="zoom" aria-pressed="false" aria-label="Zoom window" data-label-zoom="Zoom window" data-label-unzoom="Restore window size"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph macos-dot-glyph--enter" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.2 7.1V3.2h3.9zM8.8 4.9v3.9H4.9z" fill="currentColor"/></svg><svg class="macos-dot-glyph macos-dot-glyph--exit" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.6 5.4h2.8V2.6zM9.4 6.6H6.6v2.8z" fill="currentColor"/></svg></span></button></div>
               <div class="macos-title">POST /api/v1/attestations — VERICULL-ATTEST-V4</div>
               <span class="mono text-ash">VC-OSS RECEIPT</span>
             </div>
@@ -313,7 +303,7 @@
             </li>
             <li><a href="/docs/">Technical Docs & C11 ABI</a></li>
             <li><a href="/integrations/">CI & Sandbox Integrations</a></li>
-            <li><a href="/downloads/">OSS SDK v4.0 & Releases</a></li>
+            <li><a href="/downloads/">OSS SDK v5.0 & Releases</a></li>
             <li><a href="/pilot/">Free CI Keys & Key Registry</a></li>
           </ul>
         </div>

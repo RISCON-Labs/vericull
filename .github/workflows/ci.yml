@@ -35,18 +35,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: Ubuntu 24.04 GCC (C++17 + Python stdlib + Node + Z3)
-            os: ubuntu-24.04
+          - name: Ubuntu GCC (C++17 + Python stdlib + Node + Z3)
+            os: ubuntu-latest
             cc: gcc
             cxx: g++
-          - name: Ubuntu 24.04 Clang (C++17 + Python stdlib + Node + Z3)
-            os: ubuntu-24.04
+          - name: Ubuntu Clang (C++17 + Python stdlib + Node + Z3)
+            os: ubuntu-latest
             cc: clang
             cxx: clang++
           - name: macOS arm64 AppleClang (C++17 + dylib hash verify + Python stdlib + Node + Z3)
             os: macos-15
-            cc: clang
-            cxx: clang++
+            cc: /usr/bin/clang
+            cxx: /usr/bin/clang++
 
     steps:
       - name: Checkout repository (full release history for clean-room absence check)
@@ -69,78 +69,53 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends z3 clang libclang-rt-18-dev
+          sudo apt-get install -y --no-install-recommends z3 clang libclang-rt-dev lld openssl
           # Ubuntu 24.04 restricts unprivileged user namespaces by default; Phase 13 runs `unshare -rn`.
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
 
       - name: Install Z3 (macOS)
         if: runner.os == 'macOS'
-        run: brew install z3
+        run: |
+          brew install z3 llvm lld openssl@3
+          echo "$(brew --prefix llvm)/bin" >> "$GITHUB_PATH"
+          echo "$(brew --prefix lld)/bin" >> "$GITHUB_PATH"
+          echo "$(brew --prefix openssl@3)/bin" >> "$GITHUB_PATH"
 
-      - name: Verify native C++17 source build, C11 ABI smoke, and ASan/UBSan
+      - name: Install the recorded Worker bundler for the offline dry run
+        run: npm install --global --no-audit --no-fund wrangler@4.168.0
+
+      - name: Verify both native ABIs, v4 continuity and v5 phase evidence
         env:
           CC: ${{ matrix.cc }}
           CXX: ${{ matrix.cxx }}
-          WERROR: -Werror
           UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
           ASAN_OPTIONS: halt_on_error=1
-        run: |
-          make -C native clean
-          make -C native all smoke asan
-
-      - name: "Verify counterexample fixture (92/92; 34/34 native sweeps, 9/9 ABI-402 + 7/9 ABI-401 native adjudications, 7 Python rejections)"
-        env:
-          CC: ${{ matrix.cc }}
-          CXX: ${{ matrix.cxx }}
-        run: python3 -I -B tests/run_counterexamples.py --require-native --assert-expected
-
-      - name: Verify external-oracle negative controls (expect 9/9 caught, 6x6 diagonal)
-        run: python3 -I -B tests/oracle_negative_controls.py --verify
-
-      - name: Verify signed-manifest and TAP-parser self-tests
-        run: |
-          python3 -I -B tools/sign_assurance_manifest.py --self-test
-          python3 -I -B tools/check_nc_tap.py --self-test
-
-      - name: Verify H-00 audit and Phase 15 prior-checkpoint continuity (7 pillars + 37-artifact Ed25519 manifest)
-        env:
-          CC: ${{ matrix.cc }}
-          CXX: ${{ matrix.cxx }}
           EXT_PRIOR_HEAD: ${{ vars.VERICULL_PRIOR_ATTESTATION_HEAD }}
         run: |
           set -euo pipefail
-          if [ -n "${EXT_PRIOR_HEAD}" ]; then
-            PRIOR_HEAD="${EXT_PRIOR_HEAD}"
-            echo "Using external repository variable VERICULL_PRIOR_ATTESTATION_HEAD"
-          elif [[ "${GITHUB_REF:-}" == refs/tags/v* ]]; then
-            echo "FAIL-CLOSED: tag release requires external repository variable VERICULL_PRIOR_ATTESTATION_HEAD" >&2
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            # Hosted macos-15 lacks the signing SDK. Log the active toolchain.
+            # verify-v5 emits a notice when the Darwin digest remains unverified.
+            cc --version | sed -n '1,2p'
+            linker="$(cc -print-prog-name=ld)"
+            if ! linker_version="$("$linker" -v 2>&1)"; then
+              linker_version="$("$linker" --version 2>&1)"
+            fi
+            printf '%s\n' "$linker_version" | sed -n '1p'
+            xcrun --sdk "${SDKROOT:-macosx}" --show-sdk-version
+            xcrun --sdk "${SDKROOT:-macosx}" --show-sdk-build-version
+          fi
+          if [[ -n "${EXT_PRIOR_HEAD}" ]]; then
+            make verify-all PRIOR_HEAD="${EXT_PRIOR_HEAD}"
+          elif [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            echo "Release tags require VERICULL_PRIOR_ATTESTATION_HEAD" >&2
             exit 1
           else
-            PRIOR_HEAD="15:8a54520e090f4f7153632ca99f510a41304ab378dc68db14539eb9fd57341041"
-            echo "Using branch Epoch-15 continuity baseline (tag releases require external VERICULL_PRIOR_ATTESTATION_HEAD)"
+            make verify-all
           fi
-          python3 -I -B tools/h00_audit.py --verify --require-prior-checkpoint --prior-head "${PRIOR_HEAD}"
-          python3 -I -B tools/run_phase15_attestation_chain.py --verify --prior-head "${PRIOR_HEAD}"
 
-      - name: Verify negative-control TAP contract (expect absent pre-commit, 30 pass, 0 fail, 1 skip = NC-21b)
-        env:
-          CC: ${{ matrix.cc }}
-          CXX: ${{ matrix.cxx }}
-        run: python3 -I -B tools/check_nc_tap.py --expect-state absent
-
-      - name: Verify standalone kit distribution bundles (unsigned wrappers + .sha256 sidecars)
-        run: python3 -I -B tools/build_kit_bundles.py --verify
-
-      - name: Verify JavaScript engine parity & verifier unit suite (JS + Python + native C ABI)
-        env:
-          CC: ${{ matrix.cc }}
-          CXX: ${{ matrix.cxx }}
-          # Throwaway test keys only: lets `vericull keygen` inside tests/verifier.test.mjs run on a
-          # standard-library Python without the optional `cryptography` signing provider.
-          VERICULL_TEST_KEY_PURE_PYTHON_SECRET_OPS: "1"
-        run: |
-          node --test tests/verifier.test.mjs tests/counterexamples.test.mjs
-          find vericull tools tests -name '__pycache__' -type d -exec rm -rf {} +
+      - name: Verify site, Python presets, and public test suites
+        run: make check
 
       - name: Smoke-test pip install in an isolated temporary venv
         run: |
@@ -150,7 +125,80 @@ jobs:
           # Bootstrap a tested, pinned pip (>=25.3) that supports --build-constraint before installing.
           "$TMPV/bin/python" -m pip install --upgrade "pip==26.2.2"
           "$TMPV/bin/python" -m pip install --no-deps --build-constraint build-constraints.txt .
-          "$TMPV/bin/vericull" verify public/data/forensic-dossiers.json
+          ROOT="$PWD"
+          (
+            cd "$TMPV"
+            cli="$TMPV/bin/vericull"
+            "$cli" verify "$ROOT/public/data/forensic-dossiers.json" --key 418f3ba915d9efa93729d6db323f307b65ffdf476c7228247320542a2b17e03e --bundle-hash 95794f66e1f469b48a4d5b981581f77369c9f58835c29e344743ab9bdf4b7b71
+            "$cli" audit --preset default >/dev/null
+            "$cli" arena --preset default >/dev/null
+            "$cli" rtl-prove --preset RTL-01 >/dev/null
+            "$cli" route-budget --preset default >/dev/null
+            "$cli" memory-promote --preset default >/dev/null
+            rc=0
+            "$cli" local-sarif --sarif "$ROOT/public/releases/sample-pr-scan.sarif.json" --model "$ROOT/public/data/forensic-dossiers.json" || rc=$?
+            test "$rc" -eq 2
+          )
+          python3 -I -B public/verify/vericull_verify.py public/data/forensic-dossiers.json --key 418f3ba915d9efa93729d6db323f307b65ffdf476c7228247320542a2b17e03e --bundle-hash 95794f66e1f469b48a4d5b981581f77369c9f58835c29e344743ab9bdf4b7b71
+
+  linux-witness-probe:
+    name: Linux exec-witness probe
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+      # Observation 1: the runner image exactly as GitHub provides it.
+      - name: Record runner isolation and Phase 18 test results (runner as provided)
+        env:
+          VERICULL_TEST_KEY_PURE_PYTHON_SECRET_OPS: "1"
+        run: python3 -I -B tools/probe_phase18_linux.py "$RUNNER_TEMP/phase18-linux-witness.json"
+      # Observation 2: the same runner after installing bubblewrap and lifting the Ubuntu 24.04
+      # AppArmor restriction on unprivileged user namespaces. Both observations are uploaded.
+      - name: Install bubblewrap and allow unprivileged user namespaces
+        if: always()
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          bwrap --version
+      - name: Record runner isolation and Phase 18 test results (bubblewrap installed)
+        if: always()
+        env:
+          VERICULL_TEST_KEY_PURE_PYTHON_SECRET_OPS: "1"
+        run: python3 -I -B tools/probe_phase18_linux.py "$RUNNER_TEMP/phase18-linux-witness-bwrap.json"
+      # Observation 3: the hosted image links /usr/bin/clang through /etc/alternatives, which the
+      # sandbox does not mount. Point the link at the real compiler under /usr and run again.
+      - name: Point /usr/bin/clang at its real file
+        if: always()
+        run: |
+          ls -l /usr/bin/clang
+          sudo ln -sfn "$(readlink -f /usr/bin/clang)" /usr/bin/clang
+          ls -l /usr/bin/clang
+      - name: Record runner isolation and Phase 18 test results (compiler link resolved)
+        if: always()
+        env:
+          VERICULL_TEST_KEY_PURE_PYTHON_SECRET_OPS: "1"
+        run: python3 -I -B tools/probe_phase18_linux.py "$RUNNER_TEMP/phase18-linux-witness-clang.json"
+      - name: Upload the Linux witness observations
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: phase18-linux-witness
+          path: |
+            ${{ runner.temp }}/phase18-linux-witness.json
+            ${{ runner.temp }}/phase18-linux-witness-bwrap.json
+            ${{ runner.temp }}/phase18-linux-witness-clang.json
+          retention-days: 30
+          if-no-files-found: error
 
   # Note: a workflow triggered on `push: tags: ["v*"]` runs post-push and cannot prevent tag
   # creation by itself; configure a GitHub tag ruleset (or create tags only after branch `verify`
@@ -159,7 +207,7 @@ jobs:
     name: Release Tag External Attestation Checkpoint Gate
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [verify]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - name: Checkout repository
@@ -181,4 +229,4 @@ jobs:
             echo "FAIL-CLOSED: vars.VERICULL_PRIOR_ATTESTATION_HEAD must be set outside the candidate tree for tag releases" >&2
             exit 1
           fi
-          python3 -I -B tools/run_phase15_attestation_chain.py --verify --prior-head "${EXT_PRIOR_HEAD}"
+          python3 -I -B tools/v4_baseline_archive.py -- python3 -I -B tools/run_phase15_attestation_chain.py --verify --prior-head "${EXT_PRIOR_HEAD}"

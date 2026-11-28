@@ -1,13 +1,13 @@
 {
   "name": "vericull",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "description": "Deterministic evidence triage, VCSF-36 classification, SARIF gating, and Ed25519 receipt verification",
   "license": "MIT OR Apache-2.0",
   "type": "module",
   "author": "RISCON Co., Ltd. and Vericull Contributors",
   "homepage": "https://vericull.risconlabs.com",
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=24.0.0"
   },
   "scripts": {
     "build:native": "make -C native all smoke",
@@ -15,7 +15,9 @@
     "build:pages": "python3 -B tools/render_pages.py && python3 -B tools/render_security.py",
     "build:security-package": "python3 -B tools/build_security_package.py",
     "build:releases": "python3 -I tools/build_releases.py",
-    "test": "node --test tests/verifier.test.mjs tests/counterexamples.test.mjs tests/ntsb.test.mjs tests/security-evidence.test.mjs tests/security-case.test.mjs tests/core-astra.test.mjs tests/engine-r2.test.mjs tests/worker-astra.test.mjs tests/frontend-astra.test.mjs tests/tools-r2.test.mjs tests/worker-r2.test.mjs tests/cli-r2.test.mjs tests/r3.test.mjs tests/r4.test.mjs tests/r5.test.mjs tests/r6.test.mjs tests/negative-controls.test.mjs",
+    "test": "node tools/run_public_tests.mjs",
+    "test:v5": "node tools/run_public_tests.mjs --v5",
+    "check:v5": "make -C native all && python3 -I -B tools/v4_baseline_archive.py -- python3 -I -B tools/run_phase9_cleanroom_merkle.py --verify-merkle-only && python3 -I -B tools/v4_baseline_archive.py -- python3 -I -B tools/run_phase15_attestation_chain.py --verify && python3 -I tools/run_phase17_v5_core.py --verify && python3 -I tools/run_phase18_semantic_witness.py --verify && python3 -I tools/run_phase19_supply_chain_tee.py --verify && python3 -I tools/run_phase20_family_gates.py --verify && python3 -I -B tools/run_phase20_v5_reseal.py --verify",
     "check": "node tools/check_site.mjs --python",
     "e2e": "node tools/e2e_cdp_check.mjs"
   }

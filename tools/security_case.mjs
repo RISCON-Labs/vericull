@@ -88,14 +88,14 @@ function parseArguments(command, args) {
   return values;
 }
 
-// <astra-pure name="isInformationalHelp">
+// <review-pure name="isInformationalHelp">
 // The only invocations that print usage and exit 0: `help`, `--help` or `-h`, each alone.
 function isInformationalHelp(args) {
   return args.length === 1 && (args[0] === "help" || args[0] === "--help" || args[0] === "-h");
 }
-// </astra-pure>
+// </review-pure>
 
-// <astra-pure name="policyGateOutcome">
+// <review-pure name="policyGateOutcome">
 // Whether a verified result passes a required policy gate. Only the exact signed decision "PASS"
 // passes; FAIL, UNVERIFIABLE and anything else (missing, malformed) do not.
 function policyGateOutcome(result) {
@@ -104,7 +104,7 @@ function policyGateOutcome(result) {
     ? { passed: true, decision }
     : { passed: false, decision: typeof decision === "string" ? decision : null };
 }
-// </astra-pure>
+// </review-pure>
 
 function caseContext(id, organization, subjectSha256, rulesVersion) {
   if (typeof id !== "string" || !/^[a-z\d][a-z\d._:-]{0,79}$/i.test(id)) {

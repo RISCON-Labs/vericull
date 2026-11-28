@@ -32,7 +32,7 @@ const META = readRequiredJsonScript("vc-suite-meta");
 const lang = document.documentElement.lang === "ko" ? "ko" : "en";
 const UI = META.ui;
 
-// <astra-pure name="RTL_UI_FALLBACK">
+// <review-pure name="RTL_UI_FALLBACK">
 // P3-N4: English labels of the per-claim RTL table, used when vc-suite-meta lacks a key.
 const RTL_UI_FALLBACK = {
   rtlClaimHead: ["CLAIM #", "OUTCOME", "ACTIVE OFFSET", "INACTIVE SHADOW", "SWEEP"],
@@ -46,9 +46,9 @@ const RTL_UI_FALLBACK = {
   rtlNotApplicable: "n/a",
   rtlLatchKpi: "MODULE TELEMETRY · LATCH RISK",
 };
-// </astra-pure>
+// </review-pure>
 
-// <astra-pure name="arenaTrialLabel">
+// <review-pure name="arenaTrialLabel">
 // R5-7: the label of one Arena trial row. BLOCKED needs the scoring branch's own CONTROL_HELD
 // outcome for that trial; anything else that is not a signed bypass is UNSCORED.
 function arenaTrialLabel(trial, outcomes) {
@@ -56,9 +56,9 @@ function arenaTrialLabel(trial, outcomes) {
   const outcome = Array.isArray(outcomes) && trial ? outcomes[trial.trial_index] : undefined;
   return outcome === "CONTROL_HELD" ? "BLOCKED" : "UNSCORED";
 }
-// </astra-pure>
+// </review-pure>
 
-// <astra-pure name="rtlClaimRows">
+// <review-pure name="rtlClaimRows">
 // P3-N4: one row per RTL claim from the engine's own per-claim flags of the same sweep, never from
 // the offset alone: an invalid span, a failed positive claim, a verified absence and a failed
 // absence each have their own outcome. Latch risk is module telemetry and is not in these rows.
@@ -103,7 +103,7 @@ function rtlClaimRows(res, sweep, L, fill) {
     };
   });
 }
-// </astra-pure>
+// </review-pure>
 
 // Fills {name} slots of a string from vc-suite-meta.
 function fmt(template, vars) {
@@ -265,7 +265,7 @@ function resolveInitialService() {
   return SERVICE_ORDER.includes(raw) ? raw : "audit";
 }
 
-// <astra-pure name="presetCliCommand">
+// <review-pure name="presetCliCommand">
 // R4-13 (R6): the one place a preset name becomes part of a copyable shell command. It returns
 // the command only for a preset whose name the publisher-signed index authenticated, and only
 // when the service and the name match the fixed grammar: one leading letter or digit, then
@@ -278,21 +278,21 @@ function presetCliCommand(serviceId, presetName, authenticated) {
   if (typeof presetName !== "string" || !PRESET_COMMAND_ID_RE.test(presetName)) return null;
   return `python3 -I vericull_cli.py ${serviceId} --preset ${presetName}`;
 }
-// </astra-pure>
+// </review-pure>
 
 // R4-13 (R6): which built-in presets the publisher-signed index authenticated, filled in once by
 // init() before anything is shown. A preset is presented (name, payload, receipt, command) only
 // when its name maps to its exact payload in that index under the pinned key.
 let presetAuth = { indexValid: false, reason: "not_checked", suite: {}, rtl: [] };
 
-// <astra-pure name="authenticatedRtlPresets">
+// <review-pure name="authenticatedRtlPresets">
 // The RTL presets that may be listed: those the index authenticated, in document order.
 function authenticatedRtlPresets(doc, auth) {
   const list = doc && Array.isArray(doc.rtl_presets) ? doc.rtl_presets : [];
   const flags = auth && Array.isArray(auth.rtl) ? auth.rtl : [];
   return list.filter((_, idx) => flags[idx] === true);
 }
-// </astra-pure>
+// </review-pure>
 
 // The authenticated built-in preset of a service as { name, payload, expected_receipt }, or null
 // when the publisher-signed index does not vouch for it.
@@ -614,7 +614,7 @@ function showLoadFailure() {
   setActionStatus(`${META.loadError}. ${META.loadErrorNext}`, true);
 }
 
-// <astra-pure name="markReceiptPending">
+// <review-pure name="markReceiptPending">
 // Puts the receipt banner into a pending, unverified state. Called synchronously before a result
 // is painted or anything is awaited, so a "verified" line never sits next to a newer result.
 function markReceiptPending(bannerEl, text) {
@@ -624,7 +624,7 @@ function markReceiptPending(bannerEl, text) {
   bannerEl.setAttribute("aria-busy", "true");
   bannerEl.textContent = text;
 }
-// </astra-pure>
+// </review-pure>
 
 function receiptPending() {
   markReceiptPending(els.receiptBanner, META.receiptPending || META.loading);

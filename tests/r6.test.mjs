@@ -1,7 +1,4 @@
-// Round-6 regression tests. One test per item of the GPT-6.2 Astra diff re-audit of ceef8d2
-// (vericull_diff_astra_reaudit.md): R4-13 in the browser, N8 exact amounts, R5-4 live versus
-// historical gate receipts, V1-2 canonical model comparison and the /api/ntsb security headers.
-// Each test fails on ceef8d2.
+// Round-6 regression tests for receipt history, model comparison and API security headers.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createPrivateKey, generateKeyPairSync, sign } from "node:crypto";
@@ -35,15 +32,15 @@ const J = (v) => JSON.stringify(JSON.stringify(v));
 function py(code) {
   const run = spawnSync(
     "python3",
-    ["-I", "-c", `import json, sys\nsys.path.insert(0, ${JSON.stringify(SITE)})\nfrom vericull import core, suite, cli\n${code}`],
+    ["-I", "-B", "-c", `import json, sys\nsys.path.insert(0, ${JSON.stringify(SITE)})\nfrom vericull import core, suite, cli\n${code}`],
     { cwd: SITE, encoding: "utf8" }
   );
   assert.equal(run.status, 0, `python exited ${run.status}:\n${run.stderr}`);
   return JSON.parse(run.stdout);
 }
 function pure(rel, name) {
-  const m = new RegExp(`// <astra-pure name="${name}">([\\s\\S]*?)// </astra-pure>`).exec(read(rel));
-  assert.ok(m, `${rel} has no astra-pure block ${name}`);
+  const m = new RegExp(`// <review-pure name="${name}">([\\s\\S]*?)// </review-pure>`).exec(read(rel));
+  assert.ok(m, `${rel} has no review-pure block ${name}`);
   return new Function(`${m[1]}\nreturn ${name};`)();
 }
 
@@ -352,21 +349,25 @@ test("R6 /api/ntsb success and error responses carry the full Worker security he
     for (const [name, value] of Object.entries(expected)) assert.equal(res.headers.get(name), value, `${label}: ${name}`);
   };
   const site = "https://vericull.risconlabs.com";
+  const ntsbEnv = { VERICULL_NTSB_ORIGIN: "https://ntsb.example.test" };
   let upstream = () => Response.json({ ok: true }, { headers: { "set-cookie": "a=1", "x-frame-options": "ALLOWALL" } });
   t.mock.method(globalThis, "fetch", async () => upstream());
-  check(await worker.fetch(new Request(site + "/api/ntsb/forensics/health"), {}), "forwarded success");
+  const unconfigured = await worker.fetch(new Request(site + "/api/ntsb/forensics/health"), {});
+  assert.equal(unconfigured.status, 503);
+  check(unconfigured, "unconfigured origin 503");
+  check(await worker.fetch(new Request(site + "/api/ntsb/forensics/health"), ntsbEnv), "forwarded success");
   upstream = () => Response.json({ ok: false }, { status: 500 });
-  check(await worker.fetch(new Request(site + "/api/ntsb/forensics/health"), {}), "forwarded upstream error");
+  check(await worker.fetch(new Request(site + "/api/ntsb/forensics/health"), ntsbEnv), "forwarded upstream error");
   upstream = () => new Response("<html>", { headers: { "content-type": "text/html" } });
-  const refused = await worker.fetch(new Request(site + "/api/ntsb/forensics/health"), {});
+  const refused = await worker.fetch(new Request(site + "/api/ntsb/forensics/health"), ntsbEnv);
   assert.equal(refused.status, 502);
   check(refused, "non-JSON upstream");
   upstream = () => { throw new TypeError("down"); };
-  check(await worker.fetch(new Request(site + "/api/ntsb/forensics/health"), {}), "unreachable engine");
-  check(await worker.fetch(new Request(site + "/api/ntsb/nope"), {}), "404");
-  check(await worker.fetch(new Request(site + "/api/ntsb"), {}), "bare route");
-  check(await worker.fetch(new Request(site + "/api/ntsb/forensics/health", { method: "DELETE" }), {}), "405");
-  check(await worker.fetch(new Request(site + "/api/ntsb/evidence"), {}), "401");
+  check(await worker.fetch(new Request(site + "/api/ntsb/forensics/health"), ntsbEnv), "unreachable engine");
+  check(await worker.fetch(new Request(site + "/api/ntsb/nope"), ntsbEnv), "404");
+  check(await worker.fetch(new Request(site + "/api/ntsb"), ntsbEnv), "bare route");
+  check(await worker.fetch(new Request(site + "/api/ntsb/forensics/health", { method: "DELETE" }), ntsbEnv), "405");
+  check(await worker.fetch(new Request(site + "/api/ntsb/evidence"), ntsbEnv), "401");
   // The forwarder's set equals the Worker's SECURITY_HEADERS, value for value.
   const workerSrc = read("src/worker.js");
   for (const [name, value] of Object.entries(expected).slice(0, 5)) assert.ok(workerSrc.includes(`"${name}": "${value}"`), name);

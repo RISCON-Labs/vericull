@@ -10,8 +10,17 @@ wrangler.json
 .env
 .env.*
 *.pem
+# Pinned public CA root/intermediate certs & public transparency log keys (SHA-256 verified, zero private keys)
+!tools/trust/rekor_pub.pem
+!tools/trust/fulcio_root.pem
+!tools/trust/fulcio_intermediate.pem
+!tools/trust/freetsa_cacert.pem
+!tools/trust/digicert_trusted_root_g4.pem
+!clouds/confidential/trust/amd_milan_chain.pem
+!clouds/confidential/trust/amd_genoa_chain.pem
 *.key
 *signing_key*.json
+handoff/
 *.tmp
 *.tmp.*
 
@@ -25,6 +34,8 @@ native/*.so
 native/*.o
 native/example_c_smoke
 native/example_c_smoke_asan
+native/example_c_smoke_v5
+native/example_c_smoke_v5_asan
 native/*.dSYM/
 
 # Python Packaging & Bytecode

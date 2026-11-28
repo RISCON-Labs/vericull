@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vericull"
-version = "4.0.0"
+version = "5.0.0"
 description = "Zero-LLM deterministic security triage, lexical-masked claim verification, and cryptographic Ed25519 provenance suite"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -52,4 +52,4 @@ license-files = ["LICENSE-MIT", "LICENSE-APACHE", "THIRD_PARTY_NOTICES.txt"]
 include = ["vericull*"]
 
 [tool.setuptools.package-data]
-vericull = ["data/*.json"]
+vericull = ["data/*.json", "v5_source_manifest.json"]

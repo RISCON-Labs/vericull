@@ -1,23 +1,23 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 // Copyright (c) 2026 RISCON Co., Ltd. and Vericull Contributors
 //
-// Regression tests for the frontend and tooling findings V3-2 .. V3-10 of the Astra audit.
-// Pure helpers are taken from the shipped scripts between `// <astra-pure name="...">` markers and
+// Regression tests for the frontend and tooling findings V3-2 .. V3-10 of the Review audit.
+// Pure helpers are taken from the shipped scripts between `// <review-pure name="...">` markers and
 // run here as they are. The page scripts (verifier.js, suite.js, pilot.js) are also run whole
 // against a small in-memory DOM built from the rendered pages, so the race fixes are exercised
 // through the same event handlers a visitor triggers.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { copyFileSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const SITE = fileURLToPath(new URL("..", import.meta.url));
-// ASTRA_SCRIPTS_DIR lets the page-script tests run against another copy of public/scripts (for
+// VERICULL_SCRIPTS_DIR lets the page-script tests run against another copy of public/scripts (for
 // example the pre-fix sources, to see these tests fail there).
-const SCRIPTS = process.env.ASTRA_SCRIPTS_DIR || join(SITE, "public/scripts");
+const SCRIPTS = process.env.VERICULL_SCRIPTS_DIR || join(SITE, "public/scripts");
 const read = (path) => readFileSync(join(SITE, path), "utf8");
 const DASHES = /[\u2013\u2014]/;
 
@@ -26,8 +26,8 @@ const DASHES = /[\u2013\u2014]/;
 // ---------------------------------------------------------------------------------------------
 function pureBlock(path, name) {
   const source = readFileSync(path, "utf8");
-  const match = new RegExp(`// <astra-pure name="${name}">\\n([\\s\\S]*?)\\n[ \\t]*// </astra-pure>`).exec(source);
-  assert.ok(match, `${path}: astra-pure block ${name} is present`);
+  const match = new RegExp(`// <review-pure name="${name}">\\n([\\s\\S]*?)\\n[ \\t]*// </review-pure>`).exec(source);
+  assert.ok(match, `${path}: review-pure block ${name} is present`);
   return match[1];
 }
 
@@ -262,7 +262,7 @@ function jsonBlock(html, id) {
 
 const loaded = [];
 async function importPageScript(name, extra = []) {
-  const dir = mkdtempSync(join(tmpdir(), "vericull-astra-"));
+  const dir = mkdtempSync(join(tmpdir(), "vericull-review-"));
   loaded.push(dir);
   for (const file of [name, ...extra]) copyFileSync(join(SCRIPTS, file), join(dir, file));
   await import(pathToFileURL(join(dir, name)).href);
@@ -481,7 +481,7 @@ test("V3-4 Suite: editing, resetting and switching services clear the verified b
   await settle(() => banner.dataset.receiptState === "verified", "preset receipt verified");
 
   const parsed = JSON.parse(input.value);
-  parsed.decision_events[0].event_id = "ASTRA-EDITED-EVENT";
+  parsed.decision_events[0].event_id = "Review-EDITED-EVENT";
   input.value = JSON.stringify(parsed, null, 2);
   input.dispatch("input");
   assert.equal(banner.dataset.receiptState, "pending", "synchronously pending after an edit");
@@ -544,7 +544,7 @@ test("V3-6 pilot: a probe overtaken by a new token writes nothing, and every cal
     if (url === "/api/v1/tokens/inspect") return jsonResponse(tokenData(auth.slice(7), 42));
     return jsonResponse({ ok: true });
   });
-  globalThis.URL.createObjectURL = () => "blob:astra";
+  globalThis.URL.createObjectURL = () => "blob:review";
   globalThis.URL.revokeObjectURL = () => {};
   await importPageScript("pilot.js", ["verifier-core.js"]);
   const $ = (id) => doc.getElementById(id);
@@ -663,8 +663,10 @@ test("V3-9 formatAddress formats 64-bit addresses without IEEE-754 rounding", ()
 });
 
 const workerPath = join(SITE, "public/domainre/engine/engine-worker.mjs");
+const hasDomainEngine = existsSync(join(SITE, "public/domainre/engine/manifest.json"));
+const domainSkipOpt = hasDomainEngine ? {} : { skip: "optional public/domainre/ WASM bundle not installed (install via tools/install_domain_engine.py)" };
 
-test("V3-9 engine worker keeps integers beyond 2^53 as exact decimal strings", () => {
+test("V3-9 engine worker keeps integers beyond 2^53 as exact decimal strings", domainSkipOpt, () => {
   const { parseJsonKeepingWideIntegers } = loadPure(workerPath, ["parseJsonKeepingWideIntegers"]);
   const text = '{"first":[4294983680,18446744073709551615,9007199254740993],"s":"18446744073709551615 \\" 99999999999999999999","f":1.5e3,"n":-9223372036854775808,"neg":-3,"z":0,"nested":{"a":[{"address":12345678901234567890}]}}';
   const parsed = parseJsonKeepingWideIntegers(text);
@@ -682,7 +684,7 @@ test("V3-9 engine worker keeps integers beyond 2^53 as exact decimal strings", (
   assert.deepEqual(parsed.first.map(formatAddress), ["0x100004000", "0xffffffffffffffff", "0x20000000000001"]);
 });
 
-test("V3-9 engine worker uses the exact parser and its manifest lists the patched bytes", () => {
+test("V3-9 engine worker uses the exact parser and its manifest lists the patched bytes", domainSkipOpt, () => {
   const source = readFileSync(workerPath, "utf8");
   assert.ok(source.includes("parseJsonKeepingWideIntegers(web.run("));
   assert.equal(/JSON\.parse\(web\.run\(/.test(source), false);
@@ -711,9 +713,9 @@ test("V3-10 policyGateOutcome passes only the exact signed decision PASS", () =>
 // ---------------------------------------------------------------------------------------------
 // House rule: the helper code and copy added for these fixes carry no em or en dashes.
 // ---------------------------------------------------------------------------------------------
-test("no em or en dashes in the astra-pure helpers or the new UI strings", () => {
-  for (const path of [verifierPath, join(SCRIPTS, "suite.js"), join(SCRIPTS, "pilot.js"), viewerPath, join(SCRIPTS, "domain.js"), workerPath, join(SITE, "tools/security_case.mjs")]) {
-    for (const match of readFileSync(path, "utf8").matchAll(/\/\/ <astra-pure name="(\w+)">\n([\s\S]*?)\/\/ <\/astra-pure>/g)) {
+test("no em or en dashes in the review-pure helpers or the new UI strings", () => {
+  for (const path of [verifierPath, join(SCRIPTS, "suite.js"), join(SCRIPTS, "pilot.js"), viewerPath, join(SCRIPTS, "domain.js"), ...(hasDomainEngine ? [workerPath] : []), join(SITE, "tools/security_case.mjs")]) {
+    for (const match of readFileSync(path, "utf8").matchAll(/\/\/ <review-pure name="(\w+)">\n([\s\S]*?)\/\/ <\/review-pure>/g)) {
       assert.equal(DASHES.test(match[2]), false, `${path}: ${match[1]}`);
     }
   }
@@ -726,9 +728,9 @@ test("no em or en dashes in the astra-pure helpers or the new UI strings", () =>
 });
 
 // ---------------------------------------------------------------------------------------------
-// Round 2 (Astra pass 3) frontend findings: V3-2, V3-6, N7, P3-N1 .. P3-N8
+// Round 2 (Review pass 3) frontend findings: V3-2, V3-6, N7, P3-N1 .. P3-N8
 // ---------------------------------------------------------------------------------------------
-// Read lazily so that, run against older scripts (ASTRA_SCRIPTS_DIR), each test fails on its own.
+// Read lazily so that, run against older scripts (VERICULL_SCRIPTS_DIR), each test fails on its own.
 const UI_FALLBACK = (() => {
   try {
     return loadPure(verifierPath, ["UI_FALLBACK"]).UI_FALLBACK;
@@ -940,7 +942,7 @@ test("R2 V3-6 a receipt download overtaken by a new token is not fetched or save
     await gate.promise;
     return jsonResponse({ ok: true });
   });
-  globalThis.URL.createObjectURL = () => { blobs += 1; return "blob:astra"; };
+  globalThis.URL.createObjectURL = () => { blobs += 1; return "blob:review"; };
   globalThis.URL.revokeObjectURL = () => {};
   await importPageScript("pilot.js", ["verifier-core.js"]);
   const $ = (id) => doc.getElementById(id);
@@ -1015,7 +1017,7 @@ test("R2 P3-N4 Suite RTL table: an out-of-range absence claim reads as invalid s
   for (const tr of body.children) assert.ok(["span-invalid", "positive-pass", "positive-fail", "absent-verified", "absent-fail", "ambiguous", "unknown"].includes(tr.dataset.claimState));
 });
 
-test("R2 P3-N5 confinedEnginePath keeps runtime paths inside the same-origin engine folder", () => {
+test("R2 P3-N5 confinedEnginePath keeps runtime paths inside the same-origin engine folder", domainSkipOpt, () => {
   const { confinedEnginePath } = loadPure(workerPath, ["confinedEnginePath"]);
   const base = new URL("https://vericull.test/domainre/engine/engine-worker.mjs");
   assert.equal(confinedEnginePath("capstone/capstone.js", base).href, "https://vericull.test/domainre/engine/capstone/capstone.js");
@@ -1050,7 +1052,7 @@ async function bootEngineWorker({ tamper = {}, manifestEdit = (m) => m } = {}) {
   return { messages, fetched, self: globalThis.self };
 }
 
-test("R2 P3-N5 engine worker refuses a swapped capstone.js before executing it", async () => {
+test("R2 P3-N5 engine worker refuses a swapped capstone.js before executing it", domainSkipOpt, async () => {
   const { messages, fetched, self: scope } = await bootEngineWorker({ tamper: { "capstone/capstone.js": "\nself.PWNED = true;\n" } });
   assert.equal(messages[0].type, "engine-error");
   assert.match(messages[0].message, /capstone\/capstone\.js is not the file the manifest lists/);
@@ -1059,7 +1061,7 @@ test("R2 P3-N5 engine worker refuses a swapped capstone.js before executing it",
   assert.equal(fetched.some((href) => href.includes("pyodide")), false, "nothing further was loaded");
 });
 
-test("R2 P3-N5 engine worker refuses an unlisted pyodide.mjs digest and a path outside its folder", async () => {
+test("R2 P3-N5 engine worker refuses an unlisted pyodide.mjs digest and a path outside its folder", domainSkipOpt, async () => {
   const unlisted = await bootEngineWorker({ manifestEdit: (m) => { delete m.files[`${m.pyodide.path}pyodide.mjs`]; return m; } });
   assert.equal(unlisted.messages[0].type, "engine-error");
   assert.match(unlisted.messages[0].message, /pyodide\.mjs has no SHA-256 in the manifest/);
@@ -1109,7 +1111,7 @@ test("R2 P3-N6 createStartup: drop and the timeout settle the startup promise ex
   assert.equal(timers[2].cleared, true);
 });
 
-test("R2 P3-N6 Domain page: Stop during engine start releases the analysis; a stuck start times out", async () => {
+test("R2 P3-N6 Domain page: Stop during engine start releases the analysis; a stuck start times out", domainSkipOpt, async () => {
   const workers = [];
   class FakeWorker {
     constructor() { this.listeners = {}; this.terminated = false; this.posted = []; workers.push(this); }

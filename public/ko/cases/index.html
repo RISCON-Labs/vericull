@@ -25,7 +25,7 @@
 <body>
   <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
 
-  <header class="site-nav has-domain">
+  <header class="site-nav">
     <div class="wrap nav-inner">
       <a class="brand" href="/ko/">
         <span class="brand-aperture" aria-hidden="true"></span>
@@ -38,9 +38,8 @@
         <a href="/ko/suite/">5대 서비스</a>
         <a href="/ko/docs/">기술 사양</a>
       </nav>
-      <div class="nav-right has-domain">
+      <div class="nav-right">
         <a class="ghost-link nav-ntsb nav-product" href="/ko/ntsb/" aria-label="Vericull NTSB">NTSB</a>
-        <a class="ghost-link nav-ntsb nav-product" href="/ko/domainre/" aria-label="Vericull Domain">DOMAIN</a>
         <a class="ghost-link nav-release" href="/ko/downloads/">OSS v4.0</a>
         <a class="btn btn-primary btn-compact nav-cta" href="/ko/pilot/">무료 CI 키</a>
         <details class="site-menu" id="site-menu">
@@ -72,15 +71,6 @@
             <ul class="site-menu-list">
               <li><a href="/ko/ntsb/"><strong>조사 워크벤치</strong><span>사고 로그를 보존하고 근거를 확인해 분석을 재현합니다.</span></a></li>
               <li><a href="/ko/ntsb/#intake"><strong>사고 접수</strong><span>조사할 사고의 로그를 접수합니다.</span></a></li>
-            </ul>
-          </section>
-          <section class="site-menu-section">
-            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL DOMAIN</span> 실행 파일 역설계</h2>
-            <ul class="site-menu-list">
-              <li><a href="/ko/domainre/"><strong>분석기</strong><span>Mach-O arm64 프로그램을 브라우저 안에서 분석합니다. 파일은 브라우저 밖으로 전송되지 않습니다.</span></a></li>
-              <li><a href="/ko/domainre/how/"><strong>분석 방법</strong><span>분석기 네 가지와 등급 체계, 봉인 방식, 브라우저 실행 환경을 설명합니다.</span></a></li>
-              <li><a href="/ko/domainre/record/"><strong>실측 기록</strong><span>엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지 측정한 기록입니다.</span></a></li>
-              <li><a href="/ko/domainre/limits/"><strong>범위와 한계</strong><span>분석 범위, 판정 유보 항목, 미지원 범위를 안내합니다.</span></a></li>
             </ul>
           </section>
           <section class="site-menu-section">
@@ -120,7 +110,7 @@
         <p class="eyebrow">VERICULL · AI 사고 보안 · <span class="ember-inline">소프트웨어·기업·데이터</span></p>
         <h1 class="subpage-title" id="cases-title">사업별 보안: 리스콘 <span class="ko-keep">각 사업이</span> 증명해야 하는 요건</h1>
         <p class="serif-lead">Vericull은 <span class="ko-keep">AI 사고를</span> 예방하고 <span class="ko-keep">사후 검증을</span> 지원하는 <span class="ko-keep">보안 체계</span>입니다. 리스콘랩스는 <span class="ko-keep">오판 한 번의</span> 피해가 가장 큰 법률, <span class="ko-keep">국방·안보,</span> <span class="ko-keep">반도체 설계,</span> 의료, 금융, 개인정보 분야를 다룹니다. <span class="ko-keep">각 사업은</span> <span class="ko-keep">검증 가능한</span> 근거가 있어야 신뢰를 <span class="ko-keep">유지할 수 있으므로,</span> 사업별 <span class="ko-keep">핵심 약속과</span> <span class="ko-keep">증명 요건,</span> <span class="ko-keep">담당 검사,</span> <span class="ko-keep">현재 구축</span> 단계를 정리했습니다.</p>
-        <p class="body-sm mt-8" id="cases-count">사업 9개 가운데 기록을 공개한 사업이 2개, 스위트에 검사가 구현된 사업이 1개, 요건만 정의하고 아직 구축 전인 사업이 6개입니다. 구축 전인 6개 사업 항목은 현재 구현된 기능이 아니라 앞으로 구축해야 할 검증 요건입니다.</p>
+        <p class="body-sm mt-8" id="cases-count">사업 9개 가운데 기록을 공개한 사업이 2개, 스위트에 검사가 구현된 사업이 7개, 요건만 정의하고 아직 구축 전인 사업이 0개입니다. 구축 전인 0개 사업 항목은 현재 구현된 기능이 아니라 앞으로 구축해야 할 검증 요건입니다.</p>
       </div>
     </section>
 
@@ -157,7 +147,7 @@
           </dl>
         </article>
         <article class="case-card" id="case-pro-se">
-          <p class="case-chips"><span class="case-field">법률</span><span class="case-chip">데이터</span><span class="case-chip">소프트웨어</span><span class="case-state case-state-defined">설계 완료(구축 전)</span></p>
+          <p class="case-chips"><span class="case-field">법률</span><span class="case-chip">데이터</span><span class="case-chip">소프트웨어</span><span class="case-state case-state-suite">스위트 등록</span></p>
           <h2 class="heading"><a href="https://pro-se.risconlabs.com/" target="_blank" rel="noopener noreferrer">PRO SE</a></h2>
           <dl class="case-facts">
             <dt>사업</dt><dd>현재는 법률 리서치를 제공합니다. 앞으로는 AI가 <span class="ko-keep">판사·검사·변호인</span> 역할을 맡아 대심 구조로 진행하는 재판 시뮬레이션으로 확장합니다.</dd>
@@ -170,11 +160,11 @@
               <li>시뮬레이션 판결은 실제 판결로 <span class="ko-keep">가장할 수 없으며,</span> 실제 사건 서류는 소유자의 관리 아래에만 머뭅니다.</li>
               <li>인용한 판결과 법령은 모두 실재하며, 주장한 내용을 실제로 담고 있습니다.</li>
             </ul></dd>
-            <dt>도입 예정 검사</dt><dd>봉인된 심리 속기록, 역할 분리 검사, 인용을 소스와 대조하는 주장 검증 게이트, 시뮬레이션에 문제가 <span class="ko-keep">생겼을 때</span> 투입하는 NTSB 조사.</dd>
+            <dt><span class="ko-keep">담당 검사</span></dt><dd>v5 패밀리 게이트(`pro-se`): 심리 속기록 해시 체인, 역할별 열람 범위 <span class="ko-keep">격리 검사,</span> 원문 인용 잠금, NTSB 조사 연계.</dd>
           </dl>
         </article>
         <article class="case-card" id="case-aegis">
-          <p class="case-chips"><span class="case-field">국방·전략</span><span class="case-chip">소프트웨어</span><span class="case-chip">데이터</span><span class="case-chip">기업</span><span class="case-state case-state-defined">설계 완료(구축 전)</span></p>
+          <p class="case-chips"><span class="case-field">국방·전략</span><span class="case-chip">소프트웨어</span><span class="case-chip">데이터</span><span class="case-chip">기업</span><span class="case-state case-state-suite">스위트 등록</span></p>
           <h2 class="heading"><a href="https://aegis.risconlabs.com/" target="_blank" rel="noopener noreferrer">AEGIS</a></h2>
           <dl class="case-facts">
             <dt>사업</dt><dd>현재는 <span class="ko-keep">방호·대비</span> 판단을 지원합니다. 앞으로는 전략 시뮬레이션으로 확장해, 공개용보다 가드레일을 낮춘 모델에서 정밀하게 설계한 워게임 시나리오를 실행합니다.</dd>
@@ -187,11 +177,11 @@
               <li><span class="ko-keep">시나리오·규칙</span> 원장이 재작성되지 않았습니다.</li>
               <li>수신 거점에서 구동되는 프로그램이 릴리스된 프로그램과 동일합니다.</li>
             </ul></dd>
-            <dt>도입 예정 검사</dt><dd>가드레일 설정을 담은 <span class="ko-keep">실행 영수증,</span> <span class="ko-keep">훈련 환경</span> <span class="ko-keep">격리 검사,</span> 거점 소프트웨어 바이너리 분석, <span class="ko-keep">사후 검토를</span> 맡는 NTSB.</dd>
+            <dt><span class="ko-keep">담당 검사</span></dt><dd>v5 패밀리 게이트(`aegis`): 가드레일 설정 <span class="ko-keep">실행 영수증,</span> 기본 거부(deny-default) 무유출 격리 증명, 규칙 원장 체인, 거점 바이너리 해시 대조, NTSB 연계.</dd>
           </dl>
         </article>
         <article class="case-card" id="case-wstiger">
-          <p class="case-chips"><span class="case-field">금융</span><span class="case-chip">데이터</span><span class="case-chip">소프트웨어</span><span class="case-chip">기업</span><span class="case-state case-state-defined">설계 완료(구축 전)</span></p>
+          <p class="case-chips"><span class="case-field">금융</span><span class="case-chip">데이터</span><span class="case-chip">소프트웨어</span><span class="case-chip">기업</span><span class="case-state case-state-suite">스위트 등록</span></p>
           <h2 class="heading"><a href="https://wstiger.risconlabs.com/" target="_blank" rel="noopener noreferrer">WSTiger</a></h2>
           <dl class="case-facts">
             <dt>사업</dt><dd>현재는 근거를 갖춘 시장 판단을 제공합니다. 앞으로는 매매 알고리즘을 한계까지 고도화하는 한편, 금융 침해, 양자 시대에 블록체인과 그 암호를 겨냥하는 공격, 사이버 금융범죄를 연구합니다.</dd>
@@ -204,11 +194,11 @@
               <li><span class="ko-keep">계좌·거래소</span> 키가 코드나 로그에 포함된 적이 없습니다.</li>
               <li>장기 보관 기록의 서명은 현재 알고리즘이 약화되면 <span class="ko-keep">갱신할 수 있습니다.</span></li>
             </ul></dd>
-            <dt>도입 예정 검사</dt><dd>시각을 봉인한 <span class="ko-keep">판단 영수증,</span> 빌드와 시험을 대응시킨 기록, 실험실 <span class="ko-keep">격리·승인</span> 기록, <span class="ko-keep">코드·로그</span> 비밀값 검사.</dd>
+            <dt><span class="ko-keep">담당 검사</span></dt><dd>v5 패밀리 게이트(`wstiger`): 결과 이전 시각 봉인 검사, <span class="ko-keep">운영·시험</span> 빌드 해시 대조, 격리 실험실 대상 허용 목록, 비밀값 검사, 서명 갱신 확인.</dd>
           </dl>
         </article>
         <article class="case-card" id="case-testied">
-          <p class="case-chips"><span class="case-field">의무기록</span><span class="case-chip">데이터</span><span class="case-chip">소프트웨어</span><span class="case-state case-state-defined">설계 완료(구축 전)</span></p>
+          <p class="case-chips"><span class="case-field">의무기록</span><span class="case-chip">데이터</span><span class="case-chip">소프트웨어</span><span class="case-state case-state-suite">스위트 등록</span></p>
           <h2 class="heading"><a href="https://testied.risconlabs.com/" target="_blank" rel="noopener noreferrer">Testied</a></h2>
           <dl class="case-facts">
             <dt>사업</dt><dd>의무기록을 작성하는 즉시 봉인합니다. 의무기록은 영구 보관 대상이므로, 보관 기간 내내 증명 가능한 상태를 유지해야 합니다.</dd>
@@ -221,7 +211,7 @@
               <li>보관본의 모든 사본이 지금도 <span class="ko-keep">기록된 해시와</span> 일치합니다.</li>
               <li>기록을 봉인한 당시의 검증기를 지금도 <span class="ko-keep">실행할 수 있습니다.</span></li>
             </ul></dd>
-            <dt>도입 예정 검사</dt><dd><span class="ko-keep">봉인·검증</span> 프로그램의 실행 소프트웨어 기록과 바이너리 기록, 봉인 <span class="ko-keep">갱신 영수증,</span> 정기 보관본 감사.</dd>
+            <dt><span class="ko-keep">담당 검사</span></dt><dd>v5 패밀리 게이트(`testied`): 외부 독립 TSA 검사, 이전 헤드 기준 이력 재작성 탐지, 알고리즘 갱신 체인, 다중 보관본 해시 대조, 과거 검증기 기록.</dd>
           </dl>
         </article>
         <article class="case-card" id="case-corvel">
@@ -236,11 +226,11 @@
               <li>명세로 설명되지 않는 로직이 포함되어 있지 않습니다.</li>
               <li>고객의 워크로드는 외부로 반출되지 않고 <span class="ko-keep">고객 환경에</span>만 머뭅니다.</li>
             </ul></dd>
-            <dt><span class="ko-keep">담당 검사</span></dt><dd>Dry-Lab RTL 검사(스위트 등록). <span class="ko-keep">전달 영수증</span>(구축 전).</dd>
+            <dt><span class="ko-keep">담당 검사</span></dt><dd>Dry-Lab RTL 검사와 v5 패밀리 게이트(`corvel`) 서명 <span class="ko-keep">전달 영수증:</span> <span class="ko-keep">전달·검증</span> RTL 해시 대조, 미명세 모듈 차단, 고객 워크로드 격리 확인.</dd>
           </dl>
         </article>
         <article class="case-card" id="case-apostolus">
-          <p class="case-chips"><span class="case-field">보건의료 연구</span><span class="case-chip">데이터</span><span class="case-chip">소프트웨어</span><span class="case-state case-state-defined">설계 완료(구축 전)</span></p>
+          <p class="case-chips"><span class="case-field">보건의료 연구</span><span class="case-chip">데이터</span><span class="case-chip">소프트웨어</span><span class="case-state case-state-suite">스위트 등록</span></p>
           <h2 class="heading"><a href="https://apostolus.risconlabs.com/analyses/" target="_blank" rel="noopener noreferrer">APOSTOLUS</a></h2>
           <dl class="case-facts">
             <dt>사업</dt><dd><span class="ko-keep">분석 결과를</span> 다시 실행해도 동일하게 재현되어야 하는 보건의료 연구 과제 <span class="ko-keep">열두 개를</span> 다룹니다.</dd>
@@ -252,11 +242,11 @@
               <li>출력을 재현하면 <span class="ko-keep">기록된 해시와</span> 일치합니다.</li>
               <li>통제 데이터는 제공자 환경 밖으로 반출되지 않았습니다.</li>
             </ul></dd>
-            <dt>도입 예정 검사</dt><dd>시각을 봉인한 <span class="ko-keep">잠금 영수증,</span> 감사 프로그램의 풀이 프로그램 의존성 검사, 출력 해시 영수증.</dd>
+            <dt><span class="ko-keep">담당 검사</span></dt><dd>v5 패밀리 게이트(`apostolus`): 열람 전 데이터 잠금 검사, <span class="ko-keep">감사·풀이</span> 코드 AST 분리 검사(2026-11-26 기준 7개 모듈 위반 0건), 출력 해시 재현 대조, 비반출 확인.</dd>
           </dl>
         </article>
         <article class="case-card" id="case-riscon-account">
-          <p class="case-chips"><span class="case-field">개인정보</span><span class="case-chip">기업</span><span class="case-chip">데이터</span><span class="case-state case-state-defined">설계 완료(구축 전)</span></p>
+          <p class="case-chips"><span class="case-field">개인정보</span><span class="case-chip">기업</span><span class="case-chip">데이터</span><span class="case-state case-state-suite">스위트 등록</span></p>
           <h2 class="heading"><a href="https://risconlabs.com/systems" target="_blank" rel="noopener noreferrer">RISCON account</a></h2>
           <dl class="case-facts">
             <dt>사업</dt><dd>계정 하나로 리스콘랩스의 모든 사이트에 <span class="ko-keep">로그인할 수 있습니다.</span></dd>
@@ -267,7 +257,7 @@
               <li>모든 사이트가 동일한 기본 보호 헤더를 전송합니다.</li>
               <li>어느 사이트도 <span class="ko-keep">고정할 수 없는</span> 코드는 불러오지 않습니다.</li>
             </ul></dd>
-            <dt>도입 예정 검사</dt><dd>전체 사이트를 대상으로 한 <span class="ko-keep">기준 검사:</span> 응답 헤더와 스크립트 출처.</dd>
+            <dt><span class="ko-keep">담당 검사</span></dt><dd>v5 패밀리 게이트(`riscon-account`): 세션 쿠키 <span class="ko-keep">속성·범위</span> 검사, 사이트 공통 보안 헤더 <span class="ko-keep">기준 감사,</span> 외부 스크립트 SRI 고정 검사. 2026-11-26 실측에서 8개 도메인 중 4개가 기준을 충족했고 4개는 HSTS 헤더가 비어 있어 Phase 20 보고서에 기록했습니다.</dd>
           </dl>
         </article>
       </div>
@@ -302,7 +292,7 @@
             </li>
             <li><a href="/ko/docs/">기술 사양 및 C11 ABI</a></li>
             <li><a href="/ko/integrations/">CI 및 샌드박스 연동</a></li>
-            <li><a href="/ko/downloads/">OSS SDK v4.0 다운로드</a></li>
+            <li><a href="/ko/downloads/">OSS SDK v5.0 다운로드</a></li>
             <li><a href="/ko/pilot/">무료 CI 키·검증키 레지스트리</a></li>
           </ul>
         </div>

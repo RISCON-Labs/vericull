@@ -20,7 +20,7 @@ const TRUSTED_PUBLISHER_KEY_HEX = /^[0-9a-f]{64}$/.test(String(STR.publisherPubK
   ? String(STR.publisherPubKeyHex)
   : "";
 
-// <astra-pure name="receiptPathForId">
+// <review-pure name="receiptPathForId">
 // R4-11: the only place a stored receipt is fetched from. The ID is validated against the exact
 // format the Edge issues and the same-origin path is built here; a URL named by a response is
 // never fetched, so the bearer token cannot be sent to a response-selected destination.
@@ -29,9 +29,9 @@ function receiptPathForId(receiptId) {
     ? `/api/v1/receipts/${receiptId}`
     : "";
 }
-// </astra-pure>
+// </review-pure>
 
-// <astra-pure name="issuedTokenCommand">
+// <review-pure name="issuedTokenCommand">
 // R5-2: what the page shows after a token is issued. Nothing in the copied command comes from
 // the response: the verification key is the independently pinned page key, the API origin is
 // this page's own origin, and the bearer is read from the VERICULL_TOKEN environment variable
@@ -65,9 +65,9 @@ function issuedTokenCommand(data, trustedKeyHex, origin) {
     `  --verify-key ${trustedKeyHex}`;
   return { ok: true, reason: "", command };
 }
-// </astra-pure>
+// </review-pure>
 
-// <astra-pure name="attestationMatchesSubmission">
+// <review-pure name="attestationMatchesSubmission">
 // R4-12 (R5): the signed attestation must describe the profile this page submitted. The notes
 // are compared for equality with the exact value the Edge stores: trimmed, then cut at 2000
 // UTF-16 units without splitting a surrogate pair (`truncateWellFormed` in src/worker.js). A
@@ -96,7 +96,7 @@ function attestationMatchesSubmission(att, submitted, trustedKeyHex) {
     notesOk
   );
 }
-// </astra-pure>
+// </review-pure>
 
 // R4-12: an attestation is shown only when it is signed by the trusted publisher key, declares
 // that same key, hashes to its own receipt_sha256 and matches the submitted profile.
@@ -115,7 +115,7 @@ async function attestationVerifies(data, submitted, trustedKeyHex) {
 
 let activeBearerToken = "";
 
-// <astra-pure name="createProbeGuard">
+// <review-pure name="createProbeGuard">
 // One probe answers for one token. A probe takes a ticket holding the token it started with and a
 // generation number; a newer probe or a newly issued token makes the older ticket stale, and a
 // stale probe writes nothing to the page.
@@ -134,7 +134,7 @@ function createProbeGuard() {
     },
   };
 }
-// </astra-pure>
+// </review-pure>
 
 const probeGuard = createProbeGuard();
 

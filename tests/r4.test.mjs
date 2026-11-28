@@ -1,4 +1,4 @@
-// tests/r4.test.mjs - Round-4 Astra audit regressions (negative tests for every High finding)
+// tests/r4.test.mjs - Round-4 Review audit regressions (negative tests for every High finding)
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //
 // Each test names the finding it closes and drives the real code: the JavaScript engine, the
@@ -43,7 +43,7 @@ const read = (rel) => readFileSync(join(SITE, rel), "utf8");
 function py(code) {
   const run = spawnSync(
     "python3",
-    ["-I", "-c", `import json, sys\nsys.path.insert(0, ${JSON.stringify(SITE)})\nfrom vericull import core, suite, cli\n${code}`],
+    ["-I", "-B", "-c", `import json, sys\nsys.path.insert(0, ${JSON.stringify(SITE)})\nfrom vericull import core, suite, cli\n${code}`],
     { cwd: SITE, encoding: "utf8" }
   );
   assert.equal(run.status, 0, `python exited ${run.status}:\n${run.stderr}`);
@@ -67,8 +67,8 @@ function withTmp(fn) {
 }
 function pure(rel, name) {
   const src = read(rel);
-  const m = new RegExp(`// <astra-pure name="${name}">([\\s\\S]*?)// </astra-pure>`).exec(src);
-  assert.ok(m, `${rel} has no astra-pure block ${name}`);
+  const m = new RegExp(`// <review-pure name="${name}">([\\s\\S]*?)// </review-pure>`).exec(src);
+  assert.ok(m, `${rel} has no review-pure block ${name}`);
   return new Function(`${m[1]}\nreturn ${name};`)();
 }
 const keygen = (dir, name = "k.json") => {
@@ -464,8 +464,10 @@ test("R4-8 a fresh gate signature covers a summary rebuilt from recomputed dossi
 
 test("R3-10 the release path has no public sync prerequisite; R4-16 UBSan findings are fatal", () => {
   const mk = read("Makefile");
-  assert.match(mk, /^all: native releases test$/m);
-  assert.match(mk, /^releases: native$/m);
+  assert.match(mk, /^all: native test$/m);
+  assert.match(mk, /^\.DEFAULT_GOAL := verify-all$/m);
+  const release = mk.match(/^releases:\s*\n((?:\t.*\n)+)/m)?.[1] ?? "";
+  assert.match(release, /VERICULL_PUBLISHER_BUILD[\s\S]*exit 1[\s\S]*\$\(MAKE\) native[\s\S]*tools\/build_releases\.py/);
   assert.ok(!/^(all|releases):.*\bsync\b/m.test(mk));
   assert.match(read("tools/build_releases.py"), /sync_standalone_py\.py"\), "--out-dir", str\(stage_root\)/);
   const nmk = read("native/Makefile");

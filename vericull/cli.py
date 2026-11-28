@@ -18,6 +18,9 @@ Provides 11 deterministic subcommands (`python3 -I` safe, zero external dependen
     9. rtl-prove      — Vericull Dry-Lab RTL & Firmware Prover (Verilog/SV active-span and regression-count checks)
    10. route-budget   — Vericull Cost-Aware Triage Router (7-model frontier panel pre-filter)
    11. memory-promote — Vericull Post-Mortem Memory Promoter (4-scope rule consolidation)
+  ABI 500 (installed package only; the single-file CLI refuses them):
+       adjudicate-v5  — Adjudicate one record under ABI 500, optionally signing a vericull.receipt.v5
+       verify-v5      — Verify a vericull.receipt.v5 or vericull.suite-receipt.v5 (exit 0 / 1)
 """
 
 from __future__ import annotations
@@ -355,11 +358,38 @@ def _resolve_contained_repo_file(repo_root: Path, raw_uri: str) -> Path:
     return cand_resolved
 
 
-def _read_text_exact(path: Path, what: str = "file") -> str:
+# The SARIF gates read repository files that a scan result names, and a pull request controls
+# those files. A file above this size is refused, never truncated: a truncated file would be
+# adjudicated as something the repository does not contain.
+MAX_SARIF_SOURCE_FILE_BYTES = 2 * 1024 * 1024  # 2 MiB
+
+
+def _read_text_exact(path: Path, what: str = "file", max_bytes: int | None = None) -> str:
     """Read a file as raw bytes and decode strict UTF-8: no newline translation (CRLF stays CRLF,
     so SARIF `region.byteOffset` values keep pointing at the same bytes) and no replacement
-    characters. Invalid UTF-8 fails closed instead of being silently repaired."""
-    raw = Path(path).read_bytes()
+    characters. Invalid UTF-8 fails closed instead of being silently repaired.
+
+    With `max_bytes`, a file whose size exceeds it is refused before any byte is read, and the
+    read itself stops one byte past the limit, so a file that grows after the size check is
+    refused as well."""
+    target = Path(path)
+    if max_bytes is None:
+        raw = target.read_bytes()
+    else:
+        if isinstance(max_bytes, bool) or not isinstance(max_bytes, int) or max_bytes < 0:
+            raise ValueError(f"VC-R01 security violation: max_bytes for {what} '{path}' must be a non-negative integer")
+        size = target.stat().st_size
+        if size > max_bytes:
+            raise ValueError(
+                f"VC-R01 security violation: {what} '{path}' is {size} bytes, above the {max_bytes}-byte limit; "
+                "it was refused without being read"
+            )
+        with target.open("rb") as handle:
+            raw = handle.read(max_bytes + 1)
+        if len(raw) > max_bytes:
+            raise ValueError(
+                f"VC-R01 security violation: {what} '{path}' grew above the {max_bytes}-byte limit while being read"
+            )
     try:
         return raw.decode("utf-8")
     except UnicodeDecodeError as exc:
@@ -585,7 +615,7 @@ def _extract_sarif_candidates(sarif_doc: dict[str, Any], repo_root: Path | None)
             if repo_root is not None:
                 cand_file = _resolve_contained_repo_file(repo_root, uri)
                 if cand_file.is_file():
-                    src_snippet = _read_text_exact(cand_file, "repository file")
+                    src_snippet = _read_text_exact(cand_file, "repository file", max_bytes=MAX_SARIF_SOURCE_FILE_BYTES)
             if src_snippet is None:
                 src_snippet = props.get("source_snippet")
                 if src_snippet is None:
@@ -2316,6 +2346,213 @@ def cmd_verify(args: argparse.Namespace) -> int:
     return 0
 
 
+def _v5_modules() -> tuple[Any, Any, Any]:
+    """ABI 500 lives in the installed package only. The single-file CLI carries no core_v5
+    module, so there the v5 commands refuse to run instead of answering with ABI 402."""
+    try:
+        from . import core_v5, core_v5_adjudicate, core_v5_receipt
+    except ImportError as exc:
+        raise RuntimeError(
+            "ABI 500 commands need the installed vericull package (vericull.core_v5*); "
+            f"the single-file CLI does not carry them ({exc})"
+        ) from exc
+    return core_v5, core_v5_adjudicate, core_v5_receipt
+
+
+def _v5_ops_module() -> Any:
+    """High-level Phase 18+ CLI commands live in the installed package only."""
+    try:
+        from . import cli_v5_ops
+    except ImportError as exc:
+        raise RuntimeError(
+            "This v5 CLI command needs the installed vericull package (vericull.cli_v5_ops); "
+            f"the single-file CLI does not carry it ({exc})"
+        ) from exc
+    return cli_v5_ops
+
+
+def _v5_phase20_modules() -> tuple[Any, Any, Any]:
+    """Phase 20 unified CLI commands (`calc-gate`, `family-gate`, `mcp`) live in the installed package."""
+    try:
+        from . import calc_gate, family_gates, mcp_server
+    except ImportError as exc:
+        raise RuntimeError(
+            "This v5 CLI command needs the installed vericull package (vericull.calc_gate/family_gates/mcp_server); "
+            f"the single-file CLI does not carry them ({exc})"
+        ) from exc
+    return calc_gate, family_gates, mcp_server
+
+
+def cmd_calc_gate(args: argparse.Namespace) -> int:
+    """Deterministic numeric & scientific calculation gate (ABI 500)."""
+    try:
+        calc_mod, _, _ = _v5_phase20_modules()
+        payload = _read_input_json(args.input_path)
+        if args.domain:
+            if not isinstance(payload, dict):
+                raise ValueError("calc-gate payload must be a JSON object")
+            payload = dict(payload)
+            payload["domain"] = args.domain
+        if args.key_file:
+            seed, pub_hex, _ = _load_seed_from_keyfile(args.key_file)
+            out_doc = calc_mod.issue_calc_receipt(
+                payload, seed, pub_hex, require_native=bool(args.require_native)
+            )
+            ok, why = calc_mod.verify_calc_receipt(out_doc, pub_hex)
+            if not ok:
+                raise RuntimeError(f"freshly signed calc receipt failed verification: {why}")
+            gate_status = out_doc["result"]["gate_status"]
+        else:
+            out_doc = calc_mod.run_calc_gate(payload, require_native=bool(args.require_native))
+            gate_status = out_doc["gate_status"]
+        text = canonical_json(out_doc)
+        if args.out:
+            Path(args.out).write_text(text + "\n", encoding="utf-8")
+    except (OSError, ValueError, KeyError, TypeError, RuntimeError) as exc:
+        print(f"ERROR calc-gate: {exc}", file=sys.stderr)
+        return 3
+    print(text)
+    return 0 if gate_status == "PASS" else 2
+
+
+def cmd_family_gate(args: argparse.Namespace) -> int:
+    """Evaluate one of the 7 RISCON security-by-business gates."""
+    try:
+        _, fam_mod, _ = _v5_phase20_modules()
+        payload = _read_input_json(args.input_path)
+        if args.key_file:
+            seed, pub_hex, _ = _load_seed_from_keyfile(args.key_file)
+            out_doc = fam_mod.issue_family_gate_receipt(args.business, payload, seed, pub_hex)
+            ok, why = fam_mod.verify_family_gate_receipt(out_doc, pub_hex)
+            if not ok:
+                raise RuntimeError(f"freshly signed family-gate receipt failed verification: {why}")
+            gate_status = out_doc["result"]["gate_status"]
+        else:
+            out_doc = fam_mod.run_family_gate(args.business, payload)
+            gate_status = out_doc["gate_status"]
+        text = canonical_json(out_doc)
+        if args.out:
+            Path(args.out).write_text(text + "\n", encoding="utf-8")
+    except (OSError, ValueError, KeyError, TypeError, RuntimeError) as exc:
+        print(f"ERROR family-gate: {exc}", file=sys.stderr)
+        return 3
+    print(text)
+    return 0 if gate_status == "PASS" else 2
+
+
+def cmd_mcp(args: argparse.Namespace) -> int:
+    """Serve Vericull v5 deterministic tools over STDIO JSON-RPC 2.0 MCP."""
+    try:
+        _, _, mcp_mod = _v5_phase20_modules()
+    except RuntimeError as exc:
+        print(f"ERROR mcp: {exc}", file=sys.stderr)
+        return 3
+    return mcp_mod.serve_stdio(
+        trusted_model_fn=_trusted_model,
+        pin_problem_fn=pin_problem,
+        load_seed_fn=_load_seed_from_keyfile,
+    )
+
+
+def cmd_adjudicate_v5(args: argparse.Namespace) -> int:
+    """Adjudicate one record under ABI 500. With --key-file the result is a signed
+    `vericull.receipt.v5`; without it the unsigned report. This command verifies no execution
+    witness, so `has_signed_exec_witness` is always 0 and --require-signed-witness withholds
+    every quorum stage. Exit 0 on success, 3 on any refusal."""
+    try:
+        v5, v5_adj, v5_rcpt = _v5_modules()
+        record = _read_input_json(args.input_path)
+        m_doc, problem = _trusted_model(args.model)
+        if m_doc is None:
+            raise ValueError(f"no trusted replay model: {problem}")
+        model, catalog = m_doc["router_model"], m_doc["pattern_catalog"]
+        m_sha, c_sha = _model_digests(m_doc)
+        opts = {"model_sha256": m_sha, "catalog_sha256": c_sha, "require_signed_witness": bool(args.require_signed_witness)}
+        native_report = v5_adj.adjudicate_v5_native(record, model, catalog, **opts) if args.require_native else None
+        if args.key_file:
+            seed, pub_hex, _ = _load_seed_from_keyfile(args.key_file)
+            out_doc = v5_rcpt.issue_v5_receipt(record, model, catalog, seed, pub_hex, **opts)
+            report = out_doc["verdict_report"]
+            ok, why = v5_rcpt.verify_v5_receipt(
+                out_doc, pub_hex, expected_model_sha256=m_sha, expected_catalog_sha256=c_sha,
+                expected_native_v5_source_sha256=v5.v5_native_source_sha256(),
+            )
+            if not ok:
+                raise RuntimeError(f"the freshly signed receipt does not verify: {why}")
+        else:
+            out_doc = report = v5_adj.adjudicate_v5(record, model, catalog, **opts)
+        # --require-native: the C11 core must return the same report, field for field.
+        if native_report is not None and canonical_json(native_report) != canonical_json(report):
+            raise RuntimeError("libvericull_core_v5 and the Python ABI 500 port disagree on this record")
+        text = canonical_json(out_doc)
+        if args.out:
+            Path(args.out).write_text(text + "\n", encoding="utf-8")
+    except (OSError, ValueError, KeyError, TypeError, RuntimeError) as exc:
+        print(f"ERROR adjudicate-v5: {exc}", file=sys.stderr)
+        return 3
+    print(text)
+    return 0
+
+
+def cmd_verify_v5(args: argparse.Namespace) -> int:
+    """Verify a `vericull.receipt.v5` or `vericull.suite-receipt.v5` under the trusted key and
+    every supplied digest pin. Exit 0 on VERIFIED, 1 on FAIL. A supplied pin is never ignored."""
+    try:
+        _, _, v5_rcpt = _v5_modules()
+        doc = _read_input_json(args.path)
+    except (OSError, ValueError, RuntimeError) as exc:
+        print(f"FAIL  {exc}", file=sys.stderr)
+        return 1
+    pins = {"--model-sha256": args.model_sha256, "--catalog-sha256": args.catalog_sha256, "--native-v5-sha256": args.native_v5_sha256}
+    for what, val in (("--key", args.key), *((k, v) for k, v in pins.items() if v is not None)):
+        problem = pin_problem(val, what)
+        if problem:
+            print(f"FAIL  {problem}", file=sys.stderr)
+            return 1
+    model_pin, catalog_pin, native_pin = (None if v is None else v.lower() for v in pins.values())
+    schema = doc.get("schema") if isinstance(doc, dict) else None
+    if schema == "vericull.receipt.v5":
+        ok, why = v5_rcpt.verify_v5_receipt(
+            doc, args.key.lower(), expected_model_sha256=model_pin, expected_catalog_sha256=catalog_pin,
+            expected_native_v5_source_sha256=native_pin,
+        )
+    elif schema == "vericull.suite-receipt.v5":
+        if native_pin is not None:
+            ok, why = False, "--native-v5-sha256 cannot be checked: a vericull.suite-receipt.v5 carries no native source digest"
+        else:
+            ok, why = v5_rcpt.verify_v5_suite_receipt(
+                doc, args.key.lower(), expected_model_sha256=model_pin, expected_catalog_sha256=catalog_pin
+            )
+    elif schema == "vericull.calc-receipt.v5":
+        if any(v is not None for v in (model_pin, catalog_pin, native_pin)):
+            ok, why = False, "model/catalog/native pins do not apply to vericull.calc-receipt.v5"
+        else:
+            calc_mod, _, _ = _v5_phase20_modules()
+            ok, why = calc_mod.verify_calc_receipt(doc, args.key.lower())
+    elif schema == "vericull.family-gate-receipt.v5":
+        if any(v is not None for v in (model_pin, catalog_pin, native_pin)):
+            ok, why = False, "model/catalog/native pins do not apply to vericull.family-gate-receipt.v5"
+        else:
+            _, fam_mod, _ = _v5_phase20_modules()
+            ok, why = fam_mod.verify_family_gate_receipt(doc, args.key.lower())
+    else:
+        ok, why = (
+            False,
+            "schema must be vericull.receipt.v5, vericull.suite-receipt.v5, "
+            "vericull.calc-receipt.v5, or vericull.family-gate-receipt.v5",
+        )
+    if not ok:
+        print(f"FAIL  {why}", file=sys.stderr)
+        return 1
+    if schema in ("vericull.calc-receipt.v5", "vericull.family-gate-receipt.v5"):
+        gate_status = doc.get("result", {}).get("gate_status") if isinstance(doc.get("result"), dict) else None
+        if gate_status != "PASS" and not getattr(args, "allow_fail_gate", False):
+            print(f"VERIFIED_GATE_FAIL  {why} (gate_status={gate_status}; pass --allow-fail-gate for signature-only exit 0)")
+            return 2
+    print(why)
+    return 0
+
+
 def _add_suite_common_args(p: argparse.ArgumentParser, need_in: bool = True) -> None:
     if need_in:
         p.add_argument("--in", dest="input_path", default=None, help="Input JSON payload path (or '-' for stdin)")
@@ -2473,6 +2710,132 @@ def build_parser() -> argparse.ArgumentParser:
         "(prints SIGNATURE_ONLY_VERIFIED (MODEL_REPLAY_SKIPPED), never VERIFIED)",
     )
 
+    p_a5 = sub.add_parser("adjudicate-v5", help="ABI 500: adjudicate one record; with --key-file sign a vericull.receipt.v5")
+    p_a5.add_argument("--input", dest="input_path", required=True, help="Record JSON path (or '-' for stdin)")
+    p_a5.add_argument(
+        "--model", default=None, help="Trusted forensic-dossiers.json (default: the packaged model pinned to the release)"
+    )
+    p_a5.add_argument("--key-file", default=None, help="Keypair JSON (seed_hex or pkcs8_b64); omitted prints the unsigned report")
+    p_a5.add_argument(
+        "--require-signed-witness",
+        action="store_true",
+        help="Set VERICULL_V5_ADJ_FLAG_REQUIRE_SIGNED_WITNESS; this command verifies no witness, so quorum stages are withheld",
+    )
+    p_a5.add_argument(
+        "--require-native",
+        action="store_true",
+        help="Also run libvericull_core_v5 and refuse unless it returns the same report (no fallback when the library is missing)",
+    )
+    p_a5.add_argument("--out", default=None, help="Optional output JSON path")
+
+    p_v5 = sub.add_parser(
+        "verify-v5",
+        help="ABI 500: verify vericull.{receipt,suite-receipt,calc-receipt,family-gate-receipt}.v5 (exit 0 / 1 / 2)",
+    )
+    p_v5.add_argument("path", help="Receipt JSON path or '-' for stdin")
+    p_v5.add_argument("--key", default=DEFAULT_PUBLIC_KEY_HEX, help="Trusted Ed25519 public key (64 hex chars)")
+    p_v5.add_argument("--model-sha256", default=None, help="Optional pinned model trees SHA-256")
+    p_v5.add_argument("--catalog-sha256", default=None, help="Optional pinned pattern catalog SHA-256")
+    p_v5.add_argument("--native-v5-sha256", default=None, help="Optional pinned ABI 500 native source SHA-256 (vericull.receipt.v5 only)")
+    p_v5.add_argument(
+        "--allow-fail-gate",
+        action="store_true",
+        help="Exit 0 instead of 2 when a cryptographically authentic calc/family receipt has gate_status=FAIL",
+    )
+
+    p_doc = sub.add_parser("doctor", help="Check C11 ABI 500 library, zero-egress sandbox, compilers, solvers & models")
+    p_doc.add_argument("--json", dest="json_out", action="store_true", help="Emit canonical JSON output")
+    p_doc.add_argument("--no-color", action="store_true", help="Disable ANSI terminal colors")
+
+    p_scn = sub.add_parser("scan", help="Track 2 multi-language semantic AST/CFG + sink scan on a file or directory")
+    p_scn.add_argument("target", help="Source file or directory path to scan")
+    p_scn.add_argument(
+        "--lang",
+        default="auto",
+        help="Language override (auto, c, cpp, python, js, ts, verilog, rust, go, shell, yaml)",
+    )
+    p_scn.add_argument("--max-files", type=int, default=200, help="Maximum files to scan (default: 200)")
+    p_scn.add_argument("--sarif-out", default=None, help="Optional output path for SARIF 2.1.0 report")
+    p_scn.add_argument("--out", default=None, help="Optional output path for JSON scan report")
+    p_scn.add_argument("--json", dest="json_out", action="store_true", help="Emit JSON report to stdout")
+    p_scn.add_argument("--no-color", action="store_true", help="Disable ANSI terminal colors")
+
+    p_wit = sub.add_parser("witness", help="Run or verify a zero-egress dynamic execution witness (vericull.exec-witness.v1)")
+    p_wit.add_argument("--verify", dest="verify_path", default=None, help="Verify an existing exec-witness.v1 JSON path (or '-')")
+    p_wit.add_argument("--key", default=DEFAULT_PUBLIC_KEY_HEX, help="Trusted Ed25519 public key for --verify")
+    p_wit.add_argument("--target-sha256", default=None, help="Optional pinned target source SHA-256 for --verify")
+    p_wit.add_argument("--c-vuln", default=None, help="C/C++ vulnerable harness source file to compile with ASan+UBSan")
+    p_wit.add_argument("--c-patch", default=None, help="Optional C/C++ patched harness source file to verify 0 crashes")
+    p_wit.add_argument("--cpp", action="store_true", help="Compile --c-vuln/--c-patch as C++17 instead of C11")
+    p_wit.add_argument("--verilog-vuln", default=None, help="Verilog vulnerable testbench file for iverilog/vvp witness")
+    p_wit.add_argument("--verilog-patch", default=None, help="Optional Verilog patched testbench file")
+    p_wit.add_argument("--python-vuln", default=None, help="Python vulnerable harness staged in confined sandbox (source-bound)")
+    p_wit.add_argument("--python-patch", default=None, help="Optional Python patched harness")
+    p_wit.add_argument("--node-vuln", default=None, help="Node.js vulnerable harness staged in confined sandbox (source-bound)")
+    p_wit.add_argument("--node-patch", default=None, help="Optional Node.js patched harness")
+    p_wit.add_argument("--stdin-file", default=None, help="Optional stdin bytes file passed to each trial")
+    p_wit.add_argument("--runs", type=int, default=5, help="Number of zero-egress execution trials (1..50, default: 5)")
+    p_wit.add_argument("--timeout", type=float, default=10.0, help="Per-run timeout seconds (0.1..60, default: 10)")
+    p_wit.add_argument("--key-file", default=None, help="Local Ed25519 keypair JSON to sign vericull.exec-witness.v1")
+    p_wit.add_argument("--out", default=None, help="Optional output path for vericull.exec-witness.v1 JSON")
+    p_wit.add_argument("--adjudicate-record", default=None, help="Optional ABI 500 record JSON to bind with this signed witness")
+    p_wit.add_argument("--model", default=None, help="Optional forensic-dossiers.json for --adjudicate-record")
+    p_wit.add_argument("--receipt-out", default=None, help="Optional output path for bound vericull.receipt.v5")
+    p_wit.add_argument("--json", dest="json_out", action="store_true", help="Emit JSON output")
+    p_wit.add_argument("--no-color", action="store_true", help="Disable ANSI terminal colors")
+    p_wit.add_argument("--exec", dest="exec_argv", nargs=argparse.REMAINDER, default=None, help="External command observation argv (unbound; cannot grant receipt privilege)")
+
+    p_cve = sub.add_parser("cve-pack", help="Package a verified receipt.v5 + exec-witness.v1 into a CNA/vendor disclosure bundle")
+    p_cve.add_argument("--receipt", required=True, help="Verified vericull.receipt.v5 JSON path")
+    p_cve.add_argument("--verify-key", required=True, help="Trusted Ed25519 public key (64 hex) for --receipt")
+    p_cve.add_argument("--out-dir", required=True, help="Output directory for disclosure bundle")
+    p_cve.add_argument("--advisory-id", required=True, help="Advisory identifier (e.g. RISCON-2026-0001)")
+    p_cve.add_argument("--title", default="Deterministic Vulnerability Disclosure", help="Advisory title")
+    p_cve.add_argument("--reporter", default="RISCON Labs Single Human Auditor (H-00)", help="Reporter / auditor principal")
+    p_cve.add_argument("--witness", default=None, help="Optional verified vericull.exec-witness.v1 JSON path")
+    p_cve.add_argument("--witness-key", default=None, help="Optional Ed25519 public key for --witness (defaults to --verify-key)")
+    p_cve.add_argument("--semantic", default=None, help="Optional vericull.semantic-evidence.v1 JSON path")
+    p_cve.add_argument("--target-sha256", default=None, help="Optional pinned 64-hex disclosed target source SHA-256")
+    p_cve.add_argument("--key-file", default=None, help="Optional Ed25519 keypair JSON to sign bundle-manifest.json")
+    p_cve.add_argument("--json", dest="json_out", action="store_true", help="Emit manifest JSON")
+    p_cve.add_argument("--no-color", action="store_true", help="Disable ANSI terminal colors")
+
+    p_vpk = sub.add_parser("verify-pack", help="Independently verify a Vericull CVE disclosure pack (trusted first step)")
+    p_vpk.add_argument("pack_dir", help="Disclosure pack directory containing bundle-manifest.json")
+    p_vpk.add_argument("--pack-sha256", default=None, help="Out-of-band pinned 64-hex pack_sha256 trust anchor")
+    p_vpk.add_argument("--pubkey", default=None, help="Out-of-band pinned 64-hex Ed25519 signer public key")
+    p_vpk.add_argument("--allow-unanchored-checksums", action="store_true", help="Check internal checksums only (NOT authenticity)")
+    p_vpk.add_argument("--json", dest="json_out", action="store_true", help="Emit structured JSON verification output")
+    p_vpk.add_argument("--no-color", action="store_true", help="Disable ANSI terminal colors")
+
+    p_calc = sub.add_parser("calc-gate", help="ABI 500 numeric & scientific calculation gate across RISCON domains")
+    p_calc.add_argument("--in", dest="input_path", required=True, help="Input calc-gate JSON path (or '-' for stdin)")
+    p_calc.add_argument(
+        "--domain",
+        default=None,
+        help="Optional domain override (galenos, dioptra, wstiger, corvel, dms, prose, aegis, testied, apostolus, account)",
+    )
+    p_calc.add_argument(
+        "--require-native",
+        action="store_true",
+        help="Require live libvericull_core_v5 C11 parity (fail closed if library is unavailable)",
+    )
+    p_calc.add_argument("--key-file", default=None, help="Optional Ed25519 keypair JSON to sign vericull.calc-receipt.v5")
+    p_calc.add_argument("--out", default=None, help="Optional output JSON path")
+
+    p_fam = sub.add_parser("family-gate", help="Evaluate one of the 7 RISCON security-by-business domain gates")
+    p_fam.add_argument(
+        "--business",
+        required=True,
+        choices=["pro-se", "aegis", "wstiger", "testied", "apostolus", "riscon-account", "corvel"],
+        help="RISCON business security gate identifier",
+    )
+    p_fam.add_argument("--in", dest="input_path", required=True, help="Input business payload JSON path (or '-' for stdin)")
+    p_fam.add_argument("--key-file", default=None, help="Optional Ed25519 keypair JSON to sign vericull.family-gate-receipt.v5")
+    p_fam.add_argument("--out", default=None, help="Optional output JSON path")
+
+    sub.add_parser("mcp", help="Run Vericull v5 pure-stdlib JSON-RPC 2.0 MCP server over STDIO")
+
     return ap
 
 
@@ -2545,6 +2908,37 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_sign(args)
     if cmd == "verify":
         return cmd_verify(args)
+    if cmd == "adjudicate-v5":
+        return cmd_adjudicate_v5(args)
+    if cmd == "verify-v5":
+        return cmd_verify_v5(args)
+    if cmd in ("doctor", "scan", "witness", "cve-pack", "verify-pack"):
+        try:
+            ops = _v5_ops_module()
+        except RuntimeError as exc:
+            print(f"ERROR {cmd}: {exc}", file=sys.stderr)
+            return 3
+        if cmd == "doctor":
+            return ops.cmd_doctor(args, trusted_model_fn=_trusted_model)
+        if cmd == "scan":
+            return ops.cmd_scan(args)
+        if cmd == "witness":
+            return ops.cmd_witness(
+                args,
+                load_seed_fn=_load_seed_from_keyfile,
+                pin_problem_fn=pin_problem,
+                trusted_model_fn=_trusted_model,
+            )
+        if cmd == "cve-pack":
+            return ops.cmd_cve_pack(args, load_seed_fn=_load_seed_from_keyfile, pin_problem_fn=pin_problem)
+        if cmd == "verify-pack":
+            return ops.cmd_verify_pack(args, pin_problem_fn=pin_problem)
+    if cmd == "calc-gate":
+        return cmd_calc_gate(args)
+    if cmd == "family-gate":
+        return cmd_family_gate(args)
+    if cmd == "mcp":
+        return cmd_mcp(args)
     return 1
 
 

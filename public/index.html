@@ -15,7 +15,7 @@
   <meta property="og:url" content="https://vericull.risconlabs.com/">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://vericull.risconlabs.com/#website","url":"https://vericull.risconlabs.com/","name":"Vericull","description":"Open-source evidence gate with source-span checks, a 64-tree VCSF-36 classifier, RTL checks, and Ed25519 receipts.","inLanguage":["en","ko"],"publisher":{"@type":"Organization","name":"RISCON Labs","url":"https://risconlabs.com/"}},{"@type":"SoftwareApplication","@id":"https://vericull.risconlabs.com/#software","name":"Vericull","url":"https://vericull.risconlabs.com/","description":"Open-source evidence gate with source-span checks, a 64-tree VCSF-36 classifier, RTL checks, and Ed25519 receipts.","inLanguage":"en","applicationCategory":"SecurityApplication","operatingSystem":"Linux, macOS, Windows","softwareRequirements":"Python 3.9 or later for the CLI, or a current web browser for the workbench","softwareVersion":"4.0.0","license":"https://vericull.risconlabs.com/LICENSE.txt","downloadUrl":"https://vericull.risconlabs.com/releases/vericull-oss-sdk-v4.tar.gz","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"RISCON Labs","url":"https://risconlabs.com/"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://vericull.risconlabs.com/#website","url":"https://vericull.risconlabs.com/","name":"Vericull","description":"Open-source evidence gate with source-span checks, a 64-tree VCSF-36 classifier, RTL checks, and Ed25519 receipts.","inLanguage":["en","ko"],"publisher":{"@type":"Organization","name":"RISCON Labs","url":"https://risconlabs.com/"}},{"@type":"SoftwareApplication","@id":"https://vericull.risconlabs.com/#software","name":"Vericull","url":"https://vericull.risconlabs.com/","description":"Open-source evidence gate with source-span checks, a 64-tree VCSF-36 classifier, RTL checks, and Ed25519 receipts.","inLanguage":"en","applicationCategory":"SecurityApplication","operatingSystem":"Linux, macOS, Windows","softwareRequirements":"Python 3.9 or later for the CLI, or a current web browser for the workbench","softwareVersion":"5.0.0","license":"https://vericull.risconlabs.com/LICENSE.txt","downloadUrl":"https://vericull.risconlabs.com/releases/vericull-oss-sdk-v5.tar.gz","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"RISCON Labs","url":"https://risconlabs.com/"}}]}</script>
   <link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/red-hat-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -24,7 +24,7 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <header class="site-nav has-domain">
+  <header class="site-nav">
     <div class="wrap nav-inner">
       <a class="brand" href="/">
         <span class="brand-aperture" aria-hidden="true"></span>
@@ -37,9 +37,8 @@
         <a href="/suite/">5-Service Suite</a>
         <a href="/docs/">Docs</a>
       </nav>
-      <div class="nav-right has-domain">
+      <div class="nav-right">
         <a class="ghost-link nav-ntsb nav-product" href="/ntsb/" aria-label="Vericull NTSB">NTSB</a>
-        <a class="ghost-link nav-ntsb nav-product" href="/domainre/" aria-label="Vericull Domain">DOMAIN</a>
         <a class="ghost-link nav-release" href="/downloads/">OSS v4.0</a>
         <a class="btn btn-primary btn-compact nav-cta" href="/pilot/">Free CI Key</a>
         <details class="site-menu" id="site-menu">
@@ -71,15 +70,6 @@
             <ul class="site-menu-list">
               <li><a href="/ntsb/"><strong>Investigation console</strong><span>Preserve incident logs, inspect the evidence and replay the analysis.</span></a></li>
               <li><a href="/ntsb/#intake"><strong>Report an incident</strong><span>Hand in the logs of an incident for investigation.</span></a></li>
-            </ul>
-          </section>
-          <section class="site-menu-section">
-            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL DOMAIN</span> Executable reverse engineering</h2>
-            <ul class="site-menu-list">
-              <li><a href="/domainre/"><strong>Reader</strong><span>Read a Mach-O arm64 program in this browser. The file does not leave it.</span></a></li>
-              <li><a href="/domainre/how/"><strong>How it reads</strong><span>Four readers, the grades they give, the seal, and what runs in your browser.</span></a></li>
-              <li><a href="/domainre/record/"><strong>Measured record</strong><span>How often each grade was right, on programs the engine had never seen.</span></a></li>
-              <li><a href="/domainre/limits/"><strong>Scope and limits</strong><span>What it reads, what it leaves open, and what it does not do.</span></a></li>
             </ul>
           </section>
           <section class="site-menu-section">
@@ -142,11 +132,7 @@
         <div class="mockup-stage hero-ide-stage" id="workbench">
           <div class="macos-window" role="region" aria-labelledby="wb-window-title">
             <div class="macos-titlebar">
-              <div class="macos-dots" aria-hidden="true">
-                <span class="macos-dot"></span>
-                <span class="macos-dot"></span>
-                <span class="macos-dot"></span>
-              </div>
+              <div class="macos-dots" role="group" aria-label="Window controls" data-reopen-label="Reopen window"><button type="button" class="macos-dot macos-dot--close" data-macos-action="close" aria-label="Close window"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.6 3.6l4.8 4.8M8.4 3.6L3.6 8.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--minimize" data-macos-action="minimize" aria-expanded="true" aria-label="Minimize window" data-label-minimize="Minimize window" data-label-expand="Expand window"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.1 6h5.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--zoom" data-macos-action="zoom" aria-pressed="false" aria-label="Zoom window" data-label-zoom="Zoom window" data-label-unzoom="Restore window size"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph macos-dot-glyph--enter" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.2 7.1V3.2h3.9zM8.8 4.9v3.9H4.9z" fill="currentColor"/></svg><svg class="macos-dot-glyph macos-dot-glyph--exit" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.6 5.4h2.8V2.6zM9.4 6.6H6.6v2.8z" fill="currentColor"/></svg></span></button></div>
               <div class="macos-title" id="wb-window-title">vericull-ide v4.0 — 7-Mode VCND · VCSF-36 64t · Tab 06 RTL · Ed25519</div>
               <div class="macos-status" id="wb-bundle-status" role="status">Verifying 5 reference dossiers…</div>
             </div>
@@ -386,7 +372,7 @@
               <h3 class="heading-sm">Unified Python & C11 Open-Source SDK</h3>
               <p class="body-sm mt-8">Install via pip install . or run vericull_cli.py under python3 -I with zero external packages.</p>
             </div>
-            <a class="btn btn-primary btn-compact" href="/downloads/">Download OSS SDK v4 →</a>
+            <a class="btn btn-primary btn-compact" href="/downloads/">Download OSS SDK v5 →</a>
           </article>
         </div>
       </div>
@@ -416,7 +402,7 @@
           <div class="mockup-stage">
             <div class="macos-window">
               <div class="macos-titlebar">
-                <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+                <div class="macos-dots" role="group" aria-label="Window controls" data-reopen-label="Reopen window"><button type="button" class="macos-dot macos-dot--close" data-macos-action="close" aria-label="Close window"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.6 3.6l4.8 4.8M8.4 3.6L3.6 8.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--minimize" data-macos-action="minimize" aria-expanded="true" aria-label="Minimize window" data-label-minimize="Minimize window" data-label-expand="Expand window"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.1 6h5.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--zoom" data-macos-action="zoom" aria-pressed="false" aria-label="Zoom window" data-label-zoom="Zoom window" data-label-unzoom="Restore window size"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph macos-dot-glyph--enter" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.2 7.1V3.2h3.9zM8.8 4.9v3.9H4.9z" fill="currentColor"/></svg><svg class="macos-dot-glyph macos-dot-glyph--exit" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.6 5.4h2.8V2.6zM9.4 6.6H6.6v2.8z" fill="currentColor"/></svg></span></button></div>
                 <div class="macos-title">vcnd-7mode-inspector — pkg/raft/lease_renew.go</div>
                 <div class="macos-status">2/2 PASS · VC-R01 INVARIANT</div>
               </div>
@@ -476,7 +462,7 @@
           <div class="mockup-stage">
             <div class="macos-window">
               <div class="macos-titlebar">
-                <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+                <div class="macos-dots" role="group" aria-label="Window controls" data-reopen-label="Reopen window"><button type="button" class="macos-dot macos-dot--close" data-macos-action="close" aria-label="Close window"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.6 3.6l4.8 4.8M8.4 3.6L3.6 8.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--minimize" data-macos-action="minimize" aria-expanded="true" aria-label="Minimize window" data-label-minimize="Minimize window" data-label-expand="Expand window"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.1 6h5.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--zoom" data-macos-action="zoom" aria-pressed="false" aria-label="Zoom window" data-label-zoom="Zoom window" data-label-unzoom="Restore window size"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph macos-dot-glyph--enter" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.2 7.1V3.2h3.9zM8.8 4.9v3.9H4.9z" fill="currentColor"/></svg><svg class="macos-dot-glyph macos-dot-glyph--exit" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.6 5.4h2.8V2.6zM9.4 6.6H6.6v2.8z" fill="currentColor"/></svg></span></button></div>
                 <div class="macos-title">vericull-gbdt-v4-64t — OOF AUROC 0.9946 · F1 0.9500</div>
                 <div class="macos-status">Prec 0.9500 · Rec 0.9500</div>
               </div>
@@ -524,7 +510,7 @@
           <div class="mockup-stage">
             <div class="macos-window">
               <div class="macos-titlebar">
-                <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+                <div class="macos-dots" role="group" aria-label="Window controls" data-reopen-label="Reopen window"><button type="button" class="macos-dot macos-dot--close" data-macos-action="close" aria-label="Close window"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.6 3.6l4.8 4.8M8.4 3.6L3.6 8.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--minimize" data-macos-action="minimize" aria-expanded="true" aria-label="Minimize window" data-label-minimize="Minimize window" data-label-expand="Expand window"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.1 6h5.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--zoom" data-macos-action="zoom" aria-pressed="false" aria-label="Zoom window" data-label-zoom="Zoom window" data-label-unzoom="Restore window size"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph macos-dot-glyph--enter" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.2 7.1V3.2h3.9zM8.8 4.9v3.9H4.9z" fill="currentColor"/></svg><svg class="macos-dot-glyph macos-dot-glyph--exit" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.6 5.4h2.8V2.6zM9.4 6.6H6.6v2.8z" fill="currentColor"/></svg></span></button></div>
                 <div class="macos-title">vcvd-seal-ledger — VC-R04 (attempts &ge; 4 &amp; wilson_lower &ge; 0.50)</div>
                 <div class="macos-status">5/5 SIGNED V4</div>
               </div>
@@ -639,11 +625,11 @@
           <article class="rate-row" aria-labelledby="dist-sdk">
             <div>
               <p class="eyebrow">MACOS .DYLIB · LINUX .SO · REPRODUCIBLE CORPUS</p>
-              <h3 class="heading" id="dist-sdk">Native C11/C++17 & Corpus SDK v4</h3>
+              <h3 class="heading" id="dist-sdk">Native C11/C++17 & Corpus SDK v5</h3>
               <p class="rate-price mt-12">MIT / Apache-2.0 <span class="body-sm">· Source Tarball</span></p>
               <p class="rate-price-sub">Source archive verified with make corpus train test after extraction</p>
               <div class="cta-row">
-                <a class="btn btn-secondary btn-compact" href="/downloads/">Download OSS SDK v4 →</a>
+                <a class="btn btn-secondary btn-compact" href="/downloads/">Download OSS SDK v5 →</a>
               </div>
             </div>
             <ul class="rate-deliverables">
@@ -727,7 +713,7 @@
             </li>
             <li><a href="/docs/">Technical Docs & C11 ABI</a></li>
             <li><a href="/integrations/">CI & Sandbox Integrations</a></li>
-            <li><a href="/downloads/">OSS SDK v4.0 & Releases</a></li>
+            <li><a href="/downloads/">OSS SDK v5.0 & Releases</a></li>
             <li><a href="/pilot/">Free CI Keys & Key Registry</a></li>
           </ul>
         </div>

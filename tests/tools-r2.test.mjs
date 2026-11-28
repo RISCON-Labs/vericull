@@ -27,8 +27,8 @@ function py(code, args = [], { optimize = false, env = {} } = {}) {
 }
 
 function pureBlock(path, name) {
-  const match = new RegExp(`// <astra-pure name="${name}">\\n([\\s\\S]*?)\\n[ \\t]*// </astra-pure>`).exec(readFileSync(path, "utf8"));
-  assert.ok(match, `${path}: astra-pure block ${name} is present`);
+  const match = new RegExp(`// <review-pure name="${name}">\\n([\\s\\S]*?)\\n[ \\t]*// </review-pure>`).exec(readFileSync(path, "utf8"));
+  assert.ok(match, `${path}: review-pure block ${name} is present`);
   return match[1];
 }
 
@@ -522,7 +522,7 @@ test("R2 P3-N12 review_security_evidence documents exit status and --enforce fai
 });
 
 // ---------------------------------------------------------------------------------------------
-// Astra 6.2 L5: the inline-script gate of tools/check_site.mjs reads tags with an HTML tokenizer.
+// review L5: the inline-script gate of tools/check_site.mjs reads tags with an HTML tokenizer.
 const ORIGIN = "https://vericull.risconlabs.com";
 const scriptGate = () => loadPure(join(SITE, "tools/check_site.mjs"), ["scanHtmlTags", "scriptGateProblems"]);
 // The pattern check the gate used before: it took the first `type="..."` and `src="..."` it found in the tag text.

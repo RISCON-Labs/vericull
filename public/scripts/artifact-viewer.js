@@ -172,7 +172,7 @@
     return out.buffer;
   }
 
-// <astra-pure name="findDuplicateJsonName">
+// <review-pure name="findDuplicateJsonName">
 // R5-16: the first member name that occurs twice in one object of a JSON text that JSON.parse
 // already accepted, or null. Used to refuse a formatted reading of an ambiguous file.
 function findDuplicateJsonName(text) {
@@ -210,7 +210,7 @@ function findDuplicateJsonName(text) {
   }
   return null;
 }
-// </astra-pure>
+// </review-pure>
 
   function extractSummaryChips(obj) {
     if (!obj || typeof obj !== "object" || Array.isArray(obj)) return [];
@@ -242,7 +242,7 @@ function findDuplicateJsonName(text) {
     return chips.slice(0, 6);
   }
 
-  // <astra-pure name="parseCsvPreview">
+  // <review-pure name="parseCsvPreview">
   // RFC 4180 quoted CSV row preview parser. At most MAX_TABLE_ROWS + 1 rows and MAX_TABLE_COLS
   // cells per row are kept; the text of cells past either limit is not accumulated at all, only
   // counted, so a short header over very wide rows cannot grow the table without bound.
@@ -323,16 +323,16 @@ function findDuplicateJsonName(text) {
       omittedCells: omittedCells,
     };
   }
-  // </astra-pure>
+  // </review-pure>
 
-  // <astra-pure name="capRowCells">
+  // <review-pure name="capRowCells">
   // The cells of one table row as rendered: never more than MAX_TABLE_COLS, whatever the header.
   function capRowCells(cells) {
     return cells.length > MAX_TABLE_COLS ? cells.slice(0, MAX_TABLE_COLS) : cells;
   }
-  // </astra-pure>
+  // </review-pure>
 
-  // <astra-pure name="previewWindow">
+  // <review-pure name="previewWindow">
   // P3-N7: the lines one preview render shows. Only the lines that will be rendered are kept: a
   // search counts every matching line and every hit, but retains at most the rows of the pages
   // asked for. The kept text never exceeds MAX_RENDER_CHARS (a longer line is cut and marked), and
@@ -383,9 +383,9 @@ function findDuplicateJsonName(text) {
       canShowMore: hidden > 0 && !budgetHit && wanted < MAX_PREVIEW_PAGES,
     };
   }
-  // </astra-pure>
+  // </review-pure>
 
-  // <astra-pure name="decodeArtifactText">
+  // <review-pure name="decodeArtifactText">
   // UTF-8 text for the preview and the Copy button. The bytes are decoded strictly first, keeping a
   // leading byte order mark as U+FEFF; bytes that are not valid UTF-8 are decoded with
   // replacement characters and flagged, because that text is no longer the published bytes.
@@ -396,7 +396,7 @@ function findDuplicateJsonName(text) {
       return { text: new TextDecoder("utf-8", { ignoreBOM: true }).decode(buf), lossy: true };
     }
   }
-  // </astra-pure>
+  // </review-pure>
 
   var dialog = null;
   var els = null;
@@ -436,14 +436,14 @@ function findDuplicateJsonName(text) {
     return bound;
   }
 
-  // <astra-pure name="downloadScopeText">
+  // <review-pure name="downloadScopeText">
   // What the SHA-256 line says about Download: exact bytes only when Download is bound to the
   // hashed Blob, otherwise that Download is a fresh fetch of the URL.
   function downloadScopeText(blobBound, ko) {
     if (blobBound) return ko ? " (내려받기 원본 바이트)" : " (exact bytes via Download)";
     return ko ? " (내려받기는 새로 받아옴: 같은 바이트라는 보장 없음)" : " (Download is a fresh fetch: not guaranteed to be these bytes)";
   }
-  // </astra-pure>
+  // </review-pure>
 
   function revokeDownloadUrl() {
     if (!activeDownloadUrl) return;

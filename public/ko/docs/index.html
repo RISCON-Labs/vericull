@@ -25,7 +25,7 @@
 <body>
   <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
 
-  <header class="site-nav has-domain">
+  <header class="site-nav">
     <div class="wrap nav-inner">
       <a class="brand" href="/ko/">
         <span class="brand-aperture" aria-hidden="true"></span>
@@ -38,9 +38,8 @@
         <a href="/ko/suite/">5대 서비스</a>
         <a href="/ko/docs/" aria-current="page">기술 사양</a>
       </nav>
-      <div class="nav-right has-domain">
+      <div class="nav-right">
         <a class="ghost-link nav-ntsb nav-product" href="/ko/ntsb/" aria-label="Vericull NTSB">NTSB</a>
-        <a class="ghost-link nav-ntsb nav-product" href="/ko/domainre/" aria-label="Vericull Domain">DOMAIN</a>
         <a class="ghost-link nav-release" href="/ko/downloads/">OSS v4.0</a>
         <a class="btn btn-primary btn-compact nav-cta" href="/ko/pilot/">무료 CI 키</a>
         <details class="site-menu" id="site-menu">
@@ -72,15 +71,6 @@
             <ul class="site-menu-list">
               <li><a href="/ko/ntsb/"><strong>조사 워크벤치</strong><span>사고 로그를 보존하고 근거를 확인해 분석을 재현합니다.</span></a></li>
               <li><a href="/ko/ntsb/#intake"><strong>사고 접수</strong><span>조사할 사고의 로그를 접수합니다.</span></a></li>
-            </ul>
-          </section>
-          <section class="site-menu-section">
-            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL DOMAIN</span> 실행 파일 역설계</h2>
-            <ul class="site-menu-list">
-              <li><a href="/ko/domainre/"><strong>분석기</strong><span>Mach-O arm64 프로그램을 브라우저 안에서 분석합니다. 파일은 브라우저 밖으로 전송되지 않습니다.</span></a></li>
-              <li><a href="/ko/domainre/how/"><strong>분석 방법</strong><span>분석기 네 가지와 등급 체계, 봉인 방식, 브라우저 실행 환경을 설명합니다.</span></a></li>
-              <li><a href="/ko/domainre/record/"><strong>실측 기록</strong><span>엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지 측정한 기록입니다.</span></a></li>
-              <li><a href="/ko/domainre/limits/"><strong>범위와 한계</strong><span>분석 범위, 판정 유보 항목, 미지원 범위를 안내합니다.</span></a></li>
             </ul>
           </section>
           <section class="site-menu-section">
@@ -146,7 +136,7 @@
             <div class="mockup-stage">
               <div class="macos-window">
                 <div class="macos-titlebar">
-                  <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+                  <div class="macos-dots" role="group" aria-label="창 제어" data-reopen-label="창 다시 열기"><button type="button" class="macos-dot macos-dot--close" data-macos-action="close" aria-label="창 닫기"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.6 3.6l4.8 4.8M8.4 3.6L3.6 8.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--minimize" data-macos-action="minimize" aria-expanded="true" aria-label="창 접기" data-label-minimize="창 접기" data-label-expand="창 열기"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.1 6h5.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--zoom" data-macos-action="zoom" aria-pressed="false" aria-label="창 확대" data-label-zoom="창 확대" data-label-unzoom="원래 크기로"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph macos-dot-glyph--enter" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.2 7.1V3.2h3.9zM8.8 4.9v3.9H4.9z" fill="currentColor"/></svg><svg class="macos-dot-glyph macos-dot-glyph--exit" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.6 5.4h2.8V2.6zM9.4 6.6H6.6v2.8z" fill="currentColor"/></svg></span></button></div>
                   <div class="macos-title">vcnd-v4-claim-schema.json — SARIF 2.1.0 properties.claims</div>
                   <button class="copy-btn" type="button" data-copy-target="code-vcnd" data-copied-label="복사됨" data-copied-announce="클레임 스키마 JSON 복사됨" aria-label="클레임 스키마 JSON 복사">복사</button>
                 </div>
@@ -184,7 +174,7 @@
             <div class="mockup-stage">
               <div class="macos-window">
                 <div class="macos-titlebar">
-                  <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+                  <div class="macos-dots" role="group" aria-label="창 제어" data-reopen-label="창 다시 열기"><button type="button" class="macos-dot macos-dot--close" data-macos-action="close" aria-label="창 닫기"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.6 3.6l4.8 4.8M8.4 3.6L3.6 8.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--minimize" data-macos-action="minimize" aria-expanded="true" aria-label="창 접기" data-label-minimize="창 접기" data-label-expand="창 열기"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.1 6h5.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--zoom" data-macos-action="zoom" aria-pressed="false" aria-label="창 확대" data-label-zoom="창 확대" data-label-unzoom="원래 크기로"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph macos-dot-glyph--enter" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.2 7.1V3.2h3.9zM8.8 4.9v3.9H4.9z" fill="currentColor"/></svg><svg class="macos-dot-glyph macos-dot-glyph--exit" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.6 5.4h2.8V2.6zM9.4 6.6H6.6v2.8z" fill="currentColor"/></svg></span></button></div>
                   <div class="macos-title">VERICULL-VCVD-V4 — RFC 8032 Ed25519로 서명하는 정규 UTF-8 원문</div>
                   <button class="copy-btn" type="button" data-copy-target="code-vcvd" data-copied-label="복사됨" data-copied-announce="정규 영수증 직렬화 복사됨" aria-label="정규 영수증 직렬화 복사">복사</button>
                 </div>
@@ -232,7 +222,7 @@
             <div class="mockup-stage">
               <div class="macos-window">
                 <div class="macos-titlebar">
-                  <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+                  <div class="macos-dots" role="group" aria-label="창 제어" data-reopen-label="창 다시 열기"><button type="button" class="macos-dot macos-dot--close" data-macos-action="close" aria-label="창 닫기"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.6 3.6l4.8 4.8M8.4 3.6L3.6 8.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--minimize" data-macos-action="minimize" aria-expanded="true" aria-label="창 접기" data-label-minimize="창 접기" data-label-expand="창 열기"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.1 6h5.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--zoom" data-macos-action="zoom" aria-pressed="false" aria-label="창 확대" data-label-zoom="창 확대" data-label-unzoom="원래 크기로"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph macos-dot-glyph--enter" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.2 7.1V3.2h3.9zM8.8 4.9v3.9H4.9z" fill="currentColor"/></svg><svg class="macos-dot-glyph macos-dot-glyph--exit" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.6 5.4h2.8V2.6zM9.4 6.6H6.6v2.8z" fill="currentColor"/></svg></span></button></div>
                   <div class="macos-title">include/vericull_core.h — ABI v401 발췌</div>
                   <button class="copy-btn" type="button" data-copy-target="code-abi" data-copied-label="복사됨" data-copied-announce="C11 ABI 헤더 발췌 복사됨" aria-label="C11 ABI 헤더 발췌 복사">복사</button>
                 </div>
@@ -306,7 +296,7 @@ int32_t vericull_adjudicate(
             </li>
             <li><a href="/ko/docs/">기술 사양 및 C11 ABI</a></li>
             <li><a href="/ko/integrations/">CI 및 샌드박스 연동</a></li>
-            <li><a href="/ko/downloads/">OSS SDK v4.0 다운로드</a></li>
+            <li><a href="/ko/downloads/">OSS SDK v5.0 다운로드</a></li>
             <li><a href="/ko/pilot/">무료 CI 키·검증키 레지스트리</a></li>
           </ul>
         </div>

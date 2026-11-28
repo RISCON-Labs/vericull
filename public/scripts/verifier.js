@@ -44,7 +44,7 @@ function fmt(template, vars) {
   return template.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
 }
 
-// <astra-pure name="UI_FALLBACK">
+// <review-pure name="UI_FALLBACK">
 // V3-2: English text shown when a page's vc-strings block lacks one of these keys or holds an empty
 // value. The scope disclosure and the membership warning are never dropped or shown as "undefined".
 const UI_FALLBACK = {
@@ -70,11 +70,11 @@ function uiTextFrom(table, key) {
   if (typeof value === "string" && value.trim() !== "") return value;
   return Object.prototype.hasOwnProperty.call(UI_FALLBACK, key) ? UI_FALLBACK[key] : String(key);
 }
-// </astra-pure>
+// </review-pure>
 
 const uiText = (key) => uiTextFrom(strings, key);
 
-// <astra-pure name="sarifRequestProjection">
+// <review-pure name="sarifRequestProjection">
 // N7: the request input the Edge gate binds its signed receipt to, chosen exactly as src/worker.js
 // does: the `candidates` array in candidates mode, `{ files, sarif }` in SARIF mode (a wrapped
 // `sarif` object or a top-level SARIF document). A body the gate would refuse gives null.
@@ -143,9 +143,9 @@ function sarifSummaryBound(summary, projection, expectedSha) {
       sarifScanRefBound(summary, projection)
   );
 }
-// </astra-pure>
+// </review-pure>
 
-// <astra-pure name="duplicateCaseIds">
+// <review-pure name="duplicateCaseIds">
 // P3-N2: case IDs that occur more than once. The editor binds to one case, so a bundle with a
 // repeated ID is not opened for editing.
 function duplicateCaseIds(dossiers) {
@@ -158,9 +158,9 @@ function duplicateCaseIds(dossiers) {
   }
   return [...dup];
 }
-// </astra-pure>
+// </review-pure>
 
-// <astra-pure name="pinnedMembership">
+// <review-pure name="pinnedMembership">
 // P3-N1: whether the record on screen is proven to be in the pinned release bundle. Either the
 // whole working document verifies against the pinned bundle, or the original document did and the
 // record on screen hashes to the record at the same place in it. A valid record signature alone
@@ -171,7 +171,7 @@ function pinnedMembership(fullCheck, originalPin, idx, liveRecordSha) {
   const r = originalPin.results[idx];
   return Boolean(r && r.intact === true && typeof liveRecordSha === "string" && r.computedRecordSha256 === liveRecordSha);
 }
-// </astra-pure>
+// </review-pure>
 
 // Whether this browser can verify Ed25519 signatures. Set once in init(); until then the
 // engine's own checks are used as before.
@@ -485,7 +485,7 @@ function dossierClaimText(cr, chip) {
   return formatClaimLocation({ ...cr, satisfied: chip.ok });
 }
 
-// <astra-pure name="sarifArchivalText">
+// <review-pure name="sarifArchivalText">
 // R5-4 (R6): the status line of an authentic gate receipt issued under a historical policy. It
 // says the receipt is archival and not a live decision, then gives the classification as it was
 // signed and the classification of the same findings under the current policy.
@@ -507,9 +507,9 @@ function sarifArchivalText(summary, view, isKo) {
     `current policy (v2): ${words(c.gate_status)}, ${c.blocking} blocking (${c.confirmed_blocking_findings} confirmed, ${c.escalated_blocking_findings} escalated), ${c.review_required} require review`
   );
 }
-// </astra-pure>
+// </review-pure>
 
-// <astra-pure name="replyModelPairAcceptable">
+// <review-pure name="replyModelPairAcceptable">
 // V1-2 (R5): whether a gate reply's embedded model pair may be replaced by the pinned pair for
 // replay: both members absent, or both present and canonically equal to the pinned pair.
 // V1-2 (R6): equality is over canonical JSON, the same comparison the Worker makes, so a reply
@@ -537,9 +537,9 @@ function replyModelPairAcceptable(reply, pinned, canonical = undefined) {
     return false;
   }
 }
-// </astra-pure>
+// </review-pure>
 
-// <astra-pure name="claimChipState">
+// <review-pure name="claimChipState">
 // Pass or fail of one claim, read only from the engine's per-claim arrays (`claim_satisfied`,
 // `claim_span_invalid`). An offset of -1 is never read as a pass: a span past the end of the
 // source also leaves -1. A missing or non-boolean entry is reported as not checked, not passed.
@@ -551,9 +551,9 @@ function claimChipState(res, idx) {
   if (satisfied === false) return { ok: false, state: "fail" };
   return { ok: false, state: "unknown" };
 }
-// </astra-pure>
+// </review-pure>
 
-// <astra-pure name="claimArrays">
+// <review-pure name="claimArrays">
 // The per-claim arrays of an adjudication. The engine's own arrays are used when present; an
 // older result shape falls back to each claim result's own `satisfied` and `span_invalid` flags,
 // and anything that is not exactly `true` is not a pass.
@@ -575,9 +575,9 @@ function claimArrays(res) {
     : [];
   return { claim_satisfied: satisfied, claim_span_invalid: spanInvalid };
 }
-// </astra-pure>
+// </review-pure>
 
-// <astra-pure name="rtlChipText">
+// <review-pure name="rtlChipText">
 // The status text of one RTL claim chip. `chip` comes from claimChipState.
 function rtlChipText(S, cl, chip, matched, shadow) {
   if (chip.state === "span-invalid") return S.claimSpanInvalid;
@@ -588,9 +588,9 @@ function rtlChipText(S, cl, chip, matched, shadow) {
   }
   return shadow >= 0 ? S.rtlFailMasked.replace("{pos}", String(shadow)) : S.rtlFailActive;
 }
-// </astra-pure>
+// </review-pure>
 
-// <astra-pure name="bindSourceEditor">
+// <review-pure name="bindSourceEditor">
 // Binds the source editor to one case before anything is awaited, so text typed while the case
 // is still being verified is written to the case on screen and to no other one.
 function bindSourceEditor(sourceEl, rec) {
@@ -598,7 +598,7 @@ function bindSourceEditor(sourceEl, rec) {
   sourceEl.dataset.boundCaseId = String(rec.case_id);
   sourceEl.removeAttribute("aria-invalid");
 }
-// </astra-pure>
+// </review-pure>
 
 // P3-N2: binds the editor to this record object with a new generation, so an edit goes to exactly
 // the record on screen even when two records share a case ID.
@@ -609,7 +609,7 @@ function bindEditorTo(rec) {
   els.source.dataset.bindGen = String(editorBindGen);
 }
 
-// <astra-pure name="boundRecord">
+// <review-pure name="boundRecord">
 // The record the source editor is bound to: the bound record object itself (P3-N2), and only
 // while it is still in the document, its case ID is the one on the editor and the binding is the
 // latest generation. Never a lookup by case ID, which picks the first of two equal IDs.
@@ -620,7 +620,7 @@ function boundRecord(dossiers, sourceEl, binding) {
   if (!dossiers.includes(binding.rec) || String(binding.rec.case_id) !== id) return null;
   return binding.rec;
 }
-// </astra-pure>
+// </review-pure>
 
 // P3-N3: the verdict, the signature line and the seal go to "checking" synchronously, before
 // anything is awaited, so a newly bound source or an accepted edit never sits beside the previous
@@ -1197,7 +1197,7 @@ let rtlRenderSeq = 0;
 // tab label and title only when its name maps to its exact payload in that index.
 let rtlPresetNameAuth = [];
 
-// <astra-pure name="rtlPresetLabel">
+// <review-pure name="rtlPresetLabel">
 // The text a preset may be listed under. An unauthenticated preset is never shown under the ID or
 // labels the reference data supplies: it gets a neutral, numbered "unverified" label instead.
 function rtlPresetLabel(preset, idx, authenticated, isKo) {
@@ -1207,7 +1207,7 @@ function rtlPresetLabel(preset, idx, authenticated, isKo) {
   const text = isKo ? `미확인 프리셋 ${idx + 1} (이름 인증 안 됨)` : `UNVERIFIED PRESET ${idx + 1} (name not authenticated)`;
   return { verified: false, id: text, button: text };
 }
-// </astra-pure>
+// </review-pure>
 
 async function renderActiveRtl(resetInputs = false) {
   if (!els.rtlWorkspace || !Array.isArray(workingDoc.rtl_presets)) return;

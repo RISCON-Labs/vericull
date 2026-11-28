@@ -1,16 +1,18 @@
 # Security Policy
 
+Vericull is maintained by [RISCON Labs](https://github.com/RISCON-Labs).
+
 ## Supported versions
 
 | Version | Status |
 |---|---|
 | 4.0.x | Supported. Sealed release candidate (until tag `v4.0.1` is pushed after hosted CI passes): Phase 1 to 16, attestation epochs 1 to 16 (v4.0.0: epochs 1 to 15; v4.0.1: epochs 1 to 16), C++17 engine, ABI 401/402. |
-| 5.0.0 | Planned (Phase 17 to 20, attestation epochs 17 and later, ISO C11 engine, ABI 500). Not released. |
+| 5.0.0 | Source candidate. Phases 17–20, attestation epochs 17–20 and ISO C11 ABI 500. |
 | earlier | Not supported. |
 
 ## Reporting a vulnerability
 
-- Email `hello@risconlabs.com` (also listed in `public/security.txt`). English or Korean.
+- Email `security@risconlabs.com` or `hello@risconlabs.com` (also listed in `public/security.txt`). English or Korean.
 - Please do not open a public issue for an unfixed vulnerability.
 - Include the affected file or command, the version or commit, and the smallest input that shows
   the problem. A failing case for `tests/` is the most useful form.
@@ -19,8 +21,30 @@
 - Known limits are listed in [`KNOWN-LIMITATIONS.md`](./KNOWN-LIMITATIONS.md). A report that shows
   one of them is worse than described is welcome.
 
-Vericull is maintained by a small team. No response time is guaranteed and there is no bounty
-program.
+No response time is guaranteed and there is no bounty program.
+
+## What happens next
+
+We confirm that we received the report, investigate it, and tell you whether we can reproduce
+it. We agree a publication date with you, and we ask you not to publish details before that
+date. When the fix is released we credit you, unless you ask us not to.
+
+## Safe harbor
+
+Research carried out in good faith under this policy is authorized. We will not start legal
+action against you for it, and we will not ask anyone else to. This applies when you:
+
+- test your own copy of the software, or only your own accounts and data on the hosted service;
+- do not degrade the hosted service for others. Test denial-of-service findings locally;
+- do not read, change or delete data that is not yours, and stop and report if you reach any;
+- give us the agreed time to fix the problem before you publish.
+
+If a third party takes action against you over research that followed this policy, we will state
+that the research was authorized.
+
+## Availability advisory for the v4 lexer
+
+The v4.0.0 lexer takes quadratic time on some inputs. The v4.0.1 export retains that engine. Set `timeout-minutes: 15` on CI jobs that scan untrusted source. The v5.0 ABI 500 lexer has bounded-time regression coverage in `tests/p17-v5-core.test.mjs`.
 
 ## Release signing key
 
@@ -55,9 +79,9 @@ of the Cloudflare account or Worker secret would expose the release signing key 
 attacker to forge both `assurance-manifest.json` and `attestation-chain.json` (passing
 `sign_assurance_manifest.py --verify`, `h00_audit.py --verify`, and `--prior-head` checks).
 Separating custody into an **offline root release key** that certifies a distinct online Edge
-service key is scheduled for `v5.0.0`.
+service key remains a custody requirement.
 
-The same key signs v4.0.0 and v4.0.1. If the key rotates (including the planned v5.0.0 offline-root
+The same key signs v4.0.0 and v4.0.1. If the key rotates (including the proposed offline-root
 split), the new key will be introduced by a rotation record signed with the key above and appended
 to `public/audit/attestation-chain.json`. A new key that appears without such a record must not be
 trusted.

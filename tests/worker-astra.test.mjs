@@ -1,4 +1,4 @@
-// tests/worker-astra.test.mjs - Worker regressions for the 2026-11-20 audit (V1-1 Worker half, V2-1..V2-10)
+// tests/worker-review.test.mjs - Worker regressions for the 2026-11-20 audit (V1-1 Worker half, V2-1..V2-10)
 // SPDX-License-Identifier: MIT OR Apache-2.0
 // Copyright (c) 2026 RISCON Co., Ltd. and Vericull Contributors
 //
@@ -87,7 +87,7 @@ async function call(env, path, { method = "POST", body, raw, token, headers = {}
 
 async function issueToken(env) {
   const res = await call(env, "/api/v1/tokens/issue", {
-    body: { org_slug: "astra-ci", contact_email: "ci@example.org", scope: "ci-gate", quota_total: 10 },
+    body: { org_slug: "review-ci", contact_email: "ci@example.org", scope: "ci-gate", quota_total: 10 },
   });
   assert.equal(res.status, 201);
   return res.body;
@@ -231,7 +231,7 @@ test("V2-2 malformed SARIF invocations are refused (HTTP 400 invalid_sarif_invoc
 });
 
 test("V2-3 make_worker_record records the external token-store Durable Object script separately", () => {
-  const dir = mkdtempSync(join(tmpdir(), "vc-astra-do-"));
+  const dir = mkdtempSync(join(tmpdir(), "vc-review-do-"));
   try {
     const cfg = join(dir, "wrangler.json");
     writeFileSync(cfg, JSON.stringify({
@@ -352,7 +352,7 @@ test("V2-5 authenticated receipt storage and receipt_expires_at never outlive th
 test("V2-6 attestation reference IDs carry 128 random bits, never overwrite, and legacy IDs stay readable", async (t) => {
   const { env, store } = makeEnv();
   const registration = {
-    org_name: "Astra Lab",
+    org_name: "Review Lab",
     contact_email: "lab@example.org",
     deployment_profile: "airgap-c11",
     target_stack: "Verilator + CodeQL",
@@ -366,7 +366,7 @@ test("V2-6 attestation reference IDs carry 128 random bits, never overwrite, and
   assert.equal(got.body.attestation.reference_id, refId);
 
   // The Python CLI verifies the new ID format.
-  const dir = mkdtempSync(join(tmpdir(), "vc-astra-att-"));
+  const dir = mkdtempSync(join(tmpdir(), "vc-review-att-"));
   try {
     const p = join(dir, "att.json");
     writeFileSync(p, JSON.stringify(first.body));
@@ -486,7 +486,7 @@ test("V2-8 anonymous stored receipts keep digests, not raw source or telemetry, 
 });
 
 test("V2-9 make_worker_record hashes the extracted archive members, not only SHA256SUMS.txt", () => {
-  const dir = mkdtempSync(join(tmpdir(), "vc-astra-tar-"));
+  const dir = mkdtempSync(join(tmpdir(), "vc-review-tar-"));
   try {
     const out = python(
       [
@@ -549,7 +549,7 @@ test("V2-10 Worker JSON, receipt, attestation and NTSB responses carry Strict-Tr
   hsts(adj, "adjudicate");
   hsts(await call(env, `/api/v1/receipts/${adj.body.receipt_id}`, { method: "GET" }), "receipt GET");
   const att = await call(env, "/api/v1/attestations", {
-    body: { org_name: "Astra Lab", contact_email: "lab@example.org", deployment_profile: "airgap-c11", target_stack: "C11 lab" },
+    body: { org_name: "Review Lab", contact_email: "lab@example.org", deployment_profile: "airgap-c11", target_stack: "C11 lab" },
   });
   hsts(att, "attestation POST");
   hsts(await call(env, `/api/v1/attestations/${att.body.attestation.reference_id}`, { method: "GET" }), "attestation GET");

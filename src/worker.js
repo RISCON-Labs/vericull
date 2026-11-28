@@ -47,6 +47,24 @@ import {
   verifySingleDossierWeb,
   verifySuiteReceiptWeb,
 } from "../public/scripts/verifier-core.js";
+import {
+  NATIVE_V5_SOURCE_SHA256,
+  RECEIPT_V5_SCHEMA,
+  SUITE_RECEIPT_V5_SCHEMA,
+  issueV5Receipt,
+  issueV5SuiteReceipt,
+  verifyV5Receipt,
+  verifyV5SuiteReceipt,
+} from "../public/scripts/verifier-core-v5.js";
+import {
+  CALC_RECEIPT_V5_SCHEMA,
+  FAMILY_BUSINESSES,
+  FAMILY_GATE_RECEIPT_V5_SCHEMA,
+  issueCalcReceipt,
+  issueFamilyGateReceipt,
+  verifyCalcReceipt,
+  verifyFamilyGateReceipt,
+} from "./family-gates.js";
 import { forwardNtsbApi } from "./ntsb.js";
 import { sarifToRawCandidates, validateSarifInvocations, validateSupportedSarifLog } from "./sarif.js";
 import { readBoundedBytes } from "./request-body.js";
@@ -70,8 +88,13 @@ const KV_MIN_TTL_SECONDS = 60; // Cloudflare KV rejects expirationTtl below 60 s
 const DEFAULT_OSS_QUOTA = 500;
 const SARIF_REQUEST_DIGEST_PREFIX = "VERICULL-SARIF-REQUEST-V4\n";
 const ATTEST_ID_ATTEMPTS = 4;
-// V2-6: new reference IDs carry 128 random bits (32 hex); legacy 8-hex IDs stay retrievable.
+// V2-6: new reference IDs carry 128 random bits (32 hex); legacy 8-hex IDs stay retrievable on /api/v1.
 const ATTEST_REF_ID_RE = /^VC-OSS-\d{8}-(?:[0-9A-F]{8}|[0-9A-F]{32})$/;
+// v5 strict attestation lookup: strictly 128-bit (32 uppercase hex) IDs only.
+const ATTEST_REF_ID_V5_RE = /^VC-OSS-\d{8}-[0-9A-F]{32}$/;
+const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "::1", "[::1]"]);
+const DEFAULT_V5_RATE_LIMIT_MAX = 120;
+const DEFAULT_V5_RATE_LIMIT_WINDOW_SEC = 60;
 // V2-10: HSTS on every response the Worker itself builds.
 const SECURITY_HEADERS = {
   "x-content-type-options": "nosniff",
@@ -126,6 +149,58 @@ function tokenStoreRequest(env, tokenId, path, data) {
     method: "POST",
     body: JSON.stringify({ tokenId, ...data }),
   }));
+}
+
+async function checkV5RateLimit(request, env, { required = true } = {}) {
+  if (!hasTokenStore(env)) {
+    if (!required) return { ok: true };
+    return {
+      ok: false,
+      errorResponse: jsonResponse(
+        {
+          error: "rate_limiter_unavailable",
+          detail: "VERICULL_TOKENS Durable Object binding is required for v5 rate limiting.",
+        },
+        503
+      ),
+    };
+  }
+  const rawLimit = env?.VERICULL_RATE_LIMIT_MAX;
+  const rawWin = env?.VERICULL_RATE_LIMIT_WINDOW_SEC;
+  const limit = Number.isInteger(Number(rawLimit)) && Number(rawLimit) >= 1 && Number(rawLimit) <= 100000
+    ? Number(rawLimit)
+    : DEFAULT_V5_RATE_LIMIT_MAX;
+  const windowSec = Number.isInteger(Number(rawWin)) && Number(rawWin) >= 1 && Number(rawWin) <= 86400
+    ? Number(rawWin)
+    : DEFAULT_V5_RATE_LIMIT_WINDOW_SEC;
+  const cfIp = request.headers.get("cf-connecting-ip");
+  const xff = request.headers.get("x-forwarded-for");
+  const rawClient = (cfIp || (xff ? xff.split(",")[0] : "") || "anonymous").trim();
+  const keyHash = (await sha256Hex("VERICULL-RL-V5\n" + rawClient)).slice(0, 32);
+  const rlKey = `rl:${keyHash}`;
+  const namespace = env.VERICULL_TOKENS;
+  const stub = namespace.get(namespace.idFromName(rlKey));
+  const resp = await stub.fetch(new Request("https://token-store.internal/ratelimit", {
+    method: "POST",
+    body: JSON.stringify({ key: rlKey, limit, windowSec }),
+  }));
+  const data = await resp.json();
+  if (!data.ok) {
+    return {
+      ok: false,
+      errorResponse: jsonResponse(
+        {
+          error: "rate_limit_exceeded",
+          limit: data.limit ?? limit,
+          remaining: 0,
+          retry_after_sec: data.retry_after_sec ?? windowSec,
+        },
+        429,
+        { "retry-after": String(data.retry_after_sec ?? windowSec) }
+      ),
+    };
+  }
+  return { ok: true, remaining: data.remaining };
 }
 
 function jsonResponse(payload, status = 200, extraHeaders = {}) {
@@ -184,6 +259,10 @@ function hasKvStore(env) {
 }
 
 class ReferenceUntrustedError extends Error {}
+
+// ABI 500 issuance: these messages mean this Worker's signer or pinned digests are wrong, not the
+// request. They surface as HTTP 500; every other issuer error is a refused request (HTTP 400).
+const V5_ISSUER_FAULT_RE = /^(signer public key |(model|catalog|native_v5_source)_sha256 must be )/;
 
 // R2 N15: the trusted publisher key comes from source or an operator binding, never from the asset.
 export function publisherKeyHex(env) {
@@ -321,6 +400,41 @@ function parseErrorResponse(parsed) {
 
 function isPlainObject(v) {
   return v !== null && typeof v === "object" && !Array.isArray(v);
+}
+
+// The ABI 500 routes digest and sign the request exactly as sent, so a field that no gate reads
+// would be bound into `input_sha256` without ever being evaluated, and a reserved report field
+// (`has_signed_exec_witness`, `witness_digest_sha256`, `abi_version`, `flags`) could be asserted
+// from inside the request. Every object of a v5 request is held to the exact field set its gate
+// reads; anything else is refused before a digest or a signature exists.
+const V5_RECORD_FIELDS = [
+  "case_id", "file_path", "vuln_class", "language", "source_snippet", "telemetry", "claims", "repro_passes", "repro_attempts",
+  "s3_passes", "s4_passes", "has_static_invariant", "has_bounded_check", "stage_mask", "canary_mask",
+];
+const V5_RECORD_CLAIM_FIELDS = ["needle", "span_start", "span_end", "must_be_absent", "lang_hint"];
+// The telemetry fields the VCSF-36 feature extractor reads; any other key is refused like an unknown record field.
+const V5_TELEMETRY_FIELDS = ["analysis_text", "confidence", "sanitizer_log", "severity", "witness_log", "response"];
+const V5_AUDIT_EVENT_FIELDS = [
+  "event_id", "edition_slug", "ledger_excerpt", "claims", "delegation_limit_usd", "delegation_limit_usd_str",
+  "committed_amount_usd", "committed_amount_usd_str", "policy_invariant", "required_approval_token",
+];
+const V5_AUDIT_CLAIM_FIELDS = ["needle", "span_start", "span_end", "must_be_absent"];
+
+// Paths of the keys of `obj` outside `allowed`, of the keys of each claim object in `obj.claims`
+// outside `claimAllowed` and, for an adjudication record, of the keys of `obj.telemetry` outside
+// V5_TELEMETRY_FIELDS. Value types stay with the gate that reads them.
+function v5UnknownFields(obj, path, allowed, claimAllowed) {
+  const unknown = Object.keys(obj).filter((k) => !allowed.includes(k)).map((k) => `${path}.${k}`);
+  if (allowed === V5_RECORD_FIELDS && isPlainObject(obj.telemetry)) {
+    for (const k of Object.keys(obj.telemetry)) if (!V5_TELEMETRY_FIELDS.includes(k)) unknown.push(`${path}.telemetry.${k}`);
+  }
+  if (Array.isArray(obj.claims)) {
+    obj.claims.forEach((claim, i) => {
+      if (!isPlainObject(claim)) return;
+      for (const k of Object.keys(claim)) if (!claimAllowed.includes(k)) unknown.push(`${path}.claims[${i}].${k}`);
+    });
+  }
+  return unknown;
 }
 
 // A JSON string can carry an unpaired UTF-16 surrogate (`"\ud800"`) that has no UTF-8 encoding;
@@ -982,8 +1096,26 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // Enforce HTTPS via 301 redirect for non-loopback plain HTTP requests.
+    if (url.protocol === "http:" && !LOOPBACK_HOSTS.has(url.hostname.toLowerCase())) {
+      const httpsUrl = new URL(url.toString());
+      httpsUrl.protocol = "https:";
+      return new Response(null, {
+        status: 301,
+        headers: {
+          location: httpsUrl.toString(),
+          "cache-control": "no-store",
+          ...SECURITY_HEADERS,
+        },
+      });
+    }
+
     if (url.pathname === "/api/ntsb" || url.pathname.startsWith("/api/ntsb/")) {
-      return forwardNtsbApi(request, url);
+      if (hasTokenStore(env)) {
+        const rl = await checkV5RateLimit(request, env, { required: false });
+        if (!rl.ok) return rl.errorResponse;
+      }
+      return forwardNtsbApi(request, url, env);
     }
 
     if (url.pathname.startsWith("/cdn-cgi/rum")) {
@@ -993,6 +1125,14 @@ export default {
     if (url.pathname.startsWith("/api/")) {
       if (request.method === "OPTIONS") {
         return jsonResponse({ status: "ok" }, 200);
+      }
+
+      if (url.pathname.startsWith("/api/v5/")) {
+        const rl = await checkV5RateLimit(request, env, { required: true });
+        if (!rl.ok) return rl.errorResponse;
+      } else if (url.pathname.startsWith("/api/v1/") && url.pathname !== "/api/v1/health" && hasTokenStore(env)) {
+        const rl = await checkV5RateLimit(request, env, { required: false });
+        if (!rl.ok) return rl.errorResponse;
       }
 
       try {
@@ -1044,6 +1184,7 @@ export default {
               "GET /api/v1/health",
               "POST /api/v1/tokens/issue",
               "GET /api/v1/tokens/inspect",
+              "POST /api/v1/tokens/revoke",
               "POST /api/v1/adjudicate",
               "POST /api/v1/sarif-gate",
               "POST /api/v1/verify",
@@ -1055,6 +1196,12 @@ export default {
               "POST /api/v1/suite/rtl-prove",
               "POST /api/v1/suite/route-budget",
               "POST /api/v1/suite/memory-promote",
+              "POST /api/v5/adjudicate",
+              "POST /api/v5/suite/audit",
+              "POST /api/v5/calc-gate",
+              "POST /api/v5/family/:business",
+              "GET /api/v5/attestations/:id",
+              "POST /api/v5/verify",
             ],
           });
         }
@@ -1197,6 +1344,54 @@ export default {
             issued_at: r.issued_at,
             expires_at: r.expires_at,
             last_used_at: r.last_used_at || null,
+          });
+        }
+
+        // 2b. Revoke Live Open-Source Bearer Token (DO-backed immediate revocation)
+        if (url.pathname === "/api/v1/tokens/revoke" && request.method === "POST") {
+          if (!hasTokenStore(env)) {
+            return jsonResponse({ error: "token_store_unconfigured", detail: "VERICULL_TOKENS binding is required." }, 503);
+          }
+          const authHdr = request.headers.get("authorization") || "";
+          const m = authHdr.match(/^Bearer\s+(\S+)$/i);
+          if (!m) {
+            return jsonResponse({ error: "invalid_authorization_header" }, 401);
+          }
+          const rawToken = m[1];
+          if (!rawToken.startsWith("vc_oss_")) {
+            return jsonResponse({ error: "invalid_token_format" }, 401);
+          }
+          const rest = rawToken.slice("vc_oss_".length);
+          const dotIdx = rest.indexOf(".");
+          if (dotIdx <= 0 || dotIdx === rest.length - 1) {
+            return jsonResponse({ error: "malformed_token_segments" }, 401);
+          }
+          let payloadStr = "";
+          let claims = null;
+          try {
+            payloadStr = base64UrlToString(rest.slice(0, dotIdx));
+            claims = JSON.parse(payloadStr);
+          } catch {
+            return jsonResponse({ error: "invalid_token_payload" }, 401);
+          }
+          const sigValid = await verifyEd25519Hex(publisherHex, "VERICULL-TOKEN-V4\n" + payloadStr, rest.slice(dotIdx + 1));
+          if (!sigValid) {
+            return jsonResponse({ error: "invalid_token_signature" }, 401);
+          }
+          const nowSec = Math.floor(Date.now() / 1000);
+          if (!/^tkn_[0-9a-f]{16}$/.test(claims?.tid) || !Number.isInteger(claims.exp) || nowSec >= claims.exp) {
+            return jsonResponse({ error: "token_expired" }, 401);
+          }
+          const revResp = await tokenStoreRequest(env, claims.tid, "/revoke", {});
+          const revData = await revResp.json();
+          if (!revData.ok) {
+            return jsonResponse({ error: revData.error || "token_revoke_failed" }, revData.status || 401);
+          }
+          return jsonResponse({
+            status: "revoked",
+            token_id: revData.token_id,
+            revoked: true,
+            revoked_at: revData.revoked_at,
           });
         }
 
@@ -2134,6 +2329,7 @@ export default {
           const signedAttestation = {
             status: "attested",
             schema: "vericull.attestation-receipt.v4",
+            verification_tier: "self_asserted_unverified",
             license: "MIT OR Apache-2.0",
             maintainer: "RISCON Co., Ltd. and Vericull Contributors",
             attestation: coreRecord,
@@ -2181,6 +2377,300 @@ export default {
           });
         }
 
+        // 9b. Strict v5 Attestation Lookup (strictly 128-bit / 32-hex reference IDs; refuses legacy 8-hex)
+        if (url.pathname.startsWith("/api/v5/attestations/") && request.method === "GET") {
+          if (!hasKvStore(env)) {
+            return jsonResponse(
+              { error: "kv_store_unconfigured", detail: "VERICULL_STORE KV binding is required." },
+              503
+            );
+          }
+          const refId = url.pathname.slice("/api/v5/attestations/".length).trim();
+          if (!ATTEST_REF_ID_V5_RE.test(refId)) {
+            return jsonResponse(
+              { error: "invalid_reference_id", detail: "v5 attestation lookup requires a 128-bit (32-hex) reference ID." },
+              400
+            );
+          }
+          const stored = await env.VERICULL_STORE.get(`attest:${refId}`);
+          if (!stored) {
+            return jsonResponse({ error: "attestation_not_found", reference_id: refId }, 404);
+          }
+          return new Response(stored, {
+            status: 200,
+            headers: {
+              "content-type": "application/json; charset=utf-8",
+              "cache-control": "no-store",
+              "access-control-allow-origin": "*",
+              ...SECURITY_HEADERS,
+            },
+          });
+        }
+
+        // 10. ABI 500 (v5): adjudicate one record and sign a `vericull.receipt.v5` bound to the
+        // pinned model, catalog and native source digests. The record is adjudicated and digested
+        // exactly as sent. This Worker verifies no execution witness, so `has_signed_exec_witness`
+        // is always 0 and a body that asserts one is refused, never trusted.
+        if (url.pathname === "/api/v5/adjudicate" && request.method === "POST") {
+          const privKey = await loadEd25519PrivateKey(env, publisherHex);
+          if (!privKey) {
+            return jsonResponse(
+              { error: "signing_key_unconfigured", detail: "VERICULL_ED25519_PKCS8_B64 must match the signed reference bundle." },
+              503
+            );
+          }
+          const parsed = await readBoundedJson(request);
+          if (parsed.error) return parseErrorResponse(parsed);
+          const body = parsed.data;
+          if (isPlainObject(body) && body.retain_raw_evidence === true && !request.headers.get("authorization")) {
+            return jsonResponse(
+              {
+                error: "auth_required_for_raw_retention",
+                detail: "Anonymous requests cannot enable retain_raw_evidence on v5 endpoints.",
+              },
+              401
+            );
+          }
+          const unknown = isPlainObject(body) ? Object.keys(body).filter((k) => k !== "record" && k !== "require_signed_witness") : [];
+          if (!isPlainObject(body) || unknown.length || !isPlainObject(body.record)) {
+            return jsonResponse(
+              { error: "invalid_request", detail: "body must be { record, require_signed_witness? } with no other field", unknown_fields: unknown },
+              400
+            );
+          }
+          if (body.require_signed_witness !== undefined && typeof body.require_signed_witness !== "boolean") {
+            return jsonResponse({ error: "invalid_request", detail: "require_signed_witness must be a boolean" }, 400);
+          }
+          // A present `telemetry` must be a plain object: an explicit null is refused, an omitted key is allowed.
+          if (Object.prototype.hasOwnProperty.call(body.record, "telemetry") && !isPlainObject(body.record.telemetry)) {
+            return jsonResponse({ error: "invalid_request", detail: "VC-R02 violation: telemetry must be an object" }, 400);
+          }
+          const unknownInRecord = v5UnknownFields(body.record, "record", V5_RECORD_FIELDS, V5_RECORD_CLAIM_FIELDS);
+          if (unknownInRecord.length) {
+            return jsonResponse(
+              { error: "invalid_request", detail: "record, its telemetry or one of its claims carries a field that ABI 500 adjudication does not read", unknown_fields: unknownInRecord },
+              400
+            );
+          }
+          // The v4 admission rules gate the record (UTF-8, 1..32 claims, bounds, no caller-chosen grammar).
+          const norm = normalizeRecordInput(body.record, "LIVE-V5-0001", false);
+          if (norm.error) return jsonResponse({ error: "invalid_record", detail: norm.error }, 400);
+          const admission = await checkOptionalBearerHeader(request, publisherHex, env, false);
+          if (admission.errorResponse) return admission.errorResponse;
+
+          let receipt;
+          try {
+            receipt = await issueV5Receipt(
+              {
+                record: body.record,
+                routerModel: refDoc.router_model,
+                patternCatalog: refDoc.pattern_catalog,
+                modelSha256: refTrust.digests.trees,
+                catalogSha256: refTrust.digests.catalog,
+                nativeV5SourceSha256: NATIVE_V5_SOURCE_SHA256,
+                requireSignedWitness: body.require_signed_witness === true,
+              },
+              privKey,
+              publisherHex
+            );
+          } catch (v5Err) {
+            const detail = String(v5Err?.message || v5Err);
+            if (V5_ISSUER_FAULT_RE.test(detail)) throw v5Err;
+            return jsonResponse({ error: "v5_validation_failed", detail }, 400);
+          }
+          const authCheck = await checkOptionalBearerHeader(request, publisherHex, env);
+          if (authCheck.errorResponse) return authCheck.errorResponse;
+          return jsonResponse(receipt, 200);
+        }
+
+        // 11. ABI 500 (v5) Audit Gate: exact micro-dollar amounts (LIM-12) under a signed
+        // `vericull.suite-receipt.v5`. A numeric amount above 2^33 is refused with HTTP 400.
+        if (url.pathname === "/api/v5/suite/audit" && request.method === "POST") {
+          const privKey = await loadEd25519PrivateKey(env, publisherHex);
+          if (!privKey) {
+            return jsonResponse(
+              { error: "signing_key_unconfigured", detail: "VERICULL_ED25519_PKCS8_B64 must match the signed reference bundle." },
+              503
+            );
+          }
+          const parsed = await readBoundedJson(request);
+          if (parsed.error) return parseErrorResponse(parsed);
+          const payload = parsed.data;
+          const unknownInPayload = isPlainObject(payload) ? Object.keys(payload).filter((k) => k !== "decision_events") : [];
+          if (isPlainObject(payload) && Array.isArray(payload.decision_events)) {
+            payload.decision_events.forEach((ev, i) => {
+              if (isPlainObject(ev)) unknownInPayload.push(...v5UnknownFields(ev, `decision_events[${i}]`, V5_AUDIT_EVENT_FIELDS, V5_AUDIT_CLAIM_FIELDS));
+            });
+          }
+          if (!isPlainObject(payload) || unknownInPayload.length) {
+            return jsonResponse(
+              { error: "invalid_request", detail: "body must be { decision_events } with no other field, and no event or claim may carry a field the ABI 500 Audit Gate does not read", unknown_fields: unknownInPayload },
+              400
+            );
+          }
+          const admission = await checkOptionalBearerHeader(request, publisherHex, env, false);
+          if (admission.errorResponse) return admission.errorResponse;
+
+          let receipt;
+          try {
+            receipt = await issueV5SuiteReceipt("audit", payload, privKey, publisherHex, {
+              routerModel: refDoc.router_model,
+              patternCatalog: refDoc.pattern_catalog,
+              modelSha256: refTrust.digests.trees,
+              catalogSha256: refTrust.digests.catalog,
+            });
+          } catch (v5Err) {
+            const detail = String(v5Err?.message || v5Err);
+            if (V5_ISSUER_FAULT_RE.test(detail)) throw v5Err;
+            return jsonResponse({ error: "suite_validation_failed", service: "audit", detail }, 400);
+          }
+          const receiptBytes = issuedReceiptBytes(receipt);
+          if (receiptBytes > MAX_ISSUED_RECEIPT_BYTES) return receiptTooLarge(receiptBytes);
+          const authCheck = await checkOptionalBearerHeader(request, publisherHex, env);
+          if (authCheck.errorResponse) return authCheck.errorResponse;
+          return jsonResponse(receipt, 200);
+        }
+
+        // 11b. ABI 500 (v5) Numeric & Scientific Calculation Gate (`POST /api/v5/calc-gate`)
+        if (url.pathname === "/api/v5/calc-gate" && request.method === "POST") {
+          const privKey = await loadEd25519PrivateKey(env, publisherHex);
+          if (!privKey) {
+            return jsonResponse(
+              { error: "signing_key_unconfigured", detail: "VERICULL_ED25519_PKCS8_B64 must match the signed reference bundle." },
+              503
+            );
+          }
+          const parsed = await readBoundedJson(request);
+          if (parsed.error) return parseErrorResponse(parsed);
+          const admission = await checkOptionalBearerHeader(request, publisherHex, env, false);
+          if (admission.errorResponse) return admission.errorResponse;
+          let receipt;
+          try {
+            receipt = await issueCalcReceipt(parsed.data, privKey, publisherHex);
+          } catch (calcErr) {
+            const detail = String(calcErr?.message || calcErr);
+            if (V5_ISSUER_FAULT_RE.test(detail)) throw calcErr;
+            return jsonResponse({ error: "calc_gate_validation_failed", detail }, 400);
+          }
+          const receiptBytes = issuedReceiptBytes(receipt);
+          if (receiptBytes > MAX_ISSUED_RECEIPT_BYTES) return receiptTooLarge(receiptBytes);
+          const authCheck = await checkOptionalBearerHeader(request, publisherHex, env);
+          if (authCheck.errorResponse) return authCheck.errorResponse;
+          return jsonResponse(receipt, 200, {
+            "x-vericull-attestation-tier": "caller_supplied_claims_mechanically_checked",
+          });
+        }
+
+        // 11c. ABI 500 (v5) 7 RISCON Security-by-Business Gates (`POST /api/v5/family/:business`)
+        // Receipts carry signed `result.attestation_tier = "caller_supplied_claims_mechanically_checked"`
+        // to distinguish mechanical verification of caller-supplied evidence from live runtime attestation.
+        if (url.pathname.startsWith("/api/v5/family/") && request.method === "POST") {
+          const business = url.pathname.slice("/api/v5/family/".length).trim();
+          if (!FAMILY_BUSINESSES.includes(business)) {
+            return jsonResponse({ error: "unknown_family_business", valid_businesses: FAMILY_BUSINESSES }, 404);
+          }
+          const privKey = await loadEd25519PrivateKey(env, publisherHex);
+          if (!privKey) {
+            return jsonResponse(
+              { error: "signing_key_unconfigured", detail: "VERICULL_ED25519_PKCS8_B64 must match the signed reference bundle." },
+              503
+            );
+          }
+          const parsed = await readBoundedJson(request);
+          if (parsed.error) return parseErrorResponse(parsed);
+          const admission = await checkOptionalBearerHeader(request, publisherHex, env, false);
+          if (admission.errorResponse) return admission.errorResponse;
+          let receipt;
+          try {
+            receipt = await issueFamilyGateReceipt(business, parsed.data, privKey, publisherHex);
+          } catch (famErr) {
+            const detail = String(famErr?.message || famErr);
+            if (V5_ISSUER_FAULT_RE.test(detail)) throw famErr;
+            return jsonResponse({ error: "family_gate_validation_failed", business, detail }, 400);
+          }
+          const receiptBytes = issuedReceiptBytes(receipt);
+          if (receiptBytes > MAX_ISSUED_RECEIPT_BYTES) return receiptTooLarge(receiptBytes);
+          const authCheck = await checkOptionalBearerHeader(request, publisherHex, env);
+          if (authCheck.errorResponse) return authCheck.errorResponse;
+          return jsonResponse(receipt, 200, {
+            "x-vericull-attestation-tier": "caller_supplied_claims_mechanically_checked",
+          });
+        }
+
+        // 12. ABI 500 (v5) verification. Only the publisher key pinned by this server makes a
+        // receipt `valid`; a caller may name another key to learn whether the signature matches
+        // it. A supplied pin is never ignored.
+        if (url.pathname === "/api/v5/verify" && request.method === "POST") {
+          const parsed = await readBoundedJson(request, MAX_VERIFY_BODY_BYTES);
+          if (parsed.error) return parseErrorResponse(parsed);
+          const body = parsed.data;
+          const pinNames = ["expected_model_sha256", "expected_catalog_sha256", "expected_native_v5_source_sha256"];
+          const allowed = ["receipt", "public_key_hex", ...pinNames];
+          const unknown = isPlainObject(body) ? Object.keys(body).filter((k) => !allowed.includes(k)) : [];
+          if (!isPlainObject(body) || unknown.length || !isPlainObject(body.receipt)) {
+            return jsonResponse(
+              { valid: false, reason: `body must be { receipt, ${allowed.slice(1).join("?, ")}? } with no other field`, unknown_fields: unknown },
+              400
+            );
+          }
+          for (const name of allowed.slice(1)) {
+            if (name in body && (typeof body[name] !== "string" || !/^[0-9a-f]{64}$/.test(body[name]))) {
+              return jsonResponse({ valid: false, reason: `${name} must be 64 lowercase hex characters; a supplied pin is never ignored` }, 400);
+            }
+          }
+          const pinnedHex = String(publisherHex).toLowerCase();
+          const pubHex = body.public_key_hex ?? pinnedHex;
+          const keyIsPinned = pubHex === pinnedHex;
+          const rc = body.receipt;
+          const pins = { modelSha256: body.expected_model_sha256, catalogSha256: body.expected_catalog_sha256 };
+          const hasAnyModelPin =
+            body.expected_model_sha256 !== undefined ||
+            body.expected_catalog_sha256 !== undefined ||
+            body.expected_native_v5_source_sha256 !== undefined;
+          let ver;
+          if (rc.schema === RECEIPT_V5_SCHEMA) {
+            ver = await verifyV5Receipt(rc, pubHex, { ...pins, nativeV5SourceSha256: body.expected_native_v5_source_sha256 });
+          } else if (rc.schema === SUITE_RECEIPT_V5_SCHEMA) {
+            ver =
+              body.expected_native_v5_source_sha256 !== undefined
+                ? { ok: false, reason: "expected_native_v5_source_sha256 cannot be checked: a vericull.suite-receipt.v5 carries no native source digest" }
+                : await verifyV5SuiteReceipt(rc, pubHex, pins);
+          } else if (rc.schema === CALC_RECEIPT_V5_SCHEMA) {
+            ver = hasAnyModelPin
+              ? { ok: false, reason: "model/catalog/native pins cannot be checked on vericull.calc-receipt.v5" }
+              : await verifyCalcReceipt(rc, pubHex);
+          } else if (rc.schema === FAMILY_GATE_RECEIPT_V5_SCHEMA) {
+            ver = hasAnyModelPin
+              ? { ok: false, reason: "model/catalog/native pins cannot be checked on vericull.family-gate-receipt.v5" }
+              : await verifyFamilyGateReceipt(rc, pubHex);
+          } else {
+            ver = {
+              ok: false,
+              reason: `schema must be ${RECEIPT_V5_SCHEMA}, ${SUITE_RECEIPT_V5_SCHEMA}, ${CALC_RECEIPT_V5_SCHEMA}, or ${FAMILY_GATE_RECEIPT_V5_SCHEMA}`,
+            };
+          }
+          // Receipt fields are echoed only once the signature has authenticated them.
+          const signed = (key) => (ver.ok && key in rc ? rc[key] : null);
+          const signedResult = signed("result");
+          return jsonResponse({
+            valid: Boolean(ver.ok && keyIsPinned),
+            reason: ver.ok && !keyIsPinned ? "signature matches the supplied key, which is not the trusted publisher key" : ver.reason,
+            trusted_publisher_key: keyIsPinned,
+            signature_matches_supplied_key: Boolean(ver.ok),
+            verified_with_public_key_hex: pubHex,
+            publisher_public_key_hex: pinnedHex,
+            schema: signed("schema"),
+            abi_version: signed("abi_version"),
+            attestation_tier:
+              isPlainObject(signedResult) && typeof signedResult.attestation_tier === "string"
+                ? signedResult.attestation_tier
+                : null,
+            model_sha256: signed("model_sha256"),
+            catalog_sha256: signed("catalog_sha256"),
+            native_v5_source_sha256: signed("native_v5_source_sha256"),
+          });
+        }
+
         return jsonResponse(
           {
             error: "not_found",
@@ -2188,6 +2678,7 @@ export default {
               "/api/v1/health",
               "/api/v1/tokens/issue",
               "/api/v1/tokens/inspect",
+              "/api/v1/tokens/revoke",
               "/api/v1/adjudicate",
               "/api/v1/sarif-gate",
               "/api/v1/verify",
@@ -2199,6 +2690,12 @@ export default {
               "/api/v1/suite/rtl-prove",
               "/api/v1/suite/route-budget",
               "/api/v1/suite/memory-promote",
+              "/api/v5/adjudicate",
+              "/api/v5/suite/audit",
+              "/api/v5/calc-gate",
+              "/api/v5/family/:business",
+              "/api/v5/attestations/:id",
+              "/api/v5/verify",
             ],
           },
           404
@@ -2207,7 +2704,7 @@ export default {
         if (err instanceof ReferenceUntrustedError) {
           return jsonResponse({ error: "reference_bundle_untrusted", detail: String(err.message) }, 503);
         }
-        return jsonResponse({ error: "internal_error", detail: String(err?.message || err) }, 500);
+        return jsonResponse({ error: "internal_error" }, 500);
       }
     }
 

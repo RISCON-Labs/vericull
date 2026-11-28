@@ -2,7 +2,20 @@
 
 import { readBoundedBytes } from "./request-body.js";
 
-const origin = "https://ai-ntsb.vercel.app";
+function resolveNtsbOrigin(env) {
+  const raw = env?.VERICULL_NTSB_ORIGIN;
+  if (typeof raw !== "string" || !raw.trim()) return null;
+  let parsed;
+  try {
+    parsed = new URL(raw.trim());
+  } catch {
+    return null;
+  }
+  if (parsed.protocol !== "https:" || !parsed.hostname || parsed.pathname !== "/" || parsed.search || parsed.hash) {
+    return null;
+  }
+  return parsed.origin;
+}
 const evidencePath = "/api/evidence";
 const operatorAuthorization = /^Bearer [A-Za-z0-9_-]{32,128}$/i;
 const evidenceMetadata = /^[A-Za-z0-9_-]{1,8192}$/;
@@ -31,7 +44,9 @@ function errorResponse(code, status, headers = {}) {
   });
 }
 
-export async function forwardNtsbApi(request, url) {
+export async function forwardNtsbApi(request, url, env = undefined) {
+  const upstreamOrigin = resolveNtsbOrigin(env);
+  if (!upstreamOrigin) return errorResponse("ENGINE_UNAVAILABLE", 503);
   const route = routes.get(url.pathname);
   if (!route) return errorResponse("NOT_FOUND", 404);
   if (!route.methods.includes(request.method)) {
@@ -66,7 +81,7 @@ export async function forwardNtsbApi(request, url) {
     body = bounded.bytes;
   }
 
-  const target = new URL(route.path, origin);
+  const target = new URL(route.path, upstreamOrigin);
   target.search = url.search;
   let upstream;
   try {

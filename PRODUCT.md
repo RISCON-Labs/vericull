@@ -1,4 +1,4 @@
-# Vericull v4.0.1 — Architecture & Suite Specification (SIMUL Edition 24)
+# Vericull v5.0.0 — Architecture & Suite Specification (SIMUL Edition 24)
 
 - **Brand Name**: Vericull (`Verify` + `Cull` — *"Verify the proof, cull the noise"*)
 - **SIMUL Edition**: Edition 24 (`simul.risconlabs.com`)
@@ -6,6 +6,8 @@
 - **License**: **`MIT OR Apache-2.0`** (`Copyright (c) 2026 RISCON Co., Ltd. and Vericull Contributors`)
 - **Conceptual Lineage Attribution**: Acknowledges `Copyright (c) 2026 0 Labs` (`https://github.com/0sec-labs/0`, `MIT OR Apache-2.0`) per [`THIRD_PARTY_NOTICES.txt`](./THIRD_PARTY_NOTICES.txt) and [`NOTICE`](./NOTICE); no 0 Labs code is included in this repository.
 - **Steward**: RISCON Co., Ltd. (주식회사 리스콘 · Busan, Republic of Korea)
+
+This repository adds the ABI 500 C11 engine alongside the ABI 401/402 engine documented below. Phase 17–20 records are listed in [CHANGELOG.md](./CHANGELOG.md).
 
 ## 1. Core Deterministic Pipeline
 

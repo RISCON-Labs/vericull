@@ -1,0 +1,152 @@
+# Vericull v5.0 Isolated CI Reproducible Build + SLSA Build Provenance v1.0 (Phase 19 · LIM-03)
+# SPDX-License-Identifier: MIT OR Apache-2.0
+#
+# All actions are pinned by full 40-character commit SHA (zero mutable version tags).
+# Produces bit-identical v5.0 pure-C11 artifacts on GitHub-hosted ubuntu-22.04 and signs
+# keyless Sigstore Fulcio OIDC + Public Rekor SLSA Provenance v1.0 bundles (.sigstore.json)
+# verifiable via `cosign verify-blob-attestation` (and GitHub Artifact Attestations on public repos).
+name: Vericull v5 SLSA Reproducible Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v5.*"
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  slsa-v5-build:
+    name: Bit-Identical C11 v5 Build & SLSA Build Provenance
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    env:
+      SOURCE_DATE_EPOCH: "1794355200"
+      TZ: UTC
+      LC_ALL: C
+      LANG: C
+      ZERO_AR_DATE: "1"
+
+    steps:
+      - name: Checkout repository at exact commit SHA
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Cosign v3.1.4 (pinned full SHA)
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        with:
+          cosign-release: "v3.1.4"
+
+      - name: Verify release ref & toolchain (gcc / make / python3 / cosign)
+        run: |
+          set -euo pipefail
+          if ! [[ "${GITHUB_REF}" == "refs/heads/main" || ( "${GITHUB_REF}" =~ ^refs/tags/v5\.[0-9A-Za-z._+-]+$ && "${GITHUB_REF}" != *".."* && "${GITHUB_REF}" != *"." && "${GITHUB_REF}" != *".lock" ) ]]; then
+            echo "FAIL-CLOSED: unsupported release ref '${GITHUB_REF}'" >&2
+            exit 2
+          fi
+          gcc --version
+          make --version | head -n 2
+          python3 --version
+          cosign version
+          dpkg-query -W -f='${Package}=${Version}\n' gcc gcc-11 binutils libc6-dev
+
+      - name: Build deterministic v5 repro kit & libvericull_core_v5.so (2-dir bit-identical self-check)
+        run: |
+          set -euo pipefail
+          python3 -I tools/build_v5_release.py --out-dir dist --cc gcc --skip-worker --require-clean
+          python3 -I tools/build_v5_release.py --verify dist/vericull-v5-repro-manifest.json --cc gcc --skip-worker
+          cat dist/SHA256SUMS.txt
+
+      - name: Run C11 v5 smoke and ASan/UBSan verification
+        run: |
+          set -euo pipefail
+          make -C native CC=gcc clean smoke-v5 asan-v5
+
+      - name: Emit SLSA Provenance v1.0 predicate & sign keyless Sigstore OIDC bundles (Fulcio + Rekor)
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import datetime, json, os, subprocess
+          now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+          pkgs = subprocess.check_output(
+              ["dpkg-query", "-W", "-f=${Package}=${Version}\n", "gcc", "gcc-11", "binutils", "libc6-dev"],
+              text=True,
+          ).strip().splitlines()
+          pred = {
+              "buildDefinition": {
+                  "buildType": "https://actions.github.io/buildtypes/workflow/v1",
+                  "externalParameters": {
+                      "workflow": {
+                          "ref": os.environ["GITHUB_REF"],
+                          "repository": f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}",
+                          "path": ".github/workflows/slsa-release.yml",
+                      }
+                  },
+                  "internalParameters": {
+                      "github": {
+                          "event_name": os.environ["GITHUB_EVENT_NAME"],
+                          "repository_id": os.environ["GITHUB_REPOSITORY_ID"],
+                          "repository_owner_id": os.environ["GITHUB_REPOSITORY_OWNER_ID"],
+                          "runner_os": os.environ["RUNNER_OS"],
+                          "runner_arch": os.environ["RUNNER_ARCH"],
+                      },
+                      "source_date_epoch": 1794355200,
+                      "toolchain_packages": pkgs,
+                  },
+                  "resolvedDependencies": [
+                      {
+                          "uri": f"git+{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}@{os.environ['GITHUB_REF']}",
+                          "digest": {"gitCommit": os.environ["GITHUB_SHA"]},
+                      }
+                  ],
+              },
+              "runDetails": {
+                  "builder": {
+                      "id": f"{os.environ['GITHUB_SERVER_URL']}/actions/runner/github-hosted/ubuntu-22.04",
+                  },
+                  "metadata": {
+                      "invocationId": f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}/attempts/{os.environ['GITHUB_RUN_ATTEMPT']}",
+                      "finishedOn": now,
+                  },
+              },
+          }
+          with open("dist/slsa-predicate.json", "w", encoding="utf-8") as fh:
+              json.dump(pred, fh, indent=2, sort_keys=True)
+              fh.write("\n")
+          PY
+          for ART in vericull-v5-repro-kit.tar.gz libvericull_core_v5.so vericull-v5-repro-manifest.json; do
+            cosign attest-blob --yes \
+              --type slsaprovenance1 \
+              --predicate dist/slsa-predicate.json \
+              --bundle "dist/${ART}.sigstore.json" \
+              "dist/${ART}"
+          done
+
+      - name: Generate GitHub Artifact Attestations (when repository is public)
+        if: ${{ github.event.repository.private == false }}
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/vericull-v5-repro-kit.tar.gz
+            dist/libvericull_core_v5.so
+            dist/vericull-v5-repro-manifest.json
+
+      - name: Upload deterministic v5 build artifacts, SLSA v1.0 bundles, and SHA256SUMS
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: vericull-v5-slsa-dist
+          path: |
+            dist/vericull-v5-repro-kit.tar.gz
+            dist/vericull-v5-repro-kit.tar.gz.sigstore.json
+            dist/libvericull_core_v5.so
+            dist/libvericull_core_v5.so.sigstore.json
+            dist/vericull-v5-repro-manifest.json
+            dist/vericull-v5-repro-manifest.json.sigstore.json
+            dist/slsa-predicate.json
+            dist/SHA256SUMS.txt
+          retention-days: 30
+          if-no-files-found: error

@@ -1,0 +1,147 @@
+{
+  "abi_version": 500,
+  "all_deterministic_gates_passed": true,
+  "deterministic_verification": {
+    "calc_gate": {
+      "checks_passed": 6,
+      "checks_total": 6,
+      "failing_vector_full_jcs_match": true,
+      "gate_status": "PASS",
+      "native_c11_parity": "VERIFIED",
+      "native_c11_parity_js": "UNAVAILABLE",
+      "py_js_check_outcomes_match": true
+    },
+    "family_gates": {
+      "aegis": {
+        "checks_passed": 6,
+        "checks_total": 6,
+        "gate_status": "PASS",
+        "py_js_canonical_match": true,
+        "result_sha256": "740aae2cc16b29fdc6bb1147184d9e63d3b3d7bb36a789cfc68a5d3711ab13c7"
+      },
+      "apostolus": {
+        "checks_passed": 4,
+        "checks_total": 4,
+        "gate_status": "PASS",
+        "py_js_canonical_match": true,
+        "result_sha256": "7f637acd337c55ee845b7966ed8b6bad95e2c14d69c52ad0dab1a2da4b87d93d"
+      },
+      "corvel": {
+        "checks_passed": 4,
+        "checks_total": 4,
+        "gate_status": "PASS",
+        "py_js_canonical_match": true,
+        "result_sha256": "626e9ae9b253e136bcefd22d526b14d59bbb8efd52c1d90a46e16491d5b2e284"
+      },
+      "pro-se": {
+        "checks_passed": 6,
+        "checks_total": 6,
+        "gate_status": "PASS",
+        "py_js_canonical_match": true,
+        "result_sha256": "95545771e395620f563d9f5198405d13b4c35d843a72f0b08942de89c95ef7ed"
+      },
+      "riscon-account": {
+        "checks_passed": 3,
+        "checks_total": 3,
+        "gate_status": "PASS",
+        "py_js_canonical_match": true,
+        "result_sha256": "a94be98aa36e0bb3ea06ec7ca32cba41dac7b66b3e7f64785a85706cab9b49b9"
+      },
+      "testied": {
+        "checks_passed": 5,
+        "checks_total": 5,
+        "gate_status": "PASS",
+        "py_js_canonical_match": true,
+        "result_sha256": "48ce60a3f1ca51347717d561e6a479b6af1ed879acbf00d15b0afefa30202221"
+      },
+      "wstiger": {
+        "checks_passed": 6,
+        "checks_total": 6,
+        "gate_status": "PASS",
+        "py_js_canonical_match": true,
+        "result_sha256": "7a63385303034a3382f2318028d34b032b431432f4eb7d8fd643fe639188504d"
+      }
+    }
+  },
+  "ecosystem_observations": {
+    "apostolus_live_ast_audit": {
+      "modules_audited": 7,
+      "separation_ok": true,
+      "separation_violations": 0
+    },
+    "observed_on": "2026-11-26",
+    "privacy_policy": "digest_and_counts_only_no_private_source_or_host_paths",
+    "riscon_live_headers_baseline": {
+      "compliant_count": 4,
+      "non_compliant_count": 4,
+      "origins_checked": 8,
+      "sites": [
+        {
+          "baseline_compliant": true,
+          "http_status": 200,
+          "missing_baseline_headers": [],
+          "origin": "https://vericull.risconlabs.com"
+        },
+        {
+          "baseline_compliant": false,
+          "http_status": 200,
+          "missing_baseline_headers": [
+            "strict-transport-security"
+          ],
+          "origin": "https://risconlabs.com"
+        },
+        {
+          "baseline_compliant": false,
+          "http_status": 200,
+          "missing_baseline_headers": [
+            "strict-transport-security"
+          ],
+          "origin": "https://pro-se.risconlabs.com"
+        },
+        {
+          "baseline_compliant": false,
+          "http_status": 200,
+          "missing_baseline_headers": [
+            "strict-transport-security"
+          ],
+          "origin": "https://aegis.risconlabs.com"
+        },
+        {
+          "baseline_compliant": true,
+          "http_status": 200,
+          "missing_baseline_headers": [],
+          "origin": "https://wstiger.risconlabs.com"
+        },
+        {
+          "baseline_compliant": true,
+          "http_status": 200,
+          "missing_baseline_headers": [],
+          "origin": "https://testied.risconlabs.com"
+        },
+        {
+          "baseline_compliant": false,
+          "http_status": 200,
+          "missing_baseline_headers": [
+            "strict-transport-security"
+          ],
+          "origin": "https://corvel.risconlabs.com"
+        },
+        {
+          "baseline_compliant": true,
+          "http_status": 200,
+          "missing_baseline_headers": [],
+          "origin": "https://apostolus.risconlabs.com"
+        }
+      ],
+      "unreachable_count": 0
+    }
+  },
+  "generator": "tools/run_phase20_family_gates.py",
+  "provenance": {
+    "accreditation_status": "NOT_ACCREDITED_DRY_LAB_ONLY",
+    "composite_score": "none",
+    "human_auditor_decision": null,
+    "is_human_approval": false
+  },
+  "schema": "vericull.phase20-family-gates-report.v1"
+}

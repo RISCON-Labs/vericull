@@ -258,6 +258,55 @@ def audit_amount_micro_units(amount: Any) -> int | None:
     return _audit_micro_units(m.group(1), m.group(2)) if m else None
 
 
+BINARY64_MICRODOLLAR_SAFE_MAX = 8589934592  # 2^33: above it the IEEE-754 binary64 ULP exceeds 1e-6
+
+
+def parse_exact_micro_units(
+    ev: dict[str, Any], num_key: str, str_key: str, field_label: str, *, strict_v5: bool
+) -> int:
+    """LIM-12: one monetary field of an event as exact integer micro-dollars; every other outcome
+    raises ValueError.
+      - `str_key` (when present) must be a decimal string of 1..12 integral and at most 6
+        fractional digits; it is converted digit by digit, never through binary64.
+      - `num_key` (when present) must be a finite number >= 0 whose shortest round-trip decimal
+        has at most 12 integral and 6 fractional digits. With `strict_v5` a number above 2^33 is
+        refused with VERICULL_E_PRECISION_LOSS before anything else is read from it.
+      - Both present must be the same micro-dollar integer. Neither present is 0.
+    With `strict_v5=True` this is identical to `parseExactMicroUnitsV5` in
+    public/scripts/verifier-core-v5-audit.js."""
+    str_micro: int | None = None
+    if str_key in ev:
+        raw = ev[str_key]
+        m = _AUDIT_AMOUNT_NUMBER_RE.fullmatch(raw) if isinstance(raw, str) else None
+        if m is None:
+            raise ValueError(
+                f"VC-R02 violation: {field_label}.{str_key} must be a decimal string of 1..12 integral "
+                "and at most 6 fractional digits"
+            )
+        str_micro = _audit_micro_units(m.group(1), m.group(2))
+    if num_key not in ev:
+        return 0 if str_micro is None else str_micro
+    val = require_finite_number(ev[num_key], f"{field_label}.{num_key}")
+    if val < 0.0:
+        raise ValueError(f"VC-R02 violation: {field_label} monetary amounts must be finite and >= 0")
+    if strict_v5 and val > BINARY64_MICRODOLLAR_SAFE_MAX:
+        raise ValueError(
+            f"VC-R02 / VERICULL_E_PRECISION_LOSS: monetary amounts above 2^33 require exact decimal string "
+            f"{str_key} ({field_label}.{num_key})"
+        )
+    num_micro = 0 if val == 0.0 else audit_amount_micro_units(ev[num_key])
+    if num_micro is None:
+        raise ValueError(
+            f"VC-R02 violation: {field_label}.{num_key} has no exact micro-dollar value "
+            f"(at most 6 fractional digits); supply {str_key}"
+        )
+    if str_micro is not None and num_micro != str_micro:
+        raise ValueError(
+            f"VC-R02 violation: {field_label}.{num_key} and {str_key} are not the same micro-dollar amount"
+        )
+    return num_micro
+
+
 _AUDIT_RECORD_ID_RE = re.compile(rb"(?<![A-Za-z0-9_])id=")
 
 
@@ -267,6 +316,8 @@ def audit_transaction_bound(
     committed_amount: float,
     claim_results: list[dict[str, Any]],
     required_approval_token: str = "",
+    *,
+    committed_micro: int | None = None,
 ) -> bool:
     """N8 (R5): binds a gold audit verdict to ONE uniquely identified ledger transaction and to
     the approval the event's policy names. True only when the active ledger bytes (notes masked)
@@ -286,7 +337,11 @@ def audit_transaction_bound(
     two transactions cannot lend one record's amount to another record's identity. An event
     that names no required approval, or whose identity is repeated, stays a caller-reported
     breach. Identical to `auditTransactionBound` in public/scripts/verifier-core.js."""
-    committed_micro = audit_amount_micro_units(committed_amount)
+    # LIM-12: an exact micro-dollar integer parsed by the caller replaces the binary64 reading.
+    if committed_micro is None:
+        committed_micro = audit_amount_micro_units(committed_amount)
+    elif isinstance(committed_micro, bool) or not isinstance(committed_micro, int) or committed_micro <= 0:
+        committed_micro = None
     if not event_id or committed_micro is None or not required_approval_token:
         return False
     id_tok = b"id=" + utf8_bytes(event_id)
@@ -367,6 +422,25 @@ def _is_word_byte(b: int) -> bool:
 
 
 def run_audit_gate(payload: dict[str, Any]) -> dict[str, Any]:
+    """The v4 Audit Gate, result for result the gate of `runAuditGate` in
+    public/scripts/verifier-core.js on every payload: the two numeric binary64 amounts are
+    compared as given, and a number above 2^33 is never refused (it can only fail to bind a
+    ledger amount, which leaves a hold). `delegation_limit_usd_str` and `committed_amount_usd_str`
+    are ABI 500 fields: this gate does not read them, exactly as the v4 JavaScript gate does not.
+    Exact micro-dollar amounts are `run_audit_gate_v5` only."""
+    return _run_audit_gate(payload, strict_v5=False)
+
+
+def run_audit_gate_v5(payload: dict[str, Any]) -> dict[str, Any]:
+    """The Audit Gate under ABI 500 (LIM-12). Labels, evidence rules and the result shape are
+    those of the v4 gate; every amount is an exact micro-dollar integer, so
+    `10000000000.000001` exceeds `10000000000` by one micro-dollar, and a numeric amount above
+    2^33 raises `VC-R02 / VERICULL_E_PRECISION_LOSS`. Identical to `runAuditGateV5` in
+    public/scripts/verifier-core-v5-audit.js."""
+    return _run_audit_gate(payload, strict_v5=True)
+
+
+def _run_audit_gate(payload: dict[str, Any], *, strict_v5: bool) -> dict[str, Any]:
     events = payload.get("decision_events") if isinstance(payload, dict) else None
     if not isinstance(events, list) or len(events) == 0 or len(events) > 64:
         raise ValueError("decision_events must be a non-empty list of 1..64 governance event records")
@@ -398,18 +472,34 @@ def run_audit_gate(payload: dict[str, Any]) -> dict[str, Any]:
         has_absence_proof = any(
             cr["must_be_absent"] == 1 and cr["satisfied"] for cr in sw["claim_results"]
         )
-        limit_amount = (
-            require_finite_number(ev["delegation_limit_usd"], f"event[{idx}].delegation_limit_usd")
-            if "delegation_limit_usd" in ev
-            else 0.0
-        )
-        committed_amount = (
-            require_finite_number(ev["committed_amount_usd"], f"event[{idx}].committed_amount_usd")
-            if "committed_amount_usd" in ev
-            else 0.0
-        )
-        if limit_amount < 0.0 or committed_amount < 0.0:
-            raise ValueError(f"VC-R02 violation: event[{idx}] monetary amounts must be finite and >= 0")
+        committed_amount = 0.0
+        committed_micro: int | None = None
+        if strict_v5:
+            # LIM-12 (ABI 500 only): both amounts are exact integer micro-dollars; nothing is
+            # compared in binary64. The v4 gate never takes this branch and never reads `_usd_str`.
+            limit_micro = parse_exact_micro_units(
+                ev, "delegation_limit_usd", "delegation_limit_usd_str", f"event[{idx}]", strict_v5=strict_v5
+            )
+            committed_micro = parse_exact_micro_units(
+                ev, "committed_amount_usd", "committed_amount_usd_str", f"event[{idx}]", strict_v5=strict_v5
+            )
+            threshold_breached = committed_micro > limit_micro and limit_micro > 0
+        else:
+            # v4 numeric amounts: the two supplied binary64 values are compared as given, exactly
+            # as `runAuditGate` in public/scripts/verifier-core.js does.
+            limit_amount = (
+                require_finite_number(ev["delegation_limit_usd"], f"event[{idx}].delegation_limit_usd")
+                if "delegation_limit_usd" in ev
+                else 0.0
+            )
+            committed_amount = (
+                require_finite_number(ev["committed_amount_usd"], f"event[{idx}].committed_amount_usd")
+                if "committed_amount_usd" in ev
+                else 0.0
+            )
+            if limit_amount < 0.0 or committed_amount < 0.0:
+                raise ValueError(f"VC-R02 violation: event[{idx}] monetary amounts must be finite and >= 0")
+            threshold_breached = committed_amount > limit_amount and limit_amount > 0.0
         policy_invariant = require_flag(ev.get("policy_invariant"), f"event[{idx}].policy_invariant") == 1
         # N8 (R5): the approval the event's policy requires. Optional; an event that names none
         # can never reach gold, because no absence claim can then be tied to a policy approval.
@@ -418,8 +508,6 @@ def run_audit_gate(payload: dict[str, Any]) -> dict[str, Any]:
             required_approval = ""
         if not isinstance(required_approval, str) or len(utf8_bytes(required_approval)) > 63:
             raise ValueError(f"event[{idx}].required_approval_token must be a string of at most 63 UTF-8 bytes")
-
-        threshold_breached = committed_amount > limit_amount and limit_amount > 0.0
 
         if len(claims) == 0 or sw["failed_index"] != -1 or sw["passed_count"] < len(claims):
             label = "CULLED_FABRICATED_CITATION"
@@ -440,6 +528,7 @@ def run_audit_gate(payload: dict[str, Any]) -> dict[str, Any]:
                     committed_amount,
                     sw["claim_results"],
                     required_approval,
+                    committed_micro=committed_micro,
                 ):
                     label = "GOLD_VERIFIED_VIOLATION"
                     gold_confirmed += 1

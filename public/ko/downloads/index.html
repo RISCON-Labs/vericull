@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>오픈소스 다운로드, 11-명령 CLI &amp; C11/C++17 SDK v4.0.0 — Vericull</title>
+  <title>오픈소스 다운로드, 11-명령 CLI &amp; C11/C++17 SDK v5.0.0 — Vericull</title>
   <meta name="description" content="CLI, C11/C++17 소스 SDK, 공개 헤더, 서명된 v4 기준 번들을 내려받을 수 있습니다. SHA-256 해시를 함께 제공합니다.">
   <link rel="canonical" href="https://vericull.risconlabs.com/ko/downloads/">
   <link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/downloads/">
   <link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/downloads/">
   <link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/downloads/">
-  <meta property="og:title" content="오픈소스 다운로드, 11-명령 CLI &amp; C11/C++17 SDK v4.0.0 — Vericull">
+  <meta property="og:title" content="오픈소스 다운로드, 11-명령 CLI &amp; C11/C++17 SDK v5.0.0 — Vericull">
   <meta property="og:description" content="CLI, C11/C++17 소스 SDK, 공개 헤더, 서명된 v4 기준 번들을 내려받을 수 있습니다. SHA-256 해시를 함께 제공합니다.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vericull.risconlabs.com/ko/downloads/">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://vericull.risconlabs.com/ko/downloads/","url":"https://vericull.risconlabs.com/ko/downloads/","name":"오픈소스 다운로드, 11-명령 CLI \u0026 C11/C++17 SDK v4.0.0 | Vericull","description":"CLI, C11/C++17 소스 SDK, 공개 헤더, 서명된 v4 기준 번들을 내려받을 수 있습니다. SHA-256 해시를 함께 제공합니다.","inLanguage":"ko","isPartOf":{"@type":"WebSite","@id":"https://vericull.risconlabs.com/#website","url":"https://vericull.risconlabs.com/","name":"Vericull"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://vericull.risconlabs.com/ko/downloads/","url":"https://vericull.risconlabs.com/ko/downloads/","name":"오픈소스 다운로드, 11-명령 CLI \u0026 C11/C++17 SDK v5.0.0 | Vericull","description":"CLI, C11/C++17 소스 SDK, 공개 헤더, 서명된 v4 기준 번들을 내려받을 수 있습니다. SHA-256 해시를 함께 제공합니다.","inLanguage":"ko","isPartOf":{"@type":"WebSite","@id":"https://vericull.risconlabs.com/#website","url":"https://vericull.risconlabs.com/","name":"Vericull"}}</script>
   <link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/red-hat-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,7 +25,7 @@
 <body>
   <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
 
-  <header class="site-nav has-domain">
+  <header class="site-nav">
     <div class="wrap nav-inner">
       <a class="brand" href="/ko/">
         <span class="brand-aperture" aria-hidden="true"></span>
@@ -38,9 +38,8 @@
         <a href="/ko/suite/">5대 서비스</a>
         <a href="/ko/docs/">기술 사양</a>
       </nav>
-      <div class="nav-right has-domain">
+      <div class="nav-right">
         <a class="ghost-link nav-ntsb nav-product" href="/ko/ntsb/" aria-label="Vericull NTSB">NTSB</a>
-        <a class="ghost-link nav-ntsb nav-product" href="/ko/domainre/" aria-label="Vericull Domain">DOMAIN</a>
         <a class="ghost-link nav-release" href="/ko/downloads/">OSS v4.0</a>
         <a class="btn btn-primary btn-compact nav-cta" href="/ko/pilot/">무료 CI 키</a>
         <details class="site-menu" id="site-menu">
@@ -72,15 +71,6 @@
             <ul class="site-menu-list">
               <li><a href="/ko/ntsb/"><strong>조사 워크벤치</strong><span>사고 로그를 보존하고 근거를 확인해 분석을 재현합니다.</span></a></li>
               <li><a href="/ko/ntsb/#intake"><strong>사고 접수</strong><span>조사할 사고의 로그를 접수합니다.</span></a></li>
-            </ul>
-          </section>
-          <section class="site-menu-section">
-            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL DOMAIN</span> 실행 파일 역설계</h2>
-            <ul class="site-menu-list">
-              <li><a href="/ko/domainre/"><strong>분석기</strong><span>Mach-O arm64 프로그램을 브라우저 안에서 분석합니다. 파일은 브라우저 밖으로 전송되지 않습니다.</span></a></li>
-              <li><a href="/ko/domainre/how/"><strong>분석 방법</strong><span>분석기 네 가지와 등급 체계, 봉인 방식, 브라우저 실행 환경을 설명합니다.</span></a></li>
-              <li><a href="/ko/domainre/record/"><strong>실측 기록</strong><span>엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지 측정한 기록입니다.</span></a></li>
-              <li><a href="/ko/domainre/limits/"><strong>범위와 한계</strong><span>분석 범위, 판정 유보 항목, 미지원 범위를 안내합니다.</span></a></li>
             </ul>
           </section>
           <section class="site-menu-section">
@@ -118,7 +108,7 @@
     <section class="subpage-hero" aria-labelledby="dl-title">
       <div class="wrap">
         <p class="eyebrow">오픈소스 릴리스 허브 · <span class="ember-inline">버전 4.0.0 · MIT OR APACHE-2.0</span></p>
-        <h1 class="subpage-title" id="dl-title">표준 라이브러리 11-명령 CLI, C11/C++17 SDK v4 및 서명된 기준 번들.</h1>
+        <h1 class="subpage-title" id="dl-title">표준 라이브러리 11-명령 CLI, C11/C++17 SDK v5 및 서명된 기준 번들.</h1>
         <p class="serif-lead">
           Vericull 소스에는
           <a href="/LICENSE.txt"><code>MIT OR Apache-2.0</code></a> 라이선스가 적용됩니다. 서명된 기준 번들은 다음 Ed25519 공개키로 오프라인에서 <span class="ko-keep">검증할 수 있습니다.</span>
@@ -151,15 +141,16 @@
           <article class="release-row" id="pkg-sdk" aria-labelledby="t-sdk">
             <div>
               <p class="eyebrow">C11 / C++17 / PYTHON 소스 SDK</p>
-              <h2 class="heading" id="t-sdk"><code>vericull-oss-sdk-v4.tar.gz</code> — 전체 오픈소스 &amp; 엔클레이브 SDK v4</h2>
+              <h2 class="heading" id="t-sdk"><code>vericull-oss-sdk-v5.tar.gz</code> — 전체 오픈소스 &amp; 엔클레이브 SDK v5</h2>
               <p class="body-sm mt-8">
-                <span class="ko-keep">네이티브 코어,</span> 참조 데이터가 포함된 Python 패키지, 합성 코퍼스, GBDT 학습기, 라이선스, SHA256SUMS.txt를 제공합니다.
+                ABI 500 C11 엔진, Python·JavaScript 검증기, Worker 소스, 라이선스와 SHA256SUMS.txt가 들어 있습니다.
               </p>
-              <p class="release-meta">459,851 bytes · SHA-256: 16783e2847568e20ace5d1498e212cf146b6cbf469dadf65e29052cc300712f0</p>
+              <p class="release-meta">886,901 bytes · SHA-256: a026d9e6e300b53c5ce0c97690df386e8e51cb5b6440af38e145fdbb5a5abd55</p>
+              <p class="body-sm mt-8">보관된 v4 SDK는 과거 검증 자료입니다. 당시 Worker에는 기본 서비스 주소가 들어 있습니다.</p>
             </div>
             <div class="release-actions">
-              <a class="btn btn-primary btn-compact" href="/releases/vericull-oss-sdk-v4.tar.gz" download="vericull-oss-sdk-v4.tar.gz">OSS SDK v4 (.tar.gz) 다운로드</a>
-              <span class="mono text-ash">make corpus train test</span>
+              <a class="btn btn-primary btn-compact" href="/releases/vericull-oss-sdk-v5.tar.gz" download="vericull-oss-sdk-v5.tar.gz">OSS SDK v5 (.tar.gz) 다운로드</a>
+              <span class="mono text-ash">ABI 500</span>
             </div>
           </article>
 
@@ -215,9 +206,14 @@
               <p class="body-sm mt-8">사전 고정(<code>accf01c85c</code>) 외부 참조와 내부 계약을 포함한 6/6개 오라클 묶음(57/57건 검증, 런타임 불일치 0건; O2는 공개 Wilson 공식과 Vericull 내부 정족수 정책을 함께 검증, O4 <span class="ko-keep">임계값·O6</span> 정수 규칙은 내부 계약 명시)과 음성 대조 시험 9/9건(3런타임 동시 5건 + 2런타임 동시 3건 + C++17 단독 1건, 6x6 대각 일치: <code>true</code>)을 통과했습니다. <span class="ko-keep">형식 검증은</span> <code>CBMC 6.11.0</code> 159개 속성(0건 실패), <code>Z3 5.3.3</code> 7개 보편 정리(유리수 Wilson 모델과 binary32 ABI 경계 차이 110건 별도 측정), 수정하지 않은 <code>native/vericull_core.cpp</code> 대상 ASan+UBSan 2,048건 벡터(21,232개 단언)와 결함 주입 대조 시험 13/13건을 실행했습니다. 사전 고정(<code>545f9e62f6</code>) 256건 적대적 벤치마크는 핵심 212건(3개 런타임)과 스위트 44건(2개 런타임)에서 불일치 0건, 비사각지대 224/224건(오탐 0건)이며, 설계상 사각지대 32/32건은 모두 기대 결과와 불일치(FN 16건, FP 16건)로 그대로 공개합니다.</p>
               <p class="body-sm mt-8">공개 결함 원장에는 종결 결함 8건과 공개 한계 12건(2026-11-16 소스 전용 CVE 블라인드 평가 0/21 TP 포함)을 기록했습니다. 표준 매핑(NIST SSDF SP 800-218 v1.1, SLSA v1.0 호스팅 빌더 미주장, OASIS SARIF 2.1.0, 현장 익스플로잇 실행 0건)과 실제 클라우드 리눅스 8단계 재현 2건 일치(<code>MATCH</code>) 기록 및 재현 키트를 함께 <span class="ko-keep">내려받을 수 있습니다.</span></p>
               <p class="release-meta">assurance-manifest.json · SHA-256: 2f62e080924dfdf7276fe5bb4392a9e4cff39a4b3e90fd982b54b66614359ded · h00-audit-report.json · SHA-256: a2a7b26d3a2defecb1714d34a6a22d44c65b6f757a377038080d3f8c88996913</p>
-              <p class="release-meta">단독 배포 번들(원본 Ed25519 서명 키트 아카이브 + <code>LICENSE-MIT</code>, <code>LICENSE-APACHE</code>, <code>NOTICE</code>, 참고용 <code>README-VERIFY.txt</code> 포함): 외부 <code>vericull-witness-kit-v4-dist.tar.gz</code> SHA-256 <code>bf8e0ca903fa6fbcfebc84b1e58c688ba34b86379a61cfd07c3651ce4ded7f3c</code> (내부 서명 <code>vericull-witness-kit-v4.tar.gz</code> SHA-256 <code>b32fb4d782a80098cc6d83e9e6df3042368ce436c85227e21f953e6358f084a9</code>) · 외부 <code>vericull-refutation-kit-20261123-20674f12-dist.tar.gz</code> SHA-256 <code>22a78b31288e660540b65ecba9596e17ffd7f8320920186b802e3368f0205eda</code> (내부 서명 <code>vericull-refutation-kit-20261123-20674f12.tar.gz</code> SHA-256 <code>15670d6aecf109f131136c4b51db3f6953a157eea0ea6ec2e0620d8eda7c5c8c</code>)</p>
+              <p class="release-meta">서명 키트, 라이선스 및 NOTICE를 포함한 단독 배포 번들 · <code>vericull-witness-kit-v4-dist.tar.gz</code> SHA-256 <code>bf8e0ca903fa6fbcfebc84b1e58c688ba34b86379a61cfd07c3651ce4ded7f3c</code> (내부 서명 <code>vericull-witness-kit-v4.tar.gz</code> SHA-256 <code>b32fb4d782a80098cc6d83e9e6df3042368ce436c85227e21f953e6358f084a9</code>) · <code>vericull-refutation-kit-20261123-20674f12-dist.tar.gz</code> SHA-256 <code>22a78b31288e660540b65ecba9596e17ffd7f8320920186b802e3368f0205eda</code> (내부 서명 <code>vericull-refutation-kit-20261123-20674f12.tar.gz</code> SHA-256 <code>15670d6aecf109f131136c4b51db3f6953a157eea0ea6ec2e0620d8eda7c5c8c</code>)</p>
+              <p class="release-meta">v5.0.0 · merkle-dossier-v5.json (62 leaves) · Root: 8f0f433c6166dad156aa96693ff6f596af5a23fe8757ea0698b4a2fa714a6ad5 · attestation-chain-v5.json (Epochs 17..20) · Head: 439c6007ab8dc9f36cfd6a27cf0f357cd2198e923fdb25d32957ac4a7cf2ec33</p>
             </div>
             <div class="release-actions">
+              <a class="btn btn-secondary btn-compact" href="/audit/v5-assurance-manifest.json" download="v5-assurance-manifest.json">v5-assurance-manifest.json</a>
+              <a class="btn btn-secondary btn-compact" href="/audit/merkle-dossier-v5.json" download="merkle-dossier-v5.json">merkle-dossier-v5.json</a>
+              <a class="btn btn-secondary btn-compact" href="/audit/attestation-chain-v5.json" download="attestation-chain-v5.json">attestation-chain-v5.json</a>
+              <a class="btn btn-secondary btn-compact" href="/audit/audit-defect-ledger-v5.json" download="audit-defect-ledger-v5.json">audit-defect-ledger-v5.json</a>
               <a class="btn btn-secondary btn-compact" href="/audit/assurance-manifest.json" download="assurance-manifest.json">assurance-manifest.json</a>
               <a class="btn btn-secondary btn-compact" href="/audit/h00-audit-report.json" download="h00-audit-report.json">h00-audit-report.json</a>
               <a class="btn btn-secondary btn-compact" href="/audit/external-oracles-report.json" download="external-oracles-report.json">external-oracles-report.json</a>
@@ -242,10 +238,12 @@
               <a class="btn btn-secondary btn-compact" href="/audit/audit-defect-ledger.json" download="audit-defect-ledger.json">audit-defect-ledger.json</a>
               <a class="btn btn-secondary btn-compact" href="/audit/assurance-matrix.json" download="assurance-matrix.json">assurance-matrix.json</a>
               <a class="btn btn-secondary btn-compact" href="/audit/cloud-runs.json" download="cloud-runs.json">cloud-runs.json</a>
-              <a class="btn btn-secondary btn-compact" href="/releases/bundles/vericull-witness-kit-v4-dist.tar.gz" download="vericull-witness-kit-v4-dist.tar.gz">vericull-witness-kit-v4-dist.tar.gz (서명 키트 + 라이선스/NOTICE)</a>
+              <a class="btn btn-secondary btn-compact" href="/releases/bundles/vericull-witness-kit-v4-dist.tar.gz" download="vericull-witness-kit-v4-dist.tar.gz">vericull-witness-kit-v4-dist.tar.gz</a>
               <a class="btn btn-secondary btn-compact" href="/releases/bundles/vericull-witness-kit-v4-dist.tar.gz.sha256" download="vericull-witness-kit-v4-dist.tar.gz.sha256">vericull-witness-kit-v4-dist.tar.gz.sha256</a>
-              <a class="btn btn-secondary btn-compact" href="/releases/bundles/vericull-refutation-kit-20261123-20674f12-dist.tar.gz" download="vericull-refutation-kit-20261123-20674f12-dist.tar.gz">vericull-refutation-kit-20261123-20674f12-dist.tar.gz (서명 키트 + 라이선스/NOTICE)</a>
+              <a class="btn btn-secondary btn-compact" href="/releases/bundles/vericull-refutation-kit-20261123-20674f12-dist.tar.gz" download="vericull-refutation-kit-20261123-20674f12-dist.tar.gz">vericull-refutation-kit-20261123-20674f12-dist.tar.gz</a>
               <a class="btn btn-secondary btn-compact" href="/releases/bundles/vericull-refutation-kit-20261123-20674f12-dist.tar.gz.sha256" download="vericull-refutation-kit-20261123-20674f12-dist.tar.gz.sha256">vericull-refutation-kit-20261123-20674f12-dist.tar.gz.sha256</a>
+              <a class="btn btn-secondary btn-compact" href="/releases/vericull-witness-kit-v4.tar.gz" download="vericull-witness-kit-v4.tar.gz">vericull-witness-kit-v4.tar.gz</a>
+              <a class="btn btn-secondary btn-compact" href="/releases/vericull-refutation-kit-20261123-20674f12.tar.gz" download="vericull-refutation-kit-20261123-20674f12.tar.gz">vericull-refutation-kit-20261123-20674f12.tar.gz</a>
             </div>
           </article>
 
@@ -332,14 +330,14 @@
         <div class="mockup-stage mt-24">
           <div class="macos-window">
             <div class="macos-titlebar">
-              <div class="macos-dots" aria-hidden="true"><span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span></div>
+              <div class="macos-dots" role="group" aria-label="창 제어" data-reopen-label="창 다시 열기"><button type="button" class="macos-dot macos-dot--close" data-macos-action="close" aria-label="창 닫기"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.6 3.6l4.8 4.8M8.4 3.6L3.6 8.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--minimize" data-macos-action="minimize" aria-expanded="true" aria-label="창 접기" data-label-minimize="창 접기" data-label-expand="창 열기"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.1 6h5.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--zoom" data-macos-action="zoom" aria-pressed="false" aria-label="창 확대" data-label-zoom="창 확대" data-label-unzoom="원래 크기로"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph macos-dot-glyph--enter" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.2 7.1V3.2h3.9zM8.8 4.9v3.9H4.9z" fill="currentColor"/></svg><svg class="macos-dot-glyph macos-dot-glyph--exit" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.6 5.4h2.8V2.6zM9.4 6.6H6.6v2.8z" fill="currentColor"/></svg></span></button></div>
               <div class="macos-title">SHA-256 확인, C11/C++17 컴파일 (-Werror), 사건 기록 5건과 스위트 서비스 5종 검증</div>
               <button class="copy-btn" type="button" data-copy-target="code-verify-sdk" data-copied-label="복사됨" data-copied-announce="SDK 검증 명령 복사됨" aria-label="SDK 검증 명령 복사">복사</button>
             </div>
-            <pre class="pre-code" id="code-verify-sdk" role="region" aria-label="SDK 검증 명령">curl -fsSLO https://vericull.risconlabs.com/releases/vericull-oss-sdk-v4.tar.gz &amp;&amp;
-echo "16783e2847568e20ace5d1498e212cf146b6cbf469dadf65e29052cc300712f0  vericull-oss-sdk-v4.tar.gz" | shasum -a 256 -c - &amp;&amp;
-tar -xzf vericull-oss-sdk-v4.tar.gz &amp;&amp;
-cd vericull-oss-sdk-v4 &amp;&amp; make test</pre>
+            <pre class="pre-code" id="code-verify-sdk" role="region" aria-label="SDK 검증 명령">curl -fsSLO https://vericull.risconlabs.com/releases/vericull-oss-sdk-v5.tar.gz &amp;&amp;
+echo "a026d9e6e300b53c5ce0c97690df386e8e51cb5b6440af38e145fdbb5a5abd55  vericull-oss-sdk-v5.tar.gz" | shasum -a 256 -c - &amp;&amp;
+tar -xzf vericull-oss-sdk-v5.tar.gz &amp;&amp;
+cd vericull-oss-sdk-v5 &amp;&amp; make test</pre>
           </div>
         </div>
       </div>
@@ -375,7 +373,7 @@ cd vericull-oss-sdk-v4 &amp;&amp; make test</pre>
             </li>
             <li><a href="/ko/docs/">기술 사양 및 C11 ABI</a></li>
             <li><a href="/ko/integrations/">CI 및 샌드박스 연동</a></li>
-            <li><a href="/ko/downloads/">OSS SDK v4.0 다운로드</a></li>
+            <li><a href="/ko/downloads/">OSS SDK v5.0 다운로드</a></li>
             <li><a href="/ko/pilot/">무료 CI 키·검증키 레지스트리</a></li>
           </ul>
         </div>

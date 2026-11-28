@@ -1,0 +1,66 @@
+{
+  "schema": "vericull.integration-contract.v2",
+  "generated_on": "2026-11-25",
+  "redacted_on": "2026-11-26",
+  "redaction_note": "Internal model gateway routing aliases and internal operational spend figures are honestly redacted prior to publication. No verification code, test assertions, or signed cryptographic logic were altered.",
+  "domain": "vericull",
+  "baseline_commit": "7182e3782631e31467444ba31eccba1461e5093d",
+  "target_branch": "phase/vericull-p17-p20",
+  "phase_ladder": {
+    "17": "v5.0 ABI 500 zero-gap pure ISO C11 core (LIM-04, LIM-05, LIM-07, LIM-08, LIM-12)",
+    "18": "Track 2 semantic AST/CFG + zero-egress dynamic execution witness + real compiled OSS CVE v2 corpus & VCSF v5 router (LIM-01, LIM-02, LIM-09, LIM-10, LIM-11)",
+    "19": "SLSA Build v1.0 provenance + 2-builder bit-identical reproducibility + digest-only Rekor/Dual-TSA anchoring + Azure Confidential Compute SEV-SNP remote-attested witness (LIM-03, LIM-06)",
+    "20": "RISCON full-family live verification gates (PRO SE, AEGIS, WSTiger, Testied, APOSTOLUS, RISCON Account + Corvel delivery receipt), ABI 500 calc-gate, and STDIO MCP server integrated in-place into Vericull Suite v5"
+  },
+  "github_policy": {
+    "repo": "RISCON-Labs/vericull",
+    "visibility": "staged_local_pending_founder_release_gate",
+    "approved_by": "Founder (2026-11-25)",
+    "transparency_rule": "Digest-only anchoring to public Rekor & dual RFC 3161 TSA; zero private repo secrets or internal private metadata leaked"
+  },
+  "orchestration_policy": {
+    "author": "[REDACTED: internal routing]",
+    "independent_auditor": "[REDACTED: internal routing]",
+    "auditor_overflow": "[REDACTED: internal routing]",
+    "orchestrator_and_verifier": "[REDACTED: internal routing]",
+    "adversarial_review_fallback": "[REDACTED: internal routing]",
+    "methodology_note": "Independent multi-family AI authoring, adversarial security review (including unaligned open-weight adversarial review where needed), and deterministic mechanical verification under Single Human Auditor (H-00) governance; all claims are independently reproducible offline without trusting any model provider.",
+    "fallback_dual_lock": [
+      "refusal_log_sha256",
+      "SEC-GR-01..04_charter_clearance",
+      "post_audit_0H_0M_0L"
+    ]
+  },
+  "budget_policy": {
+    "approved_expected_usd": "[REDACTED: internal spend]",
+    "approved_upper_usd": "[REDACTED: internal spend]",
+    "hard_stop_total_usd": "[REDACTED: internal spend]",
+    "single_phase_overrun_multiplier": "[REDACTED: internal spend]",
+    "per_phase_cost_report_required": true
+  },
+  "zero_annex_split": {
+    "live_main_assets": [
+      "include/vericull_core_v5.h",
+      "native/vericull_core_v5.c",
+      "vericull/core_v5.py",
+      "vericull/suite.py",
+      "vericull/semantic.py",
+      "vericull/exec_witness.py",
+      "vericull/calc_gate.py",
+      "vericull/family_gates.py",
+      "vericull/mcp_server.py",
+      "public/scripts/verifier-core-v5.js",
+      "src/family-gates.js",
+      "src/token-store.js",
+      "src/worker.js",
+      "tools/vericull_zero_cap_wasm.c"
+    ],
+    "backward_compatibility": "ABI 401 and ABI 402 entry points and 41/42 v4.0.0 Merkle leaves remain bit-identical to commit 32a17f4; leaf #6 (docs/audit/integration-contract.json) is honestly redacted and resealed in canonical v4.0.1 Epoch 16 (854ca9224d20f5345deacec184cf38933b4cabd02b151c5936f23915c2ddf6d4)."
+  },
+  "manifesto_invariants": {
+    "human_auditor_decision": null,
+    "is_human_approval": false,
+    "accreditation_status": "NOT_ACCREDITED_DRY_LAB_ONLY",
+    "composite_score": "none"
+  }
+}

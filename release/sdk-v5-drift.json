@@ -1,0 +1,59 @@
+{
+  "schema": "vericull.sdk-drift.v1",
+  "entries": [
+    {
+      "path": "CONTRIBUTING.md",
+      "signed_sha256": "2f2b0ca01dd26ba413751a87e90b4d3c12becd5842c25f2f9d77fe3048482ed0",
+      "current_sha256": "78197f1d566344a30fa31ed5c4c4afe72637fd52970b07dab4b1c12c5166a944",
+      "reason": "Document the publisher build guard and the public verification procedure."
+    },
+    {
+      "path": "README.md",
+      "signed_sha256": "e9282d7ace259cca51ae1023923f41b0b192d25f66ffc8d018377d09ec652696",
+      "current_sha256": "34c45cbada2e7a51a55d36579eb0a8695cf5bc699e77d4b1fefe9f931662e2b0",
+      "reason": "Describe the v5 distribution, archived v4 checks and current checkout commands."
+    },
+    {
+      "path": "SECURITY.md",
+      "signed_sha256": "afcca0039a72ccb6c45c9b379006a52a7648b4afb8d2ffc04684a9d67e9f9403",
+      "current_sha256": "6e2798934d73bd23f927eff11333b937b392bef0e8364171c89697d391bcc293",
+      "reason": "Update the supported release and coordinated disclosure instructions."
+    },
+    {
+      "path": "native/example_c_smoke.c",
+      "signed_sha256": "ad347d6caab5b739430d6cdaef8f818f10083ca49ef38e289d9c0741a477de83",
+      "current_sha256": "b0efd3b409efb181cad1e5de8ea6b4d20579ac42b5cad1f71601027d8dc195c5",
+      "reason": "Restore the v4 compatibility smoke assertions and guard against disabled assertions."
+    },
+    {
+      "path": "package.json",
+      "signed_sha256": "a1670e9e2cbd47f94ba0144add1c588792c17acc5675468cca760a7e862c0068",
+      "current_sha256": "e94a553ea15aedc889f8525d60fc9f37c15355581591c0fed5551e6aa82dec20",
+      "reason": "Declare version 5.0.0, the Node 24 minimum and the public test scripts."
+    },
+    {
+      "path": "pyproject.toml",
+      "signed_sha256": "944df16a4eaece8f39be8dcbfea6396029a696bfd968eb353b2cd13fc8221fe0",
+      "current_sha256": "d04422aff0d48343a82c9d2dbf5035c4f208b1219fa3fc16f07b93f0a97db7fb",
+      "reason": "Declare version 5.0.0 for the Python distribution."
+    },
+    {
+      "path": "tests/counterexamples.test.mjs",
+      "signed_sha256": "5e2b4ff7362a309965479e47cfe995f999896d1b847ed01a4cf778323af699f4",
+      "current_sha256": "7e37ca427559bd37d08d21962bc940cf556bbce503fa0d35b01e9f18b2b5a7c2",
+      "reason": "Restore the public counterexample assertions and disable Python bytecode writes."
+    },
+    {
+      "path": "tests/run_counterexamples.py",
+      "signed_sha256": "40e5c15499784e652cc9f4b288e0af1bcc2997368cea794d6e55a2adaa1e084f",
+      "current_sha256": "51b4348ecb378be32fb178b6c7dbb8bb857d4957fef60afa8b93e5daf4c53844",
+      "reason": "Restore the public counterexample runner and its native verification checks."
+    },
+    {
+      "path": "vericull/__init__.py",
+      "signed_sha256": "b7ead83547e9980adb249822ce76328664a4fe649af50c8b63d3c47c7d9378f9",
+      "current_sha256": "7bfaf47ed1aea2b31b816a81ae0d6d04b498da433c1be4e24331597bff5763f5",
+      "reason": "Set the Python package version and module description to 5.0.0."
+    }
+  ]
+}

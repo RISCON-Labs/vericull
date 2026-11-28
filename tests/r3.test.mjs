@@ -1,4 +1,4 @@
-// Round-3 Astra regression tests (R3-1, R3-2, R3-3/V2-8, R3-4, R3-9, R3-10, V1-4, N7).
+// Round-3 Review regression tests (R3-1, R3-2, R3-3/V2-8, R3-4, R3-9, R3-10, V1-4, N7).
 // Each test pins the specific failure path the audit described; none relaxes an existing gate.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -32,7 +32,7 @@ function py(code) {
     `import sys, json\nsys.path.insert(0, ${JSON.stringify(SITE)})\n` +
     `from vericull import core\n` +
     `DOC = json.load(open(${JSON.stringify(DOSSIERS_PATH)}, encoding="utf-8"))\n`;
-  const res = spawnSync("python3", ["-I", "-c", prelude + code], { cwd: SITE, encoding: "utf8" });
+  const res = spawnSync("python3", ["-I", "-B", "-c", prelude + code], { cwd: SITE, encoding: "utf8" });
   assert.equal(res.status, 0, `python exited ${res.status}:\n${res.stderr}\n${res.stdout}`);
   return JSON.parse(res.stdout);
 }
@@ -300,8 +300,8 @@ test("R3-3 digests_only verification covers every displayed stage, count, offset
 
 function pureBlock(path, name) {
   const source = readFileSync(path, "utf8");
-  const match = new RegExp(`// <astra-pure name="${name}">\\n([\\s\\S]*?)\\n[ \\t]*// </astra-pure>`).exec(source);
-  assert.ok(match, `${path}: astra-pure block ${name} is present`);
+  const match = new RegExp(`// <review-pure name="${name}">\\n([\\s\\S]*?)\\n[ \\t]*// </review-pure>`).exec(source);
+  assert.ok(match, `${path}: review-pure block ${name} is present`);
   return match[1];
 }
 
@@ -385,7 +385,8 @@ function runCopied(script, payloadFor) {
 if [ -z "$out" ]; then out="$(basename "$url")"; fi
 case "$url" in ${Object.keys(payloadFor).map((k) => `*${k}) cp "${payloadFor[k]}" "$out";;`).join(" ")} *) exit 22;; esac`
     );
-    for (const name of ["tar", "make", "python3"]) stub(name, "exit 0");
+    stub("tar", `if [ "$1" = "-xzf" ] && [ -n "$2" ]; then mkdir -p "$(basename "$2" .tar.gz)"; fi; exit 0`);
+    for (const name of ["make", "python3"]) stub(name, "exit 0");
     const res = spawnSync("/bin/sh", ["-c", script], {
       cwd: work,
       encoding: "utf8",
@@ -406,11 +407,13 @@ test("R3-9 copied SDK and CI commands halt on a checksum mismatch and proceed on
     for (const prefix of ["", "ko/"]) {
       const sdk = codeBlockText(join(SITE, `public/${prefix}downloads/index.html`), "code-verify-sdk");
       assert.match(sdk, /shasum -a 256 -c - &&\n/);
-      const bad = runCopied(sdk, { "vericull-oss-sdk-v4.tar.gz": tampered });
+      const bad = runCopied(sdk, { "vericull-oss-sdk-v5.tar.gz": tampered });
       assert.notEqual(bad.status, 0, `${prefix} SDK block exited 0 after a checksum failure`);
       assert.doesNotMatch(bad.calls, /^tar |^make /m, `${prefix} SDK block ran past the checksum`);
-      const good = runCopied(sdk, { "vericull-oss-sdk-v4.tar.gz": join(SITE, "public/releases/vericull-oss-sdk-v4.tar.gz") });
-      assert.match(good.calls, /^tar -xzf vericull-oss-sdk-v4\.tar\.gz/m, `${prefix} SDK block did not run with the real release bytes`);
+      const good = runCopied(sdk, { "vericull-oss-sdk-v5.tar.gz": join(SITE, "public/releases/vericull-oss-sdk-v5.tar.gz") });
+      assert.equal(good.status, 0, `${prefix} SDK block did not exit 0 with the real release bytes`);
+      assert.match(good.calls, /^tar -xzf vericull-oss-sdk-v5\.tar\.gz$/m, `${prefix} SDK block did not extract the real release bytes`);
+      assert.match(good.calls, /^make test$/m, `${prefix} SDK block did not invoke make test after extraction`);
 
       const ci = codeBlockText(join(SITE, `public/${prefix}integrations/index.html`), "code-gh");
       const realCli = join(SITE, "public/releases/vericull_cli.py");
@@ -457,6 +460,8 @@ def fake_run(cmd, *a, **kw):
         return subprocess.CompletedProcess(cmd, 0, "GATE  total=3 culled=1 quarantined=0 blocking=20\\n", "")
     return subprocess.CompletedProcess(cmd, 0, "", "")
 b.subprocess.run = fake_run
+# The fixture simulates a publisher build and must fail before promotion.
+os.environ["VERICULL_PUBLISHER_BUILD"] = "1"
 real_tar = b.make_deterministic_tar_gz
 def spy_tar(entries, out_path):
     seen["tar_staged_in"] = str(Path(out_path).resolve().relative_to(b.SITE))
@@ -484,7 +489,7 @@ with tempfile.TemporaryDirectory() as d:
     rolled = [(d / "pub" / "a").read_text(), (d / "pub" / "b").read_text()]
 print(json.dumps({"err": err, "unchanged": before == after, "tar_in": seen["tar_staged_in"], "leftover": leftover, "rb_err": rb_err, "rolled": rolled}))
 `;
-  const res = spawnSync("python3", ["-I", "-c", code], { cwd: SITE, encoding: "utf8" });
+  const res = spawnSync("python3", ["-I", "-B", "-c", code], { cwd: SITE, encoding: "utf8" });
   assert.equal(res.status, 0, res.stderr);
   const out = JSON.parse(res.stdout.trim().split("\n").pop());
   assert.match(out.err || "", /GATE  total=3/, "the wrong sample count (blocking=20) must fail qualification");
@@ -571,7 +576,7 @@ test("V1-4 make_dossiers issues fresh records only under v2 and preserves authen
   // Production signer (simulated with a throwaway pinned key): authenticated legacy records are kept
   // byte for byte; a tampered or badly signed historical record stops the build.
   const sim = (mode) => {
-    const r = spawnSync("python3", ["-I", "-c", V14_PRODUCTION_SIM, mode, SITE], { cwd: SITE, encoding: "utf8" });
+    const r = spawnSync("python3", ["-I", "-B", "-c", V14_PRODUCTION_SIM, mode, SITE], { cwd: SITE, encoding: "utf8" });
     assert.equal(r.status, 0, r.stderr);
     return JSON.parse(r.stdout.trim().split("\n").pop());
   };

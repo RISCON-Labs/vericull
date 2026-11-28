@@ -219,6 +219,7 @@ def build_github_action_yaml(cli_sha: str, dossiers_sha: str, pubkey_hex: str) -
         "  vericull-gate:\n"
         "    name: Mechanized 7-Mode VCND + VCSF-36 64-Tree + Ed25519 Gate\n"
         "    runs-on: ubuntu-latest\n"
+        "    timeout-minutes: 15\n"
         "    steps:\n"
         "      - name: Checkout repository bytes at exact PR commit\n"
         f"        uses: {CHECKOUT_ACTION} # v4.2.2\n"

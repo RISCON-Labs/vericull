@@ -1,0 +1,77 @@
+{
+  "schema": "vericull.integration-contract.v5",
+  "release_version": "5.0.0",
+  "immutable_v4_baseline_contract": {
+    "path": "docs/audit/integration-contract.json",
+    "merkle_leaf_index": 6,
+    "status": "FROZEN_V4_0_1_R9_BASELINE",
+    "note": "Preserved bit-identically as leaf #6 of the 42-leaf baseline Merkle tree (f661034f...); v5 module bridges are declared here without mutating any frozen v4 leaf."
+  },
+  "bridged_modules": [
+    {
+      "source": "vericull/core_v5.py",
+      "consumer": "vericull/core_v5_adjudicate.py",
+      "binding": "ABI 500 C11/Python v5 core primitives and native loader"
+    },
+    {
+      "source": "vericull/semantic.py",
+      "consumer": "vericull/cli_v5_ops.py",
+      "binding": "Track 2 multi-language semantic analyzer and fail-closed JS/TS comment masker"
+    },
+    {
+      "source": "vericull/exec_witness.py",
+      "consumer": "vericull/cli_v5_ops.py",
+      "binding": "Zero-egress execution witness runner and Ed25519 receipt verifier"
+    },
+    {
+      "source": "vericull/cve_pack.py",
+      "consumer": "vericull/cli_v5_ops.py",
+      "binding": "Signed CVE evidence pack builder and offline verifier"
+    },
+    {
+      "source": "vericull/family_gates.py",
+      "consumer": "vericull/mcp_server.py",
+      "binding": "RISCON 7-family deterministic verification gates exposed via STDIO MCP"
+    },
+    {
+      "source": "vericull/calc_gate.py",
+      "consumer": "vericull/mcp_server.py",
+      "binding": "Deterministic 0-ULP numeric/Wilson/sigmoid calculation gate exposed via STDIO MCP"
+    },
+    {
+      "source": "vericull/family_gates.py",
+      "consumer": "vericull/cli.py",
+      "binding": "CLI family-gate subcommand dispatch"
+    },
+    {
+      "source": "vericull/calc_gate.py",
+      "consumer": "vericull/cli.py",
+      "binding": "CLI calc-gate subcommand dispatch"
+    },
+    {
+      "source": "vericull/cli_v5_ops.py",
+      "consumer": "vericull/cli.py",
+      "binding": "CLI doctor/scan/witness/verify-v5/cve-pack subcommand dispatch"
+    },
+    {
+      "source": "vericull/mcp_server.py",
+      "consumer": "vericull/cli.py",
+      "binding": "CLI mcp STDIO JSON-RPC server subcommand dispatch"
+    },
+    {
+      "source": "src/family-gates.js",
+      "consumer": "src/worker.js",
+      "binding": "Cloudflare Worker /api/v1/family-gate and /api/v1/calc-gate endpoints"
+    },
+    {
+      "source": "src/ntsb.js",
+      "consumer": "src/worker.js",
+      "binding": "Fail-closed VERICULL_NTSB_ORIGIN proxy routes"
+    },
+    {
+      "source": "public/scripts/verifier-core-v5.js",
+      "consumer": "tools/eval_phase17_v5_js.mjs",
+      "binding": "Browser/JS ABI 500 0-ULP parity verification against C11 and Python"
+    }
+  ]
+}

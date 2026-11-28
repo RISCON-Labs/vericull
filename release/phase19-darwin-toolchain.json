@@ -1,0 +1,8 @@
+{
+  "arch": "arm64",
+  "cc": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "linker": "ld-27106.1",
+  "macos_min": "27.2.0",
+  "sdk_version": "27.2",
+  "sdk_build": "26B118"
+}

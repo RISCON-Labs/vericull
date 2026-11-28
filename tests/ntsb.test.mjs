@@ -9,16 +9,29 @@ import { fileURLToPath } from "node:url";
 import worker from "../src/worker.js";
 
 const site = "https://vericull.risconlabs.com";
-const origin = "https://ai-ntsb.vercel.app";
+const origin = "https://ntsb.example.test";
 const evidence = "/api/ntsb/evidence";
 const health = "/api/ntsb/forensics/health";
 const investigate = "/api/ntsb/forensics/investigate";
 const authorization = "Bearer synthetic-operator-key-for-vericull-test";
 const raw = Uint8Array.of(0xef, 0xbb, 0xbf, 0x61, 0x0d, 0x0a);
 
-function request(path, init) {
-  return worker.fetch(new Request(site + path, init), {});
+function request(path, init, env = { VERICULL_NTSB_ORIGIN: origin }) {
+  return worker.fetch(new Request(site + path, init), env);
 }
+
+test("missing or empty VERICULL_NTSB_ORIGIN fails closed with 503 and zero upstream fetches", async (t) => {
+  const fetch = t.mock.method(globalThis, "fetch", async () => { throw new Error("unexpected upstream request"); });
+  for (const env of [{}, { VERICULL_NTSB_ORIGIN: "" }, { VERICULL_NTSB_ORIGIN: "   " }]) {
+    const res = await worker.fetch(
+      new Request(site + evidence, { method: "POST", body: raw, headers: { authorization, "content-type": "application/octet-stream", "x-evidence-metadata": "meta" } }),
+      env
+    );
+    assert.equal(res.status, 503);
+    assert.deepEqual(await res.json(), { ok: false, error: { code: "ENGINE_UNAVAILABLE" } });
+  }
+  assert.equal(fetch.mock.callCount(), 0);
+});
 
 test("public forensic requests forward only the documented path and JSON accept header", async (t) => {
   t.mock.method(globalThis, "fetch", async (target, init) => {
@@ -103,7 +116,7 @@ test("invalid evidence headers are rejected before reading the upload body", asy
     [{ ...validHeaders, "x-evidence-metadata": "x".repeat(8193) }, 400],
   ]) {
     const upload = new Request(site + evidence, { method: "POST", body: raw, headers });
-    assert.equal((await worker.fetch(upload, {})).status, status);
+    assert.equal((await worker.fetch(upload, { VERICULL_NTSB_ORIGIN: origin })).status, status);
     assert.equal(upload.bodyUsed, false);
   }
   assert.equal(fetch.mock.callCount(), 0);
@@ -220,7 +233,7 @@ print(json.dumps({"same": cases == record["cases"], "stable": stable, "refused":
   assert.deepEqual(out, { same: true, stable: { en: true, ko: true }, refused: [true, true, true] });
 });
 
-// Astra 6.2 M3: the JSON-LD block writes "&", "<" and ">" as \u0026, \u003c and \u003e. Handed to re.subn as a
+// review M3: the JSON-LD block writes "&", "<" and ">" as \u0026, \u003c and \u003e. Handed to re.subn as a
 // replacement string, that text is a regex template and "\u" is a bad escape, so the head is spliced by a callback.
 test("build_ntsb.py injects a JSON-LD block whose description holds &, < and > into <head> and reads it back unchanged", () => {
   const out = JSON.parse(runBuilder(`
@@ -260,7 +273,7 @@ print(json.dumps(result))
   }
 });
 
-// Astra 6.2 L3: an in-place refresh builds both pages and the shared files in memory and writes only when all pass.
+// review L3: an in-place refresh builds both pages and the shared files in memory and writes only when all pass.
 test("build_ntsb.py writes nothing when either page fails its check, and all four files when both pass", () => {
   const out = JSON.parse(runBuilder(`
 import hashlib, json, tempfile
@@ -360,7 +373,7 @@ print(json.dumps(result))
   });
 });
 
-// Astra 6.2 L6: the copy tells the packaged scenarios from the ones the console shows.
+// review L6: the copy tells the packaged scenarios from the ones the console shows.
 test("build_ntsb.py refuses a pair in which only the Korean shell names a module bundle that is not on disk, and requests no write", () => {
   const out = JSON.parse(runBuilder(`
 import hashlib, json, tempfile
