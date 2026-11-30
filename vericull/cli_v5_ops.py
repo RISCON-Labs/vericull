@@ -99,7 +99,7 @@ def cmd_doctor(args: argparse.Namespace, *, trusted_model_fn: Any) -> int:
 
     # 3. Compilers & Formal tools
     for name, cmd, required in (
-        ("clang", ["clang", "--version"], True),
+        ("clang", [SEM._resolve_host_clang(), "--version"], True),
         ("python3", [sys.executable, "--version"], True),
         ("node", ["node", "--version"], False),
         ("z3", ["z3", "--version"], False),

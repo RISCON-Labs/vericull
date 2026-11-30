@@ -2232,7 +2232,7 @@ res["r18_m1_default_arg_and_var_template"] = (
 
 # M2 / R19-L3: Real host <limits.h>/<stdint.h> match host Clang dynamically (no hardcoded host MB_LEN_MAX)
 import re as _re_m2, subprocess as _sp_m2
-_mb_dm = _sp_m2.check_output(["/usr/bin/clang", "-std=c11", "-E", "-dM", "-x", "c", "-"], input=b"#include <limits.h>\\n").decode()
+_mb_dm = _sp_m2.check_output([SEM._resolve_host_clang() if sys.platform.startswith("linux") else "/usr/bin/clang", "-std=c11", "-E", "-dM", "-x", "c", "-"], input=b"#include <limits.h>\\n").decode()
 _mb_m = _re_m2.search(r"^#define\\s+MB_LEN_MAX\\s+([0-9]+)", _mb_dm, _re_m2.MULTILINE)
 assert _mb_m, "host clang must define MB_LEN_MAX"
 _host_mb = _mb_m.group(1)
@@ -2428,12 +2428,12 @@ res["r19_m2_var_template_partial_spec_instantiation"] = (
 
 # M3, M4, M5: Real Clang <stdint.h> int64_t identity matches host _Generic AND real <inttypes.h> defines PRId64
 probe_i64 = subprocess.check_output(
-    ["/usr/bin/clang", "-std=c11", "-E", "-x", "c", "-"],
+    [SEM._resolve_host_clang() if sys.platform.startswith("linux") else "/usr/bin/clang", "-std=c11", "-E", "-x", "c", "-"],
     input=b"#include <stdint.h>\\nint x = _Generic((int64_t)0, long long: 1, long: 2);\\n",
 ).decode()
 # Run actual Clang to see whether host int64_t is long long or long
 s3_gen = "#include <stdint.h>\\nvoid note(int);\\nint ok(int x){return x<10;}\\nvoid f(int d){ if(!ok(d))return; note(d); }\\nvoid g(int d){ _Generic((int64_t)0, long long: note(d), long: (void)0); }\\n"
-rc_ll = subprocess.run(["/usr/bin/clang", "-std=c11", "-fsyntax-only", "-x", "c", "-"], input=b"#include <stdint.h>\\n_Static_assert(_Generic((int64_t)0, long long: 1, default: 0), \\"\\");\\n").returncode
+rc_ll = subprocess.run([SEM._resolve_host_clang() if sys.platform.startswith("linux") else "/usr/bin/clang", "-std=c11", "-fsyntax-only", "-x", "c", "-"], input=b"#include <stdint.h>\\n_Static_assert(_Generic((int64_t)0, long long: 1, default: 0), \\"\\");\\n").returncode
 r3_gen = cm(s3_gen, "d < 10", lang="c", sink="note(d)")
 s4_intt = "#include <inttypes.h>\\n#ifdef PRId64\\nint has_prid64 = 1;\\n#endif\\n"
 r4_intt = SEM.analyze_semantic(s4_intt, [{"needle": "has_prid64", "must_be_absent": 1}], lang="c")
@@ -5911,7 +5911,7 @@ def _ast_field_type(src_cpp, fld_nm):
     with _tf.NamedTemporaryFile("w", suffix=".cpp", delete=False) as _f:
         _f.write(src_cpp); _p = _f.name
     try:
-        _out = _sp.check_output(["clang", "-std=c++17", "-Xclang", "-ast-dump=json", "-fsyntax-only", _p], text=True)
+        _out = _sp.check_output([SEM._resolve_host_clang() if sys.platform.startswith("linux") else "/usr/bin/clang", "-std=c++17", "-Xclang", "-ast-dump=json", "-fsyntax-only", _p], text=True)
     finally:
         _os.unlink(_p)
     _ast = json.loads(_out)
