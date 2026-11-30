@@ -295,3 +295,110 @@ export function matchSingleQuoteEnd(buf, hlen, i, langCode, lookahead) {
   lookahead.quoteStop = k;
   return -1;
 }
+
+// Doubt overlay (v5.0.1): the port of vc5_doubt_pass and its helpers in native/vericull_v5_lexaux.inc. The classifier
+// is a lexer, not a parser. Where a source holds a construct it cannot classify, the bytes whose class may be wrong
+// are "in doubt", and the sweep holds a claim whose needle touches them (lexer_ambiguous) instead of deciding it.
+const JS_EXPR_WORDS = new Set(["return", "typeof", "instanceof", "in", "of", "new", "delete", "void", "throw", "case", "do",
+  "else", "yield", "await", "default"]);
+
+const jsIdentish = (b) => isIdentByte(b) || b === 0x24 || b >= 0x80;
+
+function jsExprWord(buf, s, e) {
+  if (e - s > 10) return false;
+  let w = "";
+  for (let k = s; k < e; k++) w += String.fromCharCode(buf[k]);
+  return JS_EXPR_WORDS.has(w);
+}
+
+// vc5_js_regex_candidate at the code slash buf[i]: [0, 0] none can open here; [1, end] one may and both readings lex
+// what follows its closing slash alike; [2, end] one may and the readings differ.
+function jsRegexCandidate(buf, hlen, i, steps) {
+  let inClass = false, risky = false, esc = false;
+  for (let k = i + 1; k < hlen; k++) {
+    const b = buf[k];
+    steps.value++;
+    if (jsLineTerminatorLen(buf, k, hlen) !== 0) return [0, 0];
+    if (b === 0x27 || b === 0x22 || b === 0x60 || (b === 0x2f && k + 1 < hlen && (buf[k + 1] === 0x2f || buf[k + 1] === 0x2a))) risky = true;
+    if (esc) esc = false;
+    else if (b === 0x5c) esc = true;
+    else if (b === 0x5b) inClass = true;
+    else if (b === 0x5d) inClass = false;
+    else if (b === 0x2f && !inClass) return [risky ? 2 : 1, k];
+  }
+  return [0, 0];
+}
+
+// vc5_js_doubt_end: the LF or CR that ends the line of i when the rest of the line cannot carry a token over the
+// break under any reading (no backtick, `/*`, `<`, U+2028 / U+2029, or backslash before the break), else hlen.
+function jsDoubtEnd(buf, hlen, i) {
+  let k = i;
+  while (k < hlen && buf[k] !== 0x0a && buf[k] !== 0x0d) {
+    if (buf[k] === 0x60 || buf[k] === 0x3c || jsLineTerminatorLen(buf, k, hlen) === 3) return hlen;
+    if (buf[k] === 0x2f && k + 1 < hlen && buf[k + 1] === 0x2a) return hlen;
+    k++;
+  }
+  return k > i && buf[k - 1] === 0x5c ? hlen : k;
+}
+
+// vc5_js_jsx_opener: the `<` at buf[i] may open a JSX element or fragment: a name start or `>` follows it, directly
+// when `tight`, else also behind blanks and line breaks.
+function jsJsxOpener(buf, hlen, i, tight) {
+  let k = i + 1;
+  if (!tight) while (k < hlen && (buf[k] === 0x20 || buf[k] === 0x09 || buf[k] === 0x0a || buf[k] === 0x0d)) k++;
+  return k < hlen && (buf[k] === 0x3e || (jsIdentish(buf[k]) && !(buf[k] >= 0x30 && buf[k] <= 0x39)));
+}
+
+// vc5_doubt_pass: { marks, doubtFrom }. marks[p] === 1 for the bytes of bounded doubts; every byte at or behind
+// doubtFrom is in doubt (hlen when there is none). AUTO: every byte. C, C++: a trigraph spelling a backslash or a
+// caret. C, C++, Go, TS/JS: a single quote directly behind an identifier byte that the lexer left as code (C and C++
+// digit separators excepted). TS/JS: a regular-expression candidate and a JSX opener.
+export function doubtPass(buf, kind, hlen, lang) {
+  const marks = new Uint8Array(hlen);
+  if (lang === VERICULL_LANG_AUTO) return { marks, doubtFrom: 0 };
+  const cLike = lang === VERICULL_LANG_C || lang === VERICULL_LANG_CPP;
+  const js = lang === VERICULL_LANG_TS_JS;
+  if (!cLike && !js && lang !== VERICULL_LANG_GO) return { marks, doubtFrom: hlen };
+  const budget = 8 * hlen + 64;
+  const steps = { value: 0 };
+  let lastB = 0; // with last === 0: the punctuation byte in front (0 = none)
+  let last = 0, wordS = 0, wordE = 0; // last: 0 = an expression may start, 1 = an operand ended, 2 = a word buf[wordS..wordE)
+  for (let p = 0; p < hlen; p++) {
+    const b = buf[p], k = kind[p];
+    if (cLike && b === 0x3f && p + 2 < hlen && buf[p + 1] === 0x3f && (buf[p + 2] === 0x2f || buf[p + 2] === 0x27)) return { marks, doubtFrom: p };
+    if (k === 1) continue;
+    if (k !== 0) { last = 1; continue; }
+    if (b === 0x20 || b === 0x09 || b === 0x0a || b === 0x0d || b === 0x0c || b === 0x0b) continue;
+    const expr = last === 0 || (last === 2 && jsExprWord(buf, wordS, wordE));
+    let stop = p; // > p: a doubt opens at p and runs to stop
+    if (b === 0x27 && p > 0 && isIdentByte(buf[p - 1])) {
+      let s = p;
+      while (s > 0 && isIdentByte(buf[s - 1])) s--;
+      const separator = cLike && buf[s] >= 0x30 && buf[s] <= 0x39 && p + 1 < hlen && isAlnumByte(buf[p + 1]);
+      if (!separator) stop = js ? jsDoubtEnd(buf, hlen, p) : hlen;
+    } else if (js && b === 0x2f && expr) {
+      if (steps.value > budget) return { marks, doubtFrom: p };
+      const [r, e] = jsRegexCandidate(buf, hlen, p, steps);
+      if (r === 1) marks.fill(1, p, e + 1);
+      else if (r === 2) stop = jsDoubtEnd(buf, hlen, p);
+    } else if (js && b === 0x3c && expr && !(last === 0 && lastB === 0x3c) &&
+        jsJsxOpener(buf, hlen, p, last === 0 && (lastB === 0x29 || lastB === 0x2b || lastB === 0x2d))) {
+      return { marks, doubtFrom: p }; // behind `<` it is a shift; behind `)`, `+` or `-` a comparison may follow blanks
+    }
+    if (stop > p) {
+      if (stop === hlen) return { marks, doubtFrom: p };
+      marks.fill(1, p, stop);
+      p = stop - 1; // the loop goes on at the line break
+      last = 0;
+      lastB = 0;
+    } else if (jsIdentish(b)) {
+      if (last !== 2 || wordE !== p) wordS = p;
+      wordE = p + 1;
+      last = 2;
+    } else {
+      last = b === 0x5d ? 1 : 0;
+      lastB = b;
+    }
+  }
+  return { marks, doubtFrom: hlen };
+}

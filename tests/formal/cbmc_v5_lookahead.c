@@ -246,7 +246,7 @@ static void prove_lexer(void) {
     uint32_t* inactive = NULL;
     uint32_t* literal = NULL;
     bool ambiguous = false;
-    const int32_t rc = vc5_classify_lexical_bytes(buf, n, VERICULL_V5_LANG_AUTO, &st, &inactive, &literal, &ambiguous);
+    const int32_t rc = vc5_classify_lexical_bytes(buf, n, VERICULL_V5_LANG_AUTO, &st, &inactive, &literal, NULL, &ambiguous);
 #ifdef LA_ALLOC_NEVER_FAILS
     __CPROVER_assert(rc == VERICULL_V5_OK, "L4 with every allocation granted the lexer succeeds: no push is refused");
 #endif

@@ -15,15 +15,17 @@
  * 3 = `${...}` interpolation inside a template literal (literal in the statistics, code when
  * deciding whether a match is literal-only). `h` must be non-NULL (len may be 0).
  * On success, when the pointers are non-NULL, *out_inactive and *out_literal receive
- * calloc-owned prefix-count arrays of len + 1 entries which the caller frees. On failure
+ * calloc-owned prefix-count arrays of len + 1 entries which the caller frees; so does *out_doubt
+ * (bytes whose class is in doubt, see vc5_doubt_pass in vericull_v5_lexaux.inc). On failure
  * (VERICULL_V5_E_LENGTH above VERICULL_V5_MAX_HAYSTACK_LEN, before any allocation, or
- * VERICULL_V5_E_NOMEM) nothing is left allocated and both are NULL.
+ * VERICULL_V5_E_NOMEM) nothing is left allocated and all three are NULL.
  */
 static int32_t vc5_classify_lexical_bytes(const uint8_t* h, uint32_t len, uint32_t lang,
                                           VericullV5LexStats* out_stats, uint32_t** out_inactive,
-                                          uint32_t** out_literal, bool* out_ambiguous) {
+                                          uint32_t** out_literal, uint32_t** out_doubt, bool* out_ambiguous) {
     if (out_inactive) *out_inactive = NULL;
     if (out_literal) *out_literal = NULL;
+    if (out_doubt) *out_doubt = NULL;
     if (len > VERICULL_V5_MAX_HAYSTACK_LEN) return VERICULL_V5_E_LENGTH;
     uint8_t* kind = (uint8_t*)vc5_calloc((size_t)len, 1u);
     if (!kind) return VERICULL_V5_E_NOMEM;
@@ -207,6 +209,13 @@ static int32_t vc5_classify_lexical_bytes(const uint8_t* h, uint32_t len, uint32
 
     uint32_t* inactive = NULL;
     uint32_t* literal = NULL;
+    uint32_t* doubt = NULL;
+    uint32_t doubt_from = len; /* every byte at or behind this offset is in doubt */
+    if (!nomem && out_doubt) {
+        doubt = (uint32_t*)vc5_calloc((size_t)len + 1u, sizeof(uint32_t));
+        if (!doubt) nomem = true;
+        else doubt_from = vc5_doubt_pass(h, kind, len, lang);
+    }
     if (!nomem && out_inactive) {
         inactive = (uint32_t*)vc5_calloc((size_t)len + 1u, sizeof(uint32_t));
         if (!inactive) nomem = true;
@@ -218,6 +227,7 @@ static int32_t vc5_classify_lexical_bytes(const uint8_t* h, uint32_t len, uint32
     if (nomem) {
         free(inactive);
         free(literal);
+        free(doubt);
         free(kind);
         return VERICULL_V5_E_NOMEM;
     }
@@ -225,7 +235,8 @@ static int32_t vc5_classify_lexical_bytes(const uint8_t* h, uint32_t len, uint32
     uint32_t code_bytes = 0u, comment_bytes = 0u, literal_bytes = 0u, newlines = 0u;
     const bool cr_breaks = lang == VERICULL_V5_LANG_PYTHON_HASH; /* Python: LF, CR LF and a lone CR end a line */
     for (uint32_t p = 0u; p < len; ++p) {
-        const uint8_t k = kind[p];
+        const uint8_t k = kind[p] & 0x7Fu;
+        if (doubt) doubt[p + 1u] = doubt[p] + ((p >= doubt_from || (kind[p] & VC5_KIND_DOUBT) != 0u) ? 1u : 0u);
         if (h[p] == '\n' || (cr_breaks && h[p] == '\r' && (p + 1u >= len || h[p + 1u] != '\n'))) ++newlines;
         if (k == 1u) ++comment_bytes;
         else if (k == 2u || k == 3u) ++literal_bytes;
@@ -245,6 +256,7 @@ static int32_t vc5_classify_lexical_bytes(const uint8_t* h, uint32_t len, uint32
     }
     if (out_inactive) *out_inactive = inactive;
     if (out_literal) *out_literal = literal;
+    if (out_doubt) *out_doubt = doubt;
     if (out_ambiguous) *out_ambiguous = ambiguous;
     return VERICULL_V5_OK;
 }
@@ -257,5 +269,5 @@ int32_t vericull_v5_lex_inspect_ex(const uint8_t* haystack, uint32_t haystack_le
     if (haystack_len > VERICULL_V5_MAX_HAYSTACK_LEN) return VERICULL_V5_E_LENGTH;
     const uint32_t lang = (lang_mode <= VERICULL_V5_LANG_PYTHON_HASH) ? lang_mode : VERICULL_V5_LANG_AUTO;
     return vc5_classify_lexical_bytes(haystack ? haystack : &vc5_empty_byte, haystack_len, lang,
-                                      out_stats, NULL, NULL, NULL);
+                                      out_stats, NULL, NULL, NULL, NULL);
 }

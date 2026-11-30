@@ -141,7 +141,7 @@ vuln_c = '#include <stdlib.h>\\n#include <string.h>\\nint main(void){ char *p=ma
 w = EW.run_c_witness(vuln_c, runs=5, seed32=seed, pub_hex=pub)
 
 # R2-H1: Python script trying to overwrite itself MUST fail (read-only staged dir) and every trial gets fresh empty cwd
-self_mut_py = "import os, pathlib, sys\\np = pathlib.Path(__file__)\\ntry:\\n  p.write_text('# mutated')\\n  sys.exit(99)\\nexcept PermissionError:\\n  pass\\nif os.path.exists('marker.txt'): sys.exit(98)\\nopen('marker.txt','w').write('x')\\nsys.exit(0)\\n"
+self_mut_py = "import errno, os, pathlib, sys\\np = pathlib.Path(__file__)\\ntry:\\n  p.write_text('# mutated')\\n  sys.exit(99)\\nexcept OSError as exc:\\n  if exc.errno not in (errno.EACCES, errno.EPERM, errno.EROFS):\\n    raise\\nif os.path.exists('marker.txt'): sys.exit(98)\\nopen('marker.txt','w').write('x')\\nsys.exit(0)\\n"
 w_ro = EW.run_python_witness(self_mut_py, runs=3, seed32=seed, pub_hex=pub)
 
 # R2-H2: (a) SIGABRT + assert -> S3 (NOT S4); (b) fake ASan stderr + exit(77) in C -> differential check caps at S3!

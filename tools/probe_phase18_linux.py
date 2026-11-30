@@ -2,7 +2,6 @@
 """Record the existing Phase 18 regression suite and the live Linux confinement probe."""
 
 import json
-import re
 import shutil
 import subprocess
 import sys
@@ -12,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SUITE = "tests/p18-semantic-witness.test.mjs"
 sys.path.insert(0, str(ROOT))
 
+from tools.tap_receipt import collect_tap, observation_status
 from vericull.exec_witness import WitnessError, verify_sandbox_zero_egress
 from vericull.semantic import SemanticError, build_confined_sandbox_prefix
 
@@ -54,18 +54,18 @@ def main(output):
     output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     report["native_build_exit_code"] = subprocess.run(["make", "native"], cwd=ROOT).returncode
 
-    # TAP diagnostics can contain paths and fixture source. Retain Node's summary only.
+    # Record top-level case numbers and known Node failure classes. Drop raw diagnostics.
     command = ["timeout", "--kill-after=30s", "45m", "node", "--test", "--test-reporter=tap", SUITE]
     with subprocess.Popen(command, cwd=ROOT, stdout=subprocess.PIPE,
                           stderr=subprocess.STDOUT, text=True, errors="replace") as process:
-        summary = [line.strip() for line in process.stdout if re.fullmatch(
-            r"# (?:tests|suites|pass|fail|cancelled|skipped|todo|duration_ms) [\d.]+\s*", line)]
+        receipt = collect_tap(process.stdout)
         code = process.wait()
-    report["suite"] = {"path": SUITE, "exit_code": code, "summary": summary,
+    report["suite"] = {"path": SUITE, "exit_code": code, **receipt,
                        "timed_out": code == 124}
+    report["status"] = observation_status(report)
     output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"{SUITE} exit={code}", *summary, sep="\n")
-    return code or report["native_build_exit_code"] or int(not report["isolation"]["verified"])
+    print(f"{SUITE} exit={code} status={report['status']}", *receipt["summary"], sep="\n")
+    return code or report["native_build_exit_code"] or int(report["status"] != "PASS")
 
 
 if __name__ == "__main__":

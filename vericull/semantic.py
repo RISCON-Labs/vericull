@@ -267,13 +267,50 @@ def resolve_semantic_language(
     return "c"
 
 
+# Directories the Linux bubblewrap sandbox binds read-only (build_confined_sandbox_prefix).
+_LINUX_SANDBOX_RO_ROOTS = ("/usr", "/lib", "/lib64", "/bin", "/sbin")
+
+
+def resolve_sandbox_executable(path: str, ro_roots: tuple[str, ...] = _LINUX_SANDBOX_RO_ROOTS) -> str:
+    """Linux: the executable to start inside the sandbox for `path`, decided before the sandbox is entered.
+
+    The sandbox binds only `ro_roots`. On Debian and Ubuntu `/usr/bin/clang` is a link through
+    `/etc/alternatives`, which is not bound, so starting it inside the sandbox fails with ENOENT. When a link in
+    the chain of `path` leaves the bound roots and the real file lies under one of them and is executable, the
+    real file is returned. In every other case (not Linux, no link, a chain that stays inside the roots, or a
+    real file outside them) `path` is returned unchanged; a file outside the roots is never made reachable, so
+    the launch still fails closed inside the sandbox."""
+    if not sys.platform.startswith("linux") or not os.path.isabs(path):
+        return path
+
+    def bound(p: str) -> bool:
+        return any(p == r or p.startswith(r + "/") for r in ro_roots)
+
+    cur, leaves = path, False
+    for _ in range(40):  # the kernel's own link-chain limit
+        if not os.path.islink(cur):
+            break
+        cur = os.path.normpath(os.path.join(os.path.dirname(cur), os.readlink(cur)))
+        leaves = leaves or not bound(cur)
+    if not leaves:
+        return path
+    real = os.path.realpath(path)
+    return real if bound(real) and os.path.isfile(real) and os.access(real, os.X_OK) else path
+
+
 def _resolve_host_clang() -> str:
-    """Prefer direct CommandLineTools clang on macOS to avoid xcrun cache-file writes under deny-default Seatbelt."""
+    """Prefer direct CommandLineTools clang on macOS to avoid xcrun cache-file writes under deny-default Seatbelt.
+    On Linux prefer Clang >=19 (CWG 253 / __is_layout_compatible / CXXDefaultArgExpr inner AST) and resolve any
+    link leaving the sandbox roots (v5.0.1)."""
     if sys.platform == "darwin":
         clt = "/Library/Developer/CommandLineTools/usr/bin/clang"
         if os.path.isfile(clt) and os.access(clt, os.X_OK):
             return clt
-    return "/usr/bin/clang"
+    if sys.platform.startswith("linux"):
+        for cand in ("/usr/bin/clang-21", "/usr/bin/clang-20", "/usr/bin/clang-19", "/usr/bin/clang"):
+            if os.path.exists(cand) and os.access(cand, os.X_OK):
+                return resolve_sandbox_executable(cand)
+    return resolve_sandbox_executable("/usr/bin/clang")
 
 
 @functools.lru_cache(maxsize=1)
@@ -4839,6 +4876,15 @@ def _dump_clang_ast_functions(
                     "void *(void *, int, unsigned long)",
                     "void *(void *, int, unsigned long long)",
                     "void *(void *, int, size_t)",
+                    "void *(void *, int, unsigned long) noexcept",
+                    "void *(void *, int, unsigned long long) noexcept",
+                    "void *(void *, int, size_t) noexcept",
+                    "void *(void *, int, unsigned long) noexcept(true)",
+                    "void *(void *, int, unsigned long long) noexcept(true)",
+                    "void *(void *, int, size_t) noexcept(true)",
+                    "void *(void *, int, unsigned long) throw()",
+                    "void *(void *, int, unsigned long long) throw()",
+                    "void *(void *, int, size_t) throw()",
                 })
                 _CALLABLE_KINDS = ("FunctionDecl", "CXXMethodDecl", "CXXConstructorDecl", "CXXDestructorDecl", "CXXConversionDecl")
                 _MEMSET_FORBIDDEN_ATTRS = frozenset({"AsmLabelAttr", "AliasAttr", "WeakAttr", "IFuncAttr", "SectionAttr"})

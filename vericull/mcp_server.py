@@ -41,7 +41,7 @@ from . import semantic as SEM
 
 MCP_PROTOCOL_VERSION = "2024-11-05"
 SERVER_NAME = "vericull"
-SERVER_VERSION = "5.0.0"
+SERVER_VERSION = "5.0.1"
 MAX_MCP_MESSAGE_BYTES = 2 * 1024 * 1024  # 2 MiB hard ceiling per JSON-RPC message
 MAX_HEADER_BYTES = 8192
 MAX_MCP_JSON_DEPTH = 128

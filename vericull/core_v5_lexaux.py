@@ -298,3 +298,132 @@ def _match_single_quote_end(buf: bytes, hlen: int, i: int, lang: int, lookahead:
         k = nxt
     lookahead.quote_start, lookahead.quote_stop = i, k
     return -1
+
+
+# Doubt overlay (v5.0.1): the port of vc5_doubt_pass and its helpers in native/vericull_v5_lexaux.inc. The classifier
+# is a lexer, not a parser. Where a source holds a construct it cannot classify, the bytes whose class may be wrong
+# are "in doubt", and the sweep holds a claim whose needle touches them (lexer_ambiguous) instead of deciding it.
+_JS_EXPR_WORDS = frozenset((b"return", b"typeof", b"instanceof", b"in", b"of", b"new", b"delete", b"void", b"throw",
+                            b"case", b"do", b"else", b"yield", b"await", b"default"))
+_DOUBT_WS = frozenset(b" \t\n\r\f\v")
+
+
+def _js_identish(b: int) -> bool:
+    return _is_ident_byte(b) or b == 0x24 or b >= 0x80
+
+
+def _js_regex_candidate(buf: bytes, hlen: int, i: int, steps: list[int]) -> tuple[int, int]:
+    """`vc5_js_regex_candidate` at the code slash buf[i]: (0, 0) none can open here; (1, end) one may and both
+    readings lex what follows its closing slash alike; (2, end) one may and the readings differ."""
+    in_class = risky = esc = False
+    for k in range(i + 1, hlen):
+        b = buf[k]
+        steps[0] += 1
+        if _js_line_terminator_len(buf, k, hlen) != 0:
+            return 0, 0
+        if b in (0x27, 0x22, 0x60) or (b == 0x2F and k + 1 < hlen and buf[k + 1] in (0x2F, 0x2A)):
+            risky = True
+        if esc:
+            esc = False
+        elif b == 0x5C:
+            esc = True
+        elif b == 0x5B:
+            in_class = True
+        elif b == 0x5D:
+            in_class = False
+        elif b == 0x2F and not in_class:
+            return (2 if risky else 1), k
+    return 0, 0
+
+
+def _js_doubt_end(buf: bytes, hlen: int, i: int) -> int:
+    """`vc5_js_doubt_end`: the LF or CR that ends the line of i when the rest of the line cannot carry a token over
+    the break under any reading (no backtick, `/*`, `<`, U+2028 / U+2029, or backslash before the break), else hlen."""
+    k = i
+    while k < hlen and buf[k] not in (0x0A, 0x0D):
+        if buf[k] in (0x60, 0x3C) or _js_line_terminator_len(buf, k, hlen) == 3:
+            return hlen
+        if buf[k] == 0x2F and k + 1 < hlen and buf[k + 1] == 0x2A:
+            return hlen
+        k += 1
+    return hlen if k > i and buf[k - 1] == 0x5C else k
+
+
+def _js_jsx_opener(buf: bytes, hlen: int, i: int, tight: bool) -> bool:
+    """`vc5_js_jsx_opener`: the `<` at buf[i] may open a JSX element or fragment: a name start or `>` follows it,
+    directly when `tight`, else also behind blanks and line breaks."""
+    k = i + 1
+    if not tight:
+        while k < hlen and buf[k] in (0x20, 0x09, 0x0A, 0x0D):
+            k += 1
+    return k < hlen and (buf[k] == 0x3E or (_js_identish(buf[k]) and not 0x30 <= buf[k] <= 0x39))
+
+
+def _doubt_pass(buf: bytes, kind: bytearray, hlen: int, lang: int) -> tuple[bytearray, int]:
+    """`vc5_doubt_pass`: (marks, doubt_from). marks[p] == 1 for the bytes of bounded doubts; every byte at or behind
+    doubt_from is in doubt (hlen when there is none). AUTO: every byte. C, C++: a trigraph spelling a backslash or a
+    caret. C, C++, Go, TS/JS: a single quote directly behind an identifier byte that the lexer left as code (C and C++
+    digit separators excepted). TS/JS: a regular-expression candidate and a JSX opener."""
+    marks = bytearray(hlen)
+    if lang == VERICULL_LANG_AUTO:
+        return marks, 0
+    c_like = lang in (VERICULL_LANG_C, VERICULL_LANG_CPP)
+    js = lang == VERICULL_LANG_TS_JS
+    if not c_like and not js and lang != VERICULL_LANG_GO:
+        return marks, hlen
+    budget = 8 * hlen + 64
+    steps = [0]
+    last = word_s = word_e = 0  # last: 0 = an expression may start, 1 = an operand ended, 2 = a word buf[word_s:word_e]
+    last_b = 0  # with last == 0: the punctuation byte in front (0 = none)
+    p = 0
+    while p < hlen:
+        b, k = buf[p], kind[p]
+        if c_like and b == 0x3F and p + 2 < hlen and buf[p + 1] == 0x3F and buf[p + 2] in (0x2F, 0x27):
+            return marks, p
+        if k == 1:
+            p += 1
+            continue
+        if k != 0:
+            last = 1
+            p += 1
+            continue
+        if b in _DOUBT_WS:
+            p += 1
+            continue
+        expr = last == 0 or (last == 2 and buf[word_s:word_e] in _JS_EXPR_WORDS)
+        stop = p  # > p: a doubt opens at p and runs to stop
+        if b == 0x27 and p > 0 and _is_ident_byte(buf[p - 1]):
+            s = p
+            while s > 0 and _is_ident_byte(buf[s - 1]):
+                s -= 1
+            separator = c_like and 0x30 <= buf[s] <= 0x39 and p + 1 < hlen and _is_alnum_byte(buf[p + 1])
+            if not separator:
+                stop = _js_doubt_end(buf, hlen, p) if js else hlen
+        elif js and b == 0x2F and expr:
+            if steps[0] > budget:
+                return marks, p
+            r, e = _js_regex_candidate(buf, hlen, p, steps)
+            if r == 1:
+                marks[p : e + 1] = b"\x01" * (e + 1 - p)
+            elif r == 2:
+                stop = _js_doubt_end(buf, hlen, p)
+        elif (js and b == 0x3C and expr and not (last == 0 and last_b == 0x3C)
+              and _js_jsx_opener(buf, hlen, p, last == 0 and last_b in (0x29, 0x2B, 0x2D))):
+            return marks, p  # behind `<` it is a shift; behind `)`, `+` or `-` a comparison may follow blanks
+        if stop > p:
+            if stop == hlen:
+                return marks, p
+            marks[p:stop] = b"\x01" * (stop - p)
+            p = stop  # the loop goes on at the line break
+            last = last_b = 0
+            continue
+        if _js_identish(b):
+            if last != 2 or word_e != p:
+                word_s = p
+            word_e = p + 1
+            last = 2
+        else:
+            last = 1 if b == 0x5D else 0
+            last_b = b
+        p += 1
+    return marks, hlen

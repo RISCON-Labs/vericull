@@ -7,7 +7,8 @@ Vericull is maintained by [RISCON Labs](https://github.com/RISCON-Labs).
 | Version | Status |
 |---|---|
 | 4.0.x | Supported. Sealed release candidate (until tag `v4.0.1` is pushed after hosted CI passes): Phase 1 to 16, attestation epochs 1 to 16 (v4.0.0: epochs 1 to 15; v4.0.1: epochs 1 to 16), C++17 engine, ABI 401/402. |
-| 5.0.0 | Source candidate. Phases 17–20, attestation epochs 17–20 and ISO C11 ABI 500. |
+| 5.0.1 | Source candidate, not signed yet. ABI 500 holds the documented lexer blind spots instead of deciding them. |
+| 5.0.0 | Published. Phases 17–20, attestation epochs 17–20 and ISO C11 ABI 500. Its ABI 500 receipts fall under the relying-party rule in `KNOWN-LIMITATIONS.md` (`LIM-02`). |
 | earlier | Not supported. |
 
 ## Reporting a vulnerability

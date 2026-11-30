@@ -22,7 +22,7 @@ export const V5_INPUT_DOMAIN = "VERICULL-V5-INPUT\n";
 // `v5_native_source_sha256` in vericull/core_v5.py; equal to `native_v5_source_sha256` of
 // vericull/v5_source_manifest.json. A runtime without the source tree (browser, Worker) binds
 // this pinned value; the cross-runtime check recomputes it.
-export const NATIVE_V5_SOURCE_SHA256 = "814a869b584c5d7b4a45a7df605574e2aedd60611d4c68c6068a2dd57d5ebd61";
+export const NATIVE_V5_SOURCE_SHA256 = "ae6c62920a4975fd8449cb17a0e9c690e0d23b546e9f116dc09475347929ed7b";
 
 const HEX64 = /^[0-9a-f]{64}$/;
 const HEX128 = /^[0-9a-f]{128}$/;

@@ -1813,7 +1813,7 @@ for (const prefix of ["", "ko/"]) {
     const lang = rel.startsWith("ko/") ? "ko" : "en";
     const nodes = data && Array.isArray(data["@graph"]) ? data["@graph"] : [];
     const software = nodes.find((node) => node["@type"] === "SoftwareApplication");
-    const expectedVer = hasV5Manifest ? "5.0.0" : manifest.version;
+    const expectedVer = hasV5Manifest ? v5Manifest.version : manifest.version;
     const expectedSdkUrl = ORIGIN + (hasV5Manifest ? "/releases/vericull-oss-sdk-v5.tar.gz" : manifest.artifacts["vericull-oss-sdk-v4.tar.gz"].path);
     const shapeOk = data && data["@context"] === "https://schema.org" && (home
       ? nodes.some((node) => node["@type"] === "WebSite" && node.url === `${ORIGIN}/`) && software && software.url === url
@@ -1929,7 +1929,7 @@ for (const prefix of ["", "ko/"]) {
     const metrics = manifest.gbdt_cv_metrics;
     check(
       llms.startsWith("# Vericull\n\n> ") && llmsLinks.length >= 12 && missing.length === 0 && !LONG_DASH.test(llms)
-        && llms.includes(manifest.license) && llms.toLowerCase().includes(`version ${hasV5Manifest ? "5.0.0" : manifest.version}`) && llms.includes("Ed25519")
+        && llms.includes(manifest.license) && llms.toLowerCase().includes(`version ${hasV5Manifest ? v5Manifest.version : manifest.version}`) && llms.includes("Ed25519")
         && llms.includes(`AUROC ${metrics.auroc.toFixed(4)}`) && llms.includes(`F1 ${metrics.f1.toFixed(4)}`)
         && llms.includes("They are not field accuracy") && llms.includes("synthetic records")
         && ["456 of 480", "24 of 48"].every((text) => llms.includes(text) && pages.en.includes(text))

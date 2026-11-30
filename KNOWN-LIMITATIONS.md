@@ -1,4 +1,4 @@
-# Known limitations for Vericull 5.0.0
+# Known limitations for Vericull 5.0.1
 
 ## Scope of the v5 candidate
 
@@ -9,16 +9,58 @@ sources recovered from the pinned SDK and two kits, and runs the v4 tests there.
 The original negative controls operate on mutable copies of the recovered data.
 The following publication issues remain open.
 
-- The lexical blind spots listed under `LIM-02` and in section 6.6 item 17 are
-  not fixed in v5.0.0. They apply to the v5 engine (ABI 500) as well as to
-  v4.0.x. Checked on this tree on 2026-11-29 with `adjudicate-v5`: for the C
-  source `case'"': puts("//"); if (n > cap) return; memcpy(dst, src, n);` with
+- The signed evidence in this checkout (the v5 assurance manifest, the Merkle
+  dossier, the phase reports and the SDK archive) is the v5.0.0 evidence.
+  v5.0.1 changes source files that this evidence binds, so the checks that
+  compare the checkout with it fail until the publisher regenerates and signs
+  the evidence for v5.0.1. Nothing in the signed v4.0.1 or v5.0.0 records was
+  edited.
+- The lexical blind spots listed under `LIM-02` and in section 6.6 item 17
+  were present in v5.0.0 (ABI 500) as well as in v4.0.x. Checked on the
+  v5.0.0 tree on 2026-11-29 with `adjudicate-v5`: for the C source
+  `case'"': puts("//"); if (n > cap) return; memcpy(dst, src, n);` with
   `has_static_invariant=1`, a passing positive anchor and the absence claim
-  `if (n > cap)`, the result is `VERIFIED_STATIC_INVARIANT` although the bounds
-  check is present. With `case 34:` in place of `case'"':` the same input
-  returns `CULLED_UNANCHORED_CLAIM`. The relying-party rule labelled `v4.0.x`
-  in those sections applies unchanged to v5.0.0 receipts. Section 6.6 is titled
-  "tracked for v5.0.0 reseal"; v5.0.0 did not change this behaviour.
+  `if (n > cap)`, the result was `VERIFIED_STATIC_INVARIANT` although the
+  bounds check is present. The relying-party rule labelled `v4.0.x` in those
+  sections applies unchanged to v5.0.0 receipts. A v5.0.0 receipt carries
+  `native_v5_source_sha256` `814a869b584c5d7b4a45a7df605574e2aedd60611d4c68c6068a2dd57d5ebd61`.
+- v5.0.1 does not parse these constructs. In the ABI 500 engine the lexer
+  marks the bytes it cannot classify as in doubt, and the sweep holds a claim
+  whose needle touches them: the verdict is `QUARANTINED_GUARDED_PATH` with
+  `lexer_ambiguous = 1` and no claim counted as passed. An absence claim is
+  not certified and a positive finding is not culled. The byte classes
+  themselves are unchanged. In doubt are: every byte of a file whose grammar
+  resolves to `VERICULL_LANG_AUTO`; in C and C++, everything from a `??/` or
+  `??'` trigraph; in C, C++, Go and TS/JS, a single quote directly behind an
+  identifier byte that the lexer leaves as code (C and C++ digit separators
+  excepted); in TS/JS, a `/` where an expression may start (a regular
+  expression or a division) and everything from a `<` that may open JSX. A
+  claim is still decided when an active match lies in front of the doubt, or
+  when its needle occurs nowhere in the doubtful bytes. The record above now
+  returns `QUARANTINED_GUARDED_PATH` (0 of 2 claims, `lexer_ambiguous = 1`),
+  and with `case 34:` it returns `CULLED_UNANCHORED_CLAIM` as before.
+  `tests/v501-lexer-hold.test.mjs` runs 20 records that v5.0.0 certified or
+  culled (the eight representative counterexamples in both polarities, an
+  unknown extension and two first-turn cases) and 11 controls through the
+  C11 library, the Python port and the JavaScript port; the three reports
+  are equal field for field and every control keeps its v5.0.0 result.
+- What v5.0.1 leaves open in this area:
+  - The ABI 401/402 engine (`native/vericull_core.cpp`, `vericull/core.py`,
+    `public/scripts/verifier-core.js`) is not changed, because the signed v4
+    evidence replays it byte for byte. `adjudicate`, the five suite services,
+    the SARIF gate and `/api/v1` keep the blind spots, and the relying-party
+    rule applies to their receipts.
+  - Neither engine sees through a dead preprocessor branch (`#if 0`), a
+    macro, a `##` token paste, a line splice inside a needle or an equivalent
+    spelling. A positive claim on code under `#if 0` still passes the sweep.
+  - The hold is a list of constructs, not a parser. A construct outside the
+    list that misleads the lexer is not held.
+  - The hold is conservative. A division behind `)` with a quote or `//`
+    later on the line, TypeScript `<T>(x) => x` and every `.jsx`/`.tsx` file
+    from its first element on are held although a parser could decide them.
+    A TS/JS doubt ends at the line break only when nothing on the rest of the
+    line can carry a token over it; otherwise it runs to the end of the file.
+    How often real repositories are held has not been measured.
 - The v4-compatible core and historical CLI retain 4.0.0 strings. The v5
   distribution version is 5.0.0. The live core, CLI and browser verifier are
   bound by the v5 Merkle dossier. Changing these files requires publisher
@@ -49,7 +91,9 @@ The following publication issues remain open.
   attribution, authors cited in standards and papers, and third-party authors
   named by license notices.
 - The distributed SDK contains the source files from the v5.0.0 signing date.
-  Nine checkout files have since changed. The [SDK drift ledger](release/sdk-v5-drift.json)
+  Nine checkout files had changed by the last v5.0.0 commit, and v5.0.1 changes
+  engine sources, which the ledger does not admit: `verify_sdk_v5.py --verify`
+  fails on this checkout until a v5.0.1 SDK archive is built and signed. The [SDK drift ledger](release/sdk-v5-drift.json)
   records both hashes and the reason for each change. Run
   `python3 -I -B tools/verify_sdk_v5.py --verify` to replay the signed builder
   on the archived inputs and check the checkout against the ledger. Use
@@ -73,11 +117,14 @@ The following publication issues remain open.
   of 44 tests pass). With bubblewrap installed the isolation probe verifies,
   but the sandbox cannot start `/usr/bin/clang` because the image links it
   through `/etc/alternatives`, which the sandbox does not mount. With that
-  link resolved, 32 of 44 tests passed in the first hosted run and 12 failed.
-  The observations are reproduced in
+  link resolved, 32 of 44 tests passed in the first hosted run and 33 of 44
+  in the two later ones. The observations are reproduced in
   [docs/audit/phase18-linux-witness-appendix.md](docs/audit/phase18-linux-witness-appendix.md).
-  The compiler path is resolved in a source file bound by the signed Merkle
-  dossier, so the fix waits for the next signed release.
+  v5.0.1 resolves the compiler link before entering the sandbox
+  (`resolve_sandbox_executable` in `vericull/semantic.py`). The result of
+  that change on a hosted Linux runner has not been observed yet, and the
+  remaining failures are not classified: the recorded output names two of
+  them.
 
 ## Historical v4.0.1 disclosures
 

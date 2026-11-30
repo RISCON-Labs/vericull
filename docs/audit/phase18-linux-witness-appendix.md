@@ -104,7 +104,13 @@ The cause was read from the test output of a diagnostic run. The sandbox mounts 
 
 The job replaces `/usr/bin/clang` with a link to the real compiler under `/usr` and runs the suite a third time. In the first diagnostic run 32 of 44 tests passed and 12 failed. One failure is a compiler launch that exceeded the analyzer's 5-second subprocess budget on the hosted runner. The other eleven are assertion failures that have not been classified yet. The uploaded observation for this step is `phase18-linux-witness-clang.json` in the run artifact.
 
-## What remains
+## Later hosted runs
 
-- The analyzer resolves the compiler path in `vericull/semantic.py`, which is bound by the signed v5 Merkle dossier. Changing it requires a new signed release. The next signed release will resolve the link before entering the sandbox.
-- The twelve remaining failures in observation 3 are open. They will be classified and fixed or documented in the next signed release.
+The two later hosted runs of the same job (commits `4f3efd8` and `78248f7`, 2026-11-28 and 2026-11-29) report 33 of 44 passed and 11 failed for observation 3. The figure 32 of 44 above is the first diagnostic run and is kept as recorded.
+
+## v5.0.1
+
+- `vericull/semantic.py` resolves an executable link that leaves the directories bound by the sandbox before the sandbox is entered (`resolve_sandbox_executable`; `vericull/exec_witness.py` uses it for the commands it starts). A real file outside the bound directories is not made reachable: the launch still fails inside the sandbox. `tests/v501-linux-compiler-link.test.mjs` exercises the function on a link chain in a temporary directory with the platform patched to Linux. With this change observation 2 is expected to behave like observation 3. That has not been observed on a hosted runner yet.
+- The failures of observation 3 are not classified. The retained output of the diagnostic run shows two of the twelve: the first compiler launch of test 1 exceeded the analyzer's 5-second subprocess budget (`SEMANTIC_E_BUDGET`), and one assertion of the execution-witness test "R2-H1 immutable RO trials, R2-H2 S4 attribution, R2-H3 launcher/cap infra, R2-M4/M5/M6" was false. The titles of the others were not recorded.
+- `tools/probe_phase18_linux.py` now writes the titles of the failed tests into each observation (`suite.failed_tests`), so the next hosted run says which tests fail.
+- The source files changed here are bound by the signed v5.0.0 Merkle dossier. The change takes effect for verification with the v5.0.1 signature.

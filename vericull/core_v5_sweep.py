@@ -342,7 +342,9 @@ def sweep_needles_v5(source_text: str, claims: list[Any], lang_mode: int) -> dic
         hint = v5_explicit_lang(claims[0]["lang_hint"], "claim[0].lang_hint", False)
         if lang == K.VERICULL_LANG_AUTO and hint is not None:
             lang = hint
-    inactive, stats, active, literal, amb = classify_v5_bytes(buf, lang)
+    if isinstance(lang, bool) or not isinstance(lang, int) or not 0 <= lang <= V.VERICULL_V5_LANG_PYTHON_HASH:
+        raise ValueError("VC-R02 violation: classify_v5_bytes needs a grammar code 0..8")
+    inactive, stats, active, literal, amb, doubt = core_v5_lex.classify_v5_bytes_doubt(buf, lang)
 
     def fnv(h: int, v: int) -> int:
         return ((h ^ v) * K.FNV_PRIME_64) & K.MASK_64
@@ -389,7 +391,7 @@ def sweep_needles_v5(source_text: str, claims: list[Any], lang_mode: int) -> dic
             else:
                 nxt[u][b] = nxt[fail[u]][b]
 
-    first, shadow, state = [-1] * n, [-1] * n, 0
+    first, shadow, doubt_hit, state = [-1] * n, [-1] * n, [False] * n, 0
     for pos in range(hlen):
         state = nxt[state][buf[pos]]
         hit = state
@@ -402,11 +404,19 @@ def sweep_needles_v5(source_text: str, claims: list[Any], lang_mode: int) -> dic
                 # A positive claim does not anchor on a match that lies entirely inside literal
                 # bytes. An absence claim still fails on it.
                 live = inactive[m1] == inactive[m0] and not (absent == 0 and literal[m1] - literal[m0] == nlen)
-                slot = first if live else shadow
-                if slot[c] == -1:
-                    slot[c] = m0
+                # A match that touches bytes in doubt decides nothing: it is no active match, and the claim is held.
+                in_doubt = doubt[m1] != doubt[m0]
+                doubt_hit[c] = doubt_hit[c] or in_doubt
+                if live and not in_doubt:
+                    if first[c] == -1:
+                        first[c] = m0
+                elif not live and shadow[c] == -1:
+                    shadow[c] = m0
             hit = link[hit]
 
+    # A claim with no active match outside doubt and a match that touches doubt cannot be decided in either
+    # polarity: the buffer is reported as lexically ambiguous and every claim is held.
+    amb = amb or any(not meta[c][4] and first[c] < 0 and doubt_hit[c] for c in range(n))
     digest, passed, failed, results = K.FNV_OFFSET_64, 0, -1, []
     for c, cl in enumerate(claims):
         nlen, absent, start, end, invalid = meta[c]

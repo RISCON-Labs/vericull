@@ -70,6 +70,9 @@ import { sarifToRawCandidates, validateSarifInvocations, validateSupportedSarifL
 import { readBoundedBytes } from "./request-body.js";
 export { VericullTokenStore } from "./token-store.js";
 
+// The release this Worker is built from. `version` in /api/v1/health stays VERICULL_VERSION, the string of the
+// v4-compatible core (public/scripts/verifier-core.js), which the archived v4 checks read; `release_version` is this.
+const VERICULL_RELEASE_VERSION = "5.0.1";
 const encoder = new TextEncoder();
 // V2-7: invalid UTF-8 is refused (HTTP 400 invalid_utf8), never replaced with U+FFFD before signing.
 const decoder = new TextDecoder("utf-8", { fatal: true });
@@ -1146,6 +1149,7 @@ export default {
             status: "ok",
             service: "vericull-oss-edge-gate",
             version: VERICULL_VERSION,
+            release_version: VERICULL_RELEASE_VERSION,
             license: "MIT OR Apache-2.0",
             schema: refDoc.schema,
             services: [

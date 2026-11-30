@@ -200,6 +200,9 @@ test("R3-2 a changed or malformed bundle pin under the same key is never answere
   const a = makeEnv({ pin: goodPin, counter });
   const h1 = await call(a.env, "/api/v1/health", { method: "GET" });
   assert.equal(h1.status, 200, h1.text);
+  // v5.0.1: the release is reported next to the v4-compatible core string and equals package.json.
+  assert.equal(h1.body.release_version, JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version);
+  assert.equal(h1.body.version, "4.0.0");
   const fetchesAfterWarm = counter.n;
   // Same configuration: served from the cache.
   assert.equal((await call(a.env, "/api/v1/health", { method: "GET" })).status, 200);

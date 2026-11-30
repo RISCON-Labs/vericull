@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 # Copyright (c) 2026 RISCON Co., Ltd. and Vericull Contributors
-"""Vericull v5.0.0 — Zero-LLM Mechanized Security, RTL & Governance Verification Suite."""
+"""Vericull v5.0.1 — Zero-LLM Mechanized Security, RTL & Governance Verification Suite."""
 
 from .core import (
     ACTION_CODES,
@@ -34,7 +34,7 @@ from .suite import (
     verify_suite_receipt,
 )
 
-__version__ = "5.0.0"
+__version__ = "5.0.1"
 __license__ = "MIT OR Apache-2.0"
 
 __all__ = [

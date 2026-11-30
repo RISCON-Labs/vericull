@@ -3,14 +3,14 @@
   "files": {
     "include/vericull_core_v5.h": "595d21df21d0468a5fec5672a5d76c80dd37c67564221cbb3844ba00c6a95e85",
     "native/vericull_core_v5.c": "be7ded622ad72f465824ddd9037cd75c25fc32834f2acb9523fc4cc0e9a2600e",
-    "native/vericull_v5_ac.inc": "d96cb1ffc6682498a2931b1c825263a67d5f0e71dadfade996446ac59e8a8197",
+    "native/vericull_v5_ac.inc": "91ecb8af1bf98dae8301028a8d8a17c8420e174eb2cbaef4083a1374d6f58d94",
     "native/vericull_v5_gbdt_recall.inc": "33e758d9cd093b6981d47de51543ee19d25c119cf70e03aecf873758a1ddb711",
-    "native/vericull_v5_lex.inc": "f404b9a2aa5e8f8dbb92aeaff6b2ae11370cd1f9b441f13e6b2e29b3ac7f4421",
-    "native/vericull_v5_lexaux.inc": "b1a51c72ae8de054701ab5e361b7352cfbf38b357118e7e4d3ef8865bfbe3475",
+    "native/vericull_v5_lex.inc": "edd90f7b41510e2c9e8137a8108861d9fcfd14ec882b37f7363830be38f2193d",
+    "native/vericull_v5_lexaux.inc": "c42321cade49535fe6fe177b64e4532b0abccc34a8a8cd139f3a34165fbe5091",
     "native/vericull_v5_lexidx.inc": "ed0a4e83d2ece4e91ef0a7ed6b72e013f407e1515628c0690e904c6895b529b6",
     "native/vericull_v5_lexutil.inc": "efaef39ad31180d1e349c683c5ea3381ba37fd9138f14080d2bf23a97394d947",
     "native/vericull_v5_math.inc": "2eb6236b65ec76c4cb0481a3abea5bf9d3bed4cca5f85b8aee026f7233d5adc7"
   },
-  "native_v5_source_sha256": "814a869b584c5d7b4a45a7df605574e2aedd60611d4c68c6068a2dd57d5ebd61",
+  "native_v5_source_sha256": "ae6c62920a4975fd8449cb17a0e9c690e0d23b546e9f116dc09475347929ed7b",
   "schema": "vericull.v5-source-manifest.v1"
 }

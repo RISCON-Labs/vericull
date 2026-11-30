@@ -1,4 +1,4 @@
-# Makefile — Vericull v5.0.0 Open-Source Build, Training & Verification Pipeline
+# Makefile — Vericull v5.0.1 Open-Source Build, Training & Verification Pipeline
 # SPDX-License-Identifier: MIT OR Apache-2.0
 
 PYTHON ?= python3

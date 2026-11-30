@@ -21,6 +21,7 @@ typedef struct Vc5Sweep {
     uint32_t eff_start[VERICULL_V5_MAX_CLAIMS];
     uint32_t eff_end[VERICULL_V5_MAX_CLAIMS];
     bool     span_invalid[VERICULL_V5_MAX_CLAIMS];
+    bool     doubt_hit[VERICULL_V5_MAX_CLAIMS]; /* a match in the span touches bytes in doubt */
 } Vc5Sweep;
 
 /* Builds the trie and the failure / dictionary links. Returns the node array (caller frees) or
@@ -106,7 +107,7 @@ static int32_t vc5_sweep_impl(const uint8_t* haystack, uint32_t haystack_len, ui
         *out_sweep_digest = vc5_fnv_step(vc5_fnv_step(VC5_FNV_OFFSET, 0ULL), 0x5AULL);
         bool ambiguous = false;
         const int32_t zrc = vc5_classify_lexical_bytes(haystack ? haystack : &vc5_empty_byte, haystack_len,
-            vc5_effective_lang(trusted_mode, VERICULL_V5_LANG_AUTO), NULL, NULL, NULL, &ambiguous);
+            vc5_effective_lang(trusted_mode, VERICULL_V5_LANG_AUTO), NULL, NULL, NULL, NULL, &ambiguous);
         if (zrc < 0) return zrc; /* VERICULL_V5_E_NOMEM */
         *out_ambiguous = ambiguous;
         return 0;
@@ -136,6 +137,7 @@ static int32_t vc5_sweep_impl(const uint8_t* haystack, uint32_t haystack_len, ui
         sw.eff_start[c] = cl->span_start;
         sw.eff_end[c] = e;
         sw.span_invalid[c] = (cl->span_start > e);
+        sw.doubt_hit[c] = false;
     }
 
     Vc5AcNode* nodes = vc5_ac_build(claims, num_claims, &sw);
@@ -143,8 +145,9 @@ static int32_t vc5_sweep_impl(const uint8_t* haystack, uint32_t haystack_len, ui
 
     uint32_t* inactive = NULL;
     uint32_t* literal = NULL;
+    uint32_t* doubt = NULL;
     bool ambiguous = false;
-    const int32_t lrc = vc5_classify_lexical_bytes(buf, haystack_len, lang, NULL, &inactive, &literal, &ambiguous);
+    const int32_t lrc = vc5_classify_lexical_bytes(buf, haystack_len, lang, NULL, &inactive, &literal, &doubt, &ambiguous);
     if (lrc < 0) {
         free(nodes);
         return lrc;
@@ -168,9 +171,13 @@ static int32_t vc5_sweep_impl(const uint8_t* haystack, uint32_t haystack_len, ui
                     (literal[m_end] - literal[m_start]) == nlen) {
                     all_active = false;
                 }
-                if (all_active) {
+                /* A match that touches bytes in doubt decides nothing: it is no active match,
+                 * and it is recorded so that the claim is held (see below). */
+                const bool in_doubt = (doubt[m_end] - doubt[m_start]) != 0u;
+                if (in_doubt) sw.doubt_hit[cid] = true;
+                if (all_active && !in_doubt) {
                     if (sw.first_in_span[cid] == -1) sw.first_in_span[cid] = (int32_t)m_start;
-                } else if (sw.first_shadow[cid] == -1) {
+                } else if (!all_active && sw.first_shadow[cid] == -1) {
                     sw.first_shadow[cid] = (int32_t)m_start;
                 }
             }
@@ -178,7 +185,14 @@ static int32_t vc5_sweep_impl(const uint8_t* haystack, uint32_t haystack_len, ui
     }
     free(inactive);
     free(literal);
+    free(doubt);
     free(nodes);
+
+    /* A claim with no active match outside doubt and a match that touches doubt cannot be decided
+     * in either polarity: the buffer is reported as lexically ambiguous and every claim is held. */
+    for (uint32_t c = 0u; c < num_claims; ++c) {
+        if (!sw.span_invalid[c] && sw.first_in_span[c] < 0 && sw.doubt_hit[c]) ambiguous = true;
+    }
 
     uint64_t digest = VC5_FNV_OFFSET;
     int32_t passed_count = 0;

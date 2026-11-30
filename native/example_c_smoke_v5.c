@@ -110,11 +110,17 @@ static void test_lexer(void) {
     rc = vericull_v5_aho_corasick_sweep_ex((const uint8_t*)py, py_len, VERICULL_V5_LANG_C,
                                            cl, 2u, off, shadow, &failed, &digest, &flags);
     EXPECT(rc == 2 && failed == -1 && off[0] == 9 && digest != py_digest);
-    /* A claim hint cannot select PYTHON_HASH or TEXT: hint 8 under AUTO stays AUTO. */
+    /* A claim hint cannot select PYTHON_HASH or TEXT: hint 8 under AUTO stays AUTO. Under AUTO no
+     * grammar was selected, so a needle that occurs in the buffer is held, not decided (v5.0.1). */
     cl[0].lang_hint = VERICULL_V5_LANG_PYTHON_HASH;
     rc = vericull_v5_aho_corasick_sweep_ex((const uint8_t*)py, py_len, VERICULL_V5_LANG_AUTO,
                                            cl, 1u, off, shadow, &failed, &digest, &flags);
-    EXPECT(rc == 1 && off[0] == 9);
+    EXPECT(rc == 0 && failed == 0 && off[0] == -1 && flags == VERICULL_V5_SWEEP_FLAG_LEXER_AMBIGUOUS);
+    /* A needle that occurs nowhere is still decided under AUTO: the positive claim fails, the absence claim holds. */
+    cl[0] = mk_claim("no_such_bytes", 0, 0u); cl[1] = mk_claim("no_such_bytes", 1, 0u);
+    rc = vericull_v5_aho_corasick_sweep_ex((const uint8_t*)py, py_len, VERICULL_V5_LANG_AUTO,
+                                           cl, 2u, off, shadow, &failed, &digest, &flags);
+    EXPECT(rc == 1 && failed == 0 && flags == 0u);
 
     /* C comments, TEXT records and the JS regex/division ambiguity. */
     static const char c_src[] = "int a; // memcpy(\n/* memcpy( */ memcpy(d, s, n);\n";
@@ -135,6 +141,49 @@ static void test_lexer(void) {
     cl[0].magic = 0u;
     rc = vericull_v5_aho_corasick_sweep_ex((const uint8_t*)js, 4u, 0u, cl, 1u, off, shadow, &failed, &digest, &flags);
     EXPECT(rc == VERICULL_V5_E_INVALID);
+}
+
+/* v5.0.1: bytes the lexer cannot classify are in doubt, and a claim whose needle touches them is
+ * held (flag LEXER_AMBIGUOUS, no claim satisfied) in either polarity. v5.0.0 decided these. */
+static void test_doubt(void) {
+    static const struct { uint32_t lang; const char* src; const char* needle; } HOLD[9] = {
+        { VERICULL_V5_LANG_TS_JS, "switch(k){case'//':eval(x);}", "eval(x);" },
+        { VERICULL_V5_LANG_TS_JS, "if (y) return'https://x'; eval(x);", "eval(x);" },
+        { VERICULL_V5_LANG_C, "case'\"': puts(\"//\"); memcpy(dst, src, n);", "memcpy(dst, src, n);" },
+        { VERICULL_V5_LANG_TS_JS, "s.split(/\\//); eval(x);", "eval(x);" },
+        { VERICULL_V5_LANG_TS_JS, "x.replace(/\"/g, ''); u = \"http://e\"; eval(x);", "eval(x);" },
+        { VERICULL_V5_LANG_TS_JS, "return <a>http://x</a>;{eval(x)}", "eval(x)" },
+        { VERICULL_V5_LANG_TS_JS, "const re = /[/*]/;\neval(x);", "eval(x);" },
+        { VERICULL_V5_LANG_C, "char *s = \"a?" "?/\"; /*\"; memcpy(d,s,n); /**/", "memcpy(d,s,n);" },
+        { VERICULL_V5_LANG_AUTO, "if n // 2 > k: os.system(cmd)", "os.system(cmd)" },
+    };
+    static const struct { uint32_t lang; const char* src; const char* needle; } DECIDED[6] = {
+        { VERICULL_V5_LANG_C, "case 34: puts(\"x\"); memcpy(dst, src, n);", "memcpy(dst, src, n);" },
+        { VERICULL_V5_LANG_C, "case '\"': puts(\"x\"); memcpy(dst, src, n);", "memcpy(dst, src, n);" },
+        { VERICULL_V5_LANG_CPP, "unsigned n = 1'000'000; memcpy(d, s, n);", "memcpy(d, s, n);" },
+        { VERICULL_V5_LANG_TS_JS, "const re = /ab/; eval(x);", "eval(x);" },
+        { VERICULL_V5_LANG_TS_JS, "const h = total / 2; const m = (a + b) / 2; eval(x);", "eval(x);" },
+        { VERICULL_V5_LANG_TS_JS, "x.replace(/\"/g, ''); // q\neval(x);", "eval(x);" },
+    };
+    int32_t off[1], shadow[1], failed = 0;
+    uint64_t digest = 0ULL;
+    uint32_t flags = 0u;
+    for (uint32_t t = 0u; t < 9u; ++t) {
+        for (int32_t absent = 0; absent <= 1; ++absent) {
+            VericullV5Claim cl = mk_claim(HOLD[t].needle, absent, 0u);
+            const int32_t rc = vericull_v5_aho_corasick_sweep_ex((const uint8_t*)HOLD[t].src, (uint32_t)strlen(HOLD[t].src),
+                                                                 HOLD[t].lang, &cl, 1u, off, shadow, &failed, &digest, &flags);
+            EXPECT(rc == 0 && failed == 0 && off[0] == -1 && flags == VERICULL_V5_SWEEP_FLAG_LEXER_AMBIGUOUS);
+        }
+    }
+    for (uint32_t t = 0u; t < 6u; ++t) {
+        for (int32_t absent = 0; absent <= 1; ++absent) {
+            VericullV5Claim cl = mk_claim(DECIDED[t].needle, absent, 0u);
+            const int32_t rc = vericull_v5_aho_corasick_sweep_ex((const uint8_t*)DECIDED[t].src, (uint32_t)strlen(DECIDED[t].src),
+                                                                 DECIDED[t].lang, &cl, 1u, off, shadow, &failed, &digest, &flags);
+            EXPECT(rc == 1 - absent && off[0] >= 0 && flags == 0u);
+        }
+    }
 }
 
 static void test_adjudicate(const VericullV5GBDTTree* trees, const float* feats) {
@@ -253,7 +302,7 @@ int main(void) {
     EXPECT(vericull_v5_abi_version() == 500u);
     EXPECT(vericull_v5_selftest_bounds() == 0);
     test_wilson(); test_rounding_mode(trees, feats); test_gbdt(trees, feats); test_lexer(); /* later tests also prove the restore */
-    test_adjudicate(trees, feats); test_recall();
+    test_doubt(); test_adjudicate(trees, feats); test_recall();
     if (g_fail != 0) { printf("libvericull_core_v5 smoke: %d FAILED\n", g_fail); return 1; }
     printf("libvericull_core_v5 smoke: all ABI 500 checks passed\n");
     return 0;

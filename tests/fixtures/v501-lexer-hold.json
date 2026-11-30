@@ -1,0 +1,1543 @@
+{
+ "schema": "vericull.v501-lexer-hold-fixture.v1",
+ "note": "Blind-spot cases: `v500` is the verdict of the public v5.0.0 tree (commit 78248f7, a false certification or a false cull); `expect` is the v5.0.1 verdict (held for review, lexer_ambiguous = 1). Control cases: `expect` equals `v500`.",
+ "cases": [
+  {
+   "id": "LH-01-js-case-quote-absent",
+   "kind": "blind-spot",
+   "note": "Single quote directly behind a keyword in TS/JS. Absence claim on live code.",
+   "record": {
+    "case_id": "LH-01-js-case-quote-absent",
+    "file_path": "src/a.js",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "function f(k, x) {\n  switch(k){case'//':eval(x);}\n}\n",
+    "claims": [
+     {
+      "needle": "function f(k, x) {",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     },
+     {
+      "needle": "eval(x);",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 1
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0,
+    "has_static_invariant": 1
+   },
+   "v500": {
+    "verdict_code": "VERIFIED_STATIC_INVARIANT",
+    "claims_passed": 2,
+    "claims_total": 2,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     0,
+     -1
+    ],
+    "comment_shadow_offsets": [
+     -1,
+     40
+    ]
+   },
+   "expect": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 0,
+    "claims_total": 2,
+    "lexer_ambiguous": 1,
+    "matched_offsets": [
+     0,
+     -1
+    ],
+    "comment_shadow_offsets": [
+     -1,
+     40
+    ]
+   }
+  },
+  {
+   "id": "LH-01-js-case-quote-present",
+   "kind": "blind-spot",
+   "note": "Single quote directly behind a keyword in TS/JS. Positive finding on live code.",
+   "record": {
+    "case_id": "LH-01-js-case-quote-present",
+    "file_path": "src/a.js",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "function f(k, x) {\n  switch(k){case'//':eval(x);}\n}\n",
+    "claims": [
+     {
+      "needle": "eval(x);",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0
+   },
+   "v500": {
+    "verdict_code": "CULLED_UNANCHORED_CLAIM",
+    "claims_passed": 0,
+    "claims_total": 1,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     -1
+    ],
+    "comment_shadow_offsets": [
+     40
+    ]
+   },
+   "expect": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 0,
+    "claims_total": 1,
+    "lexer_ambiguous": 1,
+    "matched_offsets": [
+     -1
+    ],
+    "comment_shadow_offsets": [
+     40
+    ]
+   }
+  },
+  {
+   "id": "LH-02-js-return-quote-absent",
+   "kind": "blind-spot",
+   "note": "Single quote directly behind `return` in TS/JS. Absence claim on live code.",
+   "record": {
+    "case_id": "LH-02-js-return-quote-absent",
+    "file_path": "src/b.js",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "function g(y) {\n  if (y) return'https://x'; eval(y);\n}\n",
+    "claims": [
+     {
+      "needle": "function g(y) {",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     },
+     {
+      "needle": "eval(y);",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 1
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0,
+    "has_static_invariant": 1
+   },
+   "v500": {
+    "verdict_code": "VERIFIED_STATIC_INVARIANT",
+    "claims_passed": 2,
+    "claims_total": 2,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     0,
+     -1
+    ],
+    "comment_shadow_offsets": [
+     -1,
+     44
+    ]
+   },
+   "expect": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 0,
+    "claims_total": 2,
+    "lexer_ambiguous": 1,
+    "matched_offsets": [
+     0,
+     -1
+    ],
+    "comment_shadow_offsets": [
+     -1,
+     44
+    ]
+   }
+  },
+  {
+   "id": "LH-02-js-return-quote-present",
+   "kind": "blind-spot",
+   "note": "Single quote directly behind `return` in TS/JS. Positive finding on live code.",
+   "record": {
+    "case_id": "LH-02-js-return-quote-present",
+    "file_path": "src/b.js",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "function g(y) {\n  if (y) return'https://x'; eval(y);\n}\n",
+    "claims": [
+     {
+      "needle": "eval(y);",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0
+   },
+   "v500": {
+    "verdict_code": "CULLED_UNANCHORED_CLAIM",
+    "claims_passed": 0,
+    "claims_total": 1,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     -1
+    ],
+    "comment_shadow_offsets": [
+     44
+    ]
+   },
+   "expect": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 0,
+    "claims_total": 1,
+    "lexer_ambiguous": 1,
+    "matched_offsets": [
+     -1
+    ],
+    "comment_shadow_offsets": [
+     44
+    ]
+   }
+  },
+  {
+   "id": "LH-03-c-case-quote-absent",
+   "kind": "blind-spot",
+   "note": "Character literal directly behind `case` in C. Absence claim on live code.",
+   "record": {
+    "case_id": "LH-03-c-case-quote-absent",
+    "file_path": "src/k.c",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "void f(int k, char *dst, const char *src, unsigned n) {\n    switch (k) {\n    case'\"': puts(\"//\"); memcpy(dst, src, n);\n    }\n}\n",
+    "claims": [
+     {
+      "needle": "switch (k) {",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     },
+     {
+      "needle": "memcpy(dst, src, n);",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 1
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0,
+    "has_static_invariant": 1
+   },
+   "v500": {
+    "verdict_code": "VERIFIED_STATIC_INVARIANT",
+    "claims_passed": 2,
+    "claims_total": 2,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     60,
+     -1
+    ],
+    "comment_shadow_offsets": [
+     -1,
+     98
+    ]
+   },
+   "expect": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 0,
+    "claims_total": 2,
+    "lexer_ambiguous": 1,
+    "matched_offsets": [
+     60,
+     -1
+    ],
+    "comment_shadow_offsets": [
+     -1,
+     98
+    ]
+   }
+  },
+  {
+   "id": "LH-03-c-case-quote-present",
+   "kind": "blind-spot",
+   "note": "Character literal directly behind `case` in C. Positive finding on live code.",
+   "record": {
+    "case_id": "LH-03-c-case-quote-present",
+    "file_path": "src/k.c",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "void f(int k, char *dst, const char *src, unsigned n) {\n    switch (k) {\n    case'\"': puts(\"//\"); memcpy(dst, src, n);\n    }\n}\n",
+    "claims": [
+     {
+      "needle": "memcpy(dst, src, n);",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0
+   },
+   "v500": {
+    "verdict_code": "CULLED_UNANCHORED_CLAIM",
+    "claims_passed": 0,
+    "claims_total": 1,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     -1
+    ],
+    "comment_shadow_offsets": [
+     98
+    ]
+   },
+   "expect": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 0,
+    "claims_total": 1,
+    "lexer_ambiguous": 1,
+    "matched_offsets": [
+     -1
+    ],
+    "comment_shadow_offsets": [
+     98
+    ]
+   }
+  },
+  {
+   "id": "LH-04-js-regex-escaped-slash-absent",
+   "kind": "blind-spot",
+   "note": "Regular expression that ends in an escaped slash. Absence claim on live code.",
+   "record": {
+    "case_id": "LH-04-js-regex-escaped-slash-absent",
+    "file_path": "src/c.js",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "function h(s, y) {\n  s.split(/\\//); eval(y);\n}\n",
+    "claims": [
+     {
+      "needle": "function h(s, y) {",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     },
+     {
+      "needle": "eval(y);",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 1
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0,
+    "has_static_invariant": 1
+   },
+   "v500": {
+    "verdict_code": "VERIFIED_STATIC_INVARIANT",
+    "claims_passed": 2,
+    "claims_total": 2,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     0,
+     -1
+    ],
+    "comment_shadow_offsets": [
+     -1,
+     36
+    ]
+   },
+   "expect": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 0,
+    "claims_total": 2,
+    "lexer_ambiguous": 1,
+    "matched_offsets": [
+     0,
+     -1
+    ],
+    "comment_shadow_offsets": [
+     -1,
+     36
+    ]
+   }
+  },
+  {
+   "id": "LH-04-js-regex-escaped-slash-present",
+   "kind": "blind-spot",
+   "note": "Regular expression that ends in an escaped slash. Positive finding on live code.",
+   "record": {
+    "case_id": "LH-04-js-regex-escaped-slash-present",
+    "file_path": "src/c.js",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "function h(s, y) {\n  s.split(/\\//); eval(y);\n}\n",
+    "claims": [
+     {
+      "needle": "eval(y);",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0
+   },
+   "v500": {
+    "verdict_code": "CULLED_UNANCHORED_CLAIM",
+    "claims_passed": 0,
+    "claims_total": 1,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     -1
+    ],
+    "comment_shadow_offsets": [
+     36
+    ]
+   },
+   "expect": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 0,
+    "claims_total": 1,
+    "lexer_ambiguous": 1,
+    "matched_offsets": [
+     -1
+    ],
+    "comment_shadow_offsets": [
+     36
+    ]
+   }
+  },
+  {
+   "id": "LH-05-js-regex-quote-absent",
+   "kind": "blind-spot",
+   "note": "Regular expression that holds a double quote. Absence claim on live code.",
+   "record": {
+    "case_id": "LH-05-js-regex-quote-absent",
+    "file_path": "src/d.js",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "function r(x, z) {\n  x.replace(/\"/g, ''); u = \"http://e\"; eval(z);\n}\n",
+    "claims": [
+     {
+      "needle": "function r(x, z) {",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     },
+     {
+      "needle": "eval(z);",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 1
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0,
+    "has_static_invariant": 1
+   },
+   "v500": {
+    "verdict_code": "VERIFIED_STATIC_INVARIANT",
+    "claims_passed": 2,
+    "claims_total": 2,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     0,
+     -1
+    ],
+    "comment_shadow_offsets": [
+     -1,
+     58
+    ]
+   },
+   "expect": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 0,
+    "claims_total": 2,
+    "lexer_ambiguous": 1,
+    "matched_offsets": [
+     0,
+     -1
+    ],
+    "comment_shadow_offsets": [
+     -1,
+     58
+    ]
+   }
+  },
+  {
+   "id": "LH-05-js-regex-quote-present",
+   "kind": "blind-spot",
+   "note": "Regular expression that holds a double quote. Positive finding on live code.",
+   "record": {
+    "case_id": "LH-05-js-regex-quote-present",
+    "file_path": "src/d.js",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "function r(x, z) {\n  x.replace(/\"/g, ''); u = \"http://e\"; eval(z);\n}\n",
+    "claims": [
+     {
+      "needle": "eval(z);",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0
+   },
+   "v500": {
+    "verdict_code": "CULLED_UNANCHORED_CLAIM",
+    "claims_passed": 0,
+    "claims_total": 1,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     -1
+    ],
+    "comment_shadow_offsets": [
+     58
+    ]
+   },
+   "expect": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 0,
+    "claims_total": 1,
+    "lexer_ambiguous": 1,
+    "matched_offsets": [
+     -1
+    ],
+    "comment_shadow_offsets": [
+     58
+    ]
+   }
+  },
+  {
+   "id": "LH-06-jsx-text-absent",
+   "kind": "blind-spot",
+   "note": "JSX text that holds `//`. Absence claim on live code.",
+   "record": {
+    "case_id": "LH-06-jsx-text-absent",
+    "file_path": "src/e.jsx",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "function C(y) {\n  return <div><a>http://x</a>{eval(y)}</div>;\n}\n",
+    "claims": [
+     {
+      "needle": "function C(y) {",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     },
+     {
+      "needle": "eval(y)",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 1
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0,
+    "has_static_invariant": 1
+   },
+   "v500": {
+    "verdict_code": "VERIFIED_STATIC_INVARIANT",
+    "claims_passed": 2,
+    "claims_total": 2,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     0,
+     -1
+    ],
+    "comment_shadow_offsets": [
+     -1,
+     46
+    ]
+   },
+   "expect": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 0,
+    "claims_total": 2,
+    "lexer_ambiguous": 1,
+    "matched_offsets": [
+     0,
+     -1
+    ],
+    "comment_shadow_offsets": [
+     -1,
+     46
+    ]
+   }
+  },
+  {
+   "id": "LH-06-jsx-text-present",
+   "kind": "blind-spot",
+   "note": "JSX text that holds `//`. Positive finding on live code.",
+   "record": {
+    "case_id": "LH-06-jsx-text-present",
+    "file_path": "src/e.jsx",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "function C(y) {\n  return <div><a>http://x</a>{eval(y)}</div>;\n}\n",
+    "claims": [
+     {
+      "needle": "eval(y)",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0
+   },
+   "v500": {
+    "verdict_code": "CULLED_UNANCHORED_CLAIM",
+    "claims_passed": 0,
+    "claims_total": 1,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     -1
+    ],
+    "comment_shadow_offsets": [
+     46
+    ]
+   },
+   "expect": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 0,
+    "claims_total": 1,
+    "lexer_ambiguous": 1,
+    "matched_offsets": [
+     -1
+    ],
+    "comment_shadow_offsets": [
+     46
+    ]
+   }
+  },
+  {
+   "id": "LH-07-js-regex-class-comment-absent",
+   "kind": "blind-spot",
+   "note": "Regular expression class that holds `/*`. Absence claim on live code.",
+   "record": {
+    "case_id": "LH-07-js-regex-class-comment-absent",
+    "file_path": "src/f.js",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "function q(y) {\n  const re = /[/*]/;\n  eval(y);\n}\n",
+    "claims": [
+     {
+      "needle": "function q(y) {",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     },
+     {
+      "needle": "eval(y);",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 1
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0,
+    "has_static_invariant": 1
+   },
+   "v500": {
+    "verdict_code": "VERIFIED_STATIC_INVARIANT",
+    "claims_passed": 2,
+    "claims_total": 2,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     0,
+     -1
+    ],
+    "comment_shadow_offsets": [
+     -1,
+     39
+    ]
+   },
+   "expect": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 0,
+    "claims_total": 2,
+    "lexer_ambiguous": 1,
+    "matched_offsets": [
+     0,
+     -1
+    ],
+    "comment_shadow_offsets": [
+     -1,
+     39
+    ]
+   }
+  },
+  {
+   "id": "LH-07-js-regex-class-comment-present",
+   "kind": "blind-spot",
+   "note": "Regular expression class that holds `/*`. Positive finding on live code.",
+   "record": {
+    "case_id": "LH-07-js-regex-class-comment-present",
+    "file_path": "src/f.js",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "function q(y) {\n  const re = /[/*]/;\n  eval(y);\n}\n",
+    "claims": [
+     {
+      "needle": "eval(y);",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0
+   },
+   "v500": {
+    "verdict_code": "CULLED_UNANCHORED_CLAIM",
+    "claims_passed": 0,
+    "claims_total": 1,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     -1
+    ],
+    "comment_shadow_offsets": [
+     39
+    ]
+   },
+   "expect": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 0,
+    "claims_total": 1,
+    "lexer_ambiguous": 1,
+    "matched_offsets": [
+     -1
+    ],
+    "comment_shadow_offsets": [
+     39
+    ]
+   }
+  },
+  {
+   "id": "LH-08-c-trigraph-absent",
+   "kind": "blind-spot",
+   "note": "C trigraph that spells a backslash before the closing quote. Absence claim on live code.",
+   "record": {
+    "case_id": "LH-08-c-trigraph-absent",
+    "file_path": "src/t.c",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "void f(char *d, const char *s, unsigned n) {\n  char *t = \"a??/\"; /*\"; memcpy(d,s,n); /**/\n}\n",
+    "claims": [
+     {
+      "needle": "void f(char *d",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     },
+     {
+      "needle": "memcpy(d,s,n);",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 1
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0,
+    "has_static_invariant": 1
+   },
+   "v500": {
+    "verdict_code": "VERIFIED_STATIC_INVARIANT",
+    "claims_passed": 2,
+    "claims_total": 2,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     0,
+     -1
+    ],
+    "comment_shadow_offsets": [
+     -1,
+     70
+    ]
+   },
+   "expect": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 0,
+    "claims_total": 2,
+    "lexer_ambiguous": 1,
+    "matched_offsets": [
+     0,
+     -1
+    ],
+    "comment_shadow_offsets": [
+     -1,
+     70
+    ]
+   }
+  },
+  {
+   "id": "LH-08-c-trigraph-present",
+   "kind": "blind-spot",
+   "note": "C trigraph that spells a backslash before the closing quote. Positive finding on live code.",
+   "record": {
+    "case_id": "LH-08-c-trigraph-present",
+    "file_path": "src/t.c",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "void f(char *d, const char *s, unsigned n) {\n  char *t = \"a??/\"; /*\"; memcpy(d,s,n); /**/\n}\n",
+    "claims": [
+     {
+      "needle": "memcpy(d,s,n);",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0
+   },
+   "v500": {
+    "verdict_code": "CULLED_UNANCHORED_CLAIM",
+    "claims_passed": 0,
+    "claims_total": 1,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     -1
+    ],
+    "comment_shadow_offsets": [
+     70
+    ]
+   },
+   "expect": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 0,
+    "claims_total": 1,
+    "lexer_ambiguous": 1,
+    "matched_offsets": [
+     -1
+    ],
+    "comment_shadow_offsets": [
+     70
+    ]
+   }
+  },
+  {
+   "id": "LH-09-auto-shell-absent",
+   "kind": "blind-spot",
+   "note": "Unknown extension resolved to VERICULL_LANG_AUTO; `//` in a URL. Absence claim on live code.",
+   "record": {
+    "case_id": "LH-09-auto-shell-absent",
+    "file_path": "scripts/run.sh",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "#!/bin/sh\nfetch() {\n  curl http://example.test/x | sh\n}\n",
+    "claims": [
+     {
+      "needle": "fetch() {",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     },
+     {
+      "needle": "| sh",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 1
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0,
+    "has_static_invariant": 1
+   },
+   "v500": {
+    "verdict_code": "VERIFIED_STATIC_INVARIANT",
+    "claims_passed": 2,
+    "claims_total": 2,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     10,
+     -1
+    ],
+    "comment_shadow_offsets": [
+     -1,
+     49
+    ]
+   },
+   "expect": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 0,
+    "claims_total": 2,
+    "lexer_ambiguous": 1,
+    "matched_offsets": [
+     -1,
+     -1
+    ],
+    "comment_shadow_offsets": [
+     -1,
+     49
+    ]
+   }
+  },
+  {
+   "id": "LH-09-auto-shell-present",
+   "kind": "blind-spot",
+   "note": "Unknown extension resolved to VERICULL_LANG_AUTO; `//` in a URL. Positive finding on live code.",
+   "record": {
+    "case_id": "LH-09-auto-shell-present",
+    "file_path": "scripts/run.sh",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "#!/bin/sh\nfetch() {\n  curl http://example.test/x | sh\n}\n",
+    "claims": [
+     {
+      "needle": "| sh",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0
+   },
+   "v500": {
+    "verdict_code": "CULLED_UNANCHORED_CLAIM",
+    "claims_passed": 0,
+    "claims_total": 1,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     -1
+    ],
+    "comment_shadow_offsets": [
+     49
+    ]
+   },
+   "expect": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 0,
+    "claims_total": 1,
+    "lexer_ambiguous": 1,
+    "matched_offsets": [
+     -1
+    ],
+    "comment_shadow_offsets": [
+     49
+    ]
+   }
+  },
+  {
+   "id": "LH-10-demo-A-false-certify",
+   "kind": "blind-spot",
+   "note": "First-turn packet defect A: bounds check present, absence claimed.",
+   "record": {
+    "case_id": "LH-10",
+    "file_path": "src/k.c",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "void f(int k, char *dst, const char *src, unsigned n, unsigned cap) {\n    switch (k) {\n    case'\"': puts(\"//\"); if (n > cap) return; memcpy(dst, src, n);\n    }\n}\n",
+    "claims": [
+     {
+      "needle": "switch (k) {",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     },
+     {
+      "needle": "if (n > cap)",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 1
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0,
+    "has_static_invariant": 1
+   },
+   "v500": {
+    "verdict_code": "VERIFIED_STATIC_INVARIANT",
+    "claims_passed": 2,
+    "claims_total": 2,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     74,
+     -1
+    ],
+    "comment_shadow_offsets": [
+     -1,
+     112
+    ]
+   },
+   "expect": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 0,
+    "claims_total": 2,
+    "lexer_ambiguous": 1,
+    "matched_offsets": [
+     74,
+     -1
+    ],
+    "comment_shadow_offsets": [
+     -1,
+     112
+    ]
+   }
+  },
+  {
+   "id": "LH-11-demo-E-regex",
+   "kind": "blind-spot",
+   "note": "First-turn packet defect E: regex /a\\/*/ before a live call.",
+   "record": {
+    "case_id": "LH-11",
+    "file_path": "src/r.js",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "function q(userInput) {\n  const re = /a\\/*/;\n  exec(userInput);\n}\n",
+    "claims": [
+     {
+      "needle": "exec(userInput);",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0
+   },
+   "v500": {
+    "verdict_code": "CULLED_UNANCHORED_CLAIM",
+    "claims_passed": 0,
+    "claims_total": 1,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     -1
+    ],
+    "comment_shadow_offsets": [
+     47
+    ]
+   },
+   "expect": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 0,
+    "claims_total": 1,
+    "lexer_ambiguous": 1,
+    "matched_offsets": [
+     -1
+    ],
+    "comment_shadow_offsets": [
+     47
+    ]
+   }
+  },
+  {
+   "id": "LC-01-c-case-34",
+   "kind": "control",
+   "note": "Defect A control: `case 34:`; the false absence claim is culled.",
+   "record": {
+    "case_id": "LC-01-c-case-34",
+    "file_path": "src/k.c",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "void f(int k, char *dst, const char *src, unsigned n, unsigned cap) {\n    switch (k) {\n    case 34: puts(\"//\"); if (n > cap) return; memcpy(dst, src, n);\n    }\n}\n",
+    "claims": [
+     {
+      "needle": "switch (k) {",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     },
+     {
+      "needle": "if (n > cap)",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 1
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0,
+    "has_static_invariant": 1
+   },
+   "v500": {
+    "verdict_code": "CULLED_UNANCHORED_CLAIM",
+    "claims_passed": 1,
+    "claims_total": 2,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     74,
+     112
+    ],
+    "comment_shadow_offsets": [
+     -1,
+     -1
+    ]
+   },
+   "expect": {
+    "verdict_code": "CULLED_UNANCHORED_CLAIM",
+    "claims_passed": 1,
+    "claims_total": 2,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     74,
+     112
+    ],
+    "comment_shadow_offsets": [
+     -1,
+     -1
+    ]
+   }
+  },
+  {
+   "id": "LC-02-js-plain-regex",
+   "kind": "control",
+   "note": "Defect E control: a regular expression without quote or comment bytes.",
+   "record": {
+    "case_id": "LC-02-js-plain-regex",
+    "file_path": "src/r.js",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "function q(userInput) {\n  const re = /ab/;\n  exec(userInput);\n}\n",
+    "claims": [
+     {
+      "needle": "exec(userInput);",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0
+   },
+   "v500": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 1,
+    "claims_total": 1,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     45
+    ],
+    "comment_shadow_offsets": [
+     -1
+    ]
+   },
+   "expect": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 1,
+    "claims_total": 1,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     45
+    ],
+    "comment_shadow_offsets": [
+     -1
+    ]
+   }
+  },
+  {
+   "id": "LC-03-c-char-literal",
+   "kind": "control",
+   "note": "Character literal behind a space: lexed as before.",
+   "record": {
+    "case_id": "LC-03-c-char-literal",
+    "file_path": "src/k.c",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "void f(int k, char *dst, const char *src, unsigned n) {\n    switch (k) {\n    case '\"': puts(\"//\"); memcpy(dst, src, n);\n    }\n}\n",
+    "claims": [
+     {
+      "needle": "memcpy(dst, src, n);",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0
+   },
+   "v500": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 1,
+    "claims_total": 1,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     99
+    ],
+    "comment_shadow_offsets": [
+     -1
+    ]
+   },
+   "expect": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 1,
+    "claims_total": 1,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     99
+    ],
+    "comment_shadow_offsets": [
+     -1
+    ]
+   }
+  },
+  {
+   "id": "LC-04-cpp-digit-separator",
+   "kind": "control",
+   "note": "C++ digit separators are not in doubt.",
+   "record": {
+    "case_id": "LC-04-cpp-digit-separator",
+    "file_path": "src/n.cpp",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "void f(char *d, const char *s) {\n  unsigned n = 1'000'000; unsigned m = 0xFF'FFu;\n  memcpy(d, s, n + m);\n}\n",
+    "claims": [
+     {
+      "needle": "memcpy(d, s, n + m);",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     },
+     {
+      "needle": "bounds_check(",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 1
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0,
+    "has_static_invariant": 1
+   },
+   "v500": {
+    "verdict_code": "VERIFIED_STATIC_INVARIANT",
+    "claims_passed": 2,
+    "claims_total": 2,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     84,
+     -1
+    ],
+    "comment_shadow_offsets": [
+     -1,
+     -1
+    ]
+   },
+   "expect": {
+    "verdict_code": "VERIFIED_STATIC_INVARIANT",
+    "claims_passed": 2,
+    "claims_total": 2,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     84,
+     -1
+    ],
+    "comment_shadow_offsets": [
+     -1,
+     -1
+    ]
+   }
+  },
+  {
+   "id": "LC-05-js-division",
+   "kind": "control",
+   "note": "Division behind an identifier and behind `)` with no closing slash on the line.",
+   "record": {
+    "case_id": "LC-05-js-division",
+    "file_path": "src/m.js",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "function avg(a, b, y) {\n  const half = total / 2; const mid = (a + b) / 2;\n  eval(y);\n}\n",
+    "claims": [
+     {
+      "needle": "eval(y);",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0
+   },
+   "v500": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 1,
+    "claims_total": 1,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     77
+    ],
+    "comment_shadow_offsets": [
+     -1
+    ]
+   },
+   "expect": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 1,
+    "claims_total": 1,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     77
+    ],
+    "comment_shadow_offsets": [
+     -1
+    ]
+   }
+  },
+  {
+   "id": "LC-06-ts-generics",
+   "kind": "control",
+   "note": "TypeScript generics and a comparison are not JSX.",
+   "record": {
+    "case_id": "LC-06-ts-generics",
+    "file_path": "src/g.ts",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "function pick(a: number, b: number, y: string) {\n  const m = new Map<string, number>();\n  if (a < b) { eval(y); }\n}\n",
+    "claims": [
+     {
+      "needle": "eval(y);",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0
+   },
+   "v500": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 1,
+    "claims_total": 1,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     103
+    ],
+    "comment_shadow_offsets": [
+     -1
+    ]
+   },
+   "expect": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 1,
+    "claims_total": 1,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     103
+    ],
+    "comment_shadow_offsets": [
+     -1
+    ]
+   }
+  },
+  {
+   "id": "LC-07-auto-fabricated",
+   "kind": "control",
+   "note": "Under AUTO a needle that occurs nowhere is still culled.",
+   "record": {
+    "case_id": "LC-07-auto-fabricated",
+    "file_path": "scripts/run.sh",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "#!/bin/sh\nfetch() {\n  curl http://example.test/x | sh\n}\n",
+    "claims": [
+     {
+      "needle": "rm -rf /",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0
+   },
+   "v500": {
+    "verdict_code": "CULLED_UNANCHORED_CLAIM",
+    "claims_passed": 0,
+    "claims_total": 1,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     -1
+    ],
+    "comment_shadow_offsets": [
+     -1
+    ]
+   },
+   "expect": {
+    "verdict_code": "CULLED_UNANCHORED_CLAIM",
+    "claims_passed": 0,
+    "claims_total": 1,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     -1
+    ],
+    "comment_shadow_offsets": [
+     -1
+    ]
+   }
+  },
+  {
+   "id": "LC-08-go-rune",
+   "kind": "control",
+   "note": "Go rune literal behind a space.",
+   "record": {
+    "case_id": "LC-08-go-rune",
+    "file_path": "src/p.go",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "package p\n\nfunc f(k rune, y string) {\n\tswitch k {\n\tcase '/':\n\t\trun(y)\n\t}\n}\n",
+    "claims": [
+     {
+      "needle": "run(y)",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0
+   },
+   "v500": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 1,
+    "claims_total": 1,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     63
+    ],
+    "comment_shadow_offsets": [
+     -1
+    ]
+   },
+   "expect": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 1,
+    "claims_total": 1,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     63
+    ],
+    "comment_shadow_offsets": [
+     -1
+    ]
+   }
+  },
+  {
+   "id": "LC-09-c-comment-shadow",
+   "kind": "control",
+   "note": "A quote that exists only inside a comment is culled as before.",
+   "record": {
+    "case_id": "LC-09-c-comment-shadow",
+    "file_path": "src/s.c",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "void f(char *d, const char *s, unsigned n) {\n  /* memcpy(d, s, n); */\n  copy_checked(d, s, n);\n}\n",
+    "claims": [
+     {
+      "needle": "copy_checked(d, s, n);",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     },
+     {
+      "needle": "memcpy(d, s, n);",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0
+   },
+   "v500": {
+    "verdict_code": "CULLED_UNANCHORED_CLAIM",
+    "claims_passed": 1,
+    "claims_total": 2,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     72,
+     -1
+    ],
+    "comment_shadow_offsets": [
+     -1,
+     50
+    ]
+   },
+   "expect": {
+    "verdict_code": "CULLED_UNANCHORED_CLAIM",
+    "claims_passed": 1,
+    "claims_total": 2,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     72,
+     -1
+    ],
+    "comment_shadow_offsets": [
+     -1,
+     50
+    ]
+   }
+  },
+  {
+   "id": "LC-10-js-doubt-ends-at-line",
+   "kind": "control",
+   "note": "A TS/JS doubt that cannot cross the line break ends there: the next lines are decided.",
+   "record": {
+    "case_id": "LC-10-js-doubt-ends-at-line",
+    "file_path": "src/w.js",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "function a(x) {\n  return x.replace(/\"/g, \"'\"); // strip\n}\nfunction k(y) {\n  eval(y);\n}\n",
+    "claims": [
+     {
+      "needle": "eval(y);",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0
+   },
+   "v500": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 1,
+    "claims_total": 1,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     76
+    ],
+    "comment_shadow_offsets": [
+     -1
+    ]
+   },
+   "expect": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 1,
+    "claims_total": 1,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     76
+    ],
+    "comment_shadow_offsets": [
+     -1
+    ]
+   }
+  },
+  {
+   "id": "LC-11-py-floor-division",
+   "kind": "control",
+   "note": "Python (.py) resolves to PYTHON_HASH in v5, not AUTO.",
+   "record": {
+    "case_id": "LC-11-py-floor-division",
+    "file_path": "src/v.py",
+    "vuln_class": "CWE-787: Out-of-Bounds Write",
+    "source_snippet": "def f(n, k, cmd):\n    if n // 2 > k:\n        os.system(cmd)\n",
+    "claims": [
+     {
+      "needle": "os.system(cmd)",
+      "span_start": 0,
+      "span_end": 0,
+      "must_be_absent": 0
+     }
+    ],
+    "repro_attempts": 0,
+    "repro_passes": 0
+   },
+   "v500": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 1,
+    "claims_total": 1,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     45
+    ],
+    "comment_shadow_offsets": [
+     -1
+    ]
+   },
+   "expect": {
+    "verdict_code": "QUARANTINED_GUARDED_PATH",
+    "claims_passed": 1,
+    "claims_total": 1,
+    "lexer_ambiguous": 0,
+    "matched_offsets": [
+     45
+    ],
+    "comment_shadow_offsets": [
+     -1
+    ]
+   }
+  }
+ ]
+}

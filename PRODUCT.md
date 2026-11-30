@@ -1,4 +1,4 @@
-# Vericull v5.0.0 — Architecture & Suite Specification (SIMUL Edition 24)
+# Vericull v5.0.1 — Architecture & Suite Specification (SIMUL Edition 24)
 
 - **Brand Name**: Vericull (`Verify` + `Cull` — *"Verify the proof, cull the noise"*)
 - **SIMUL Edition**: Edition 24 (`simul.risconlabs.com`)

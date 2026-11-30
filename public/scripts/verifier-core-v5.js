@@ -586,7 +586,9 @@ export function sweepNeedlesV5(sourceText, claims, langMode) {
     const hint = explicitLang(claims[0].lang_hint, "claim[0].lang_hint", false);
     if (lang === VERICULL_LANG_AUTO && hint !== null) lang = hint;
   }
-  const { inactivePrefix, literalPrefix, activeCodeText, lexStats, lexerAmbiguous } = classifyV5Bytes(buf, lang);
+  const lexed = classifyV5Bytes(buf, lang);
+  const { inactivePrefix, literalPrefix, activeCodeText, lexStats, doubtPrefix } = lexed;
+  let lexerAmbiguous = lexed.lexerAmbiguous;
   const fnv = (h, v) => ((h ^ BigInt(v)) * 0x100000001b3n) & M64;
   const FNV_OFFSET = 0xcbf29ce484222325n;
 
@@ -640,6 +642,7 @@ export function sweepNeedlesV5(sourceText, claims, langMode) {
 
   const first = new Int32Array(n).fill(-1);
   const shadow = new Int32Array(n).fill(-1);
+  const doubtHit = new Uint8Array(n);
   let state = 0;
   for (let pos = 0; pos < hlen; pos++) {
     state = nxt[state][buf[pos]];
@@ -652,12 +655,19 @@ export function sweepNeedlesV5(sourceText, claims, langMode) {
         // A positive claim does not anchor on a match that lies entirely inside literal bytes.
         // An absence claim still fails on it.
         const live = inactivePrefix[m1] === inactivePrefix[m0] && !(absent === 0 && literalPrefix[m1] - literalPrefix[m0] === nlen);
-        const slot = live ? first : shadow;
-        if (slot[c] === -1) slot[c] = m0;
+        // A match that touches bytes in doubt decides nothing: it is no active match, and the claim is held.
+        const inDoubt = doubtPrefix[m1] !== doubtPrefix[m0];
+        if (inDoubt) doubtHit[c] = 1;
+        if (live && !inDoubt) {
+          if (first[c] === -1) first[c] = m0;
+        } else if (!live && shadow[c] === -1) shadow[c] = m0;
       }
     }
   }
 
+  // A claim with no active match outside doubt and a match that touches doubt cannot be decided in either
+  // polarity: the buffer is reported as lexically ambiguous and every claim is held.
+  for (let c = 0; c < n; c++) if (!meta[c].invalid && first[c] < 0 && doubtHit[c] === 1) lexerAmbiguous = true;
   let digest = FNV_OFFSET;
   let passedCount = 0;
   let failedIndex = -1;

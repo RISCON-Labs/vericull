@@ -1,5 +1,16 @@
 # Changelog
 
+## 5.0.1 — Changes since 5.0.0 (source prepared, not signed yet)
+
+- **ABI 500 no longer decides what its lexer cannot classify.** v5.0.0 certified a false absence claim (`VERIFIED_STATIC_INVARIANT`) and culled true findings on the lexer blind spots documented under `LIM-02` and section 6.6 item 17 of [known limitations](./KNOWN-LIMITATIONS.md). The lexer now marks those bytes as in doubt (a file resolved to `VERICULL_LANG_AUTO`; a `??/` or `??'` trigraph in C and C++; a single quote directly behind an identifier in C, C++, Go and TS/JS; a regular-expression candidate and a JSX opener in TS/JS), and the sweep holds a claim whose needle touches them: `QUARANTINED_GUARDED_PATH`, `lexer_ambiguous = 1`, no claim passed. Byte classes, the report layout and the seal formula are unchanged; no parser was added. The C11 library, the Python port and the JavaScript port return the same report (`native/vericull_v5_lex.inc`, `native/vericull_v5_lexaux.inc`, `native/vericull_v5_ac.inc`, `vericull/core_v5_lex.py`, `vericull/core_v5_lexaux.py`, `vericull/core_v5_sweep.py`, `public/scripts/verifier-core-v5*.js`).
+- New tests: `tests/v501-lexer-hold.test.mjs` with `tests/fixtures/v501-lexer-hold.json` (20 records that v5.0.0 decided wrongly, 11 controls whose result is unchanged) and new cases in `native/example_c_smoke_v5.c`. On the v5.0.0 tree three of the four tests in that file fail.
+- Behaviour change for callers: a record whose grammar resolves to `VERICULL_LANG_AUTO` (unknown extension and no `language`) is held whenever a claim needle occurs in the source. Pass `language` or a known extension to have it decided.
+- The ABI 401/402 engine is not changed; the signed v4 evidence replays it. Its receipts keep the documented blind spots.
+- Phase 18 on Linux: a compiler link that leaves the directories bound by the bubblewrap sandbox (`/usr/bin/clang` through `/etc/alternatives` on Debian and Ubuntu) is resolved before the sandbox is entered (`resolve_sandbox_executable` in `vericull/semantic.py`, used by `vericull/exec_witness.py`). `tools/probe_phase18_linux.py` now records the titles of the failed tests. The hosted Linux result of this change has not been observed yet.
+- `/api/v1/health` reports `release_version` next to `version` (the v4-compatible core string, still `4.0.0`). Page titles, `llms.txt` and `tools/check_site.mjs` take the release number from the signed v5 manifest instead of a literal.
+- `native_v5_source_sha256` changes with the engine sources. `vericull/v5_source_manifest.json` and the pin in `public/scripts/verifier-core-v5-receipt.js` carry the new value; v5.0.0 receipts carry `814a869b…5ebd61`.
+- Signing: every file under `public/audit/` and `public/releases/` is byte-identical to v5.0.0. The checks that compare the checkout with that evidence fail until the publisher regenerates and signs it for v5.0.1.
+
 ## 5.0.0 — Changes since 4.0.1
 
 - Phase 17 adds the ISO C11 engine (ABI 500), corresponding Python and JavaScript implementations, integer quorum checks and v5 receipts. The ABI 401/402 implementation remains available for historical replay.

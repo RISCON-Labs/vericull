@@ -1,7 +1,7 @@
-# Vericull v5.0.0
+# Vericull v5.0.1
 
 ![CI](https://github.com/RISCON-Labs/vericull/actions/workflows/ci.yml/badge.svg)
-![Version 5.0.0](https://img.shields.io/badge/version-5.0.0-blue)
+![Version 5.0.1](https://img.shields.io/badge/version-5.0.1-blue)
 ![License MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-green)
 ![v4 signed artifacts 37](https://img.shields.io/badge/Ed25519--signed%20artifacts-37-informational)
 ![Status NOT_ACCREDITED_DRY_LAB_ONLY](https://img.shields.io/badge/status-NOT__ACCREDITED__DRY__LAB__ONLY-lightgrey)
@@ -72,7 +72,7 @@ One person directs, audits and releases Vericull. Model agents from several mode
 - **License**: Dual-licensed under **`MIT OR Apache-2.0`** ([`LICENSE-MIT`](./LICENSE-MIT) / [`LICENSE-APACHE`](./LICENSE-APACHE))
 - **Runtime Dependencies**: offline verification and adjudication need **zero** external Python packages (pure stdlib), a standard C11 / C++17 toolchain, and native WebCrypto / ES Modules. Inside a checkout, pass `-B` to prevent `__pycache__` writes: the standalone single-file scripts (`vericull_cli.py`, `vericull_verify.py`) run isolated with `python3 -I -B`, and the uninstalled package in an unpacked checkout runs with `python3 -B -m vericull` without `-I` (installed `.venv/bin/vericull` entry points import from `.venv` site-packages; see Quickstart). Production key generation and signing (`keygen`, `sign`, and signing a receipt with `--key-file`) are the one exception: they require the `cryptography` package installed in that Python environment and fail closed with `SigningProviderError` when it is absent
 
-This is the source preparation tree for v5.0.0, based on the v4.0.1 public verification track.
+This is the source preparation tree for v5.0.1, based on the v4.0.1 public verification track. The signed evidence in this checkout is the v5.0.0 evidence until the publisher signs v5.0.1 (see [known limitations](./KNOWN-LIMITATIONS.md#scope-of-the-v5-candidate)).
 
 ---
 
@@ -120,7 +120,8 @@ The H-00 result keeps `machine_gate_verdict: REQUIRES_HUMAN_AUDIT`, `composite_s
 |---|---|---|---|---|
 | **v4.0.0** | Superseded private/site baseline (superseded manifest SHA-256 `ef92491e…dc21`, excluded from this public export; Epochs 1–15 and all 3 sealed tarballs hold zero `integration-contract.json` entries, though any pre-cutover download of `v4.0.0` `assurance-manifest.json` or `merkle-dossier.json` from the live site would have carried the pre-redaction digest; not tagged on GitHub) | Phase 1 to 16 | Epoch 1 to 15 | C++17 engine behind a C11 header, ABI 401 and 402 |
 | **v4.0.1** | Sealed release candidate (staged for tag `v4.0.1` after 3-leg hosted CI passes; supersedes `v4.0.0` with 1-file source redaction: 5 of 37 signed artifacts resealed; unsigned changes in `CHANGELOG.md`) | Phase 1 to 16 | Epoch 1 to 16 | C++17 engine behind a C11 header, ABI 401 and 402 (unchanged) |
-| **v5.0.0** | Source preparation tree | Phase 17 to 20 | Epochs 17 to 20 | ISO C11 engine, ABI 500 |
+| **v5.0.0** | Published and signed; superseded by v5.0.1 for the ABI 500 lexer hold | Phase 17 to 20 | Epochs 17 to 20 | ISO C11 engine, ABI 500 |
+| **v5.0.1** | Source preparation tree (not signed yet) | Phase 17 to 20 | to be issued at signing | ISO C11 engine, ABI 500, lexer blind spots held |
 
 How the 16 epochs map to phases:
 
@@ -389,9 +390,11 @@ endpoint list them.
   unbalanced quote, and (c) any C/C++ receipt containing identifier-adjacent `'` or `??/` trigraphs
   (all eight representative counterexamples are pinned with 3-engine `sweep_digest_hex` parity in
   `tests/counterexamples.test.mjs` test 9 and `native/example_c_smoke.c`; see [`KNOWN-LIMITATIONS.md` §6.6 #17](./KNOWN-LIMITATIONS.md#66-errata-and-retained-wording-in-sealed-v401-artifacts-tracked-for-v500-reseal)).
-  The same rule applies to v5.0.0 receipts. The v5 engine (ABI 500, `adjudicate-v5`) reproduces
-  the `case'"':` counterexample and returns `VERIFIED_STATIC_INVARIANT` for a false absence claim;
-  see [Scope of the v5 candidate](./KNOWN-LIMITATIONS.md#scope-of-the-v5-candidate).
+  The same rule applies to v5.0.0 receipts: the v5.0.0 engine (ABI 500, `adjudicate-v5`) reproduced
+  the `case'"':` counterexample and returned `VERIFIED_STATIC_INVARIANT` for a false absence claim.
+  From v5.0.1 the ABI 500 engine holds these inputs instead of deciding them
+  (`QUARANTINED_GUARDED_PATH`, `lexer_ambiguous = 1`). The ABI 401/402 engine is unchanged. See
+  [Scope of the v5 candidate](./KNOWN-LIMITATIONS.md#scope-of-the-v5-candidate).
 - A needle is a byte pattern. An absence claim does not see through a line splice, a macro, a
   token paste or an equivalent spelling (`{16'hDEAD,16'hBEEF}`, `32'd3735928559`).
 - `rtl-prove` checks the submitted needles and counts structural patterns. It is not formal

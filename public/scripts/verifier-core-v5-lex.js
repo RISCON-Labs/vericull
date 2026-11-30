@@ -7,7 +7,7 @@
 import {
   VERICULL_LANG_AUTO as AUTO, VERICULL_LANG_C as C, VERICULL_LANG_CPP as CPP, VERICULL_LANG_GO as GO,
   VERICULL_LANG_PYTHON_HASH as PYTHON_HASH, VERICULL_LANG_RUST as RUST, VERICULL_LANG_TEXT as TEXT,
-  VERICULL_LANG_TS_JS as TS_JS, VERICULL_LANG_VERILOG as VERILOG, asciiBytes, bytesAt, fillKind, findBytes,
+  VERICULL_LANG_TS_JS as TS_JS, VERICULL_LANG_VERILOG as VERILOG, asciiBytes, bytesAt, doubtPass, fillKind, findBytes,
   isIdentByte, jsLineTerminatorLen, matchCppRawOpen, matchRustRawOpen, matchSingleQuoteEnd, nestedBlockClosed,
   nestedBlockCloses, pyBom, pyFstringPrefix, skipLineSplices,
 } from "./verifier-core-v5-lexaux.js";
@@ -164,7 +164,7 @@ function lexCode(buf, hlen, i, lang, kind, amb, lookahead, tok) {
   return end + 1;
 }
 
-// vc5_classify_lexical_bytes: { inactivePrefix, literalPrefix, activeCodeText, lexStats, lexerAmbiguous } for a
+// vc5_classify_lexical_bytes: { inactivePrefix, literalPrefix, activeCodeText, lexStats, lexerAmbiguous, doubtPrefix } for a
 // trusted grammar 0..8. Byte kinds: 0 = active code, 1 = comment (masked), 2 = string/char literal, 3 = `${...}`
 // interpolation in a template literal (literal in the statistics, code when deciding whether a match is literal-only).
 export function classifyV5BytesImpl(buf, lang) {
@@ -251,8 +251,10 @@ export function classifyV5BytesImpl(buf, lang) {
     }
   }
 
+  const { marks, doubtFrom } = doubtPass(buf, kind, hlen, lang); // bytes whose class is in doubt (v5.0.1)
   const inactivePrefix = new Uint32Array(hlen + 1);
   const literalPrefix = new Uint32Array(hlen + 1);
+  const doubtPrefix = new Uint32Array(hlen + 1);
   const active = new Uint8Array(buf); // a copy: the caller's bytes are never written
   let codeBytes = 0, newlines = 0;
   const crBreaks = lang === PYTHON_HASH; // Python: LF, CR LF and a CR that no LF follows each end one physical line
@@ -263,11 +265,12 @@ export function classifyV5BytesImpl(buf, lang) {
     else active[p] = 0x20;
     inactivePrefix[p + 1] = inactivePrefix[p] + (k === 1 ? 1 : 0);
     literalPrefix[p + 1] = literalPrefix[p] + (k === 2 ? 1 : 0);
+    doubtPrefix[p + 1] = doubtPrefix[p] + (p >= doubtFrom || marks[p] === 1 ? 1 : 0);
   }
   const lexStats = {
     total_bytes: hlen, code_bytes: codeBytes, comment_bytes: inactivePrefix[hlen],
     literal_bytes: hlen - codeBytes - inactivePrefix[hlen], line_count: hlen === 0 ? 0 : 1 + newlines,
     max_brace_depth: maxBraceDepth,
   };
-  return { inactivePrefix, literalPrefix, activeCodeText: decoder.decode(active), lexStats, lexerAmbiguous: amb.value };
+  return { inactivePrefix, literalPrefix, activeCodeText: decoder.decode(active), lexStats, lexerAmbiguous: amb.value, doubtPrefix };
 }

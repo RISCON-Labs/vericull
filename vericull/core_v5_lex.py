@@ -9,7 +9,7 @@ from __future__ import annotations
 from .core_v5_lexaux import (
     VERICULL_LANG_AUTO as AUTO, VERICULL_LANG_C as C, VERICULL_LANG_CPP as CPP, VERICULL_LANG_GO as GO,
     VERICULL_LANG_PYTHON_HASH as PYTHON_HASH, VERICULL_LANG_RUST as RUST, VERICULL_LANG_TEXT as TEXT,
-    VERICULL_LANG_TS_JS as TS_JS, VERICULL_LANG_VERILOG as VERILOG, _fill, _is_ident_byte,
+    VERICULL_LANG_TS_JS as TS_JS, VERICULL_LANG_VERILOG as VERILOG, _doubt_pass, _fill, _is_ident_byte,
     _js_line_terminator_len, _LexLookahead, _match_cpp_raw_open, _match_rust_raw_open, _match_single_quote_end,
     _nested_block_closed, _nested_block_closes, _py_bom, _py_fstring_prefix, _skip_line_splices,
 )
@@ -166,9 +166,15 @@ def _lex_code(buf: bytes, hlen: int, i: int, lang: int, kind: bytearray, amb: li
 
 
 def classify_v5_bytes(buf: bytes, lang: int) -> tuple[list[int], dict[str, int], bytes, list[int], bool]:
-    """`vc5_classify_lexical_bytes`: (inactive_prefix, stats, active_bytes, literal_prefix, lexer_ambiguous) for a
-    trusted grammar 0..8. Byte kinds: 0 = active code, 1 = comment (masked), 2 = string/char literal, 3 = `${...}`
-    interpolation in a template literal (literal in the statistics, code when deciding whether a match is literal-only)."""
+    """`vc5_classify_lexical_bytes` without the doubt overlay: the first five results of `classify_v5_bytes_doubt`."""
+    return classify_v5_bytes_doubt(buf, lang)[:5]
+
+
+def classify_v5_bytes_doubt(buf: bytes, lang: int) -> tuple[list[int], dict[str, int], bytes, list[int], bool, list[int]]:
+    """`vc5_classify_lexical_bytes`: (inactive_prefix, stats, active_bytes, literal_prefix, lexer_ambiguous,
+    doubt_prefix) for a trusted grammar 0..8. Byte kinds: 0 = active code, 1 = comment (masked), 2 = string/char
+    literal, 3 = `${...}` interpolation in a template literal (literal in the statistics, code when deciding whether a
+    match is literal-only). doubt_prefix counts the bytes whose class is in doubt (`_doubt_pass`, v5.0.1)."""
     if not isinstance(buf, bytes) or isinstance(lang, bool) or not isinstance(lang, int) or not 0 <= lang <= PYTHON_HASH:
         raise ValueError("VC-R02 violation: classify_v5_bytes needs bytes and a grammar code 0..8")
     hlen = len(buf)
@@ -256,11 +262,13 @@ def classify_v5_bytes(buf: bytes, lang: int) -> tuple[list[int], dict[str, int],
             kind[i] = 2
             i += 1
 
-    inactive, literal, active = [0] * (hlen + 1), [0] * (hlen + 1), bytearray(buf)
+    marks, doubt_from = _doubt_pass(buf, kind, hlen, lang)
+    inactive, literal, doubt, active = [0] * (hlen + 1), [0] * (hlen + 1), [0] * (hlen + 1), bytearray(buf)
     for p in range(hlen):
         k = kind[p]
         inactive[p + 1] = inactive[p] + (1 if k == 1 else 0)
         literal[p + 1] = literal[p] + (1 if k == 2 else 0)
+        doubt[p + 1] = doubt[p] + (1 if p >= doubt_from or marks[p] else 0)
         if k:
             active[p] = 0x20
     code_bytes = kind.count(0)
@@ -272,4 +280,4 @@ def classify_v5_bytes(buf: bytes, lang: int) -> tuple[list[int], dict[str, int],
         "literal_bytes": hlen - code_bytes - inactive[hlen], "line_count": 0 if hlen == 0 else 1 + newlines,
         "max_brace_depth": max_brace_depth,
     }
-    return inactive, stats, bytes(active), literal, amb[0]
+    return inactive, stats, bytes(active), literal, amb[0], doubt

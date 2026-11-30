@@ -353,7 +353,7 @@ LLMS_FILES = (
     ("/releases/manifest.json", "release manifest: versions, SHA-256 digests, public key and cross-validation metrics"),
     ("/releases/vericull_cli.py", "single-file CLI"),
     ("/verify/vericull_verify.py", "single-file offline receipt verifier"),
-    (f"/releases/{SDK_ARCHIVE}", "v5.0.0 ABI 500 source SDK archive"),
+    (f"/releases/{SDK_ARCHIVE}", "v{version} ABI 500 source SDK archive"),  # {version}: the signed v5 manifest's version
     ("/releases/vericull-sarif-gate.yml", "GitHub Actions workflow for the SARIF gate"),
     ("/data/forensic-dossiers.json", "signed reference bundle (synthetic fixtures)"),
     ("/LICENSE.txt", "license text"),
@@ -448,7 +448,7 @@ def llms_txt(routes: list, written: tuple = ()) -> str:
     for path, about in LLMS_FILES:
         if path.lstrip("/") not in written and not (PUB / path.lstrip("/")).is_file():
             raise ValueError(f"llms.txt names a file that is not built: {path}")
-        lines.append(f"- [{path}]({ORIGIN}{path}): {about}")
+        lines.append(f"- [{path}]({ORIGIN}{path}): {about.replace('{version}', release_version())}")
     lines += [
         "",
         "## Boundaries",
@@ -2323,7 +2323,7 @@ def h00_assurance_row(lang: str) -> str:
               <p class="body-sm mt-8">{third}</p>
               <p class="release-meta">{meta}</p>
               <p class="release-meta">{bundle_note} · {" · ".join(bundle_records)}</p>
-              <p class="release-meta">v5.0.0 · merkle-dossier-v5.json ({v5_manifest()["v5_merkle_leaf_count"]} leaves) · Root: {v5_manifest()["v5_merkle_root_sha256"]} · attestation-chain-v5.json (Epochs {v5_manifest()["v5_chain_epochs"]}) · Head: {v5_manifest()["v5_chain_head_sha256"]}</p>
+              <p class="release-meta">v{release_version()} · merkle-dossier-v5.json ({v5_manifest()["v5_merkle_leaf_count"]} leaves) · Root: {v5_manifest()["v5_merkle_root_sha256"]} · attestation-chain-v5.json (Epochs {v5_manifest()["v5_chain_epochs"]}) · Head: {v5_manifest()["v5_chain_head_sha256"]}</p>
             </div>
             <div class="release-actions">
               <a class="btn btn-secondary btn-compact" href="/audit/v5-assurance-manifest.json" download="v5-assurance-manifest.json">v5-assurance-manifest.json</a>
@@ -2388,9 +2388,9 @@ def render_downloads(lang: str, manifest: dict, pretendard_href: str) -> str:
     manifest_sha = hashlib.sha256((PUB / "releases/manifest.json").read_bytes()).hexdigest()
     p = "/ko" if is_ko else ""
     title = (
-        "오픈소스 다운로드, 11-명령 CLI & C11/C++17 SDK v5.0.0 — Vericull"
+        f"오픈소스 다운로드, 11-명령 CLI & C11/C++17 SDK v{release_version()} — Vericull"
         if is_ko
-        else "Open-Source Downloads, 11-Command CLI & C11/C++17 SDK v5.0.0 — Vericull"
+        else f"Open-Source Downloads, 11-Command CLI & C11/C++17 SDK v{release_version()} — Vericull"
     )
     desc = (
         "CLI, C11/C++17 소스 SDK, 공개 헤더, 서명된 v4 기준 번들을 내려받을 수 있습니다. SHA-256 해시를 함께 제공합니다."

@@ -145,7 +145,6 @@ jobs:
     name: Linux exec-witness probe
     runs-on: ubuntu-24.04
     timeout-minutes: 60
-    continue-on-error: true
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -158,11 +157,12 @@ jobs:
           node-version: "24"
       # Observation 1: the runner image exactly as GitHub provides it.
       - name: Record runner isolation and Phase 18 test results (runner as provided)
+        continue-on-error: true
         env:
           VERICULL_TEST_KEY_PURE_PYTHON_SECRET_OPS: "1"
         run: python3 -I -B tools/probe_phase18_linux.py "$RUNNER_TEMP/phase18-linux-witness.json"
       # Observation 2: the same runner after installing bubblewrap and lifting the Ubuntu 24.04
-      # AppArmor restriction on unprivileged user namespaces. Both observations are uploaded.
+      # AppArmor restriction on unprivileged user namespaces.
       - name: Install bubblewrap and allow unprivileged user namespaces
         if: always()
         run: |
@@ -172,22 +172,25 @@ jobs:
           bwrap --version
       - name: Record runner isolation and Phase 18 test results (bubblewrap installed)
         if: always()
+        continue-on-error: true
         env:
           VERICULL_TEST_KEY_PURE_PYTHON_SECRET_OPS: "1"
         run: python3 -I -B tools/probe_phase18_linux.py "$RUNNER_TEMP/phase18-linux-witness-bwrap.json"
-      # Observation 3: the hosted image links /usr/bin/clang through /etc/alternatives, which the
-      # sandbox does not mount. Point the link at the real compiler under /usr and run again.
-      - name: Point /usr/bin/clang at its real file
+      # Observation 3 (enforced): install Clang 20 + sanitizer runtime and require 44/44 PASS with 0 skips.
+      - name: Install Clang 20 and sanitizer runtime
         if: always()
         run: |
-          ls -l /usr/bin/clang
-          sudo ln -sfn "$(readlink -f /usr/bin/clang)" /usr/bin/clang
-          ls -l /usr/bin/clang
-      - name: Record runner isolation and Phase 18 test results (compiler link resolved)
+          sudo apt-get install -y --no-install-recommends clang-20 libclang-rt-20-dev
+          clang-20 --version | head -n 2
+      - name: Verify v5.0.1 unit tests and full Phase 18 Linux exec-witness (Clang 20)
         if: always()
         env:
           VERICULL_TEST_KEY_PURE_PYTHON_SECRET_OPS: "1"
-        run: python3 -I -B tools/probe_phase18_linux.py "$RUNNER_TEMP/phase18-linux-witness-clang.json"
+        run: |
+          python3 -I -B tests/test_tap_receipt.py
+          python3 -I -B tests/test_v501_reseal.py
+          node --test tests/v501-lexer-hold.test.mjs tests/v501-linux-compiler-link.test.mjs
+          python3 -I -B tools/probe_phase18_linux.py "$RUNNER_TEMP/phase18-linux-witness-clang20.json"
       - name: Upload the Linux witness observations
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -196,7 +199,7 @@ jobs:
           path: |
             ${{ runner.temp }}/phase18-linux-witness.json
             ${{ runner.temp }}/phase18-linux-witness-bwrap.json
-            ${{ runner.temp }}/phase18-linux-witness-clang.json
+            ${{ runner.temp }}/phase18-linux-witness-clang20.json
           retention-days: 30
           if-no-files-found: error
 

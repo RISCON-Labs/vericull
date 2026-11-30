@@ -213,3 +213,142 @@ static uint32_t vc5_lex_js_template(const uint8_t* buf, uint32_t start, uint32_t
     free(st.data);
     return result;
 }
+
+/*
+ * Doubt overlay (v5.0.1). The classifier is a lexer, not a parser. Where a source holds a
+ * construct it cannot classify, the bytes whose class may be wrong are marked "in doubt", and
+ * the sweep (vericull_v5_ac.inc) holds a claim whose needle touches them (lexer_ambiguous)
+ * instead of deciding it: an absence claim is not satisfied and a positive finding is not culled.
+ * The byte classes themselves are not changed. Constructs, by grammar:
+ *   AUTO     no grammar was selected: every byte is in doubt.
+ *   C, C++   a trigraph that spells a backslash or a caret (two question marks, then a slash or a
+ *            single quote): from there to the end of the buffer.
+ *   C, C++, Go, TS/JS   a single quote directly behind an identifier byte that the lexer left as
+ *            code (`case'"':`, `return'x'`). C and C++ digit separators (the identifier run
+ *            starts with a digit and an alphanumeric byte follows the quote) are not in doubt.
+ *   TS/JS    a `/` in code where an expression may start is a regular expression or a division.
+ *            When both readings lex the bytes after its closing slash alike, only the candidate
+ *            is in doubt; otherwise the doubt runs on. A `<` where an expression may start,
+ *            followed by a name or `>` (behind blanks too, except behind `)`, `+` or `-`), may
+ *            open JSX text: from there to the end of the buffer.
+ * In TS/JS a doubt that "runs on" ends at the line break when nothing on the rest of the line can
+ * carry a token over the break under any reading (vc5_js_doubt_end); in every other case it runs
+ * to the end of the buffer. Identical in vericull/core_v5_lexaux.py and
+ * public/scripts/verifier-core-v5-lexaux.js.
+ */
+#define VC5_KIND_DOUBT 0x80u /* high bit of a kind byte: the byte is in doubt */
+
+static inline bool vc5_js_identish(uint8_t b) { return vc5_is_ident(b) || b == '$' || b >= 0x80u; }
+
+/* True when h[s..e) is an ECMAScript word behind which an expression may start. */
+static bool vc5_js_expr_word(const uint8_t* h, uint32_t s, uint32_t e) {
+    static const char* const KW[15] = {
+        "return", "typeof", "instanceof", "in", "of", "new", "delete", "void", "throw", "case",
+        "do", "else", "yield", "await", "default"
+    };
+    for (uint32_t w = 0u; w < 15u; ++w) {
+        const uint32_t klen = (uint32_t)strlen(KW[w]);
+        if (e - s == klen && memcmp(h + s, KW[w], klen) == 0) return true;
+    }
+    return false;
+}
+
+/* Regular-expression candidate at the code slash h[i] (TS/JS). 0: none can open here (the line
+ * ends before a closing slash). 1: one may, it closes at *out_end, and both readings lex what
+ * follows alike. 2: one may, and its bytes hold a quote, a backtick or a comment opener, so the
+ * readings differ. *steps counts the bytes read. */
+static int vc5_js_regex_candidate(const uint8_t* h, uint32_t len, uint32_t i, uint32_t* out_end, uint64_t* steps) {
+    bool in_class = false, risky = false, esc = false;
+    for (uint32_t k = i + 1u; k < len; ++k) {
+        const uint8_t b = h[k];
+        ++*steps;
+        if (vc5_js_lt_len(h, len, k) != 0u) return 0;
+        if (b == '\'' || b == '"' || b == '`') risky = true;
+        if (b == '/' && vc5_has_bytes(len, k, 2u) && (h[k + 1u] == '/' || h[k + 1u] == '*')) risky = true;
+        if (esc) { esc = false; continue; }
+        if (b == '\\') esc = true;
+        else if (b == '[') in_class = true;
+        else if (b == ']') in_class = false;
+        else if (b == '/' && !in_class) { *out_end = k; return risky ? 2 : 1; }
+    }
+    return 0;
+}
+
+/* Where a TS/JS doubt that opens at i ends: at the LF or CR that ends the line when the rest of
+ * the line holds no backtick, no block-comment opener, no `<`, no U+2028 / U+2029 and no
+ * backslash directly before the break; otherwise at len. */
+static uint32_t vc5_js_doubt_end(const uint8_t* h, uint32_t len, uint32_t i) {
+    uint32_t k = i;
+    while (k < len && h[k] != '\n' && h[k] != '\r') {
+        if (h[k] == '`' || h[k] == '<' || vc5_js_lt_len(h, len, k) == 3u) return len;
+        if (h[k] == '/' && vc5_has_bytes(len, k, 2u) && h[k + 1u] == '*') return len;
+        ++k;
+    }
+    return (k > i && h[k - 1u] == '\\') ? len : k;
+}
+
+/* True when the `<` at h[i] may open a JSX element or fragment: a name start or `>` follows it,
+ * directly when `tight`, else also behind blanks and line breaks. */
+static bool vc5_js_jsx_opener(const uint8_t* h, uint32_t len, uint32_t i, bool tight) {
+    uint32_t k = i + 1u;
+    if (!tight) while (k < len && (h[k] == ' ' || h[k] == '\t' || h[k] == '\n' || h[k] == '\r')) ++k;
+    return k < len && (h[k] == '>' || (vc5_js_identish(h[k]) && !(h[k] >= '0' && h[k] <= '9')));
+}
+
+/* Sets VC5_KIND_DOUBT on the kind bytes of bounded doubts and returns the offset from which every
+ * byte is in doubt (len when there is none). Linear: a candidate scan reads at most to the end of
+ * its line, and when the scans together have read more than 8 * len + 64 bytes the doubt runs to
+ * the end of the buffer. */
+static uint32_t vc5_doubt_pass(const uint8_t* h, uint8_t* kind, uint32_t len, uint32_t lang) {
+    if (lang == VERICULL_V5_LANG_AUTO) return 0u;
+    const bool c_like = (lang == VERICULL_V5_LANG_C || lang == VERICULL_V5_LANG_CPP);
+    const bool js = (lang == VERICULL_V5_LANG_TS_JS);
+    if (!c_like && !js && lang != VERICULL_V5_LANG_GO) return len;
+    const uint64_t budget = 8u * (uint64_t)len + 64u;
+    uint64_t steps = 0u;
+    int last = 0; /* 0 = an expression may start, 1 = an operand ended, 2 = a word h[word_s..word_e) */
+    uint8_t last_b = 0u; /* with last == 0: the punctuation byte in front (0 = none) */
+    uint32_t word_s = 0u, word_e = 0u;
+    for (uint32_t p = 0u; p < len; ++p) {
+        const uint8_t b = h[p];
+        const uint8_t k = kind[p] & 0x7Fu;
+        if (c_like && b == '?' && vc5_has_bytes(len, p, 3u) && h[p + 1u] == '?' &&
+            (h[p + 2u] == '/' || h[p + 2u] == '\'')) return p;
+        if (k == 1u) continue;
+        if (k != 0u) { last = 1; continue; }
+        if (b == ' ' || b == '\t' || b == '\n' || b == '\r' || b == '\f' || b == '\v') continue;
+        const bool expr = (last == 0) || (last == 2 && vc5_js_expr_word(h, word_s, word_e));
+        uint32_t stop = p; /* > p: a doubt opens at p and runs to stop */
+        if (b == '\'' && p > 0u && vc5_is_ident(h[p - 1u])) {
+            uint32_t s = p;
+            while (s > 0u && vc5_is_ident(h[s - 1u])) --s;
+            const bool separator = c_like && h[s] >= '0' && h[s] <= '9' &&
+                                   vc5_has_bytes(len, p, 2u) && vc5_is_alnum(h[p + 1u]);
+            if (!separator) stop = js ? vc5_js_doubt_end(h, len, p) : len;
+        } else if (js && b == '/' && expr) {
+            uint32_t e = 0u;
+            if (steps > budget) return p;
+            const int r = vc5_js_regex_candidate(h, len, p, &e, &steps);
+            if (r == 1) for (uint32_t q = p; q <= e; ++q) kind[q] |= VC5_KIND_DOUBT;
+            else if (r == 2) stop = vc5_js_doubt_end(h, len, p);
+        } else if (js && b == '<' && expr && !(last == 0 && last_b == '<') &&
+                   vc5_js_jsx_opener(h, len, p, last == 0 && (last_b == ')' || last_b == '+' || last_b == '-'))) {
+            return p; /* behind `<` it is a shift; behind `)`, `+` or `-` a comparison may follow blanks */
+        }
+        if (stop > p) {
+            if (stop == len) return p;
+            for (uint32_t q = p; q < stop; ++q) kind[q] |= VC5_KIND_DOUBT;
+            p = stop - 1u; /* the loop goes on at the line break */
+            last = 0;
+            last_b = 0u;
+        } else if (vc5_js_identish(b)) {
+            if (last != 2 || word_e != p) word_s = p;
+            word_e = p + 1u;
+            last = 2;
+        } else {
+            last = (b == ']') ? 1 : 0;
+            last_b = b;
+        }
+    }
+    return len;
+}

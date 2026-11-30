@@ -51,7 +51,7 @@ from . import core as K
 from . import core_v5 as V5
 from . import core_v5_adjudicate as V5A
 from . import core_v5_receipt as V5R
-from .semantic import build_confined_sandbox_prefix
+from .semantic import build_confined_sandbox_prefix, resolve_sandbox_executable
 
 EXEC_WITNESS_SCHEMA = "vericull.exec-witness.v1"
 EXEC_WITNESS_DOMAIN = "VERICULL-EXEC-WITNESS-V1\n"
@@ -239,13 +239,27 @@ def _system_python_executable() -> str:
 
 
 def _host_clang_executable(*, is_cpp: bool = False) -> str:
-    """Prefer direct CommandLineTools clang/clang++ on macOS to avoid xcrun cache-file writes under deny-default Seatbelt."""
+    """Prefer direct CommandLineTools clang/clang++ on macOS; on Linux prefer Clang >=19 under sandbox roots (v5.0.1)."""
     name = "clang++" if is_cpp else "clang"
     if sys.platform == "darwin":
         clt = f"/Library/Developer/CommandLineTools/usr/bin/{name}"
         if os.path.isfile(clt) and os.access(clt, os.X_OK):
             return clt
-    return f"/usr/bin/{name}"
+    if sys.platform.startswith("linux"):
+        for cand in (
+            f"/usr/bin/{name}-21",
+            f"/usr/bin/{name}-20",
+            f"/usr/bin/{name}-19",
+            f"/usr/bin/{name}",
+        ):
+            if os.path.exists(cand) and os.access(cand, os.X_OK):
+                resolved = resolve_sandbox_executable(cand)
+                if is_cpp and os.path.basename(resolved) == "clang":
+                    sibling = os.path.join(os.path.dirname(resolved), "clang++")
+                    if os.path.exists(sibling) and os.access(sibling, os.X_OK):
+                        return sibling
+                return resolved
+    return resolve_sandbox_executable(f"/usr/bin/{name}")
 
 
 def _host_nm_executable() -> str:
@@ -278,7 +292,8 @@ def _resolve_exec_argv(argv: list[str]) -> list[str]:
     if "/" not in exe:
         found = shutil.which(exe, path="/usr/bin:/bin:/opt/homebrew/bin:/usr/local/bin")
         if found:
-            return [found, *argv[1:]]
+            # Linux: a link that leaves the sandbox roots (/etc/alternatives) is resolved before the sandbox is entered.
+            return [resolve_sandbox_executable(found), *argv[1:]]
     return list(argv)
 
 
@@ -929,7 +944,7 @@ def classify_run_fault(
 
 def _clang_version_string() -> str:
     try:
-        p = subprocess.run(["/usr/bin/clang", "--version"], capture_output=True, text=True, timeout=5.0)
+        p = subprocess.run([_host_clang_executable(is_cpp=False), "--version"], capture_output=True, text=True, timeout=5.0)
         return p.stdout.splitlines()[0].strip() if p.stdout else "unknown"
     except (OSError, subprocess.SubprocessError):
         return "unavailable"
