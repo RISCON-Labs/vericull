@@ -1,0 +1,38 @@
+{
+  "bubblewrap": {
+    "exit_code": 0,
+    "installed": true,
+    "output": "bubblewrap 0.9.0"
+  },
+  "isolation": {
+    "probe_signal": "NET_LINUX_DENIED:111|READ_DENIED:2|WRITE_DENIED:2|SIG_DENIED:3|HOST_PATH_DENIED:2|DNS_DENIED:-3",
+    "sandbox_backend": "linux_bwrap_zero_egress_confined",
+    "selected_backend": "linux_bwrap_zero_egress_confined",
+    "verified": true
+  },
+  "native_build_exit_code": 0,
+  "status": "PASS",
+  "suite": {
+    "exit_code": 0,
+    "failed_top_level": [],
+    "path": "tests/p18-semantic-witness.test.mjs",
+    "summary": [
+      "# tests 44",
+      "# suites 0",
+      "# pass 44",
+      "# fail 0",
+      "# cancelled 0",
+      "# skipped 0",
+      "# todo 0",
+      "# duration_ms 133117.470133"
+    ],
+    "tap_complete": true,
+    "timed_out": false
+  },
+  "user_namespace": {
+    "available": true,
+    "exit_code": 0,
+    "installed": true,
+    "output": ""
+  }
+}

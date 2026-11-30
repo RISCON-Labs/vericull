@@ -187,6 +187,7 @@ jobs:
         env:
           VERICULL_TEST_KEY_PURE_PYTHON_SECRET_OPS: "1"
         run: |
+          make -C native all CC=clang-20
           python3 -I -B tests/test_tap_receipt.py
           python3 -I -B tests/test_v501_reseal.py
           node --test tests/v501-lexer-hold.test.mjs tests/v501-linux-compiler-link.test.mjs
