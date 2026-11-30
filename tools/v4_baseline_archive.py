@@ -25,6 +25,7 @@ import tarfile
 from pathlib import Path
 
 V5_MANIFEST_REL = "public/audit/v5-assurance-manifest.json"
+V501_MANIFEST_REL = "public/audit/v5.0.1-assurance-manifest.json"
 V4_RELEASE_MANIFEST_REL = "public/releases/manifest.json"
 V4_ASSURANCE_MANIFEST_REL = "public/audit/assurance-manifest.json"
 V4_SDK_REL = "public/releases/vericull-oss-sdk-v4.tar.gz"
@@ -151,8 +152,13 @@ def main(args: list[str]) -> int:
     if len(args) < 2 or args[0] != "--":
         raise ValueError("usage: v4_baseline_archive.py -- COMMAND [ARG ...]")
     root = Path(__file__).resolve().parents[1]
+    seal_verifier = (
+        "tools/run_phase20_v501_reseal.py"
+        if (root / V501_MANIFEST_REL).is_file()
+        else "tools/run_phase20_v5_reseal.py"
+    )
     subprocess.run(
-        [sys.executable, "-I", "-B", "tools/run_phase20_v5_reseal.py", "--verify"],
+        [sys.executable, "-I", "-B", seal_verifier, "--verify"],
         cwd=root, check=True,
     )
     for rel, pinned in ARCHIVE_PINS.items():

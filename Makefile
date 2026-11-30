@@ -93,6 +93,7 @@ PRIOR_HEAD ?= 15:8a54520e090f4f7153632ca99f510a41304ab378dc68db14539eb9fd5734104
 # Execute the historic release checks against authenticated v4 inputs, then
 # build both native ABIs and audit the signed v5 evidence in the working tree.
 V4_VIEW = $(PYTHON_ISO) tools/v4_baseline_archive.py --
+V5_VIEW = $(PYTHON_ISO) tools/v5_baseline_archive.py --
 
 verify-all verify-all-auto:
 	@run_dir=$$(mktemp -d "$${TMPDIR:-/tmp}/vericull-darwin.XXXXXXXX") || exit 1; \
@@ -104,7 +105,7 @@ verify-all verify-all-auto:
 	echo "verify-all: v4=$$rc4 v5=$$rc5 darwin-repro=$${darwin:-unavailable}"; \
 	test "$$rc4" -eq 0 && test "$$rc5" -eq 0
 
-.PHONY: verify-v4 verify-v4-auto verify-v5 native-preflight
+.PHONY: verify-v4 verify-v4-auto verify-v5 verify-v5-baseline native-preflight
 
 verify-v4-auto: NC_STATE := auto
 verify-v4 verify-v4-auto: NC_STATE ?= absent
@@ -125,7 +126,7 @@ verify-v4 verify-v4-auto: native-preflight
 	$(PYTHON_ISO) tools/build_kit_bundles.py --verify; \
 	VERICULL_TEST_KEY_PURE_PYTHON_SECRET_OPS=1 node --test tests/verifier.test.mjs tests/counterexamples.test.mjs
 
-verify-v5: native-preflight
+verify-v5-baseline: native-preflight
 	@set -e; run_dir="$${VERICULL_REPRO_DIR:-}"; \
 	if test -z "$$run_dir"; then \
 		run_dir=$$(mktemp -d "$${TMPDIR:-/tmp}/vericull-phase19.XXXXXXXX"); \
@@ -133,7 +134,7 @@ verify-v5: native-preflight
 	else trap '$(MAKE) -C native clean' EXIT; fi; \
 	$(MAKE) -C native clean; \
 	$(MAKE) -C native all smoke asan; \
-	rc17=0; rc19=0; rc20=0; seal=0; sdk=0; sdk_nc=0; darwin_nc=0; \
+	rc17=0; rc19=0; rc20=0; seal=0; darwin_nc=0; \
 	$(PYTHON_ISO) tools/run_phase17_v5_core.py --verify || rc17=$$?; \
 	npm_config_offline=true WRANGLER_SEND_METRICS=false $(PYTHON_ISO) tools/run_phase19_supply_chain_tee.py --verify --darwin-status-file "$$run_dir/status" || rc19=$$?; \
 	darwin=$$(cat "$$run_dir/status" 2>/dev/null) || darwin=unavailable; \
@@ -141,11 +142,34 @@ verify-v5: native-preflight
 	if test "$$darwin" = not-compared && test "$${GITHUB_ACTIONS:-}" = true; then echo "::notice::Darwin rebuild used a different toolchain. Its bytes were not compared with the signed digest."; fi; \
 	$(PYTHON_ISO) tools/run_phase20_family_gates.py --verify || rc20=$$?; \
 	$(PYTHON_ISO) tools/run_phase20_v5_reseal.py --verify || seal=$$?; \
-	$(PYTHON_ISO) tools/verify_sdk_v5.py --verify || sdk=$$?; \
-	$(PYTHON_ISO) tests/test_sdk_v5_drift.py || sdk_nc=$$?; \
 	$(PYTHON_ISO) tests/test_phase19_darwin_repro.py || darwin_nc=$$?; \
-	echo "verify-v5: phase17=$$rc17 phase19=$$rc19 phase20=$$rc20 signed-evidence=$$seal sdk-rebuild=$$sdk sdk-nc=$$sdk_nc darwin-nc=$$darwin_nc darwin-repro=$$darwin"; \
-	test "$$rc17" -eq 0 && test "$$rc19" -eq 0 && test "$$rc20" -eq 0 && test "$$seal" -eq 0 && test "$$sdk" -eq 0 && test "$$sdk_nc" -eq 0 && test "$$darwin_nc" -eq 0
+	echo "verify-v5-baseline: phase17=$$rc17 phase19=$$rc19 phase20=$$rc20 signed-evidence=$$seal darwin-nc=$$darwin_nc darwin-repro=$$darwin"; \
+	test "$$rc17" -eq 0 && test "$$rc19" -eq 0 && test "$$rc20" -eq 0 && test "$$seal" -eq 0 && test "$$darwin_nc" -eq 0
+
+verify-v5: native-preflight
+	@set -e; run_dir="$${VERICULL_REPRO_DIR:-}"; \
+	if test -z "$$run_dir"; then \
+		run_dir=$$(mktemp -d "$${TMPDIR:-/tmp}/vericull-phase19.XXXXXXXX"); \
+		trap 'rm -f "$$run_dir/status"; rmdir "$$run_dir"; $(MAKE) -C native clean' EXIT; \
+	else trap '$(MAKE) -C native clean' EXIT; fi; \
+	base=0; seal501=0; t501=0; sdk=0; sdk_nc=0; \
+	if test -f public/audit/v5.0.1-assurance-manifest.json; then \
+		VERICULL_REPRO_DIR="$$run_dir" $(V5_VIEW) $(MAKE) verify-v5-baseline || base=$$?; \
+		$(MAKE) -C native clean; \
+		$(MAKE) -C native all smoke asan; \
+		$(PYTHON_ISO) tools/run_phase20_v501_reseal.py --verify || seal501=$$?; \
+		($(PYTHON_ISO) tests/test_v501_reseal.py && $(PYTHON_ISO) tests/test_tap_receipt.py && node --test tests/v501-lexer-hold.test.mjs tests/v501-linux-compiler-link.test.mjs) || t501=$$?; \
+		$(PYTHON_ISO) tools/verify_sdk_v5.py --verify || sdk=$$?; \
+		$(PYTHON_ISO) tests/test_sdk_v5_drift.py || sdk_nc=$$?; \
+		darwin=$$(cat "$$run_dir/status" 2>/dev/null) || darwin=unavailable; \
+		echo "verify-v5: v500-baseline=$$base v501-seal=$$seal501 v501-tests=$$t501 sdk-rebuild=$$sdk sdk-nc=$$sdk_nc darwin-repro=$$darwin"; \
+		test "$$base" -eq 0 && test "$$seal501" -eq 0 && test "$$t501" -eq 0 && test "$$sdk" -eq 0 && test "$$sdk_nc" -eq 0; \
+	else \
+		VERICULL_REPRO_DIR="$$run_dir" $(MAKE) verify-v5-baseline || base=$$?; \
+		$(PYTHON_ISO) tools/verify_sdk_v5.py --verify || sdk=$$?; \
+		$(PYTHON_ISO) tests/test_sdk_v5_drift.py || sdk_nc=$$?; \
+		test "$$base" -eq 0 && test "$$sdk" -eq 0 && test "$$sdk_nc" -eq 0; \
+	fi
 
 native-preflight:
 	@for h in native/vericull_core.h native/vericull_core_v5.h; do \
