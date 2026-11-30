@@ -98,8 +98,9 @@ V5_VIEW = $(PYTHON_ISO) tools/v5_baseline_archive.py --
 verify-all verify-all-auto:
 	@run_dir=$$(mktemp -d "$${TMPDIR:-/tmp}/vericull-darwin.XXXXXXXX") || exit 1; \
 	trap 'rm -f "$$run_dir/status"; rmdir "$$run_dir"' EXIT; \
+	v4_prior=$$($(PYTHON_ISO) tools/v5_baseline_archive.py --resolve-prior-head "$(PRIOR_HEAD)") || exit 1; \
 	rc4=0; rc5=0; \
-	$(V4_VIEW) $(MAKE) $(subst verify-all,verify-v4,$@) || rc4=$$?; \
+	$(V4_VIEW) $(MAKE) $(subst verify-all,verify-v4,$@) PRIOR_HEAD="$$v4_prior" || rc4=$$?; \
 	VERICULL_REPRO_DIR="$$run_dir" $(MAKE) verify-v5 || rc5=$$?; \
 	darwin=$$(cat "$$run_dir/status" 2>/dev/null) || darwin=unavailable; \
 	echo "verify-all: v4=$$rc4 v5=$$rc5 darwin-repro=$${darwin:-unavailable}"; \

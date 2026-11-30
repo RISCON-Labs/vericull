@@ -30,6 +30,7 @@ V5_MANIFEST_REL = "public/audit/v5-assurance-manifest.json"
 V5_MANIFEST_SHA256 = "aa5fd38a320dcd314dbfd133c4c15d3b772b155a06d33ad2d37b0a4814068717"
 V5_SDK_REL = "public/releases/vericull-oss-sdk-v5.tar.gz"
 V5_SDK_SHA256 = "a026d9e6e300b53c5ce0c97690df386e8e51cb5b6440af38e145fdbb5a5abd55"
+V4_EPOCH15_PRIOR_HEAD = "15:8a54520e090f4f7153632ca99f510a41304ab378dc68db14539eb9fd57341041"
 
 # Exact set of v5.0.0 runtime/native/JS/Python files evolved in v5.0.1.
 # Every byte is restored from the pinned v5.0.0 SDK archive; nothing is synthesized.
@@ -81,14 +82,55 @@ def _retain_git_evidence(source: Path, view: Path) -> None:
         shutil.copytree(refs_dir, gitdir / "refs", dirs_exist_ok=True)
 
 
+def _resolve_prior_head(root: Path, spec: str) -> str:
+    """Validate an external PRIOR_HEAD (<seq>:<64-hex>) across v4 (1..16), v5 (17..20), or v5.0.1 (21).
+
+    Returns the v4-scoped PRIOR_HEAD to forward into `make verify-v4`:
+      - For seq 1..16: forwards `<spec>` unchanged so verify-v4 checks it directly.
+      - For seq 17..20: verifies `<hex>` against `attestation-chain-v5.json` (and for seq 20,
+        also against `attestation-chain-v5.0.1.json` parent_chain_head_sha256) fail-closed,
+        then returns the pinned v4 Epoch 15 checkpoint for v4 continuity.
+      - For seq 21: verifies `<hex>` against `attestation-chain-v5.0.1.json` chain_head_sha256,
+        then returns the pinned v4 Epoch 15 checkpoint for v4 continuity.
+    """
+    parts = spec.strip().split(":", 1)
+    if len(parts) != 2 or not parts[0].isdigit():
+        raise ValueError(f"malformed PRIOR_HEAD: {spec!r}")
+    seq = int(parts[0])
+    digest = parts[1].lower()
+    if len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+        raise ValueError(f"malformed PRIOR_HEAD digest: {spec!r}")
+    if 1 <= seq <= 16:
+        return f"{seq}:{digest}"
+    c5 = json.loads((root / "public/audit/attestation-chain-v5.json").read_text(encoding="utf-8"))
+    c501 = json.loads((root / "public/audit/attestation-chain-v5.0.1.json").read_text(encoding="utf-8"))
+    if 17 <= seq <= 20:
+        entry = c5["entries"][seq - 17]
+        if entry.get("entry_sha256") != digest:
+            raise ValueError(f"PRIOR_HEAD Epoch {seq} digest mismatch against attestation-chain-v5.json")
+        if seq == 20:
+            if c5.get("chain_head_sha256") != digest:
+                raise ValueError("PRIOR_HEAD Epoch 20 disagrees with v5 chain_head_sha256")
+            if c501.get("parent_chain_head_sha256") != digest or c501["entries"][0].get("prev_entry_sha256") != digest:
+                raise ValueError("PRIOR_HEAD Epoch 20 disagrees with v5.0.1 parent_chain_head_sha256")
+        return V4_EPOCH15_PRIOR_HEAD
+    if seq == 21:
+        if c501.get("chain_head_sha256") != digest:
+            raise ValueError("PRIOR_HEAD Epoch 21 disagrees with v5.0.1 chain_head_sha256")
+        return V4_EPOCH15_PRIOR_HEAD
+    raise ValueError(f"PRIOR_HEAD seq {seq} out of supported range 1..21")
+
+
 def main(argv: list[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
+    root = Path(__file__).resolve().parents[1]
+    if len(args) == 2 and args[0] == "--resolve-prior-head":
+        print(_resolve_prior_head(root, args[1]))
+        return 0
     if args and args[0] == "--":
         args = args[1:]
     if not args:
         raise ValueError("usage: v5_baseline_archive.py -- <command> [args..]")
-
-    root = Path(__file__).resolve().parents[1]
     # 1. Always verify the live v5.0.1 publisher-signed seal first.
     subprocess.run(
         [sys.executable, "-I", "-B", "tools/run_phase20_v501_reseal.py", "--verify"],
