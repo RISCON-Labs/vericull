@@ -158,7 +158,7 @@ verify-v5: native-preflight
 		$(MAKE) -C native clean; \
 		$(MAKE) -C native all smoke asan; \
 		$(PYTHON_ISO) tools/run_phase20_v501_reseal.py --verify || seal501=$$?; \
-		($(PYTHON_ISO) tests/test_v501_reseal.py && $(PYTHON_ISO) tests/test_tap_receipt.py && node --test tests/v501-lexer-hold.test.mjs tests/v501-linux-compiler-link.test.mjs) || t501=$$?; \
+		(VERICULL_TEST_KEY_PURE_PYTHON_SECRET_OPS=1 $(PYTHON_ISO) tests/test_v501_reseal.py && $(PYTHON_ISO) tests/test_tap_receipt.py && node --test tests/v501-lexer-hold.test.mjs tests/v501-linux-compiler-link.test.mjs) || t501=$$?; \
 		$(PYTHON_ISO) tools/verify_sdk_v5.py --verify || sdk=$$?; \
 		$(PYTHON_ISO) tests/test_sdk_v5_drift.py || sdk_nc=$$?; \
 		darwin=$$(cat "$$run_dir/status" 2>/dev/null) || darwin=unavailable; \

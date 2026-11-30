@@ -4,7 +4,7 @@
     {
       "path": "Makefile",
       "signed_sha256": "791889c1d450d30f43f6afada7837c22cde21f4eeea0123ae1295aa42f7c92e7",
-      "current_sha256": "666a15881a62dd977ec96b3f1af7b030252acbad2b0abac1cb4f06735c203a2a",
+      "current_sha256": "58aded4e6c1412e8cabb15e24040f608a2cfe1400331a452fc4272bf1a5244e7",
       "reason": "Run live v5.0.1 verification alongside authenticated archived v5.0.0 and v4.0.1 baselines."
     }
   ]
