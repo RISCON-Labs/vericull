@@ -1,0 +1,51 @@
+{
+  "defects": [
+    {
+      "id": "V501-01",
+      "reproducer_tests": [
+        "tests/v501-lexer-hold.test.mjs",
+        "tests/fixtures/v501-lexer-hold.json"
+      ],
+      "status": "CLOSED",
+      "summary": "ABI 500 lexer-hold fail-closed adjudication on 20 ambiguous lexical blind-spot cases with C11/Python/JS parity"
+    },
+    {
+      "id": "V501-02",
+      "reproducer_tests": [
+        "tests/v501-linux-compiler-link.test.mjs",
+        "tests/p18-semantic-witness.test.mjs"
+      ],
+      "status": "CLOSED",
+      "summary": "Linux bubblewrap /etc/alternatives symlink resolution and direct Clang >=19/20 selection under /usr for CWG 253, __is_layout_compatible, and CXXDefaultArgExpr AST parity"
+    },
+    {
+      "id": "V501-03",
+      "reproducer_tests": [
+        "tests/p18-semantic-witness.test.mjs"
+      ],
+      "status": "CLOSED",
+      "summary": "Linux glibc <cstring> C++17 std::memset noexcept/noexcept(true)/throw() allowlist without weakening nonstandard overload rejection"
+    },
+    {
+      "id": "V501-04",
+      "reproducer_tests": [
+        "tests/p18-semantic-witness.test.mjs"
+      ],
+      "status": "CLOSED",
+      "summary": "Linux bwrap --ro-bind immutable trial check explicitly verifies kernel errno in (EACCES, EPERM, EROFS)"
+    },
+    {
+      "id": "V501-05",
+      "reproducer_tests": [
+        "tests/test_tap_receipt.py"
+      ],
+      "status": "CLOSED",
+      "summary": "Fail-closed Node TAP diagnostic receipt reader retaining failed case numbers/classes without leaking host paths or fixture source"
+    }
+  ],
+  "generated_on": "2026-11-30",
+  "open_defects": [],
+  "parent_v5_0_0_manifest_sha256": "aa5fd38a320dcd314dbfd133c4c15d3b772b155a06d33ad2d37b0a4814068717",
+  "schema": "vericull.audit-defect-ledger.v5.0.1",
+  "version": "5.0.1"
+}

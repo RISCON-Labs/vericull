@@ -1,0 +1,200 @@
+{
+  "abi_version": 500,
+  "all_passed": true,
+  "checks": {
+    "1_native_source_digest_zero_stl": {
+      "abi_version_reported_by_library": 500,
+      "forbidden_runtime_libraries_linked": [],
+      "js_pinned_constant_matches": true,
+      "native_v5_source_sha256": "ae6c62920a4975fd8449cb17a0e9c690e0d23b546e9f116dc09475347929ed7b",
+      "sources": {
+        "include/vericull_core_v5.h": "595d21df21d0468a5fec5672a5d76c80dd37c67564221cbb3844ba00c6a95e85",
+        "native/vericull_core_v5.c": "be7ded622ad72f465824ddd9037cd75c25fc32834f2acb9523fc4cc0e9a2600e",
+        "native/vericull_v5_ac.inc": "91ecb8af1bf98dae8301028a8d8a17c8420e174eb2cbaef4083a1374d6f58d94",
+        "native/vericull_v5_gbdt_recall.inc": "33e758d9cd093b6981d47de51543ee19d25c119cf70e03aecf873758a1ddb711",
+        "native/vericull_v5_lex.inc": "edd90f7b41510e2c9e8137a8108861d9fcfd14ec882b37f7363830be38f2193d",
+        "native/vericull_v5_lexaux.inc": "c42321cade49535fe6fe177b64e4532b0abccc34a8a8cd139f3a34165fbe5091",
+        "native/vericull_v5_lexidx.inc": "ed0a4e83d2ece4e91ef0a7ed6b72e013f407e1515628c0690e904c6895b529b6",
+        "native/vericull_v5_lexutil.inc": "efaef39ad31180d1e349c683c5ea3381ba37fd9138f14080d2bf23a97394d947",
+        "native/vericull_v5_math.inc": "2eb6236b65ec76c4cb0481a3abea5bf9d3bed4cca5f85b8aee026f7233d5adc7"
+      }
+    },
+    "2_lim07_exhaustive_wilson": {
+      "disagreements": 0,
+      "legacy_binary32_disagreement_pairs": 110,
+      "legacy_pairs_sha256_equals_phase8": "88ecd8548a2ccf439da3a4e1e15f91009c51b09bd9bf2f87471e77a944a8ef0d",
+      "n_range": [
+        4,
+        100000
+      ],
+      "nearest_boundary_pairs": 199994,
+      "node_sample_disagreements": 0,
+      "node_sample_includes_all_legacy_pairs": true,
+      "node_sample_pairs": 10000,
+      "runtimes_all_pairs": [
+        "c11_native",
+        "python",
+        "python_fraction_exact"
+      ]
+    },
+    "3_lim08_sigmoid_adjudication_parity": {
+      "adjudication_divergences": 0,
+      "adjudication_refused_identically": 12,
+      "adjudication_reports_sha256": "77edcb6662b11301266b8e97d50036a378a9a3e5175c22584ae0aa4ad78df7e0",
+      "adjudication_runs": 120,
+      "boundary_logits": 1024,
+      "corpus": "corpus/adversarial-redteam-512.v1.json",
+      "corpus_cases": 512,
+      "corpus_gbdt_models_refused_by_engine": 27,
+      "corpus_logits_evaluated": 153,
+      "corpus_sha256": "97173f83b146d22acb06717d45437aa3d3d50254224986244840c928103d4df9",
+      "max_ulp": 0,
+      "rt_05_15": {
+        "logit_bits": "0xbf9c1d21",
+        "probability_bits": "0x3e6978d5"
+      },
+      "runtimes": [
+        "c11_native",
+        "python",
+        "javascript"
+      ],
+      "sigmoid_bit_divergences": 0,
+      "sigmoid_bits_sha256": "761f55823c3be288777d142f83008ce38e8009a5759c3f05cbdae54d781d2eac"
+    },
+    "4_lim05_formal": {
+      "cbmc_harness": "tests/formal/cbmc_v5_unmodified.c",
+      "cbmc_harness_sha256": "2ab21954864fa08cb31dcdfb758b54801d2d6872dc9b69c327dc9d98545a2865",
+      "z3_check_sat_results": [
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "z3_file": "tests/formal/z3_v5_invariants.smt2",
+      "z3_file_sha256": "eecfb303586e034bb9f31b2ee2a92697aab43b8694b17ff0bd0704f581bfe4f4",
+      "z3_theorems": [
+        "T0_constants_Z2_eq_Z_squared_and_S2_eq_S_squared",
+        "T1a_exact_rational_wilson_iff_integer_quorum_inequality",
+        "T1b_integer_factorisation_identity",
+        "T1c_multiplied_form_iff_ceiling_division_form",
+        "T2_uint64_overflow_freedom",
+        "T3_witness_required_gating"
+      ]
+    },
+    "5_lim12_exact_microdollar": {
+      "divergences": 0,
+      "exact_string_amount": "10000000000.000001",
+      "limit_equal_label": "CALLER_REPORTED_BREACH_SPANS_CORROBORATED",
+      "limit_one_micro_dollar_below_label": "GOLD_VERIFIED_VIOLATION",
+      "numeric_above_2_pow_33_refusal": "VC-R02 / VERICULL_E_PRECISION_LOSS: monetary amounts above 2^33 require exact decimal string committed_amount_usd_str (event[0].committed_amount_usd)",
+      "runtimes": [
+        "python",
+        "javascript"
+      ]
+    },
+    "6_lim04_receipts_nc30_nc35": {
+      "js_sign_python_verify": true,
+      "negative_controls": {
+        "NC-30 model_sha256": {
+          "javascript": "Ed25519 signature invalid",
+          "python": "Ed25519 signature invalid"
+        },
+        "NC-30s suite model_sha256": {
+          "javascript": "Ed25519 signature invalid",
+          "python": "Ed25519 signature invalid"
+        },
+        "NC-31 catalog_sha256": {
+          "javascript": "Ed25519 signature invalid",
+          "python": "Ed25519 signature invalid"
+        },
+        "NC-32 native_v5_source_sha256": {
+          "javascript": "Ed25519 signature invalid",
+          "python": "Ed25519 signature invalid"
+        },
+        "NC-33 abi_version": {
+          "javascript": "abi_version must be the integer 500",
+          "python": "abi_version must be the integer 500"
+        },
+        "NC-34 witness_digest_sha256": {
+          "javascript": "Ed25519 signature invalid",
+          "python": "Ed25519 signature invalid"
+        },
+        "NC-35 extra field": {
+          "javascript": "unexpected or missing fields (extra=[\"note\"], missing=[])",
+          "python": "unexpected or missing fields (extra=['note'], missing=[])"
+        },
+        "NC-35s suite extra field": {
+          "javascript": "unexpected or missing fields (extra=[\"note\"], missing=[])",
+          "python": "unexpected or missing fields (extra=['note'], missing=[])"
+        }
+      },
+      "python_and_js_receipts_byte_identical": true,
+      "python_sign_js_verify": true,
+      "receipt_sha256": "d99595a600018d7347ce5bc12beca8ccc66694d152f573a39d3fbdec053178f1",
+      "signing_key": "throwaway SHA-256-derived seed in the explicit test-key mode (never a publisher key)",
+      "suite_receipt_sha256": "c1ba56810dec949502bf67ea15687ffb42dd2f90b8f20c8822c96eb21318df5f",
+      "wrong_pin_refused": [
+        "model_sha256",
+        "catalog_sha256",
+        "native_v5_source_sha256"
+      ]
+    },
+    "7_wasm32_freestanding_parity": {
+      "compiler_header_dependencies": 0,
+      "divergences": 0,
+      "host_c11_shared_library_flags": [
+        "-std=c11",
+        "-O3",
+        "-ffp-contract=off",
+        "-fPIC"
+      ],
+      "sigmoid_bit_divergences": 0,
+      "sigmoid_logits": 1177,
+      "sigmoid_nonfinite_refused": 4,
+      "source": "tools/vericull_v5_zero_cap_wasm.c",
+      "source_include_directives": 0,
+      "source_sha256": "c731f1c2b62fb7da4f55b397a64396fd80b9a4d1fb9192e95f26732a27b552ad",
+      "wasm32_object_compiled": true,
+      "wasm32_object_flags": [
+        "--target=wasm32",
+        "-O3",
+        "-ffp-contract=off",
+        "-ffreestanding",
+        "-nostdinc",
+        "-c"
+      ],
+      "wasm32_object_function_imports": 0,
+      "wilson_divergences_vs_exact_rationals": 0,
+      "wilson_edge_cases": 16,
+      "wilson_pairs": 10000,
+      "wilson_phase8_legacy_pairs": 110
+    }
+  },
+  "environment": {
+    "cbmc_live": {
+      "executed": false,
+      "reason": "--run-cbmc was not given"
+    },
+    "linked_libraries": [
+      "libSystem.B.dylib",
+      "libvericull_core_v5.dylib"
+    ],
+    "native_library": "libvericull_core_v5.dylib",
+    "node": "v26.13.1",
+    "platform": "darwin",
+    "python": "3.15.2",
+    "wasm32": {
+      "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+      "link": {
+        "executed": false,
+        "reason": "wasm-ld is not on PATH"
+      },
+      "object_sha256": "5d81877e50339def7e7b973deae7e32dec929d583fb4f5d84231a4e835273a47"
+    },
+    "z3": "Z3 version 5.3.3 - 64 bit"
+  },
+  "generator": "tools/run_phase17_v5_core.py",
+  "schema": "vericull.phase17-v5-core-report.v1"
+}

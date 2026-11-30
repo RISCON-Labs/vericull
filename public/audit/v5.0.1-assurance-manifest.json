@@ -1,0 +1,79 @@
+{
+  "abi_version": 500,
+  "artifacts": {
+    "public/audit/attestation-chain-v5.0.1.json": {
+      "bytes": 4456,
+      "sha256": "4ef322cbd91a754d3ebea6856e10def4d9901a5cdd33e1128b690564cfb21dbd"
+    },
+    "public/audit/attestation-chain-v5.json": {
+      "bytes": 11628,
+      "sha256": "e0bb3525d3250b5dddfa04577fd648727981b51d453c6bd8b0a38e5315273524"
+    },
+    "public/audit/audit-defect-ledger-v5.0.1.json": {
+      "bytes": 1800,
+      "sha256": "ed9b410e9905b0b4b5b1d4ea934af591dd35fcafd83e37b2946ed662816cae8b"
+    },
+    "public/audit/merkle-dossier-v5.0.1.json": {
+      "bytes": 40438,
+      "sha256": "528d72342c7645f24af005b0b7623a4a38420c20798814615a1e082b4f04deee"
+    },
+    "public/audit/merkle-dossier-v5.json": {
+      "bytes": 68443,
+      "sha256": "f0d4a58a43a2fb95107da629ee730ecfb32c8c78801833301cfd553753245831"
+    },
+    "public/audit/phase17-v5.0.1-core-report.json": {
+      "bytes": 7787,
+      "sha256": "bfff313188f4b7be20af76f9c13a4d1021549a730d4382097d60824c2cc2c44c"
+    },
+    "public/audit/phase18-v5.0.1-linux-witness-receipt.json": {
+      "bytes": 909,
+      "sha256": "178cd0a7ade040189548e8c6060dbb10c72d75cd2884a2470448f57b72bcbe14"
+    },
+    "public/audit/phase20-v5.0.1-family-gates-report.json": {
+      "bytes": 2438,
+      "sha256": "8d2b7771779a3e8f4889808ddd620c6f5817a198176e9cfef0c473510fb54bf1"
+    },
+    "public/audit/v5-assurance-manifest.json": {
+      "bytes": 5935,
+      "sha256": "aa5fd38a320dcd314dbfd133c4c15d3b772b155a06d33ad2d37b0a4814068717"
+    },
+    "public/releases/vericull-oss-sdk-v5.0.1.tar.gz": {
+      "bytes": 919725,
+      "sha256": "82cd64475c6174c004195545af5a8a76aa2eef6c822f6d028a24e35aab584425"
+    }
+  },
+  "generated_on": "2026-11-30",
+  "manifesto_anchor": {
+    "author": "Byung Chul (Alex) Lee, Founder, RISCON Labs",
+    "en": "One human audits one ASI. What leads is existence, not capability.",
+    "ko": "하나의 ASI를 하나의 인간이 감사한다. 앞서는 것은 능력이 아니라 존재다."
+  },
+  "native_v5_source_sha256": "ae6c62920a4975fd8449cb17a0e9c690e0d23b546e9f116dc09475347929ed7b",
+  "provenance": {
+    "accreditation_status": "NOT_ACCREDITED_DRY_LAB_ONLY",
+    "composite_score": "none",
+    "human_auditor_decision": null,
+    "is_human_approval": false
+  },
+  "schema": "vericull.assurance-manifest.v5.0.1",
+  "signing": {
+    "algorithm": "Ed25519 (RFC 8032)",
+    "domain": "VERICULL-ASSURANCE-MANIFEST-V501",
+    "ed25519_signature_hex": "c1f2e1c58bee24a748b9559884b91978bdb316fd7141b9de72edc0c70cd527b1ae21ef6684581bc3c328c08d5db05d6f7862bc0f2fbd67a92e8221fa14b8a305",
+    "payload_sha256": "baf3077c904622a62a998601b25e6e9d7524716ff9de09f4bfa56b15694fda85",
+    "public_key_fingerprint_sha256": "01805aa7bbb121f13be7eb03b5a541b9ce474a46c4ed73e88a38f9474c976c09",
+    "public_key_hex": "418f3ba915d9efa93729d6db323f307b65ffdf476c7228247320542a2b17e03e",
+    "signature_tier": "SIGNED_RELEASE_KEY"
+  },
+  "supersedes": {
+    "release_lineage_note": "Additive v5.0.1 assurance seal chaining Epoch 21 directly off canonical v5.0.0 Epoch 20 while preserving all v4.0.1 and v5.0.0 sealed audit files bit-identical on disk.",
+    "v5_0_0_assurance_manifest_sha256": "aa5fd38a320dcd314dbfd133c4c15d3b772b155a06d33ad2d37b0a4814068717",
+    "v5_0_0_epoch20_chain_head_sha256": "439c6007ab8dc9f36cfd6a27cf0f357cd2198e923fdb25d32957ac4a7cf2ec33",
+    "v5_0_0_merkle_root_sha256": "8f0f433c6166dad156aa96693ff6f596af5a23fe8757ea0698b4a2fa714a6ad5"
+  },
+  "v501_chain_epochs": "21",
+  "v501_chain_head_sha256": "d30227df5ed735c14e6829cc9478f414a935bb9568f79c701181a7bd021f819f",
+  "v501_merkle_leaf_count": 39,
+  "v501_merkle_root_sha256": "bf6b6a382b736e50fe0bc6e273d31d6c557e675d9d1bd91fa307f37f85435206",
+  "version": "5.0.1"
+}

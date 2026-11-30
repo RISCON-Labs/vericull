@@ -1,0 +1,99 @@
+{
+  "chain_head_sha256": "d30227df5ed735c14e6829cc9478f414a935bb9568f79c701181a7bd021f819f",
+  "composite_score": "none",
+  "entries": [
+    {
+      "artifacts": {
+        "native/vericull_v5_lex.inc": {
+          "bytes": 13219,
+          "sha256": "edd90f7b41510e2c9e8137a8108861d9fcfd14ec882b37f7363830be38f2193d"
+        },
+        "native/vericull_v5_lexaux.inc": {
+          "bytes": 18089,
+          "sha256": "c42321cade49535fe6fe177b64e4532b0abccc34a8a8cd139f3a34165fbe5091"
+        },
+        "public/audit/audit-defect-ledger-v5.0.1.json": {
+          "bytes": 1800,
+          "sha256": "ed9b410e9905b0b4b5b1d4ea934af591dd35fcafd83e37b2946ed662816cae8b"
+        },
+        "public/audit/phase17-v5.0.1-core-report.json": {
+          "bytes": 7787,
+          "sha256": "bfff313188f4b7be20af76f9c13a4d1021549a730d4382097d60824c2cc2c44c"
+        },
+        "public/audit/phase18-v5.0.1-linux-witness-receipt.json": {
+          "bytes": 909,
+          "sha256": "178cd0a7ade040189548e8c6060dbb10c72d75cd2884a2470448f57b72bcbe14"
+        },
+        "public/audit/phase20-v5.0.1-family-gates-report.json": {
+          "bytes": 2438,
+          "sha256": "8d2b7771779a3e8f4889808ddd620c6f5817a198176e9cfef0c473510fb54bf1"
+        },
+        "public/releases/vericull-oss-sdk-v5.0.1.tar.gz": {
+          "bytes": 919725,
+          "sha256": "82cd64475c6174c004195545af5a8a76aa2eef6c822f6d028a24e35aab584425"
+        },
+        "public/scripts/verifier-core-v5-lex.js": {
+          "bytes": 14352,
+          "sha256": "d410c0f3d1b0c4ee717341daa31ee24e77dbdd0372716f252abcc55c19e96a18"
+        },
+        "public/scripts/verifier-core-v5-lexaux.js": {
+          "bytes": 20914,
+          "sha256": "8715787b83d831a177cf7dadb6aa5ba7ac866e8dace02e5de3e3ec8e0fd802b5"
+        },
+        "tools/probe_phase18_linux.py": {
+          "bytes": 3473,
+          "sha256": "61852907e2c00d7ee28909e01e052b99203a80eff48aba0923abd4ad2aae3f0a"
+        },
+        "tools/tap_receipt.py": {
+          "bytes": 4715,
+          "sha256": "ba2f0b27a03e07f3b46f010eed230da8f3dc444a658df39505bc825fdd287825"
+        },
+        "vericull/core_v5_lex.py": {
+          "bytes": 14707,
+          "sha256": "20f96cc5a7cb7a3e3d6cafac0806b7ac8e916b13c21e589c384c667c2996d146"
+        },
+        "vericull/core_v5_lexaux.py": {
+          "bytes": 20864,
+          "sha256": "a2948cf5635a75c96feb4195b934fa1b4596d4a6bd1a9212b2aca5bdfa8063a4"
+        },
+        "vericull/exec_witness.py": {
+          "bytes": 89185,
+          "sha256": "0fc2d7cf47e78911be1aeca379e5461fc89bd72bcda7f90ee207b85e586e7de2"
+        },
+        "vericull/semantic.py": {
+          "bytes": 804531,
+          "sha256": "2f3d19b893b57eed64d627b082164320dff9fe69a9f056f59b76ea28bf5a183b"
+        }
+      },
+      "code": "P21-V501-LEXER-HOLD-LINUX-WITNESS",
+      "entry_sha256": "d30227df5ed735c14e6829cc9478f414a935bb9568f79c701181a7bd021f819f",
+      "epoch_id": 21,
+      "prev_entry_sha256": "439c6007ab8dc9f36cfd6a27cf0f357cd2198e923fdb25d32957ac4a7cf2ec33",
+      "summary": "v5.0.1: ABI 500 lexer-hold parity (C11/Py/JS), Linux bubblewrap/Clang-20/glibc-memset/EROFS 44/44 PASS exec-witness, and fail-closed TAP receipt"
+    }
+  ],
+  "entry_count": 1,
+  "field_exploit_execution": 0,
+  "generated_on": "2026-11-30",
+  "human_auditor_decision": null,
+  "is_human_approval": false,
+  "machine_gate_verdict": "REQUIRES_HUMAN_AUDIT",
+  "manifesto_anchor": {
+    "author": "Byung Chul (Alex) Lee, Founder, RISCON Labs",
+    "en": "One human audits one ASI. What leads is existence, not capability.",
+    "ko": "하나의 ASI를 하나의 인간이 감사한다. 앞서는 것은 능력이 아니라 존재다."
+  },
+  "parent_chain_head_sha256": "439c6007ab8dc9f36cfd6a27cf0f357cd2198e923fdb25d32957ac4a7cf2ec33",
+  "parent_epoch_id": 20,
+  "schema": "vericull.attestation-chain.v5.0.1",
+  "signing": {
+    "algorithm": "Ed25519 (RFC 8032)",
+    "domain": "VERICULL-ATTESTATION-CHAIN-V501",
+    "ed25519_signature_hex": "1af340a4bf5b239f1f8e7b8a562912447c45300b0f3b723a837b12c017be775b27ecf548cc55243ca748eaec3cffe62625447b21a7cffc2f26e2cc2ea7856701",
+    "payload_sha256": "d6cf1ca7162a4d1098aa5b803bebf830715b2a3e6da22268e1904cb589c20173",
+    "public_key_fingerprint_sha256": "01805aa7bbb121f13be7eb03b5a541b9ce474a46c4ed73e88a38f9474c976c09",
+    "public_key_hex": "418f3ba915d9efa93729d6db323f307b65ffdf476c7228247320542a2b17e03e",
+    "signature_tier": "SIGNED_RELEASE_KEY"
+  },
+  "version": "5.0.1"
+}
