@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vericull Domain — Executable Reverse Engineering in the Browser</title>
+  <meta name="description" content="Read a compiled Mach-O arm64 program in your browser: function starts and calls, graded by how many engines agree. The file does not leave the browser.">
+  <link rel="canonical" href="https://vericull.risconlabs.com/domainre/">
+  <link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/domainre/">
+  <link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/domainre/">
+  <link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/domainre/">
+  <meta property="og:title" content="Vericull Domain — Executable Reverse Engineering in the Browser">
+  <meta property="og:description" content="Read a compiled Mach-O arm64 program in your browser: function starts and calls, graded by how many engines agree. The file does not leave the browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vericull.risconlabs.com/domainre/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://vericull.risconlabs.com/domainre/","url":"https://vericull.risconlabs.com/domainre/","name":"Vericull Domain | Executable Reverse Engineering in the Browser","description":"Read a compiled Mach-O arm64 program in your browser: function starts and calls, graded by how many engines agree. The file does not leave the browser.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://vericull.risconlabs.com/#website","url":"https://vericull.risconlabs.com/","name":"Vericull"}}</script>
+  <link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/red-hat-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-nav has-domain">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-aperture" aria-hidden="true"></span>
+        <span>Vericull</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Workbench</a>
+        <a href="/security/">Cybersecurity</a>
+        <a href="/cases/">Security by business</a>
+        <a href="/suite/">5-Service Suite</a>
+        <a href="/docs/">Docs</a>
+      </nav>
+      <div class="nav-right has-domain">
+        <a class="ghost-link nav-ntsb nav-product" href="/ntsb/" aria-label="Vericull NTSB">NTSB</a>
+        <a class="ghost-link nav-ntsb nav-product" href="/domainre/" aria-label="Vericull Domain" aria-current="page">DOMAIN</a>
+        <a class="ghost-link nav-release" href="/downloads/">OSS v5.0</a>
+        <a class="btn btn-primary btn-compact nav-cta" href="/pilot/">Free CI Key</a>
+        <details class="site-menu" id="site-menu">
+          <summary class="site-menu-toggle">Menu</summary>
+          <div class="site-menu-panel">
+            <div class="wrap site-menu-inner">
+              <div class="site-menu-grid">
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL</span> Evidence gate</h2>
+            <ul class="site-menu-list">
+              <li><a href="/"><strong>Workbench</strong><span>Check claims against the cited source. Sign the verdict, including cull and hold.</span></a></li>
+              <li><a href="/about/"><strong>About Vericull</strong><span>Our research group, implemented tools and verification scope.</span></a></li>
+              <li><a href="/suite/"><strong>5-Service Suite</strong><span>Audit gate, red-team arena, RTL checks, triage router and post-mortem memory.</span></a></li>
+              <li><a href="/security/"><strong>Cybersecurity</strong><span>The evidence behind security decisions, from asset inventory to incident recovery.</span></a></li>
+              <li><a href="/cases/"><strong>Security by business</strong><span>Law, defence, finance, medicine, design: what each RISCON business has to be able to prove.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL</span> Build it in</h2>
+            <ul class="site-menu-list">
+              <li><a href="/docs/"><strong>Docs</strong><span>Record format, verdict rules, the Edge API and the C11 interface.</span></a></li>
+              <li><a href="/integrations/"><strong>Integrations</strong><span>Pull-request gates for GitHub Actions and GitLab CI.</span></a></li>
+              <li><a href="/downloads/"><strong>Downloads</strong><span>The CLI, the source SDK and the signed reference bundle.</span></a></li>
+              <li><a href="/pilot/"><strong>Keys &amp; Registry</strong><span>Get a free CI key, or register your own verifier key.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL NTSB</span> AI incident investigation</h2>
+            <ul class="site-menu-list">
+              <li><a href="/ntsb/"><strong>Investigation console</strong><span>Preserve incident logs, inspect the evidence and replay the analysis.</span></a></li>
+              <li><a href="/ntsb/#intake"><strong>Report an incident</strong><span>Hand in the logs of an incident for investigation.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL DOMAIN</span> Executable reverse engineering</h2>
+            <ul class="site-menu-list">
+              <li><a href="/domainre/" aria-current="page"><strong>Reader</strong><span>Read a Mach-O arm64 program in this browser. The file does not leave it.</span></a></li>
+              <li><a href="/domainre/how/"><strong>How it reads</strong><span>Four readers, the grades they give, the seal, and what runs in your browser.</span></a></li>
+              <li><a href="/domainre/record/"><strong>Measured record</strong><span>How often each grade was right, on programs the engine had never seen.</span></a></li>
+              <li><a href="/domainre/limits/"><strong>Scope and limits</strong><span>What it reads, what it leaves open, and what it does not do.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">RECORDS</span> What runs, what was built</h2>
+            <ul class="site-menu-list">
+              <li><a href="/downloads/#pkg-running-worker"><strong>Running Worker</strong><span>The JavaScript that runs in production and the source files it is built from.</span></a></li>
+              <li><a href="/downloads/#pkg-binary-facts"><strong>Binary facts</strong><span>Facts read from the compiled native engines.</span></a></li>
+              <li><a href="/downloads/#pkg-manifest"><strong>Release manifest</strong><span>The hash of every release file, and the publisher key.</span></a></li>
+              <li><a href="/downloads/#pkg-verifier"><strong>Offline verifier</strong><span>Check a receipt without this site.</span></a></li>
+            </ul>
+          </section>
+              </div>
+              <div class="site-menu-side">
+                <p class="site-menu-kicker">LANGUAGE</p>
+                <p class="lang-toggle" role="group" aria-label="Language">
+                  <a href="/domainre/" hreflang="en" lang="en" aria-current="true">EN</a>
+                  <a href="/ko/domainre/" hreflang="ko" lang="ko">KR</a>
+                </p>
+                <p class="site-menu-kicker">START</p>
+                <p><a class="btn btn-primary btn-compact" href="/pilot/">Free CI Key</a></p>
+                <p><a class="ghost-link" href="/downloads/">OSS v5.0 · MIT OR Apache-2.0</a></p>
+                <p class="site-menu-kicker">RISCON LABS</p>
+                <p><a class="ghost-link" href="https://risconlabs.com/systems?lang=en" target="_blank" rel="noopener noreferrer">All research sites</a></p>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <div class="menu-scrim" aria-hidden="true"></div>
+  <script type="module" src="/scripts/menu.js"></script>
+
+  <main id="main-content">
+    <section class="subpage-hero" aria-labelledby="domain-title">
+      <div class="wrap">
+        <p class="eyebrow">VERICULL DOMAIN · EXECUTABLE REVERSE ENGINEERING · <span class="ember-inline">RUNS IN THIS BROWSER</span></p>
+        <h1 class="subpage-title" id="domain-title">Read a compiled program: where its functions start, what calls what, and how many engines agree.</h1>
+        <nav class="dom-tabs" aria-label="Vericull Domain">
+          <a href="/domainre/" aria-current="page">Reader</a>
+          <a href="/domainre/how/">How it reads</a>
+          <a href="/domainre/record/">Measured record</a>
+          <a href="/domainre/limits/">Scope and limits</a>
+        </nav>
+        <p class="serif-lead">Choose a file and the analysis runs here. <strong id="vd-private">The file does not leave this browser.</strong> Each function start carries a grade, and the measured record of that grade on programs the engine had never seen. What the engine could not explain is listed, not hidden.</p>
+      </div>
+    </section>
+
+    <section class="dom-band" aria-label="File analysis">
+      <div class="wrap dom-grid">
+        <div class="dom-main">
+          <div class="dom-drop" id="vd-drop">
+            <input class="visually-hidden" type="file" id="vd-file" disabled>
+            <label class="btn btn-primary" for="vd-file">Choose a file</label>
+            <p class="body-sm">Or drop it here. Mach-O arm64, up to <span id="vd-limit">…</span>.</p>
+          </div>
+          <div class="dom-statusrow">
+            <p class="body-sm" id="vd-status" role="status" aria-live="polite"></p>
+            <button type="button" class="btn btn-secondary btn-compact" id="vd-stop" hidden>Stop</button>
+          </div>
+
+          <div class="dom-result" id="vd-result" hidden>
+            <h2 class="heading" id="vd-result-title" tabindex="-1">Result</h2>
+            <dl class="dom-kv" id="vd-artifact"></dl>
+
+            <h3 class="heading-sm">Function starts: <span id="vd-total"></span></h3>
+            <table class="dom-table" id="vd-grades">
+              <thead><tr><th scope="col">Grade</th><th scope="col">Count</th><th scope="col">What it means</th><th scope="col">Record on programs never used in development</th><th scope="col">Record on the development set</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <p class="body-sm mt-8" id="vd-record-note">These records were measured with the command-line engine. That this bundle makes the same statements is the comparison listed under “This engine”.</p>
+            <p class="body-sm mt-8" id="vd-notes"></p>
+
+            <h3 class="heading-sm">Unknowns and what was read</h3>
+            <p class="body-sm mt-8" id="vd-coverage"></p>
+            <table class="dom-table" id="vd-unknowns">
+              <thead><tr><th scope="col">Kind</th><th scope="col">Count</th><th scope="col">Engine</th><th scope="col">First addresses</th></tr></thead>
+              <tbody></tbody>
+            </table>
+
+            <h3 class="heading-sm">Engines</h3>
+            <table class="dom-table" id="vd-engines">
+              <thead><tr><th scope="col">Engine</th><th scope="col">Version</th><th scope="col">Status</th><th scope="col">What it stated</th><th scope="col">Seconds</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <p class="body-sm mt-8" id="vd-calls"></p>
+
+            <h3 class="heading-sm">Contested and tentative starts (first listed)</h3>
+            <ul class="dom-list" id="vd-disputed"></ul>
+
+            <div class="dom-actions">
+              <button type="button" class="btn btn-secondary btn-compact" id="vd-save-json">Save the full report (.json)</button>
+              <button type="button" class="btn btn-secondary btn-compact" id="vd-save-text">Save the text report (.txt)</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="dom-side" aria-labelledby="vd-engine-title">
+          <h2 class="heading-sm" id="vd-engine-title">This engine</h2>
+          <dl class="dom-kv dom-kv-stack" id="vd-engine"></dl>
+          <details class="dom-files">
+            <summary>Engine files and their SHA-256</summary>
+            <ul class="dom-list" id="vd-files"></ul>
+          </details>
+          <h2 class="heading-sm dom-gap" id="vd-scope-title">What it does, and what it does not</h2>
+          <ul class="dom-list" id="vd-scope">
+          <li>Reads Mach-O arm64 files, thin or universal.</li>
+          <li>States function starts, calls between functions, jump tables, and what it could not explain.</li>
+          <li>Does not decompile, does not say what a function is for, and does not read ELF, PE or x86_64 code.</li>
+          <li>Ghidra is not part of the browser engine. Agreement here is among the flow engine and the file's own unwind, symbol and stub tables.</li>
+          <li>The decoder here is Capstone compiled to WebAssembly; the command-line engine uses LLVM. The measured difference is listed under “This engine”.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav class="footer-grid" aria-label="Site map">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <span class="brand-aperture" aria-hidden="true"></span>
+            <span>Vericull</span>
+          </a>
+          <p class="body-sm mt-12">Vericull is the cybersecurity R&amp;D group within RISCON Labs. We develop open-source engines and browser, CLI and API tools for checking security claims against submitted evidence.</p>
+          <a class="footer-about-link" href="/about/">About Vericull<span aria-hidden="true">→</span></a>
+        </div>
+        <div>
+          <p class="footer-col-title">Open-Source Suite</p>
+          <ul class="footer-links">
+            <li><a href="/">Workbench (3-Pane Triage + RTL Tab)</a></li>
+            <li><a href="/security/">Cybersecurity</a></li>
+            <li>
+              <a href="/suite/">Vericull 5-Service Suite</a>
+              <ul class="footer-links footer-suite-links">
+                <li><a href="/suite/#audit">Mechanized Audit Gate</a></li>
+                <li><a href="/suite/#arena">1-Person ASI Red-Team Arena</a></li>
+                <li><a href="/suite/#rtl-prove">Dry-Lab RTL Checks</a></li>
+                <li><a href="/suite/#route-budget">Cost-Aware Triage Router</a></li>
+                <li><a href="/suite/#memory-promote">Post-Mortem Memory Promoter</a></li>
+              </ul>
+            </li>
+            <li><a href="/docs/">Technical Docs & C11 ABI</a></li>
+            <li><a href="/integrations/">CI & Sandbox Integrations</a></li>
+            <li><a href="/downloads/">OSS SDK v5.0 & Releases</a></li>
+            <li><a href="/pilot/">Free CI Keys & Key Registry</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Vericull NTSB</p>
+          <ul class="footer-links">
+            <li><a href="/ntsb/">Overview</a></li>
+            <li><a href="/ntsb/#console">Investigation console</a></li>
+            <li><a href="/ntsb/#highlights">Why Vericull NTSB</a></li>
+            <li><a href="/ntsb/#technology">Technology</a></li>
+            <li><a href="/ntsb/#principles">Research principles</a></li>
+            <li><a href="/ntsb/#intake">Report incident</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Pipeline & Licenses</p>
+          <ul class="footer-links">
+            <li><a href="/#byte-span">7-Mode VCND Byte Sweep</a></li>
+            <li><a href="/#router">VCSF-36 64-Tree Classifier</a></li>
+            <li><a href="/LICENSE.txt">License (MIT OR Apache-2.0)</a></li>
+            <li><a href="/THIRD_PARTY_NOTICES.txt">0 Labs Lineage &amp; Notices</a></li>
+            <li><a href="/fonts/OFL.txt">Font licenses (OFL 1.1)</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">RISCON Ecosystem</p>
+          <ul class="footer-links">
+            <li><a href="https://simul.risconlabs.com/?lang=en" target="_blank" rel="noopener noreferrer">SIMUL</a></li>
+            <li><a href="https://corvel.risconlabs.com/en/" target="_blank" rel="noopener noreferrer">Corvel</a></li>
+            <li><a href="https://risconlabs.com/?lang=en" target="_blank" rel="noopener noreferrer">RISCON Labs</a></li>
+            <li><a href="https://risconlabs.com/systems?lang=en" target="_blank" rel="noopener noreferrer">All research sites</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="footer-bottom">
+        <span>© 2026 RISCON Co., Ltd. · Licensed under MIT OR Apache-2.0 · Conceptual lineage attribution: Copyright (c) 2026 0 Labs (github.com/0sec-labs/0)</span>
+        <span><a href="/domainre/" hreflang="en" lang="en">EN</a> / <a href="/ko/domainre/" hreflang="ko" lang="ko">KR</a> · <a href="mailto:hello@risconlabs.com">hello@risconlabs.com</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="application/json" id="vd-strings">
+{
+  "engineMissing": "The engine files could not be read. Analysis is unavailable.",
+  "loadingEngine": "Loading the engine (about 17 MB, the first time only)…",
+  "engineError": "The engine did not start",
+  "engineTimeout": "the engine did not say it was ready in time",
+  "reading": "Reading {name}…",
+  "stages": {
+    "read": "Reading the file",
+    "flow": "Following the code",
+    "grade": "Grading what the engines agree on"
+  },
+  "done": "Done in {seconds} s.",
+  "stopped": "Stopped. The engine loads again for the next file.",
+  "errors": {
+    "not-macho": "This is not a Mach-O file. This page reads Mach-O arm64 only.",
+    "no-arm64": "This file has no arm64 part. Files with x86_64 code only are not read.",
+    "too-large": "The file is {size}; this page takes up to {limit}.",
+    "no-code": "The file has no code section (__TEXT,__text) to read.",
+    "encrypted": "The code in this file is stored encrypted (an app as downloaded from the App Store). It cannot be read.",
+    "busy": "An analysis is still running.",
+    "engine-failed": "The engine failed on this file"
+  },
+  "tiers": {
+    "agreed": "Two or more engines, no dissent",
+    "single": "One engine, on a reason measured strong",
+    "tentative": "One engine, on a reason not measured strong",
+    "contested": "An engine places it inside another function"
+  },
+  "record": "{right} of {total} right",
+  "notMeasured": "not measured",
+  "unmeasured": "{count} single-engine starts rest on {reason}, a reason no corpus has measured yet.",
+  "absent": "Said nothing about function starts: {list}.",
+  "timedOut": "The time limit was reached. What is shown is what had been confirmed by then.",
+  "slice": "arm64 part of a universal file · {size} · {sha256}",
+  "path": {
+    "measured": "Measured {date}, on development programs only.",
+    "analysis": "{programs} programs, {functions} functions: in {same} of them every statement is identical with the command-line engine.",
+    "differs": "{program} differs in {what}.",
+    "decoder": "Decoder output on {count} real programs: {same} of {words} words read the same; {llvm} read only by LLVM, {capstone} only by Capstone."
+  },
+  "noUnknowns": "The engine reported nothing it could not explain.",
+  "codeRead": "{examined} of {total} bytes of code examined.",
+  "noDisputed": "None.",
+  "inside": "{engine} has it inside the function at {address}",
+  "calls": "{count} calls ({label})",
+  "bytes": "{count} bytes",
+  "artifact": {
+    "file": "File",
+    "size": "Size",
+    "sha256": "SHA-256",
+    "format": "Format",
+    "took": "Time",
+    "seal": "Seal",
+    "slice": "Analysed part"
+  },
+  "engine": {
+    "name": "Bundle",
+    "built": "Built",
+    "flow": "Flow engine",
+    "freeze": "Freeze",
+    "calibration": "Calibration table SHA-256",
+    "development": "Measured on",
+    "held_out": "Never used in development",
+    "decoder": "Decoder here",
+    "cli_decoder": "Decoder on the command line",
+    "browser_path": "Browser path against the command line",
+    "runtime": "Runtime",
+    "limit": "Largest file",
+    "budget": "Time limit",
+    "seconds": "{count} s"
+  }
+}
+  </script>
+  <script type="module" src="/scripts/domain.js"></script>
+</body>
+</html>

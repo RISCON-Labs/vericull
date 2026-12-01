@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vericull Domain — Scope and Limits</title>
+  <meta name="description" content="What it reads, what it leaves open, and what it does not do.">
+  <link rel="canonical" href="https://vericull.risconlabs.com/domainre/limits/">
+  <link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/domainre/limits/">
+  <link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/domainre/limits/">
+  <link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/domainre/limits/">
+  <meta property="og:title" content="Vericull Domain — Scope and Limits">
+  <meta property="og:description" content="What it reads, what it leaves open, and what it does not do.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vericull.risconlabs.com/domainre/limits/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://vericull.risconlabs.com/domainre/limits/","url":"https://vericull.risconlabs.com/domainre/limits/","name":"Vericull Domain | Scope and Limits","description":"What it reads, what it leaves open, and what it does not do.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://vericull.risconlabs.com/#website","url":"https://vericull.risconlabs.com/","name":"Vericull"}}</script>
+  <link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/red-hat-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-nav has-domain">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-aperture" aria-hidden="true"></span>
+        <span>Vericull</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Workbench</a>
+        <a href="/security/">Cybersecurity</a>
+        <a href="/cases/">Security by business</a>
+        <a href="/suite/">5-Service Suite</a>
+        <a href="/docs/">Docs</a>
+      </nav>
+      <div class="nav-right has-domain">
+        <a class="ghost-link nav-ntsb nav-product" href="/ntsb/" aria-label="Vericull NTSB">NTSB</a>
+        <a class="ghost-link nav-ntsb nav-product" href="/domainre/" aria-label="Vericull Domain" aria-current="page">DOMAIN</a>
+        <a class="ghost-link nav-release" href="/downloads/">OSS v5.0</a>
+        <a class="btn btn-primary btn-compact nav-cta" href="/pilot/">Free CI Key</a>
+        <details class="site-menu" id="site-menu">
+          <summary class="site-menu-toggle">Menu</summary>
+          <div class="site-menu-panel">
+            <div class="wrap site-menu-inner">
+              <div class="site-menu-grid">
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL</span> Evidence gate</h2>
+            <ul class="site-menu-list">
+              <li><a href="/"><strong>Workbench</strong><span>Check claims against the cited source. Sign the verdict, including cull and hold.</span></a></li>
+              <li><a href="/about/"><strong>About Vericull</strong><span>Our research group, implemented tools and verification scope.</span></a></li>
+              <li><a href="/suite/"><strong>5-Service Suite</strong><span>Audit gate, red-team arena, RTL checks, triage router and post-mortem memory.</span></a></li>
+              <li><a href="/security/"><strong>Cybersecurity</strong><span>The evidence behind security decisions, from asset inventory to incident recovery.</span></a></li>
+              <li><a href="/cases/"><strong>Security by business</strong><span>Law, defence, finance, medicine, design: what each RISCON business has to be able to prove.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL</span> Build it in</h2>
+            <ul class="site-menu-list">
+              <li><a href="/docs/"><strong>Docs</strong><span>Record format, verdict rules, the Edge API and the C11 interface.</span></a></li>
+              <li><a href="/integrations/"><strong>Integrations</strong><span>Pull-request gates for GitHub Actions and GitLab CI.</span></a></li>
+              <li><a href="/downloads/"><strong>Downloads</strong><span>The CLI, the source SDK and the signed reference bundle.</span></a></li>
+              <li><a href="/pilot/"><strong>Keys &amp; Registry</strong><span>Get a free CI key, or register your own verifier key.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL NTSB</span> AI incident investigation</h2>
+            <ul class="site-menu-list">
+              <li><a href="/ntsb/"><strong>Investigation console</strong><span>Preserve incident logs, inspect the evidence and replay the analysis.</span></a></li>
+              <li><a href="/ntsb/#intake"><strong>Report an incident</strong><span>Hand in the logs of an incident for investigation.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL DOMAIN</span> Executable reverse engineering</h2>
+            <ul class="site-menu-list">
+              <li><a href="/domainre/"><strong>Reader</strong><span>Read a Mach-O arm64 program in this browser. The file does not leave it.</span></a></li>
+              <li><a href="/domainre/how/"><strong>How it reads</strong><span>Four readers, the grades they give, the seal, and what runs in your browser.</span></a></li>
+              <li><a href="/domainre/record/"><strong>Measured record</strong><span>How often each grade was right, on programs the engine had never seen.</span></a></li>
+              <li><a href="/domainre/limits/" aria-current="page"><strong>Scope and limits</strong><span>What it reads, what it leaves open, and what it does not do.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">RECORDS</span> What runs, what was built</h2>
+            <ul class="site-menu-list">
+              <li><a href="/downloads/#pkg-running-worker"><strong>Running Worker</strong><span>The JavaScript that runs in production and the source files it is built from.</span></a></li>
+              <li><a href="/downloads/#pkg-binary-facts"><strong>Binary facts</strong><span>Facts read from the compiled native engines.</span></a></li>
+              <li><a href="/downloads/#pkg-manifest"><strong>Release manifest</strong><span>The hash of every release file, and the publisher key.</span></a></li>
+              <li><a href="/downloads/#pkg-verifier"><strong>Offline verifier</strong><span>Check a receipt without this site.</span></a></li>
+            </ul>
+          </section>
+              </div>
+              <div class="site-menu-side">
+                <p class="site-menu-kicker">LANGUAGE</p>
+                <p class="lang-toggle" role="group" aria-label="Language">
+                  <a href="/domainre/limits/" hreflang="en" lang="en" aria-current="true">EN</a>
+                  <a href="/ko/domainre/limits/" hreflang="ko" lang="ko">KR</a>
+                </p>
+                <p class="site-menu-kicker">START</p>
+                <p><a class="btn btn-primary btn-compact" href="/pilot/">Free CI Key</a></p>
+                <p><a class="ghost-link" href="/downloads/">OSS v5.0 · MIT OR Apache-2.0</a></p>
+                <p class="site-menu-kicker">RISCON LABS</p>
+                <p><a class="ghost-link" href="https://risconlabs.com/systems?lang=en" target="_blank" rel="noopener noreferrer">All research sites</a></p>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <div class="menu-scrim" aria-hidden="true"></div>
+  <script type="module" src="/scripts/menu.js"></script>
+
+  <main id="main-content">
+    <section class="subpage-hero" aria-labelledby="domain-doc-title">
+      <div class="wrap">
+        <p class="eyebrow">VERICULL DOMAIN · EXECUTABLE REVERSE ENGINEERING</p>
+        <h1 class="subpage-title" id="domain-doc-title">What it reads, what it leaves open, and what it does not do.</h1>
+        <p class="serif-lead">A reader that says where it stopped is more use than one that looks complete. Everything the engine could not explain is listed with the result.</p>
+        <nav class="dom-tabs" aria-label="Vericull Domain">
+          <a href="/domainre/">Reader</a>
+          <a href="/domainre/how/">How it reads</a>
+          <a href="/domainre/record/">Measured record</a>
+          <a href="/domainre/limits/" aria-current="page">Scope and limits</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="dom-band" aria-label="What it reads, what it leaves open, and what it does not do.">
+      <div class="wrap dom-doc">
+          <h2 class="heading">What it does</h2>
+          <ul class="dom-list">
+            <li>Reads Mach-O arm64 files, thin or universal, up to 8 MB. From a universal file it takes the arm64 part and says so.</li>
+            <li>States function starts, calls between functions, jump tables, and what it could not explain.</li>
+            <li>Stops after 600 seconds and shows what it had confirmed by then.</li>
+          </ul>
+          <h2 class="heading dom-gap">What it does not do</h2>
+          <ul class="dom-list">
+            <li>Does not decompile, and does not say what a function is for.</li>
+            <li>Does not read ELF, PE or x86_64 code.</li>
+            <li>Cannot read an app whose code is stored encrypted, as downloaded from the App Store.</li>
+            <li>Does not upload the file, and keeps nothing after the page is closed.</li>
+          </ul>
+
+          <h2 class="heading dom-gap">What it leaves open</h2>
+          <p class="body-sm mt-8">These 6 kinds are the whole list. Each appears in a result with a count and the first addresses.</p>
+          <table class="dom-table" id="vd-unknown-kinds"><thead><tr><th scope="col">Kind</th><th scope="col">What it is</th></tr></thead><tbody>
+            <tr><td data-label="Kind"><code>indirect-jump</code></td><td data-label="What it is">A jump through a pointer. Where it goes is decided while the program runs.</td></tr>
+            <tr><td data-label="Kind"><code>unresolved-jump</code></td><td data-label="What it is">A switch whose table could not be read.</td></tr>
+            <tr><td data-label="Kind"><code>possible-tail-jump</code></td><td data-label="What it is">A jump that may be a call to another function made at the very end of this one.</td></tr>
+            <tr><td data-label="Kind"><code>runs-into</code></td><td data-label="What it is">A function that runs straight into the next one without returning.</td></tr>
+            <tr><td data-label="Kind"><code>opaque-bytes</code></td><td data-label="What it is">Bytes in the code section that are not instructions.</td></tr>
+            <tr><td data-label="Kind"><code>traps-outside-functions</code></td><td data-label="What it is">Trap instructions that belong to no function.</td></tr>
+          </tbody></table>
+
+          <h2 class="heading dom-gap">Where to be careful</h2>
+          <ul class="dom-list">
+            <li>A tentative start is a lead, not a finding: on never-seen programs 59 of 1,160 were right.</li>
+            <li>Single-engine starts that rest on import stubs carry a reason no corpus has measured yet. The result says how many there are.</li>
+            <li>The decoder here differs from the command line's. The measured difference is on the Measured record page.</li>
+          </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav class="footer-grid" aria-label="Site map">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <span class="brand-aperture" aria-hidden="true"></span>
+            <span>Vericull</span>
+          </a>
+          <p class="body-sm mt-12">Vericull is the cybersecurity R&amp;D group within RISCON Labs. We develop open-source engines and browser, CLI and API tools for checking security claims against submitted evidence.</p>
+          <a class="footer-about-link" href="/about/">About Vericull<span aria-hidden="true">→</span></a>
+        </div>
+        <div>
+          <p class="footer-col-title">Open-Source Suite</p>
+          <ul class="footer-links">
+            <li><a href="/">Workbench (3-Pane Triage + RTL Tab)</a></li>
+            <li><a href="/security/">Cybersecurity</a></li>
+            <li>
+              <a href="/suite/">Vericull 5-Service Suite</a>
+              <ul class="footer-links footer-suite-links">
+                <li><a href="/suite/#audit">Mechanized Audit Gate</a></li>
+                <li><a href="/suite/#arena">1-Person ASI Red-Team Arena</a></li>
+                <li><a href="/suite/#rtl-prove">Dry-Lab RTL Checks</a></li>
+                <li><a href="/suite/#route-budget">Cost-Aware Triage Router</a></li>
+                <li><a href="/suite/#memory-promote">Post-Mortem Memory Promoter</a></li>
+              </ul>
+            </li>
+            <li><a href="/docs/">Technical Docs & C11 ABI</a></li>
+            <li><a href="/integrations/">CI & Sandbox Integrations</a></li>
+            <li><a href="/downloads/">OSS SDK v5.0 & Releases</a></li>
+            <li><a href="/pilot/">Free CI Keys & Key Registry</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Vericull NTSB</p>
+          <ul class="footer-links">
+            <li><a href="/ntsb/">Overview</a></li>
+            <li><a href="/ntsb/#console">Investigation console</a></li>
+            <li><a href="/ntsb/#highlights">Why Vericull NTSB</a></li>
+            <li><a href="/ntsb/#technology">Technology</a></li>
+            <li><a href="/ntsb/#principles">Research principles</a></li>
+            <li><a href="/ntsb/#intake">Report incident</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Pipeline & Licenses</p>
+          <ul class="footer-links">
+            <li><a href="/#byte-span">7-Mode VCND Byte Sweep</a></li>
+            <li><a href="/#router">VCSF-36 64-Tree Classifier</a></li>
+            <li><a href="/LICENSE.txt">License (MIT OR Apache-2.0)</a></li>
+            <li><a href="/THIRD_PARTY_NOTICES.txt">0 Labs Lineage &amp; Notices</a></li>
+            <li><a href="/fonts/OFL.txt">Font licenses (OFL 1.1)</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">RISCON Ecosystem</p>
+          <ul class="footer-links">
+            <li><a href="https://simul.risconlabs.com/?lang=en" target="_blank" rel="noopener noreferrer">SIMUL</a></li>
+            <li><a href="https://corvel.risconlabs.com/en/" target="_blank" rel="noopener noreferrer">Corvel</a></li>
+            <li><a href="https://risconlabs.com/?lang=en" target="_blank" rel="noopener noreferrer">RISCON Labs</a></li>
+            <li><a href="https://risconlabs.com/systems?lang=en" target="_blank" rel="noopener noreferrer">All research sites</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="footer-bottom">
+        <span>© 2026 RISCON Co., Ltd. · Licensed under MIT OR Apache-2.0 · Conceptual lineage attribution: Copyright (c) 2026 0 Labs (github.com/0sec-labs/0)</span>
+        <span><a href="/domainre/limits/" hreflang="en" lang="en">EN</a> / <a href="/ko/domainre/limits/" hreflang="ko" lang="ko">KR</a> · <a href="mailto:hello@risconlabs.com">hello@risconlabs.com</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

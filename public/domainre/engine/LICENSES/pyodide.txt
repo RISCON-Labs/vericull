@@ -1,0 +1,2 @@
+Pyodide 314.0.7 is distributed under the Mozilla Public License 2.0: https://github.com/pyodide/pyodide/blob/main/LICENSE
+The files under pyodide/314.0.7/ are the unmodified release files of the npm package pyodide 314.0.7.

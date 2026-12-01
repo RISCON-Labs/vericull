@@ -25,6 +25,30 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/docs/"/>
   </url>
   <url>
+    <loc>https://vericull.risconlabs.com/domainre/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/domainre/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/domainre/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/domainre/"/>
+  </url>
+  <url>
+    <loc>https://vericull.risconlabs.com/domainre/how/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/domainre/how/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/domainre/how/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/domainre/how/"/>
+  </url>
+  <url>
+    <loc>https://vericull.risconlabs.com/domainre/limits/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/domainre/limits/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/domainre/limits/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/domainre/limits/"/>
+  </url>
+  <url>
+    <loc>https://vericull.risconlabs.com/domainre/record/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/domainre/record/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/domainre/record/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/domainre/record/"/>
+  </url>
+  <url>
     <loc>https://vericull.risconlabs.com/downloads/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/downloads/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/downloads/"/>
@@ -83,6 +107,30 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/docs/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/docs/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/docs/"/>
+  </url>
+  <url>
+    <loc>https://vericull.risconlabs.com/ko/domainre/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/domainre/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/domainre/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/domainre/"/>
+  </url>
+  <url>
+    <loc>https://vericull.risconlabs.com/ko/domainre/how/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/domainre/how/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/domainre/how/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/domainre/how/"/>
+  </url>
+  <url>
+    <loc>https://vericull.risconlabs.com/ko/domainre/limits/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/domainre/limits/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/domainre/limits/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/domainre/limits/"/>
+  </url>
+  <url>
+    <loc>https://vericull.risconlabs.com/ko/domainre/record/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/domainre/record/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/domainre/record/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/domainre/record/"/>
   </url>
   <url>
     <loc>https://vericull.risconlabs.com/ko/downloads/</loc>

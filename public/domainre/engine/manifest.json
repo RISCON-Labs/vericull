@@ -1,0 +1,330 @@
+{
+  "name": "Vericull Domain engine",
+  "built": "2026-11-14",
+  "engine": {
+    "flow": "0.5.2",
+    "freeze": "sixth freeze, 2026-11-14",
+    "frozen_files": {
+      "domainre/adjudicate.py": "82ec3f907307fd90130da3b96c5ba4245ecff64385e67846a2f270694593634f",
+      "domainre/calibration.json": "a6c7b8d2085e53654fea232316571caaa01a4c01f9cfcff80af91a0e1a1353ec",
+      "domainre/engines/__init__.py": "309bd4934135656404595f6365efcd9a02c772422d17ea9be463bf9653b6cca5",
+      "domainre/engines/flow.py": "6c96562363f9e2aaeb3552b1d12323b29d980a584b462d4d0874c8fb75425912",
+      "domainre/engines/ghidra.py": "39bfe6f430a31ee870de955dbdec8d23677a1c47fbeec1d3fb615db1a1647842",
+      "domainre/engines/objdump.py": "05868aa1e38661f46585723051e18c1b1aedc07244816e066c88559b52090b2c",
+      "domainre/engines/tables.py": "c6b6e1e02c9949d2fc02c229a3c3d41d3ba65e2238bcfce099f65f64a17ca80b",
+      "domainre/engines/words.py": "e3f62a8cc50e24969465f15edb88dc435c18a70882691d3d41c5fd38a242ad8a",
+      "domainre/facts.py": "ac135510b9e15a62bbd699ec444e2c58d895fba6d13221966cb3a84629d94957",
+      "domainre/native.py": "0608f2e98651d1c5d4da2f3253f37b9147a347cdd356988722f6a0a5cdbb14d5"
+    },
+    "browser_files": {
+      "domainre/engines/llvm.py": "01645913ab3d52c141026d82cf24ed8036f9f535e32d5776a6a0c6a26fc9bebe",
+      "domainre/engines/macho.py": "32318c9057d27f51c9fe1d6bd4a84c2d62fd222e0b816b29e7f4e4c331e530b1",
+      "domainre/engines/capstone_text.py": "9f64f7479cda40b3adc5039c02acce6ebbc5e578645e1ebb1143512ad7391137",
+      "domainre/web.py": "308fd7b447dd0be6ff54c209e90e60f1710ce3978646a4435ed1bed07f2083d7"
+    }
+  },
+  "calibration": {
+    "sha256": "a6c7b8d2085e53654fea232316571caaa01a4c01f9cfcff80af91a0e1a1353ec",
+    "development": "development set: 44 built C and C++ targets and 22 installed programs in C, C++, Rust, Go and Swift: 66 targets, 373384 functions, measured 2026-11-14",
+    "held_out": "validation set 3: eleven installed programs in Swift, Rust, Go, C and C++, none of them used in development: 11 targets, 148102 functions, measured 2026-11-14"
+  },
+  "decoder": {
+    "name": "capstone",
+    "package": "@alexaltea/capstone-js 5.0.9",
+    "wasm_sha256": "2e71bc203418c273c10c9f21fece3a000a616c96810839dc83eda4c5ca86bf2e",
+    "command_line_decoder": "llvm-c (the toolchain's libLTO)"
+  },
+  "pyodide": {
+    "version": "314.0.7",
+    "path": "pyodide/314.0.7/"
+  },
+  "limits": {
+    "max_bytes": 8388608,
+    "budget_seconds": 600,
+    "takes": "Mach-O arm64, thin or universal",
+    "reads": "function starts, calls between functions, jump tables, what it could not explain"
+  },
+  "browser_path": {
+    "measured": "2026-11-14",
+    "what": "the packed analysis (Capstone decoder with rewritten text, file records parsed from bytes) against the frozen analysis (LLVM decoder, system tools), on development programs only: the blind copies kept under validation/re-core-0.5",
+    "decoder_text": {
+      "real_programs": {
+        "programs": [
+          "jq",
+          "git",
+          "ripgrep",
+          "go",
+          "pearcleaner",
+          "x264",
+          "rav1e",
+          "swig"
+        ],
+        "words_read_by_either_decoder": 5386177,
+        "same_mnemonic_operands_and_branch_target": 5386176,
+        "read_only_by_llvm": 1,
+        "read_only_by_capstone": 0,
+        "the_difference": "one word in the Go program (0x100001050) that LLVM reads as stgp, a memory-tagging store, and Capstone 5.0 does not read"
+      },
+      "random_words": {
+        "seed": 20261114,
+        "words": 3000000,
+        "read_by_neither": 1828966,
+        "read_by_both": 1060876,
+        "same_mnemonic_operands_and_branch_target": 1047472,
+        "text_differs_in_scalable_vector_or_matrix_instructions": 13136,
+        "text_differs_elsewhere": 268,
+        "read_only_by_llvm": 110158,
+        "read_only_by_capstone": 0
+      },
+      "reading": "LLVM is asked for every extension and so reads instruction sets no Apple processor has (FEAT_CMPBR, LSFE, THE, SME2, SVE2.1 and others): that is the 110,158. Capstone 5.0 does not read them and nothing invents them. The text that still differs is in instructions whose operands the analysis never reads. What these differences do to the analysis is measured on whole programs, not argued from here."
+    },
+    "file_records": "SUMMARY: 35 programs checked (0 missing), 430/430 function results equal, all equal; damaged-input checks all passed",
+    "analysis": {
+      "programs": 24,
+      "functions": 186706,
+      "programs_with_every_statement_identical": 23,
+      "programs_that_differ": [
+        {
+          "program": "docker-credential-osxkeychain",
+          "differs": {
+            "flow:unknown": [
+              2,
+              1
+            ]
+          }
+        }
+      ],
+      "frozen": {
+        "flow_alone": {
+          "right": 186225,
+          "wrong": 491,
+          "missed": 481
+        },
+        "tiers": {
+          "agreed": {
+            "right": 101294,
+            "wrong": 0
+          },
+          "single": {
+            "right": 84922,
+            "wrong": 284
+          },
+          "contested": {
+            "right": 166,
+            "wrong": 0
+          },
+          "tentative": {
+            "right": 80,
+            "wrong": 207
+          }
+        }
+      },
+      "browser": {
+        "flow_alone": {
+          "right": 186225,
+          "wrong": 491,
+          "missed": 481
+        },
+        "tiers": {
+          "agreed": {
+            "right": 101294,
+            "wrong": 0
+          },
+          "single": {
+            "right": 84922,
+            "wrong": 284
+          },
+          "contested": {
+            "right": 166,
+            "wrong": 0
+          },
+          "tentative": {
+            "right": 80,
+            "wrong": 207
+          }
+        }
+      },
+      "within_the_upload_limit": {
+        "programs": 21,
+        "functions": 147261,
+        "frozen": {
+          "flow_alone": {
+            "right": 146876,
+            "wrong": 448,
+            "missed": 385
+          },
+          "tiers": {
+            "agreed": {
+              "right": 76203,
+              "wrong": 0
+            },
+            "single": {
+              "right": 70666,
+              "wrong": 262
+            },
+            "contested": {
+              "right": 163,
+              "wrong": 0
+            },
+            "tentative": {
+              "right": 78,
+              "wrong": 186
+            }
+          }
+        },
+        "browser": {
+          "flow_alone": {
+            "right": 146876,
+            "wrong": 448,
+            "missed": 385
+          },
+          "tiers": {
+            "agreed": {
+              "right": 76203,
+              "wrong": 0
+            },
+            "single": {
+              "right": 70666,
+              "wrong": 262
+            },
+            "contested": {
+              "right": 163,
+              "wrong": 0
+            },
+            "tentative": {
+              "right": 78,
+              "wrong": 186
+            }
+          }
+        }
+      }
+    },
+    "in_webassembly": [
+      {
+        "program": "git",
+        "bytes": 3377008,
+        "seconds": 16.8,
+        "wasm_heap_mb": 406,
+        "seal": "4f7f55e6ceff14ba512b9408dca57b2ec666a5a9762713a8bfd6d736256e4400",
+        "same_seal_as_command_line": true
+      },
+      {
+        "program": "pearcleaner",
+        "bytes": 7056480,
+        "seconds": 76.1,
+        "wasm_heap_mb": 701,
+        "seal": "492a9bae1176c57bf9186a04ac01a17986c8a1d8c4e8d8ef64911cad118efc31",
+        "same_seal_as_command_line": true
+      },
+      {
+        "program": "tmux",
+        "bytes": 1070432,
+        "seconds": 4.9,
+        "wasm_heap_mb": 113,
+        "seal": "a4e0907147c134bb230ca0b4cd4d81a792774a6396e9eb370de741dd3420dd0f",
+        "same_seal_as_command_line": true
+      }
+    ],
+    "in_a_browser": {
+      "browser": "Chromium 156 (ego lite), driven through the DevTools protocol, 2026-11-14, on the development Mac with other work running",
+      "note": "The same WebAssembly Python under Node ran these three to four times faster (see in_webassembly). A browser under automation runs WebAssembly slower than one a visitor uses; a visitor's time should lie between the two.",
+      "runs": [
+        {
+          "program": "jq",
+          "bytes": 54160,
+          "seconds": 0.3,
+          "seal": "4bc1749ea1c240280b2ad0a51f5399286efaa719096366313d2dc41a615a398b",
+          "same_seal_as_command_line": true
+        },
+        {
+          "program": "tmux",
+          "bytes": 1070432,
+          "seconds": 14.7,
+          "seal": "a4e0907147c134bb230ca0b4cd4d81a792774a6396e9eb370de741dd3420dd0f",
+          "same_seal_as_command_line": true
+        },
+        {
+          "program": "git",
+          "bytes": 3377008,
+          "seconds": 73.0,
+          "seal": "4f7f55e6ceff14ba512b9408dca57b2ec666a5a9762713a8bfd6d736256e4400",
+          "same_seal_as_command_line": true
+        },
+        {
+          "program": "Rectangle (universal file, arm64 slice taken)",
+          "bytes": 1668976,
+          "seconds": 17.5,
+          "seal": "737fb30cf83dbe9b64eaf8e4117b4ff6f9a7dffb9d3f6289674f2954f3bab3a0",
+          "same_seal_as_command_line": null,
+          "slice_sha256_equals_kept_copy": true
+        },
+        {
+          "program": "an HTML file",
+          "refused": "not-macho"
+        }
+      ],
+      "engine_ready_seconds": [
+        3.9,
+        5.8
+      ]
+    }
+  },
+  "files": {
+    "LICENSES/capstone-js-BSD-3-Clause.txt": {
+      "sha256": "5a480521eb42762d6d5d7d8677799642766ff5e37ffc5d85afee892714232d10",
+      "bytes": 1535
+    },
+    "LICENSES/domainre.txt": {
+      "sha256": "8ce03e0ef71342359723fba00738286d8c7e082c98a1cc20983af4fdbe14c7ca",
+      "bytes": 1068
+    },
+    "LICENSES/pyodide.txt": {
+      "sha256": "e45422ca232a299f461e548b9363fac9eada005ce3cda56cdcc10cdb30824802",
+      "bytes": 224
+    },
+    "capstone/capstone.js": {
+      "sha256": "cb88f8a55326cc19493db560a1d14809dc84fbe36e126d50b8acb84df2299ca8",
+      "bytes": 331282
+    },
+    "capstone/capstone.wasm": {
+      "sha256": "2e71bc203418c273c10c9f21fece3a000a616c96810839dc83eda4c5ca86bf2e",
+      "bytes": 3299566
+    },
+    "capstone-decode.js": {
+      "sha256": "baf09dc7113221e7f13e614c98beb5e22e890ecc05c3e3669abf4a9d371995f0",
+      "bytes": 3679
+    },
+    "engine-worker.mjs": {
+      "sha256": "637d62cb8f8fad3a3323d90ac3cbec68fd304f21e63712c5e3e6baf2ac300db9",
+      "bytes": 10316
+    },
+    "engine.zip": {
+      "sha256": "5852603d415b252d2c219eded5c506170c877c32d638b125b138d7562fe5943b",
+      "bytes": 56421
+    },
+    "pyodide/314.0.7/package.json": {
+      "sha256": "40ca48e43ce4ddc68412d5b7a7ca9e2477cd4f0e672277ae468ac2245717079b",
+      "bytes": 2999
+    },
+    "pyodide/314.0.7/pyodide-lock.json": {
+      "sha256": "5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010",
+      "bytes": 119077
+    },
+    "pyodide/314.0.7/pyodide.asm.mjs": {
+      "sha256": "f7cdc8ece80678ceb712f8e65ebe6d3a83203a180c399865f49612a051693635",
+      "bytes": 1250344
+    },
+    "pyodide/314.0.7/pyodide.asm.wasm": {
+      "sha256": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6",
+      "bytes": 9598218
+    },
+    "pyodide/314.0.7/pyodide.mjs": {
+      "sha256": "6f1d60f7bf529beb300f0f47983c921d3982363640ba20af0e38efdddbc66109",
+      "bytes": 17931
+    },
+    "pyodide/314.0.7/python_stdlib.zip": {
+      "sha256": "fa1957e5777068fc4f7437f96d860ae2fbe9c19732ba06c84e004ec16dd7dd7a",
+      "bytes": 2545637
+    }
+  }
+}

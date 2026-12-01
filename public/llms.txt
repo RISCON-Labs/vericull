@@ -8,6 +8,7 @@
 - CLI and CI: `vericull_cli.py` is a single-file Python 3.9+ tool with 11 subcommands. Verification and adjudication use only the standard library. Key generation and signing require the `cryptography` package. A GitHub Actions workflow and an air-gapped signing recipe are published.
 - Receipts come in three kinds. (a) Publisher-signed: the hosted edge service signs its receipts with the publisher's Ed25519 (RFC 8032) key, and `vericull_verify.py` verifies them offline against the publisher public key (SHA-256 fingerprint `01805aa7bbb121f13be7eb03b5a541b9ce474a46c4ed73e88a38f9474c976c09`). (b) User-signed: a local Suite receipt-issuing command (`audit`, `arena`, `rtl-prove`, `route-budget`, `memory-promote`) given `--key-file` signs its receipt with that user's key. It verifies against that user's public key and fails against the publisher key. (c) Unsigned: the same local Suite commands run without `--key-file` write a receipt that carries a SHA-256 digest and no signature. It does not pass signature verification under any key. `local-sarif` is none of the three: it does not accept `--key-file` and writes a local report via `--out` rather than a signed receipt.
 - Five-service suite: audit gate, red-team arena, RTL checks, triage router and post-mortem memory promoter, in the browser workbench and under `/api/v1/suite/`.
+- Vericull Domain: local binary analysis that runs only in the browser. It reads a compiled Mach-O arm64 program with WebAssembly in a same-origin worker. The file does not leave the browser.
 - Vericull NTSB: a prototype for AI incident investigation. It keeps an original incident log with a SHA-256 fingerprint and a sealed receipt, and runs a native forensic engine on public incident scenarios from the AI Incident Database.
 
 ## Benchmark framing
@@ -30,6 +31,10 @@
 - [Security](https://vericull.risconlabs.com/security/): supply-chain evidence review in the browser and the security scope
 - [Security by business](https://vericull.risconlabs.com/cases/): what each RISCON Labs business has to prove and the check that covers it
 - [Vericull NTSB](https://vericull.risconlabs.com/ntsb/): AI incident investigation: log custody and scenario replay
+- [Vericull Domain](https://vericull.risconlabs.com/domainre/): reads a compiled Mach-O arm64 program inside the browser
+- [Vericull Domain: how it reads](https://vericull.risconlabs.com/domainre/how/): the readers, the grades and the seal
+- [Vericull Domain: measured record](https://vericull.risconlabs.com/domainre/record/): how often each grade was right on unseen programs
+- [Vericull Domain: scope and limits](https://vericull.risconlabs.com/domainre/limits/): what it reads and what it does not do
 - [About](https://vericull.risconlabs.com/about/): the group, its engines and the scope of its public evidence
 
 ## Pages (Korean)
@@ -43,6 +48,10 @@
 - [보안](https://vericull.risconlabs.com/ko/security/): 브라우저에서 하는 공급망 근거 검토와 보안 범위
 - [사업별 보안](https://vericull.risconlabs.com/ko/cases/): 리스콘랩스 사업별 증명 요건과 담당 검사
 - [Vericull NTSB](https://vericull.risconlabs.com/ko/ntsb/): AI 사고조사: 로그 원본 보관과 시나리오 재현
+- [Vericull Domain](https://vericull.risconlabs.com/ko/domainre/): 컴파일된 Mach-O arm64 프로그램을 브라우저 안에서 분석합니다
+- [Vericull Domain: 분석 방법](https://vericull.risconlabs.com/ko/domainre/how/): 분석기, 등급, 봉인
+- [Vericull Domain: 실측 기록](https://vericull.risconlabs.com/ko/domainre/record/): 처음 접한 프로그램에서 측정한 등급별 적중 빈도
+- [Vericull Domain: 범위와 한계](https://vericull.risconlabs.com/ko/domainre/limits/): 분석 범위와 미지원 범위
 - [회사 소개](https://vericull.risconlabs.com/ko/about/): 조직, 검증 엔진, 공개 근거의 범위
 
 ## Files
