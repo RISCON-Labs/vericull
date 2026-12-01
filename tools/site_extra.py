@@ -43,6 +43,10 @@ def menu_sections(lang: str):
     if DOMAIN_ENGINE.is_file():
         sections.append(("VERICULL DOMAIN", L("Executable reverse engineering", "실행 파일 역설계"), [
             (key, f"{p}{path}", label, what) for key, path, label, what in domain_pages(lang)]))
+    sections.append(("VERICULL PQC", L("Post-quantum cryptography", "양자내성암호 전환"), [
+        ("pqc", f"{p}/pqc/", L("PQC hub", "양자내성암호 허브"), L("NIST FIPS 203, 204 and 205 open tools, evidence gates and preparedness guide.", "NIST FIPS 203, 204, 205 공개 도구와 증거 게이트, 대비 안내를 하나로 연결합니다.")),
+        ("pqc-gate", f"{p}/pqc/#pqc-gate", L("CBOM, TLS and sidecar gate", "CBOM·TLS·사이드카 게이트"), L("Fail-closed Vericull gate for CBOM, TLS KEX and dual C11/Go hybrid signatures.", "CBOM, TLS 키 교환, 이중 C11/Go 하이브리드 서명을 Fail-Closed로 검증합니다.")),
+    ]))
     sections.append((L("RECORDS", "기록"), L("What runs, what was built", "배포·빌드 검증 기록"), [
         ("", f"{p}/downloads/#pkg-running-worker", L("Running Worker", "운영 Worker 기록"), L("The JavaScript that runs in production and the source files it is built from.", "프로덕션 Worker 배포 기록과 빌드 원본 소스.")),
         ("", f"{p}/downloads/#pkg-binary-facts", L("Binary facts", "바이너리 분석 결과"), L("Facts read from the compiled native engines.", "컴파일된 네이티브 엔진의 분석 결과.")),
@@ -410,3 +414,189 @@ def render_domain_doc(lang: str, page: str, head: str, nav: str, footer: str) ->
 </body>
 </html>
 """
+
+
+# --------------------------------------------------------------------------- Vericull PQC hub
+PQC_SPOKES = [
+    (
+        "pq-verify",
+        "pq-verify",
+        ("Open verifier", "공개 검증기"),
+        ("NIST FIPS 203, 204, 205", "NIST FIPS 203·204·205"),
+        "https://github.com/RISCON-Labs/pq-verify",
+        "published",
+        (
+            "Independent ISO C11 and pure Go verifier for NIST FIPS 203 (ML-KEM-512/768/1024), FIPS 204 (ML-DSA-44/65/87) and all 12 FIPS 205 (SLH-DSA) parameter sets, plus detached hybrid Ed25519 + PQC release verification.",
+            "독립 ISO C11과 순수 Go로 구현한 NIST FIPS 203(ML-KEM-512/768/1024), FIPS 204(ML-DSA-44/65/87), FIPS 205(SLH-DSA 12종) 이중 검증기와 분리형 Ed25519 + PQC 릴리스 서명 검증 규격입니다.",
+        ),
+        (
+            "2,103/2,103 NIST ACVP on C11 and 2,103/2,103 on Go; 4 CBMC proofs (4,190 properties, 0 failed) with 4 fault-injection negative controls; 1,000,000 random cross-engine inputs with 0 differences; liboqs 0.16.0 (ML-KEM 3/3, signatures 9/9) and OpenSSL 4.1.0 (4/4 verify, 4/4 tamper reject); timing audit |t| < 4.5 across ML-KEM.",
+            "NIST ACVP 2,103건 전량 통과(C11 2,103/2,103, Go 2,103/2,103), CBMC 형식 증명 4건(속성 4,190개, 실패 0건) 및 결함 주입 음성 대조 4건, 무작위 교차 입력 1,000,000건 차이 0건, liboqs 0.16.0(ML-KEM 3/3, 서명 9/9)과 OpenSSL 4.1.0(검증 4/4, 변조 거부 4/4) 상호운용, ML-KEM 타이밍 감사 |t| < 4.5.",
+        ),
+        ("tools/vericull_pqc_gate.py verify-sidecar (Ed25519 + C11 + Go fail-closed)", "tools/vericull_pqc_gate.py verify-sidecar (Ed25519 + C11 + Go Fail-Closed)"),
+    ),
+    (
+        "pqc-inventory",
+        "pqc-inventory",
+        ("CBOM scanner", "CBOM 스캐너"),
+        ("CycloneDX v1.6", "CycloneDX v1.6"),
+        "https://github.com/RISCON-Labs/pqc-inventory",
+        "published",
+        (
+            "Static cryptographic asset scanner for repositories and certificates. Emits a CycloneDX v1.6 CBOM classifying every finding as broken, survives or unknown, and refuses secret-key files fail-closed.",
+            "코드 저장소와 인증서에서 암호 자산을 추출해 CycloneDX v1.6 CBOM을 생성합니다. 각 항목을 취약(broken), 버팀(survives), 모름(unknown)으로 분류하며 비밀키 파일은 읽지 않고 거부합니다.",
+        ),
+        (
+            "Secret-key refusal (.key, .p12, .env, PRIVATE KEY) enforced by default. Vericull re-derives counts from raw components and rejects tampered metadata summaries.",
+            "비밀키(.key, .p12, .env, PRIVATE KEY) 차단 기본 적용. Vericull 게이트가 원시 구성 요소 목록을 다시 집계해 요약 수량 변조를 거부합니다.",
+        ),
+        ("tools/vericull_pqc_gate.py cbom <cbom.json>", "tools/vericull_pqc_gate.py cbom <cbom.json>"),
+    ),
+    (
+        "tls-pq-probe",
+        "tls-pq-probe",
+        ("TLS probe", "TLS 프로브"),
+        ("TLS 1.3 Hybrid KEX", "TLS 1.3 하이브리드 KEX"),
+        "https://github.com/RISCON-Labs/tls-pq-probe",
+        "published",
+        (
+            "Inspects live TLS 1.3 endpoints for hybrid post-quantum key exchange (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024) and certificate chain algorithms via CLI or an SSRF-safe local API.",
+            "대상 서버의 TLS 1.3 하이브리드 양자내성 키 교환(X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024)과 인증서 사슬 알고리즘을 CLI와 SSRF 방어 로컬 API로 점검합니다.",
+        ),
+        (
+            "Vericull re-derives KEX and certificate verdicts directly from negotiated_group and chain fields, rejecting spoofed pass labels.",
+            "실제 합의된 키 교환 그룹(negotiated_group)과 인증서 사슬 원시 필드를 Vericull 게이트가 다시 판정해 위조된 통과 표기를 차단합니다.",
+        ),
+        ("tools/vericull_pqc_gate.py tls <probe.json> [--policy strict|kex-only]", "tools/vericull_pqc_gate.py tls <probe.json> [--policy strict|kex-only]"),
+    ),
+    (
+        "pq-firstaid",
+        "PQ First-Aid",
+        ("Preparedness guide", "대비 안내"),
+        ("Public portal", "공개 안내 사이트"),
+        "https://pq-firstaid.risconlabs.com",
+        "published",
+        (
+            "Plain-language migration guide covering 8 practical steps for small and mid-size organizations and 7 steps for individuals. Written as advance preparedness, not an emergency alert.",
+            "중소기업 8단계와 개인 7단계 전환 대비 절차를 일반 용어로 정리한 공개 안내 사이트입니다. 긴급 사고 경보가 아니라 사전 대비 안내입니다.",
+        ),
+        (
+            "Live public preparedness portal at pq-firstaid.risconlabs.com, linked under the Vericull PQC Hub contract.",
+            "실시간 공개 배포 운영 중(pq-firstaid.risconlabs.com), Vericull PQC 허브 계약에 등록되어 있습니다.",
+        ),
+        ("docs/audit/pqc-hub-spoke-contract.json (public_guidance_portal)", "docs/audit/pqc-hub-spoke-contract.json (public_guidance_portal)"),
+    ),
+]
+
+
+def render_pqc(lang: str, head: str, nav: str, footer: str) -> str:
+    L = pick(lang)
+    th = lambda *cells: "".join(f'<th scope="col">{cell}</th>' for cell in cells)
+    td = lambda *cells: "".join(f'<td data-label="{html.escape(label)}">{value}</td>' for label, value in cells)
+
+    cards = []
+    for sid, name, kind, std, url, state, role, evidence, gate_cmd in PQC_SPOKES:
+        cards.append(f"""        <article class="case-card" id="pqc-spoke-{sid}">
+          <p class="case-chips"><span class="case-field">{html.escape(L(*kind))}</span><span class="case-chip">{html.escape(L(*std))}</span><span class="case-state case-state-{state}">{html.escape(L(*STATES[state]))}</span></p>
+          <h2 class="heading"><a href="{url}" target="_blank" rel="noopener noreferrer">{html.escape(name)}</a></h2>
+          <dl class="case-facts">
+            <dt>{L("Role", "역할")}</dt><dd>{html.escape(L(*role))}</dd>
+            <dt>{L("Measured evidence", "실측 근거")}</dt><dd>{html.escape(L(*evidence))}</dd>
+            <dt>{L("Vericull gate", "연동 게이트")}</dt><dd><code>{html.escape(L(*gate_cmd))}</code></dd>
+            <dt>{L("Repository / URL", "저장소·주소")}</dt><dd><a href="{url}" target="_blank" rel="noopener noreferrer">{html.escape(url)}</a></dd>
+          </dl>
+        </article>""")
+
+    gate_rows = [
+        (
+            "<code>cbom &lt;cbom.json&gt;</code>",
+            L("pqc-inventory CycloneDX v1.6 CBOM", "pqc-inventory CycloneDX v1.6 CBOM"),
+            L(
+                "Re-derives broken, survives and unknown counts directly from raw components. Returns BLOCK when broken > 0, HOLD when unknown > 0, PASS when all survive, and FAIL on tampered metadata counts, duplicate keys or empty input.",
+                "원시 구성 요소 목록에서 취약(broken), 버팀(survives), 모름(unknown) 수량을 다시 집계합니다. 취약이 1건 이상이면 BLOCK, 모름이 있으면 HOLD, 모두 버팀이면 PASS, 요약 수량 변조·중복 키·빈 입력은 FAIL로 차단합니다.",
+            ),
+        ),
+        (
+            "<code>tls &lt;probe.json&gt;</code>",
+            L("tls-pq-probe JSON output", "tls-pq-probe JSON 출력"),
+            L(
+                "Re-derives KEX and certificate verdicts from negotiated_group and chain fields. Classical-only KEX returns BLOCK; unreachable or unknown KEX returns HOLD; hybrid PQ KEX with classical transition certificates returns HOLD under strict and PASS under kex-only.",
+                "negotiated_group과 chain 원시 필드에서 키 교환과 인증서 판정을 다시 계산합니다. 고전 키 교환만 지원하면 BLOCK, 미응답·미확인은 HOLD, 하이브리드 PQ KEX와 고전 인증서 전환기는 strict에서 HOLD, kex-only에서 PASS를 반환합니다.",
+            ),
+        ),
+        (
+            "<code>verify-sidecar</code>",
+            L("Artifact + .sig + .pqsig.json + pinned bundle", "아티팩트 + .sig + .pqsig.json + 고정 키 번들"),
+            L(
+                "Requires strict RFC 8032 Ed25519 verification AND both independent pq-verify engines (C11 and Go) to return PASS. Missing engines, identical engine paths, algorithm downgrades, small-order keys or 1-bit tampers fail closed.",
+                "엄격한 RFC 8032 Ed25519 검증과 독립 C11, Go pq-verify 엔진 이중 검증을 모두 통과해야 PASS입니다. 어느 한 엔진이 없거나 같은 바이너리를 중복 지정하거나 알고리즘 다운그레이드·1비트 변조가 있으면 즉시 FAIL로 차단합니다.",
+            ),
+        ),
+        (
+            "<code>check-contract</code>",
+            L("docs/audit/pqc-hub-spoke-contract.json", "docs/audit/pqc-hub-spoke-contract.json"),
+            L(
+                "Checks public Hub-and-Spoke contract invariants: preparedness notice, verdict bounds, public spoke list, and zero private paths or internal repository names.",
+                "공개 허브-스포크 계약의 대비 공지, 판정 불변식, 공개 스포크 목록, 비공개 경로·내부 저장소명 무유출을 검사합니다.",
+            ),
+        ),
+    ]
+    gate_table_rows = "\n".join(
+        f"            <tr>{td((L('Subcommand', '명령'), cmd), (L('Input', '입력'), inp), (L('Verdict and fail-closed rule', '판정 기준과 차단 조건'), rule))}</tr>"
+        for cmd, inp, rule in gate_rows
+    )
+
+    p = "/ko" if lang == "ko" else ""
+    return f"""{head}
+{nav}
+
+  <main id="main-content">
+    <section class="subpage-hero" aria-labelledby="pqc-title">
+      <div class="wrap">
+        <p class="eyebrow">VERICULL PQC · {L("POST-QUANTUM CRYPTOGRAPHY HUB", "양자내성암호 전환 허브")}</p>
+        <h1 class="subpage-title" id="pqc-title">{L("Vericull PQC: open post-quantum tools wired into one fail-closed evidence gate.", "Vericull PQC: 양자내성암호 공개 도구와 증거 게이트 허브")}</h1>
+        <p class="serif-lead" id="pqc-notice">{L("This page is a preparedness hub, not an incident alert. It does not claim that RSA-2048 or ECC has been broken. It connects RISCON Labs' open NIST FIPS 203, 204 and 205 tools to Vericull's deterministic PASS, HOLD, BLOCK and FAIL receipt contract.", "이 페이지는 RSA-2048이나 ECC가 해독되었다는 사고 공지가 아닙니다. NIST FIPS 203, 204, 205 양자내성암호로 미리 전환하고 검증할 수 있도록 리스콘랩스의 공개 도구와 Vericull 증거 게이트를 하나로 연결한 대비 허브입니다.")}</p>
+        <div class="cta-row mt-8">
+          <a class="btn btn-primary btn-compact" href="https://pq-firstaid.risconlabs.com" target="_blank" rel="noopener noreferrer">{L("Open PQ First-Aid Guide", "PQ First-Aid 대비 안내 열기")}</a>
+          <a class="btn btn-secondary btn-compact" href="https://github.com/RISCON-Labs/pq-verify" target="_blank" rel="noopener noreferrer">pq-verify (GitHub)</a>
+          <a class="btn btn-secondary btn-compact" href="{p}/downloads/">{L("Vericull v5.0 Downloads", "Vericull v5.0 다운로드")}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="dom-band" id="pqc-spokes" aria-label="{L("Public PQC spokes and preparedness portal", "공개 PQC 스포크와 대비 안내")}">
+      <div class="wrap case-grid">
+{chr(10).join(cards)}
+      </div>
+    </section>
+
+    <section class="dom-band" id="pqc-gate" aria-label="{L("Vericull PQC evidence gate", "Vericull PQC 증거 게이트")}">
+      <div class="wrap dom-doc">
+        <h2 class="heading">{L("Vericull PQC evidence gate (pure standard library)", "Vericull PQC 증거 게이트 (표준 라이브러리 단독 실행)")}</h2>
+        <p class="body-sm mt-8">{L("Run tools/vericull_pqc_gate.py under python3 -I with zero third-party packages. Every subcommand emits a canonical SHA-256 receipt (vericull.pqc-gate-receipt.v1) with composite_score set to none and is_human_approval set to false.", "외부 패키지 없이 python3 -I 환경에서 tools/vericull_pqc_gate.py를 실행합니다. 모든 하위 명령은 종합 점수를 쓰지 않고(composite_score: none) 인간 승인으로 표기하지 않는(is_human_approval: false) 정규 SHA-256 영수증(vericull.pqc-gate-receipt.v1)을 출력합니다.")}</p>
+        <table class="dom-table" id="pqc-gate-table">
+          <thead><tr>{th(L("Subcommand", "명령"), L("Input", "입력"), L("Verdict and fail-closed rule", "판정 기준과 차단 조건"))}</tr></thead>
+          <tbody>
+{gate_table_rows}
+          </tbody>
+        </table>
+        <pre class="pre-wrap-code mt-8">python3 -I tools/vericull_pqc_gate.py check-contract
+python3 -I tools/vericull_pqc_gate.py cbom path/to/cbom.json
+python3 -I tools/vericull_pqc_gate.py tls path/to/tls-probe.json --policy strict
+python3 -I tools/vericull_pqc_gate.py verify-sidecar --artifact release.tar.gz --classical-sig release.tar.gz.sig --pqsig release.tar.gz.pqsig.json --pinned-bundle bundle.pub.json</pre>
+
+        <h2 class="heading dom-gap" id="pqc-boundary">{L("Scope, frozen SDK boundary and public-private separation", "범위, 동결된 SDK 경계, 공개·비공개 분리")}</h2>
+        <ul class="dom-list">
+          <li>{L("Frozen v5.0.1 SDK untouched: the PQC gate is strictly additive and modifies zero bytes of the sealed v5.0.1 SDK, Epoch 21 manifest or offline verifier.", "동결된 v5.0.1 SDK 무손상: PQC 게이트는 독립 추가 도구로 동작하며 기존 v5.0.1 SDK, Epoch 21 매니페스트, 오프라인 검증기를 변경하지 않습니다.")}</li>
+          <li>{L("No single-engine pass and no HMAC stand-ins: hybrid sidecar verification fails closed unless Ed25519 AND both independent pq-verify binaries (C11 and Go) succeed.", "단일 엔진 통과 및 HMAC 대용 금지: 하이브리드 사이드카 검증은 Ed25519와 독립 C11, Go pq-verify 바이너리가 모두 통과하지 않으면 즉시 차단합니다.")}</li>
+          <li>{L("Private defense tier stays private: operational incident response, harvest-now-decrypt-later triage, pre-shared-key fallback and long-term archive resealing remain in private repositories outside this public hub.", "비공개 운영 계층 분리: 비상 사고 대응, 장기 기밀 우선 분류, 사전공유키 폴백, 장기 보관 재봉인 등 내부 방어 운영 도구는 비공개 저장소에 유지하며 이 공개 허브에 노출하지 않습니다.")}</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+{footer}
+</body>
+</html>
+"""
+

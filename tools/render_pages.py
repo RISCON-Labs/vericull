@@ -347,6 +347,7 @@ LLMS_PAGES = (
     ("/domainre/how/", "Vericull Domain: how it reads", "the readers, the grades and the seal", "Vericull Domain: 분석 방법", "분석기, 등급, 봉인"),
     ("/domainre/record/", "Vericull Domain: measured record", "how often each grade was right on unseen programs", "Vericull Domain: 실측 기록", "처음 접한 프로그램에서 측정한 등급별 적중 빈도"),
     ("/domainre/limits/", "Vericull Domain: scope and limits", "what it reads and what it does not do", "Vericull Domain: 범위와 한계", "분석 범위와 미지원 범위"),
+    ("/pqc/", "Vericull PQC", "post-quantum cryptography preparedness hub linking pq-verify, pqc-inventory, tls-pq-probe and PQ First-Aid to Vericull evidence gates", "Vericull PQC", "pq-verify, pqc-inventory, tls-pq-probe, PQ First-Aid를 Vericull 증거 게이트와 연결한 양자내성암호 전환 허브"),
     ("/about/", "About", "the group, its engines and the scope of its public evidence", "회사 소개", "조직, 검증 엔진, 공개 근거의 범위"),
 )
 LLMS_FILES = (
@@ -416,6 +417,10 @@ def llms_txt(routes: list, written: tuple = ()) -> str:
         lines.append("- Vericull NTSB: a prototype for AI incident investigation. It keeps an original incident log with a SHA-256 "
                      "fingerprint and a sealed receipt, and runs a native forensic engine on public incident scenarios "
                      "from the AI Incident Database.")
+    if "/pqc/" in listed:
+        lines.append("- Vericull PQC: a preparedness hub (not an incident alert) linking open NIST FIPS 203, 204 and 205 tools "
+                     "(pq-verify, pqc-inventory, tls-pq-probe and PQ First-Aid) to a pure-stdlib fail-closed Vericull evidence gate "
+                     "(tools/vericull_pqc_gate.py) covering CycloneDX v1.6 CBOM, TLS 1.3 hybrid PQ KEX and dual C11/Go hybrid release sidecars.")
     lines += [
         "",
         "## Benchmark framing",
@@ -566,6 +571,10 @@ def nav_block(lang: str, active: str, counterpart_href: str) -> str:
         f'{" aria-current=\"page\"" if active.startswith("domain") else ""}>DOMAIN</a>'
         if DOMAIN_ENGINE.is_file() else ""
     )
+    pqc_link = (
+        f'\n        <a class="ghost-link nav-ntsb nav-product" href="{p}/pqc/" aria-label="Vericull PQC"'
+        f'{" aria-current=\"page\"" if active == "pqc" else ""}>PQC</a>'
+    )
     nav_label = "주요 기능" if is_ko else "Primary"
     return f"""<body>
   <a class="skip-link" href="#main-content">{skip_txt}</a>
@@ -580,7 +589,7 @@ def nav_block(lang: str, active: str, counterpart_href: str) -> str:
 {links}
       </nav>
       <div class="nav-right{" has-domain" if domain_link else ""}">
-        <a class="ghost-link nav-ntsb nav-product" href="{p}/ntsb/" aria-label="Vericull NTSB">NTSB</a>{domain_link}
+        <a class="ghost-link nav-ntsb nav-product" href="{p}/ntsb/" aria-label="Vericull NTSB">NTSB</a>{domain_link}{pqc_link}
         <a class="ghost-link nav-release" href="{p}/downloads/">OSS v5.0</a>
         <a class="btn btn-primary btn-compact nav-cta" href="{p}/pilot/">{cta_label}</a>
         {site_extra.menu_panel(lang, active, en_href, ko_href)}
@@ -3085,6 +3094,15 @@ def main() -> None:
                 "What each RISCON Labs business has to be able to prove, and the Vericull check that covers it: law, defence and strategy, finance, medical records, semiconductor design, health research, accounts.")
         write_page(f"{prefix}cases/index.html", site_extra.render_cases(
             lang, head_block(lang, title, desc, "/cases/", "/ko/cases/", pretendard_href), nav_block(lang, "cases", other), footer_block(lang, "/cases/", "/ko/cases/")))
+        pqc_other = "/pqc/" if lang == "ko" else "/ko/pqc/"
+        pqc_title = "Vericull PQC: 양자내성암호 전환 허브" if lang == "ko" else "Vericull PQC: Post-Quantum Cryptography Hub"
+        pqc_desc = (
+            "NIST FIPS 203, 204, 205 공개 도구(pq-verify, pqc-inventory, tls-pq-probe)와 PQ First-Aid 대비 안내를 Vericull 증거 게이트와 연결한 허브입니다."
+            if lang == "ko"
+            else "Preparedness hub connecting open NIST FIPS 203, 204 and 205 tools (pq-verify, pqc-inventory, tls-pq-probe) and PQ First-Aid to Vericull's fail-closed evidence gate."
+        )
+        write_page(f"{prefix}pqc/index.html", site_extra.render_pqc(
+            lang, head_block(lang, pqc_title, pqc_desc, "/pqc/", "/ko/pqc/", pretendard_href), nav_block(lang, "pqc", pqc_other), footer_block(lang, "/pqc/", "/ko/pqc/")))
 
     domain_pages = ("domainre/index.html", "ko/domainre/index.html")
     domain_docs = {"how": ("How It Reads", "분석 방법"), "record": ("Measured Record", "실측 기록"), "limits": ("Scope and Limits", "범위와 한계")}

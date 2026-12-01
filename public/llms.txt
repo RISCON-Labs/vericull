@@ -10,6 +10,7 @@
 - Five-service suite: audit gate, red-team arena, RTL checks, triage router and post-mortem memory promoter, in the browser workbench and under `/api/v1/suite/`.
 - Vericull Domain: local binary analysis that runs only in the browser. It reads a compiled Mach-O arm64 program with WebAssembly in a same-origin worker. The file does not leave the browser.
 - Vericull NTSB: a prototype for AI incident investigation. It keeps an original incident log with a SHA-256 fingerprint and a sealed receipt, and runs a native forensic engine on public incident scenarios from the AI Incident Database.
+- Vericull PQC: a preparedness hub (not an incident alert) linking open NIST FIPS 203, 204 and 205 tools (pq-verify, pqc-inventory, tls-pq-probe and PQ First-Aid) to a pure-stdlib fail-closed Vericull evidence gate (tools/vericull_pqc_gate.py) covering CycloneDX v1.6 CBOM, TLS 1.3 hybrid PQ KEX and dual C11/Go hybrid release sidecars.
 
 ## Benchmark framing
 
@@ -35,6 +36,7 @@
 - [Vericull Domain: how it reads](https://vericull.risconlabs.com/domainre/how/): the readers, the grades and the seal
 - [Vericull Domain: measured record](https://vericull.risconlabs.com/domainre/record/): how often each grade was right on unseen programs
 - [Vericull Domain: scope and limits](https://vericull.risconlabs.com/domainre/limits/): what it reads and what it does not do
+- [Vericull PQC](https://vericull.risconlabs.com/pqc/): post-quantum cryptography preparedness hub linking pq-verify, pqc-inventory, tls-pq-probe and PQ First-Aid to Vericull evidence gates
 - [About](https://vericull.risconlabs.com/about/): the group, its engines and the scope of its public evidence
 
 ## Pages (Korean)
@@ -52,6 +54,7 @@
 - [Vericull Domain: 분석 방법](https://vericull.risconlabs.com/ko/domainre/how/): 분석기, 등급, 봉인
 - [Vericull Domain: 실측 기록](https://vericull.risconlabs.com/ko/domainre/record/): 처음 접한 프로그램에서 측정한 등급별 적중 빈도
 - [Vericull Domain: 범위와 한계](https://vericull.risconlabs.com/ko/domainre/limits/): 분석 범위와 미지원 범위
+- [Vericull PQC](https://vericull.risconlabs.com/ko/pqc/): pq-verify, pqc-inventory, tls-pq-probe, PQ First-Aid를 Vericull 증거 게이트와 연결한 양자내성암호 전환 허브
 - [회사 소개](https://vericull.risconlabs.com/ko/about/): 조직, 검증 엔진, 공개 근거의 범위
 
 ## Files

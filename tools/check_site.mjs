@@ -491,6 +491,7 @@ const pagePairs = [
 // Vericull Domain exists only while its engine bundle is installed (tools/install_domain_engine.py).
 const domainEngine = existsSync(join(PUB, "domainre/engine/manifest.json"));
 pagePairs.push({ slug: "cases", en: "cases/index.html", ko: "ko/cases/index.html" });
+pagePairs.push({ slug: "pqc", en: "pqc/index.html", ko: "ko/pqc/index.html" });
 const domainDocs = ["how", "record", "limits"];
 if (domainEngine) {
   pagePairs.push({ slug: "domainre", en: "domainre/index.html", ko: "ko/domainre/index.html" });
@@ -1418,6 +1419,32 @@ for (const [name, entry] of Object.entries(manifest.artifacts)) {
       `${page}: published records and implemented family gates match the Phase 20 business list`
     );
   }
+  for (const [lang, page] of [["en", "pqc/index.html"], ["ko", "ko/pqc/index.html"]]) {
+    const html = read(page);
+    const prefix = lang === "ko" ? "/ko" : "";
+    const hasSpokes = [
+      "https://github.com/RISCON-Labs/pq-verify",
+      "https://github.com/RISCON-Labs/pqc-inventory",
+      "https://github.com/RISCON-Labs/tls-pq-probe",
+      "https://pq-firstaid.risconlabs.com",
+    ].every((href) => html.includes(href));
+    const hasNotice = html.includes("not an incident alert") || html.includes("사고 공지가 아닙니다");
+    const hasNoPrivateLeak = ![
+      "pq-incident-corpus",
+      "pq-migration-harness",
+      "hndl-triage",
+      "psk-fallback",
+      "archive-reseal",
+      "seal-pq",
+      "stateful-sig-auditor",
+      "/Volumes/",
+      "/Users/",
+    ].some((tok) => html.includes(tok));
+    check(
+      hasSpokes && hasNotice && hasNoPrivateLeak && html.includes(`href="${prefix}/pqc/"`) && !/[\u2013\u2014]/.test(html),
+      `${page}: lists all three public PQC spokes and PQ First-Aid, states preparedness disclaimer, links top nav PQC, and leaks zero private names/paths`
+    );
+  }
   if (domainEngine) {
     const zipped = readFileSync(join(PUB, "domainre/engine/engine.zip"));
     check(zipped.length > 0, "Vericull Domain: engine.zip is present for the measured-record page");
@@ -2100,6 +2127,15 @@ if (process.argv.includes("--python")) {
     ok.push("Portable security package release regression tests pass");
   } catch (e) {
     problems.push(`Portable security package release tests failed:\n${String(e.stderr || e.stdout || e.message).trim()}`);
+  }
+  try {
+    const pqcContractOut = execFileSync("python3", ["-I", "-B", "tools/vericull_pqc_gate.py", "check-contract"], { cwd: SITE, encoding: "utf8", stdio: "pipe" });
+    const pqcContractDoc = JSON.parse(pqcContractOut);
+    if (pqcContractDoc.verdict !== "PASS") throw new Error(`Unexpected PQC contract verdict: ${pqcContractDoc.verdict}`);
+    execFileSync("python3", ["-I", "-B", "tests/test_pqc_gate.py"], { cwd: SITE, stdio: "pipe" });
+    ok.push("Vericull PQC Hub-and-Spoke contract and fail-closed gate tests (tools/vericull_pqc_gate.py + tests/test_pqc_gate.py) pass");
+  } catch (e) {
+    problems.push(`Vericull PQC gate check failed:\n${String(e.stderr || e.stdout || e.message).trim()}`);
   }
   try {
     execFileSync(

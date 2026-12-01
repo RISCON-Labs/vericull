@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vericull PQC: Post-Quantum Cryptography Hub</title>
+  <meta name="description" content="Preparedness hub connecting open NIST FIPS 203, 204 and 205 tools (pq-verify, pqc-inventory, tls-pq-probe) and PQ First-Aid to Vericull&#x27;s fail-closed evidence gate.">
+  <link rel="canonical" href="https://vericull.risconlabs.com/pqc/">
+  <link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/pqc/">
+  <link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/pqc/">
+  <link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/pqc/">
+  <meta property="og:title" content="Vericull PQC: Post-Quantum Cryptography Hub">
+  <meta property="og:description" content="Preparedness hub connecting open NIST FIPS 203, 204 and 205 tools (pq-verify, pqc-inventory, tls-pq-probe) and PQ First-Aid to Vericull&#x27;s fail-closed evidence gate.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vericull.risconlabs.com/pqc/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://vericull.risconlabs.com/pqc/","url":"https://vericull.risconlabs.com/pqc/","name":"Vericull PQC: Post-Quantum Cryptography Hub","description":"Preparedness hub connecting open NIST FIPS 203, 204 and 205 tools (pq-verify, pqc-inventory, tls-pq-probe) and PQ First-Aid to Vericull's fail-closed evidence gate.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://vericull.risconlabs.com/#website","url":"https://vericull.risconlabs.com/","name":"Vericull"}}</script>
+  <link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/red-hat-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-nav has-domain">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-aperture" aria-hidden="true"></span>
+        <span>Vericull</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Workbench</a>
+        <a href="/security/">Cybersecurity</a>
+        <a href="/cases/">Security by business</a>
+        <a href="/suite/">5-Service Suite</a>
+        <a href="/docs/">Docs</a>
+      </nav>
+      <div class="nav-right has-domain">
+        <a class="ghost-link nav-ntsb nav-product" href="/ntsb/" aria-label="Vericull NTSB">NTSB</a>
+        <a class="ghost-link nav-ntsb nav-product" href="/domainre/" aria-label="Vericull Domain">DOMAIN</a>
+        <a class="ghost-link nav-ntsb nav-product" href="/pqc/" aria-label="Vericull PQC" aria-current="page">PQC</a>
+        <a class="ghost-link nav-release" href="/downloads/">OSS v5.0</a>
+        <a class="btn btn-primary btn-compact nav-cta" href="/pilot/">Free CI Key</a>
+        <details class="site-menu" id="site-menu">
+          <summary class="site-menu-toggle">Menu</summary>
+          <div class="site-menu-panel">
+            <div class="wrap site-menu-inner">
+              <div class="site-menu-grid">
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL</span> Evidence gate</h2>
+            <ul class="site-menu-list">
+              <li><a href="/"><strong>Workbench</strong><span>Check claims against the cited source. Sign the verdict, including cull and hold.</span></a></li>
+              <li><a href="/about/"><strong>About Vericull</strong><span>Our research group, implemented tools and verification scope.</span></a></li>
+              <li><a href="/suite/"><strong>5-Service Suite</strong><span>Audit gate, red-team arena, RTL checks, triage router and post-mortem memory.</span></a></li>
+              <li><a href="/security/"><strong>Cybersecurity</strong><span>The evidence behind security decisions, from asset inventory to incident recovery.</span></a></li>
+              <li><a href="/cases/"><strong>Security by business</strong><span>Law, defence, finance, medicine, design: what each RISCON business has to be able to prove.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL</span> Build it in</h2>
+            <ul class="site-menu-list">
+              <li><a href="/docs/"><strong>Docs</strong><span>Record format, verdict rules, the Edge API and the C11 interface.</span></a></li>
+              <li><a href="/integrations/"><strong>Integrations</strong><span>Pull-request gates for GitHub Actions and GitLab CI.</span></a></li>
+              <li><a href="/downloads/"><strong>Downloads</strong><span>The CLI, the source SDK and the signed reference bundle.</span></a></li>
+              <li><a href="/pilot/"><strong>Keys &amp; Registry</strong><span>Get a free CI key, or register your own verifier key.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL NTSB</span> AI incident investigation</h2>
+            <ul class="site-menu-list">
+              <li><a href="/ntsb/"><strong>Investigation console</strong><span>Preserve incident logs, inspect the evidence and replay the analysis.</span></a></li>
+              <li><a href="/ntsb/#intake"><strong>Report an incident</strong><span>Hand in the logs of an incident for investigation.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL DOMAIN</span> Executable reverse engineering</h2>
+            <ul class="site-menu-list">
+              <li><a href="/domainre/"><strong>Reader</strong><span>Read a Mach-O arm64 program in this browser. The file does not leave it.</span></a></li>
+              <li><a href="/domainre/how/"><strong>How it reads</strong><span>Four readers, the grades they give, the seal, and what runs in your browser.</span></a></li>
+              <li><a href="/domainre/record/"><strong>Measured record</strong><span>How often each grade was right, on programs the engine had never seen.</span></a></li>
+              <li><a href="/domainre/limits/"><strong>Scope and limits</strong><span>What it reads, what it leaves open, and what it does not do.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL PQC</span> Post-quantum cryptography</h2>
+            <ul class="site-menu-list">
+              <li><a href="/pqc/" aria-current="page"><strong>PQC hub</strong><span>NIST FIPS 203, 204 and 205 open tools, evidence gates and preparedness guide.</span></a></li>
+              <li><a href="/pqc/#pqc-gate"><strong>CBOM, TLS and sidecar gate</strong><span>Fail-closed Vericull gate for CBOM, TLS KEX and dual C11/Go hybrid signatures.</span></a></li>
+            </ul>
+          </section>
+          <section class="site-menu-section">
+            <h2 class="site-menu-title"><span class="site-menu-kicker">RECORDS</span> What runs, what was built</h2>
+            <ul class="site-menu-list">
+              <li><a href="/downloads/#pkg-running-worker"><strong>Running Worker</strong><span>The JavaScript that runs in production and the source files it is built from.</span></a></li>
+              <li><a href="/downloads/#pkg-binary-facts"><strong>Binary facts</strong><span>Facts read from the compiled native engines.</span></a></li>
+              <li><a href="/downloads/#pkg-manifest"><strong>Release manifest</strong><span>The hash of every release file, and the publisher key.</span></a></li>
+              <li><a href="/downloads/#pkg-verifier"><strong>Offline verifier</strong><span>Check a receipt without this site.</span></a></li>
+            </ul>
+          </section>
+              </div>
+              <div class="site-menu-side">
+                <p class="site-menu-kicker">LANGUAGE</p>
+                <p class="lang-toggle" role="group" aria-label="Language">
+                  <a href="/pqc/" hreflang="en" lang="en" aria-current="true">EN</a>
+                  <a href="/ko/pqc/" hreflang="ko" lang="ko">KR</a>
+                </p>
+                <p class="site-menu-kicker">START</p>
+                <p><a class="btn btn-primary btn-compact" href="/pilot/">Free CI Key</a></p>
+                <p><a class="ghost-link" href="/downloads/">OSS v5.0 · MIT OR Apache-2.0</a></p>
+                <p class="site-menu-kicker">RISCON LABS</p>
+                <p><a class="ghost-link" href="https://risconlabs.com/systems?lang=en" target="_blank" rel="noopener noreferrer">All research sites</a></p>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <div class="menu-scrim" aria-hidden="true"></div>
+  <script type="module" src="/scripts/menu.js"></script>
+
+  <main id="main-content">
+    <section class="subpage-hero" aria-labelledby="pqc-title">
+      <div class="wrap">
+        <p class="eyebrow">VERICULL PQC · POST-QUANTUM CRYPTOGRAPHY HUB</p>
+        <h1 class="subpage-title" id="pqc-title">Vericull PQC: open post-quantum tools wired into one fail-closed evidence gate.</h1>
+        <p class="serif-lead" id="pqc-notice">This page is a preparedness hub, not an incident alert. It does not claim that RSA-2048 or ECC has been broken. It connects RISCON Labs' open NIST FIPS 203, 204 and 205 tools to Vericull's deterministic PASS, HOLD, BLOCK and FAIL receipt contract.</p>
+        <div class="cta-row mt-8">
+          <a class="btn btn-primary btn-compact" href="https://pq-firstaid.risconlabs.com" target="_blank" rel="noopener noreferrer">Open PQ First-Aid Guide</a>
+          <a class="btn btn-secondary btn-compact" href="https://github.com/RISCON-Labs/pq-verify" target="_blank" rel="noopener noreferrer">pq-verify (GitHub)</a>
+          <a class="btn btn-secondary btn-compact" href="/downloads/">Vericull v5.0 Downloads</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="dom-band" id="pqc-spokes" aria-label="Public PQC spokes and preparedness portal">
+      <div class="wrap case-grid">
+        <article class="case-card" id="pqc-spoke-pq-verify">
+          <p class="case-chips"><span class="case-field">Open verifier</span><span class="case-chip">NIST FIPS 203, 204, 205</span><span class="case-state case-state-published">Record published</span></p>
+          <h2 class="heading"><a href="https://github.com/RISCON-Labs/pq-verify" target="_blank" rel="noopener noreferrer">pq-verify</a></h2>
+          <dl class="case-facts">
+            <dt>Role</dt><dd>Independent ISO C11 and pure Go verifier for NIST FIPS 203 (ML-KEM-512/768/1024), FIPS 204 (ML-DSA-44/65/87) and all 12 FIPS 205 (SLH-DSA) parameter sets, plus detached hybrid Ed25519 + PQC release verification.</dd>
+            <dt>Measured evidence</dt><dd>2,103/2,103 NIST ACVP on C11 and 2,103/2,103 on Go; 4 CBMC proofs (4,190 properties, 0 failed) with 4 fault-injection negative controls; 1,000,000 random cross-engine inputs with 0 differences; liboqs 0.16.0 (ML-KEM 3/3, signatures 9/9) and OpenSSL 4.1.0 (4/4 verify, 4/4 tamper reject); timing audit |t| &lt; 4.5 across ML-KEM.</dd>
+            <dt>Vericull gate</dt><dd><code>tools/vericull_pqc_gate.py verify-sidecar (Ed25519 + C11 + Go fail-closed)</code></dd>
+            <dt>Repository / URL</dt><dd><a href="https://github.com/RISCON-Labs/pq-verify" target="_blank" rel="noopener noreferrer">https://github.com/RISCON-Labs/pq-verify</a></dd>
+          </dl>
+        </article>
+        <article class="case-card" id="pqc-spoke-pqc-inventory">
+          <p class="case-chips"><span class="case-field">CBOM scanner</span><span class="case-chip">CycloneDX v1.6</span><span class="case-state case-state-published">Record published</span></p>
+          <h2 class="heading"><a href="https://github.com/RISCON-Labs/pqc-inventory" target="_blank" rel="noopener noreferrer">pqc-inventory</a></h2>
+          <dl class="case-facts">
+            <dt>Role</dt><dd>Static cryptographic asset scanner for repositories and certificates. Emits a CycloneDX v1.6 CBOM classifying every finding as broken, survives or unknown, and refuses secret-key files fail-closed.</dd>
+            <dt>Measured evidence</dt><dd>Secret-key refusal (.key, .p12, .env, PRIVATE KEY) enforced by default. Vericull re-derives counts from raw components and rejects tampered metadata summaries.</dd>
+            <dt>Vericull gate</dt><dd><code>tools/vericull_pqc_gate.py cbom &lt;cbom.json&gt;</code></dd>
+            <dt>Repository / URL</dt><dd><a href="https://github.com/RISCON-Labs/pqc-inventory" target="_blank" rel="noopener noreferrer">https://github.com/RISCON-Labs/pqc-inventory</a></dd>
+          </dl>
+        </article>
+        <article class="case-card" id="pqc-spoke-tls-pq-probe">
+          <p class="case-chips"><span class="case-field">TLS probe</span><span class="case-chip">TLS 1.3 Hybrid KEX</span><span class="case-state case-state-published">Record published</span></p>
+          <h2 class="heading"><a href="https://github.com/RISCON-Labs/tls-pq-probe" target="_blank" rel="noopener noreferrer">tls-pq-probe</a></h2>
+          <dl class="case-facts">
+            <dt>Role</dt><dd>Inspects live TLS 1.3 endpoints for hybrid post-quantum key exchange (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024) and certificate chain algorithms via CLI or an SSRF-safe local API.</dd>
+            <dt>Measured evidence</dt><dd>Vericull re-derives KEX and certificate verdicts directly from negotiated_group and chain fields, rejecting spoofed pass labels.</dd>
+            <dt>Vericull gate</dt><dd><code>tools/vericull_pqc_gate.py tls &lt;probe.json&gt; [--policy strict|kex-only]</code></dd>
+            <dt>Repository / URL</dt><dd><a href="https://github.com/RISCON-Labs/tls-pq-probe" target="_blank" rel="noopener noreferrer">https://github.com/RISCON-Labs/tls-pq-probe</a></dd>
+          </dl>
+        </article>
+        <article class="case-card" id="pqc-spoke-pq-firstaid">
+          <p class="case-chips"><span class="case-field">Preparedness guide</span><span class="case-chip">Public portal</span><span class="case-state case-state-published">Record published</span></p>
+          <h2 class="heading"><a href="https://pq-firstaid.risconlabs.com" target="_blank" rel="noopener noreferrer">PQ First-Aid</a></h2>
+          <dl class="case-facts">
+            <dt>Role</dt><dd>Plain-language migration guide covering 8 practical steps for small and mid-size organizations and 7 steps for individuals. Written as advance preparedness, not an emergency alert.</dd>
+            <dt>Measured evidence</dt><dd>Live public preparedness portal at pq-firstaid.risconlabs.com, linked under the Vericull PQC Hub contract.</dd>
+            <dt>Vericull gate</dt><dd><code>docs/audit/pqc-hub-spoke-contract.json (public_guidance_portal)</code></dd>
+            <dt>Repository / URL</dt><dd><a href="https://pq-firstaid.risconlabs.com" target="_blank" rel="noopener noreferrer">https://pq-firstaid.risconlabs.com</a></dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="dom-band" id="pqc-gate" aria-label="Vericull PQC evidence gate">
+      <div class="wrap dom-doc">
+        <h2 class="heading">Vericull PQC evidence gate (pure standard library)</h2>
+        <p class="body-sm mt-8">Run tools/vericull_pqc_gate.py under python3 -I with zero third-party packages. Every subcommand emits a canonical SHA-256 receipt (vericull.pqc-gate-receipt.v1) with composite_score set to none and is_human_approval set to false.</p>
+        <table class="dom-table" id="pqc-gate-table">
+          <thead><tr><th scope="col">Subcommand</th><th scope="col">Input</th><th scope="col">Verdict and fail-closed rule</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Subcommand"><code>cbom &lt;cbom.json&gt;</code></td><td data-label="Input">pqc-inventory CycloneDX v1.6 CBOM</td><td data-label="Verdict and fail-closed rule">Re-derives broken, survives and unknown counts directly from raw components. Returns BLOCK when broken > 0, HOLD when unknown > 0, PASS when all survive, and FAIL on tampered metadata counts, duplicate keys or empty input.</td></tr>
+            <tr><td data-label="Subcommand"><code>tls &lt;probe.json&gt;</code></td><td data-label="Input">tls-pq-probe JSON output</td><td data-label="Verdict and fail-closed rule">Re-derives KEX and certificate verdicts from negotiated_group and chain fields. Classical-only KEX returns BLOCK; unreachable or unknown KEX returns HOLD; hybrid PQ KEX with classical transition certificates returns HOLD under strict and PASS under kex-only.</td></tr>
+            <tr><td data-label="Subcommand"><code>verify-sidecar</code></td><td data-label="Input">Artifact + .sig + .pqsig.json + pinned bundle</td><td data-label="Verdict and fail-closed rule">Requires strict RFC 8032 Ed25519 verification AND both independent pq-verify engines (C11 and Go) to return PASS. Missing engines, identical engine paths, algorithm downgrades, small-order keys or 1-bit tampers fail closed.</td></tr>
+            <tr><td data-label="Subcommand"><code>check-contract</code></td><td data-label="Input">docs/audit/pqc-hub-spoke-contract.json</td><td data-label="Verdict and fail-closed rule">Checks public Hub-and-Spoke contract invariants: preparedness notice, verdict bounds, public spoke list, and zero private paths or internal repository names.</td></tr>
+          </tbody>
+        </table>
+        <pre class="pre-wrap-code mt-8">python3 -I tools/vericull_pqc_gate.py check-contract
+python3 -I tools/vericull_pqc_gate.py cbom path/to/cbom.json
+python3 -I tools/vericull_pqc_gate.py tls path/to/tls-probe.json --policy strict
+python3 -I tools/vericull_pqc_gate.py verify-sidecar --artifact release.tar.gz --classical-sig release.tar.gz.sig --pqsig release.tar.gz.pqsig.json --pinned-bundle bundle.pub.json</pre>
+
+        <h2 class="heading dom-gap" id="pqc-boundary">Scope, frozen SDK boundary and public-private separation</h2>
+        <ul class="dom-list">
+          <li>Frozen v5.0.1 SDK untouched: the PQC gate is strictly additive and modifies zero bytes of the sealed v5.0.1 SDK, Epoch 21 manifest or offline verifier.</li>
+          <li>No single-engine pass and no HMAC stand-ins: hybrid sidecar verification fails closed unless Ed25519 AND both independent pq-verify binaries (C11 and Go) succeed.</li>
+          <li>Private defense tier stays private: operational incident response, harvest-now-decrypt-later triage, pre-shared-key fallback and long-term archive resealing remain in private repositories outside this public hub.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav class="footer-grid" aria-label="Site map">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <span class="brand-aperture" aria-hidden="true"></span>
+            <span>Vericull</span>
+          </a>
+          <p class="body-sm mt-12">Vericull is the cybersecurity R&amp;D group within RISCON Labs. We develop open-source engines and browser, CLI and API tools for checking security claims against submitted evidence.</p>
+          <a class="footer-about-link" href="/about/">About Vericull<span aria-hidden="true">→</span></a>
+        </div>
+        <div>
+          <p class="footer-col-title">Open-Source Suite</p>
+          <ul class="footer-links">
+            <li><a href="/">Workbench (3-Pane Triage + RTL Tab)</a></li>
+            <li><a href="/security/">Cybersecurity</a></li>
+            <li>
+              <a href="/suite/">Vericull 5-Service Suite</a>
+              <ul class="footer-links footer-suite-links">
+                <li><a href="/suite/#audit">Mechanized Audit Gate</a></li>
+                <li><a href="/suite/#arena">1-Person ASI Red-Team Arena</a></li>
+                <li><a href="/suite/#rtl-prove">Dry-Lab RTL Checks</a></li>
+                <li><a href="/suite/#route-budget">Cost-Aware Triage Router</a></li>
+                <li><a href="/suite/#memory-promote">Post-Mortem Memory Promoter</a></li>
+              </ul>
+            </li>
+            <li><a href="/docs/">Technical Docs & C11 ABI</a></li>
+            <li><a href="/integrations/">CI & Sandbox Integrations</a></li>
+            <li><a href="/downloads/">OSS SDK v5.0 & Releases</a></li>
+            <li><a href="/pilot/">Free CI Keys & Key Registry</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Vericull NTSB</p>
+          <ul class="footer-links">
+            <li><a href="/ntsb/">Overview</a></li>
+            <li><a href="/ntsb/#console">Investigation console</a></li>
+            <li><a href="/ntsb/#highlights">Why Vericull NTSB</a></li>
+            <li><a href="/ntsb/#technology">Technology</a></li>
+            <li><a href="/ntsb/#principles">Research principles</a></li>
+            <li><a href="/ntsb/#intake">Report incident</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Pipeline & Licenses</p>
+          <ul class="footer-links">
+            <li><a href="/#byte-span">7-Mode VCND Byte Sweep</a></li>
+            <li><a href="/#router">VCSF-36 64-Tree Classifier</a></li>
+            <li><a href="/LICENSE.txt">License (MIT OR Apache-2.0)</a></li>
+            <li><a href="/THIRD_PARTY_NOTICES.txt">0 Labs Lineage &amp; Notices</a></li>
+            <li><a href="/fonts/OFL.txt">Font licenses (OFL 1.1)</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">RISCON Ecosystem</p>
+          <ul class="footer-links">
+            <li><a href="https://simul.risconlabs.com/?lang=en" target="_blank" rel="noopener noreferrer">SIMUL</a></li>
+            <li><a href="https://corvel.risconlabs.com/en/" target="_blank" rel="noopener noreferrer">Corvel</a></li>
+            <li><a href="https://risconlabs.com/?lang=en" target="_blank" rel="noopener noreferrer">RISCON Labs</a></li>
+            <li><a href="https://risconlabs.com/systems?lang=en" target="_blank" rel="noopener noreferrer">All research sites</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="footer-bottom">
+        <span>© 2026 RISCON Co., Ltd. · Licensed under MIT OR Apache-2.0 · Conceptual lineage attribution: Copyright (c) 2026 0 Labs (github.com/0sec-labs/0)</span>
+        <span><a href="/pqc/" hreflang="en" lang="en">EN</a> / <a href="/ko/pqc/" hreflang="ko" lang="ko">KR</a> · <a href="mailto:hello@risconlabs.com">hello@risconlabs.com</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

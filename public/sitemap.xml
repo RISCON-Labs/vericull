@@ -73,6 +73,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/pilot/"/>
   </url>
   <url>
+    <loc>https://vericull.risconlabs.com/pqc/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/pqc/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/pqc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/pqc/"/>
+  </url>
+  <url>
     <loc>https://vericull.risconlabs.com/security/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/security/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/security/"/>
@@ -155,6 +161,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/pilot/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/pilot/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/pilot/"/>
+  </url>
+  <url>
+    <loc>https://vericull.risconlabs.com/ko/pqc/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/pqc/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/pqc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/pqc/"/>
   </url>
   <url>
     <loc>https://vericull.risconlabs.com/ko/security/</loc>
