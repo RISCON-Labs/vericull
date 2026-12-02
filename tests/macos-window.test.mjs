@@ -251,6 +251,16 @@ describe("macOS traffic-light window controls", () => {
     assert.match(css, /\.macos-window\.is-zoomed\b/);
     assert.match(css, /\.macos-window\.is-minimized\b/);
     assert.match(css, /\.macos-restore-bar\b/);
+
+    // Mobile titlebar regression guard: stack .macos-status onto row 2 so .macos-title never crushes vertically.
+    const mobileBlock = css.match(/@media\s*\(max-width:\s*720px\)\s*\{[\s\S]*?\n\}/);
+    assert.ok(mobileBlock, "site.css must define @media (max-width: 720px) titlebar stacking rule");
+    assert.match(mobileBlock[0], /\.macos-titlebar\s*\{[^}]*grid-template-columns:\s*auto\s+minmax\(0,\s*1fr\);/);
+    assert.match(mobileBlock[0], /\.macos-titlebar\s*>\s*\.macos-status[\s\S]*?grid-column:\s*1\s*\/\s*-1;/);
+    assert.doesNotMatch(
+      css.match(/@media\s*\(max-width:\s*680px\)\s*\{[\s\S]*?\n\}/)?.[0] || "",
+      /\.macos-titlebar\s*\{[^}]*grid-template-columns:\s*auto\s+minmax\(0,\s*1fr\)\s+auto/,
+    );
   });
 
   it("exercises minimize, zoom, Escape, scrim, mutual exclusion, close/reopen focus, and CTA auto-reopen transitions", () => {
