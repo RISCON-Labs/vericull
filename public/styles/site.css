@@ -2604,18 +2604,49 @@ h1, h2, h3, .heading-lg, .heading, .heading-sm {
 @media (max-width: 1320px) {
   .site-nav.has-domain {
     height: auto;
-    padding: 10px 0;
+    padding: 10px 0 0;
   }
   .site-nav.has-domain .nav-inner {
     flex-wrap: wrap;
-    row-gap: 8px;
+    row-gap: 6px;
   }
   .site-nav.has-domain .nav-links {
     order: 3;
     width: 100%;
+    flex-wrap: nowrap;
     gap: 16px;
     overflow-x: auto;
-    padding-bottom: 2px;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0;
+    border-top: 1px solid var(--border-hairline);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+  .site-nav.has-domain .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+  .site-nav.has-domain .nav-links a {
+    flex: 0 0 auto;
+    min-height: 44px;
+    min-width: 44px;
+    padding-inline: 0;
+    justify-content: flex-start;
+  }
+  .site-nav.has-domain .nav-links a[aria-current="page"] {
+    box-shadow: inset 0 -2px 0 var(--ink);
+  }
+}
+
+@media (max-width: 680px) {
+  .site-nav.has-domain:not(.site-nav--glass) .nav-links {
+    gap: 12px;
+  }
+  .site-nav.has-domain:not(.site-nav--glass) .nav-links a {
+    font-size: 13px;
+  }
+  .hero {
+    padding-top: 28px;
   }
 }
 
@@ -3092,8 +3123,28 @@ html:has(.site-nav--glass) {
   color: var(--ink);
 }
 
-/* On the narrowest phones the two product links leave the bar; the Menu panel lists them. */
-@media (max-width: 349px) {
+/* Keep the top bar single-row on 375-680px phones (including Korean "전체 메뉴") without wrapping .nav-right. */
+@media (max-width: 680px) {
+  .site-nav.has-domain:not(.site-nav--glass) .nav-inner {
+    column-gap: 8px;
+  }
+  .site-nav.has-domain:not(.site-nav--glass) .nav-right {
+    gap: 4px;
+  }
+  .site-nav.has-domain:not(.site-nav--glass) .nav-right .nav-product {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    padding-inline: 4px;
+    min-width: 34px;
+  }
+  .site-nav.has-domain:not(.site-nav--glass) .site-menu-toggle {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+}
+
+/* On the narrowest phones the product links leave the bar; the Menu panel lists them. */
+@media (max-width: 359px) {
   .nav-right .nav-ntsb {
     display: none;
   }

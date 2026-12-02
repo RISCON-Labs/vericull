@@ -261,6 +261,12 @@ describe("macOS traffic-light window controls", () => {
       css.match(/@media\s*\(max-width:\s*680px\)\s*\{[\s\S]*?\n\}/)?.[0] || "",
       /\.macos-titlebar\s*\{[^}]*grid-template-columns:\s*auto\s+minmax\(0,\s*1fr\)\s+auto/,
     );
+
+    // Mobile sub-nav regression guard: keep .nav-links single-row without orphan wrap canyon.
+    const subnavBlock = css.match(/@media\s*\(max-width:\s*1320px\)\s*\{[\s\S]*?\.site-nav\.has-domain\s+\.nav-links\s*\{[^}]*\}[\s\S]*?\n\}/);
+    assert.ok(subnavBlock, "site.css must keep @media (max-width: 1320px) .site-nav.has-domain .nav-links rule");
+    assert.match(subnavBlock[0], /flex-wrap:\s*nowrap;/);
+    assert.match(subnavBlock[0], /border-bottom:\s*1px solid var\(--border-hairline\);/);
   });
 
   it("exercises minimize, zoom, Escape, scrim, mutual exclusion, close/reopen focus, and CTA auto-reopen transitions", () => {
