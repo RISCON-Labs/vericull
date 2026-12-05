@@ -3752,6 +3752,38 @@ html.rav-scroll-lock {
   color: var(--ink);
 }
 
+.klab-receipt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius);
+  background: var(--linen);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink);
+}
+
+.klab-file {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--driftwood);
+}
+
+.klab-file input[type="file"] {
+  max-width: 240px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink);
+}
+
 @media (max-width: 720px) {
   .klab-shell {
     padding: 16px;

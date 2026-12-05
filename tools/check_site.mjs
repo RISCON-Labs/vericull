@@ -1298,13 +1298,24 @@ for (const [name, entry] of Object.entries(manifest.artifacts)) {
   const domainPages = ["domainre/index.html", "ko/domainre/index.html"];
   const domainCsp = (path) => (headers.split(/\n(?=\S)/).find((rule) => rule.startsWith(`${path}\n`)) || "");
   check(
-    ["/domainre/*", "/ko/domainre/*"].every((path) => {
+    ["/domainre/*", "/ko/domainre/*", "/cases/*", "/ko/cases/*"].every((path) => {
       const rule = domainCsp(path);
       return rule.includes("! Content-Security-Policy") && rule.includes("script-src 'self' 'wasm-unsafe-eval'") && rule.includes("worker-src 'self'")
         && rule.includes("default-src 'self'") && rule.includes("connect-src 'self'") && !rule.includes("unsafe-inline") && !/'unsafe-eval'/.test(rule);
     }) && headers.split(/\n(?=\S)/)[0].includes("worker-src 'none'"),
-    "_headers: only /domainre/ pages may run WebAssembly and a same-origin worker; the rest of the site keeps worker-src 'none'"
+    "_headers: only /domainre/ and /cases/ pages may run WebAssembly and a same-origin worker; the rest of the site keeps worker-src 'none'"
   );
+  {
+    const wasmManifest = JSON.parse(read("cases/engines/SOURCE.json"));
+    const expectedFiles = Object.entries(wasmManifest.artifacts || {});
+    check(
+      expectedFiles.length === 6 && expectedFiles.every(([name, meta]) => {
+        const bytes = readFileSync(join(PUB, "cases/engines", name));
+        return bytes.length === meta.bytes && sha256(bytes) === meta.sha256;
+      }),
+      "WSTiger WASM lab: all 6 compiled .wasm/.mjs artifacts match SOURCE.json SHA-256 digests"
+    );
+  }
   const domainScript = read("scripts/domain.js");
   check(
     !/innerHTML|insertAdjacentHTML|document\.write|eval\(|new Function/.test(domainScript)

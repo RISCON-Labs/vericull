@@ -1,0 +1,207 @@
+{
+  "schema": "vericull.wstiger-wasm-manifest.v1",
+  "built_at_utc": "2026-12-05",
+  "compiler": "emcc 7.0.3 (6503d1c639b451875dddf2391902505bc7a1f3ce)",
+  "flags": {
+    "core24_qp": "-std=c++20 -O3 -ffp-contract=off -fwasm-exceptions -fno-ident (C11 verifier: -std=c11 -O2 -ffp-contract=off)",
+    "core21_codec": "-std=c++20 -O3 -ffp-contract=off -msimd128 -fwasm-exceptions -fno-ident",
+    "core22_aad": "-std=c++20 -O3 -ffp-contract=off -fwasm-exceptions -fno-ident"
+  },
+  "disclosure": {
+    "core24_v68": "Compiled WebAssembly binary (.wasm + glue .mjs) only; Core 24 v6.8 C++20 source is not published in this repository.",
+    "core21_public": "Compiled from public repository RISCON-Labs/riscon-cpp-kernels-public (MIT OR Apache-2.0).",
+    "core22_public": "Compiled from public repository RISCON-Labs/riscon-cpp-kernels-public (MIT OR Apache-2.0)."
+  },
+  "source_sha256": {
+    "core21/qc/bitpack.hpp": "1e19502ebaab6315b3c1663402a77dbe7912510bd301c317fad206f5f8ce0753",
+    "core21/qc/column.hpp": "c1fa310bbb16585e06ab54562485831dcba961e3d0809e94d75e8ce2f6d2da7e",
+    "core22/qc/aad.hpp": "7bf4606f55670f42947ec6af4f1407fdf0d22dd1bb6fc9558f3876d5b6ddbed2",
+    "core22/qc/mc_asian.hpp": "5518a250aea8d143649aee802f3bb8dbd002745c35c83772562c26712d20c101",
+    "core24-v68/core24_qp_capi.cpp": "a53a484993659c4a7288d39cd9feda1a82bc2474054b4f85eea88c53ca53ddfb",
+    "core24-v68/core24_qp_capi.h": "2169f51bf5de944e7ef781ddc1c18017a3fd23817aeafe6cad386e08b2f3981a",
+    "core24-v68/qc/ldl.hpp": "e27160728213da39f0c7ce981f0607500366115cafe93a2f6979094b947ed136",
+    "core24-v68/qc/ordering.hpp": "53c5c757cb4c8d0f64ac9f1db6900b06dfe599f7cdb15dea653eb12fa9835ff6",
+    "core24-v68/qc/qp_admm.hpp": "b68e3bdb5d8dc98240cc2d30877dec8b8d6a235bee3563b4cedbefd0979107ec",
+    "core24-v68/qc/qp_pipm.hpp": "6fc39a94b645a6617a4a284fc8b6207def2fd1dac0100fc323aacbf43b9d8445",
+    "core24-v68/qc/sparse.hpp": "3c7406081a50fbfaf64e1dd3d7ecb56af6e56c2c5a27e3112dd17d9b3f26ad16",
+    "core24-v68/qp_kkt_verify.c": "da8954867dd378c46c18aefdc0eec21f9d222267e82f20535ff925f6fa76c5ac",
+    "core24-v68/qp_kkt_verify.h": "2912937e0ba56aee6939f494bf12cb366b34842ab897714d88f90cbd7173cda7"
+  },
+  "artifacts": {
+    "core24_qp.wasm": {
+      "bytes": 260463,
+      "sha256": "67c263528f29772b48e68bd52e2032b9da4ffb81a7fc8daf2a120c8ff4c6cd6e"
+    },
+    "core24_qp.mjs": {
+      "bytes": 8034,
+      "sha256": "edfb2056f47b3b2c929af2c068b831dfdc90aed3735dfbdbbbdcccd4136ee653"
+    },
+    "core21_codec.wasm": {
+      "bytes": 280807,
+      "sha256": "98c11c5d1dcf134e5496e8f3cf6d2d5e06561b7d7628c130e2ae2ae65d5375f2"
+    },
+    "core21_codec.mjs": {
+      "bytes": 8025,
+      "sha256": "2bfe88ffdb51dfb4eb3fd71e15867c53184db2a6341200d9a972d8ae5dd53d39"
+    },
+    "core22_aad.wasm": {
+      "bytes": 340113,
+      "sha256": "c7f72221b09f4f5cc01ee509f7a0d8e5e0a8a02490ac0be7837fb9e574107ad0"
+    },
+    "core22_aad.mjs": {
+      "bytes": 7874,
+      "sha256": "bfcef10a37dbf339ec36972c0f2c7d287b021ed5d214f802954ae542a108d367"
+    }
+  },
+  "native_parity": {
+    "core24": [
+      {
+        "nA": 200,
+        "k": 10,
+        "fault_mode": 0,
+        "bit_exact": true,
+        "status_name": "CORE24_SOLVED",
+        "verify_name": "QP_VFY_OK",
+        "iters": 8,
+        "wall_ms_wasm": 11.845333,
+        "wall_ms_native": 1.430125,
+        "x_hash": "0x9c822539a70af729",
+        "y_hash": "0x32ca6ecc2c129a18"
+      },
+      {
+        "nA": 1000,
+        "k": 20,
+        "fault_mode": 0,
+        "bit_exact": true,
+        "status_name": "CORE24_SOLVED",
+        "verify_name": "QP_VFY_OK",
+        "iters": 10,
+        "wall_ms_wasm": 19.401041,
+        "wall_ms_native": 12.209916,
+        "x_hash": "0xdeaa35d66453243b",
+        "y_hash": "0x5720571f260aacbb"
+      },
+      {
+        "nA": 200,
+        "k": 10,
+        "fault_mode": 1,
+        "bit_exact": true,
+        "status_name": "CORE24_SOLVED",
+        "verify_name": "QP_VFY_PRIMAL_VIOL",
+        "iters": 8,
+        "wall_ms_wasm": 1.475834,
+        "wall_ms_native": 1.18825,
+        "x_hash": "0x9c822539a70af729",
+        "y_hash": "0x32ca6ecc2c129a18"
+      },
+      {
+        "nA": 200,
+        "k": 10,
+        "fault_mode": 2,
+        "bit_exact": true,
+        "status_name": "CORE24_SOLVED",
+        "verify_name": "QP_VFY_DUAL_STAT_VIOL",
+        "iters": 8,
+        "wall_ms_wasm": 1.437416,
+        "wall_ms_native": 1.218792,
+        "x_hash": "0x9c822539a70af729",
+        "y_hash": "0x32ca6ecc2c129a18"
+      },
+      {
+        "nA": 200,
+        "k": 10,
+        "fault_mode": 3,
+        "bit_exact": true,
+        "status_name": "CORE24_NONCONVEX",
+        "verify_name": "NOT_RUN_SOLVER_REJECTED",
+        "iters": 0,
+        "wall_ms_wasm": 0.097416,
+        "wall_ms_native": 0.01975,
+        "x_hash": "0x8fc091793e817a43",
+        "y_hash": "0xd68797b53e9520a3"
+      },
+      {
+        "nA": 200,
+        "k": 10,
+        "fault_mode": 4,
+        "bit_exact": true,
+        "status_name": "CORE24_NUMERICAL_FAILURE",
+        "verify_name": "NOT_RUN_SOLVER_REJECTED",
+        "iters": 0,
+        "wall_ms_wasm": 0.013375,
+        "wall_ms_native": 0.015834,
+        "x_hash": "0x8fc091793e817a43",
+        "y_hash": "0xd68797b53e9520a3"
+      }
+    ],
+    "core21": [
+      {
+        "n": 1048576,
+        "fault_mode": 0,
+        "bit_exact": true,
+        "simd": "wasm_simd128",
+        "blocks_skipped": 7589,
+        "blocks": 8192,
+        "build_ms_wasm": 2.8445,
+        "sum_ms_wasm": 0.2693,
+        "words_hash": "0x36bfb11dbc237e54",
+        "fault_detail": "none"
+      },
+      {
+        "n": 1048576,
+        "fault_mode": 1,
+        "bit_exact": true,
+        "simd": "wasm_simd128",
+        "blocks_skipped": 7589,
+        "blocks": 8192,
+        "build_ms_wasm": 1.0096,
+        "sum_ms_wasm": 0.0724,
+        "words_hash": "0x36bfb11dbc237e54",
+        "fault_detail": "column: block zone map disagrees with decoded row extrema"
+      },
+      {
+        "n": 1048576,
+        "fault_mode": 2,
+        "bit_exact": true,
+        "simd": "wasm_simd128",
+        "blocks_skipped": 7589,
+        "blocks": 8192,
+        "build_ms_wasm": 0.8955,
+        "sum_ms_wasm": 0.0691,
+        "words_hash": "0x36bfb11dbc237e54",
+        "fault_detail": "from_raw_structural_ok_but_decode_diverged_from_original"
+      }
+    ],
+    "core22": [
+      {
+        "steps": 52,
+        "paths": 5000,
+        "greeks_count": 105,
+        "fault_mode": 0,
+        "price_and_dspot_bit_exact": true,
+        "dvol_sum_rel_diff_vs_native": 1.5169036434232771e-16,
+        "aad_ms_wasm": 56.4694,
+        "price_ms_wasm": 22.6837,
+        "tape_nodes_per_path": 111
+      },
+      {
+        "steps": 252,
+        "paths": 1000,
+        "greeks_count": 505,
+        "fault_mode": 0,
+        "price_and_dspot_bit_exact": true,
+        "dvol_sum_rel_diff_vs_native": 1.6107614151756799e-16,
+        "aad_ms_wasm": 46.0937,
+        "price_ms_wasm": 15.938,
+        "tape_nodes_per_path": 512
+      },
+      {
+        "steps": 52,
+        "paths": 5000,
+        "fault_mode": 1,
+        "fault_caught": true,
+        "fault_detail": "mc_asian: vol and rate curves must be non-empty and equal length"
+      }
+    ]
+  }
+}
