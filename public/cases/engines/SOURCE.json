@@ -10,7 +10,10 @@
   "disclosure": {
     "core24_v68": "Compiled WebAssembly binary (.wasm + glue .mjs) only; Core 24 v6.8 C++20 source is not published in this repository.",
     "core21_public": "Compiled from public repository RISCON-Labs/riscon-cpp-kernels-public (MIT OR Apache-2.0).",
-    "core22_public": "Compiled from public repository RISCON-Labs/riscon-cpp-kernels-public (MIT OR Apache-2.0)."
+    "core22_public": "Compiled from public repository RISCON-Labs/riscon-cpp-kernels-public (MIT OR Apache-2.0).",
+    "unpublished_assets": "Core 24 v6.8 IPM QP source, Portfolio Monte Carlo, and Synthetic L2 Order-Book Replay are unpublished (not in RISCON-Labs/riscon-cpp-kernels-public; public core24_sparse holds LDLT/ordering/ADMM only).",
+    "qp_verifier_scope": "QP_VFY_OK certifies a KKT point within tolerances (tol_p=1e-6, tol_d=1e-6, tol_gap=1e-6); optimality holds only when P is positive semidefinite (not checked by qp_kkt_verify.c). On near-equality rows with 0 < u - l <= 1e-12 * scale, midpoint bound evaluation can shift gap by up to 1e-12 * scale * |y| / 2 per row.",
+    "native_parity_scope": "Measured on one Apple M2 Max arm64 host (Apple clang 21.0.0) against Node.js running Emscripten 7.0.3 .wasm binaries; does not claim bit-identity on untested platforms or browsers."
   },
   "source_sha256": {
     "core21/qc/bitpack.hpp": "1e19502ebaab6315b3c1663402a77dbe7912510bd301c317fad206f5f8ce0753",
@@ -180,6 +183,13 @@
         "fault_mode": 0,
         "price_and_dspot_bit_exact": true,
         "dvol_sum_rel_diff_vs_native": 1.5169036434232771e-16,
+        "dvol_sum_note": "Relative difference of the sum across all 52 steps (cancellations make the sum closer than elementwise ULP).",
+        "dvol_diff_elems_vs_native": 14,
+        "dvol_total_elems": 52,
+        "dvol_max_rel_diff_vs_native": 2.1e-15,
+        "dvol_max_ulp_vs_native": 14,
+        "drate_diff_elems_vs_native": 0,
+        "cause": "Apple libm (___sincos_stret/exp) vs Emscripten musl (sin/cos/exp) in Box-Muller path generation",
         "aad_ms_wasm": 56.4694,
         "price_ms_wasm": 22.6837,
         "tape_nodes_per_path": 111
@@ -191,6 +201,13 @@
         "fault_mode": 0,
         "price_and_dspot_bit_exact": true,
         "dvol_sum_rel_diff_vs_native": 1.6107614151756799e-16,
+        "dvol_sum_note": "Relative difference of the sum across all 252 steps (cancellations make the sum closer than elementwise ULP).",
+        "dvol_diff_elems_vs_native": 132,
+        "dvol_total_elems": 252,
+        "dvol_max_rel_diff_vs_native": 1.5e-14,
+        "dvol_max_ulp_vs_native": 98,
+        "drate_diff_elems_vs_native": 7,
+        "cause": "Apple libm (___sincos_stret/exp) vs Emscripten musl (sin/cos/exp) in Box-Muller path generation",
         "aad_ms_wasm": 46.0937,
         "price_ms_wasm": 15.938,
         "tape_nodes_per_path": 512

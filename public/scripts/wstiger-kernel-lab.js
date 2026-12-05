@@ -152,7 +152,7 @@ function mountWasmLab() {
       ? (ko ? `엔진 자체 거부 (${r.status_name}, code=${r.status})` : `Rejected by engine (${r.status_name}, code=${r.status})`)
       : r.verify_code !== 0
         ? (ko ? `독립 C11 KKT 검증기 거부 (${r.verify_name}, code=${r.verify_code})` : `Rejected by C11 KKT verifier (${r.verify_name}, code=${r.verify_code})`)
-        : (ko ? "VERIFIED · Core 24 v6.8 WASM 풀이 + 독립 C11 KKT 통과" : "VERIFIED · Core 24 v6.8 WASM solve + C11 KKT passed");
+        : (ko ? "VERIFIED · Core 24 v6.8 WASM 풀이 · 허용 오차 안의 KKT 점 (QP_VFY_OK, tol=1e-6)" : "VERIFIED · Core 24 v6.8 WASM solve · KKT point within tolerances (QP_VFY_OK, tol=1e-6)");
     c24Out.className = "klab-out " + (ok ? "is-pass" : "is-fail");
     const topStr = (r.top_weights || []).slice(0, 6).map((t) => `a${t.idx + 1}=${(t.w * 100).toFixed(2)}%`).join("  ");
     c24Out.textContent = [

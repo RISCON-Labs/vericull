@@ -147,7 +147,7 @@
           <div data-lab-panel="c24">
             <div class="klab-panel-head">
               <h3 class="klab-panel-title">Core 24 v6.8: Sparse LDLᵀ + Proximal Mehrotra IPM QP and Independent C11 KKT Verifier</h3>
-              <p class="klab-panel-desc">Solves a factor-model portfolio QP (up to 1,020 variables) or your own local portfolio CSV inside core24_qp.wasm, checks every KKT residual with the independent C11 Sterbenz-Neumaier verifier, and lets you inject four faults (x tamper, dual sign flip, non-convex P, NaN input).</p>
+              <p class="klab-panel-desc">Solves a factor-model portfolio QP (up to 1,020 variables) or your own local portfolio CSV inside core24_qp.wasm, checks every KKT residual with the independent C11 Sterbenz-Neumaier verifier (QP_VFY_OK means a KKT point within 1e-6 tolerances; optimum holds only when P is positive semidefinite), and lets you inject four faults (x tamper, dual sign flip, non-convex P, NaN input).</p>
             </div>
             <div class="klab-controls">
               <label class="klab-field">Factor QP preset
@@ -232,7 +232,7 @@
             <button type="button" class="klab-btn" id="lab-receipt-dl" disabled>Download run receipt (.json)</button>
           </div>
 
-          <p class="klab-note">Provenance & boundary: these three .wasm binaries are compiled from unmodified C++20/C11 engine sources with Emscripten 7.0.3 (manifest: <a href="/cases/engines/SOURCE.json">/cases/engines/SOURCE.json</a>). Core 24 v6.8 ships as compiled .wasm/.mjs only; its source is not published. Core 21 and Core 22 sources live in <a href="https://github.com/RISCON-Labs/riscon-cpp-kernels-public" target="_blank" rel="noopener noreferrer">RISCON-Labs/riscon-cpp-kernels-public</a>. Timings reflect this browser device, not native AVX-512 server throughput; Core 24 and Core 21 match native builds bit-for-bit, while Core 22 matches price and spot delta bit-for-bit and can differ on volatility/rate sensitivities by up to 98 ULP (~1.5e-14 relative at 252 steps) due to musl vs native libm. Uploaded CSV files stay in your browser memory.</p>
+          <p class="klab-note">Provenance & boundary: these three .wasm binaries are compiled from unmodified C++20/C11 engine sources with Emscripten 7.0.3 (manifest: <a href="/cases/engines/SOURCE.json">/cases/engines/SOURCE.json</a>). Core 24 v6.8 ships as compiled .wasm/.mjs only (source unpublished); Portfolio Monte Carlo and Synthetic L2 Replay are also unpublished. Core 21 and Core 22 sources (plus core24_sparse LDLT/ADMM) live in <a href="https://github.com/RISCON-Labs/riscon-cpp-kernels-public" target="_blank" rel="noopener noreferrer">RISCON-Labs/riscon-cpp-kernels-public</a>. Timings reflect this browser device, not native server throughput. Native parity was measured on one Apple M2 Max arm64 build vs Node.js Emscripten 7.0.3: Core 24 and Core 21 matched bit-for-bit, while Core 22 matched price and spot delta bit-for-bit and differed elementwise on volatility/rate sensitivities (252 steps: 132/252 dvol up to 98 ULP / 1.5e-14 rel, 7/252 drate) due to Apple libm vs Emscripten musl sin/cos/exp. For Core 24, QP_VFY_OK certifies a KKT point within 1e-6 tolerances (optimum only when P is PSD; near-equality rows with 0 < u - l <= 1e-12 * scale can shift gap by up to 1e-12 * scale * |y| / 2 per row). Uploaded CSV files stay in your browser memory.</p>
         </div>
       </div>
     </section>
@@ -311,7 +311,7 @@
             <dt>The promise it rests on</dt><dd>Every engine build, benchmark, and research judgment is hash-locked before scoring, reproduces bit-for-bit across runs, and keeps financial security experiments inside an isolated lab.</dd>
             <dt>What has to be provable</dt>
             <dd><ul class="dom-list">
-              <li>Core 21 (bit-packing), Core 22 (AAD), and Core 24 (sparse IPM QP) kernels developed in Vericull and incorporated into WSTiger pass internal formal checks (unpublished CBMC records), public-repo negative fault-injection controls, and deterministic replay against frozen specs.</li>
+              <li>Core 21 (bit-packing) and Core 22 (AAD) sources live in RISCON-Labs/riscon-cpp-kernels-public (alongside core24_sparse LDLT/ADMM); Core 24 v6.8 IPM QP, Portfolio Monte Carlo, Synthetic L2 Replay, and CBMC formal records remain unpublished.</li>
               <li>Pre-locked benchmark manifests and research ledgers fix inputs, baselines, and scoring rules before execution and are not edited afterwards.</li>
               <li>The engine build evaluated in benchmarks or deployed in production matches the tested artifact hash on file.</li>
               <li>Financial intrusion and cryptographic attack research runs only in an isolated lab on owned targets, with no live exchange orders, account keys, or trading credentials in code or logs.</li>
