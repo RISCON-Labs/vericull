@@ -65,7 +65,7 @@
       "modification": "Daily log returns ln(r_t / r_{t-1}) and sample covariance (ddof=1); no expected returns or alpha signals.",
       "redistribution": "ok",
       "source_url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
-      "license_url": "https://www.ecb.europa.eu/home/disclaimer/html/index.en.html"
+      "license_url": "https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html"
     }
   },
   "native_parity": {
