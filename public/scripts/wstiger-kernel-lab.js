@@ -1,6 +1,7 @@
-// Browser UI controller for the real Emscripten 7.0.3 C++20/C11 WebAssembly kernel lab.
-// Zero JS engine emulation: every solve, bit-pack scan, AAD sweep, and KKT check executes
-// inside compiled .wasm binaries loaded by same-origin Web Worker /cases/engines/kernel-worker.mjs.
+// Browser UI controller for the real Emscripten 7.0.3 C++20/C11 WebAssembly kernel lab
+// (Core 24 v6.8, Core 21 SIMD128, Core 22 AAD) plus the clearly separated abbreviated JS
+// synthetic PIT leak gatekeeper reference demo (Tab 4).
+import { runPitGatekeeperLab } from "./wstiger-pit-gatekeeper-lab.js";
 
 const WORKER_URL = "/cases/engines/kernel-worker.mjs";
 
@@ -379,14 +380,65 @@ function mountWasmLab() {
   root.querySelector("#lab-c22-run")?.addEventListener("click", () => runC22(0));
   root.querySelector("#lab-c22-f1")?.addEventListener("click", () => runC22(1));
 
-  // Run initial Core 24 v6.8 real WASM solve on load; lazy-run Core 21 & 22 on tab switch or click
+  // ------------------------------------------------------------------------- Tab 4: PIT Leak Gatekeeper (JS Abbreviated Demo)
+  const pitScenario = root.querySelector("#lab-pit-scenario");
+  const pitOut = root.querySelector("#lab-pit-out");
+
+  async function runPit(tamperCertificate) {
+    if (!pitOut) return;
+    pitOut.className = "klab-out";
+    pitOut.textContent = ko ? "PIT 누설 관문 JS 축약 시연 실행 중..." : "Running PIT leak gatekeeper JS demo...";
+    try {
+      const scenario = pitScenario ? pitScenario.value : "clean_causal";
+      const r = await runPitGatekeeperLab({ scenario, tamperCertificate: Boolean(tamperCertificate) });
+      const intact = r.receipt.integrity === "VERIFIED_INTACT";
+      const isPass = !tamperCertificate && intact && r.verdict !== "LEAK_BLOCKED";
+      pitOut.className = "klab-out " + (isPass ? "is-pass" : "is-fail");
+      const badge = tamperCertificate
+        ? (ko ? `REJECTED · SHA-256 영수증 1B 변조 검출 (${r.receipt.integrity})` : `REJECTED · SHA-256 receipt 1B tamper detected (${r.receipt.integrity})`)
+        : `${r.verdict} · ${ko ? "합성 자료 JS 축약 시연 (WebAssembly 제외 · 전략 성과 승인 제외)" : "Synthetic JS abbreviated demo (Not WASM · Not performance approval)"}`;
+      const checkLines = r.checks.map((c) => `  [${c.passed ? "PASS" : "FAIL"}] ${c.gate_id.padEnd(5)} (${c.severity.padEnd(10)}) ${c.name} — ${c.detail}`);
+      pitOut.textContent = [
+        `[${badge}]`,
+        (ko ? "실행 범위" : "Scope") + `      : ${r.scope_disclaimer}`,
+        (ko ? "시나리오" : "Scenario") + `    : ${r.scenario} (nBars=${r.metrics.nBars}, nAssets=${r.metrics.nAssets}, elapsed=${r.elapsedMs} ms)`,
+        (ko ? "영수증 검증" : "Receipt") + `     : algo=${r.receipt.algorithm}, integrity=${r.receipt.integrity}, sha256=${(r.receipt.hash || "none").slice(0, 16)}…`,
+        "",
+        ...checkLines,
+      ].join("\n");
+      latestReceipt = {
+        schema: "vericull.browser-js-demo-receipt.v1",
+        recorded_at_utc: new Date().toISOString(),
+        host_scope: "this_device_browser_js_synthetic_demo",
+        kernel: "pit-gatekeeper-js-demo-v1.1",
+        abbreviated_demo_scope: true,
+        result: r,
+      };
+      if (receiptBox) {
+        receiptBox.textContent = (ko ? "JS 축약 시연 SHA-256 영수증: " : "JS demo SHA-256 receipt: ") +
+          `${r.receipt.integrity} · ${(r.receipt.hash || "none").slice(0, 16)}…`;
+      }
+      if (receiptBtn) receiptBtn.disabled = false;
+    } catch (err) {
+      pitOut.className = "klab-out is-fail";
+      pitOut.textContent = `ERROR: ${err.message}`;
+    }
+  }
+
+  pitScenario?.addEventListener("change", () => runPit(false));
+  root.querySelector("#lab-pit-run")?.addEventListener("click", () => runPit(false));
+  root.querySelector("#lab-pit-tamper")?.addEventListener("click", () => runPit(true));
+
+  // Run initial Core 24 v6.8 real WASM solve on load; lazy-run Core 21, Core 22, and PIT demo on tab switch
   let c21Ran = false;
   let c22Ran = false;
+  let pitRan = false;
   tabs.forEach((btn) => {
     btn.addEventListener("click", () => {
       const k = btn.getAttribute("data-lab-tab");
       if (k === "c21" && !c21Ran) { c21Ran = true; runC21(0); }
       if (k === "c22" && !c22Ran) { c22Ran = true; runC22(0); }
+      if (k === "pit" && !pitRan) { pitRan = true; runPit(false); }
     });
   });
   runC24(0);

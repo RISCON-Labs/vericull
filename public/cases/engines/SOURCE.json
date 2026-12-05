@@ -30,6 +30,19 @@
     "core24-v68/qp_kkt_verify.c": "da8954867dd378c46c18aefdc0eec21f9d222267e82f20535ff925f6fa76c5ac",
     "core24-v68/qp_kkt_verify.h": "2912937e0ba56aee6939f494bf12cb366b34842ab897714d88f90cbd7173cda7"
   },
+  "wrapper_source_sha256": {
+    "entry/wasm_core21.cpp": "ae42e6acf021e4c4c9a65ad9f2577d2a06675b92b43f263a9be409413147f920",
+    "entry/wasm_core22.cpp": "74ebbd93f512a270796da1fe378c66ed1a6e08190f0df047b3ddbab702b26f8a",
+    "entry/wasm_core24.cpp": "54d3ea4010c836bd37ffbb97c1d9530574a80b009b7bd34da92ed262b875d255"
+  },
+  "js_reference_demos": {
+    "wstiger-pit-gatekeeper-lab.js": {
+      "path": "/scripts/wstiger-pit-gatekeeper-lab.js",
+      "bytes": 18071,
+      "sha256": "91d14bbcff1aa9a63f83af9eff929c23cbe9f4fc310075569de8364fec3f420c",
+      "scope": "Abbreviated pure-JavaScript demo on synthetic data porting a subset of wst-alpha-factory gatekeeper checks (PIT1, PIT3, PIT4A, PIT4B, G1-G3; omits G4-G6, PIT2, PIT5). Not a WebAssembly binary and not strategy performance approval."
+    }
+  },
   "artifacts": {
     "core24_qp.wasm": {
       "bytes": 267421,

@@ -1323,6 +1323,17 @@ for (const [name, entry] of Object.entries(manifest.artifacts)) {
       }) && !existsSync(join(PUB, "cases/engines/returns.csv")) && !existsSync(join(PUB, "cases/engines/ticks_u64.bin")),
       "WSTiger WASM lab: public dataset digests match SOURCE.json with redistribution=ok and zero unverified real-line-v1 files"
     );
+    const wrappers = Object.entries(wasmManifest.wrapper_source_sha256 || {});
+    const jsDemos = Object.entries(wasmManifest.js_reference_demos || {});
+    check(
+      wrappers.length === 3 && wrappers.every(([, hex]) => /^[0-9a-f]{64}$/.test(hex))
+        && jsDemos.length === 1 && jsDemos.every(([, meta]) => {
+          const rel = meta.path.replace(/^\//, "");
+          const bytes = readFileSync(join(PUB, rel));
+          return bytes.length === meta.bytes && sha256(bytes) === meta.sha256;
+        }),
+      "WSTiger WASM lab: SOURCE.json pins all 3 wrapper source SHA-256 digests and matches JS reference demo digest on disk"
+    );
   }
   const domainScript = read("scripts/domain.js");
   check(
