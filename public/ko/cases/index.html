@@ -199,20 +199,20 @@
           </dl>
         </article>
         <article class="case-card" id="case-wstiger">
-          <p class="case-chips"><span class="case-field">금융</span><span class="case-chip">데이터</span><span class="case-chip">소프트웨어</span><span class="case-chip">기업</span><span class="case-state case-state-suite">스위트 등록</span></p>
+          <p class="case-chips"><span class="case-field">금융 · 엔진 연구</span><span class="case-chip">데이터</span><span class="case-chip">소프트웨어</span><span class="case-chip">기업</span><span class="case-state case-state-suite">스위트 등록</span></p>
           <h2 class="heading"><a href="https://wstiger.risconlabs.com/" target="_blank" rel="noopener noreferrer">WSTiger</a></h2>
           <dl class="case-facts">
-            <dt>사업</dt><dd>현재는 근거를 갖춘 시장 판단을 제공합니다. 앞으로는 매매 알고리즘을 한계까지 고도화하는 한편, 금융 침해, 양자 시대에 블록체인과 그 암호를 겨냥하는 공격, 사이버 금융범죄를 연구합니다.</dd>
-            <dt><span class="ko-keep">핵심 신뢰</span> 약속</dt><dd>판단은 결과가 나오기 전에 확정되고, 실제 매매에는 시험을 거친 알고리즘과 동일한 알고리즘을 쓰며, 공격 연구는 실제 운영 대상에 일절 접근하지 않습니다.</dd>
+            <dt>사업</dt><dd>SOTA급 <span class="ko-keep">금융·수치</span> 연산 엔진 개발을 주력으로 하는 금융연구그룹입니다(종목 제안이나 자동매매 서비스가 아닙니다). Vericull에서 <span class="ko-keep">개발·검증해</span> WSTiger 금융연구그룹 자산으로 편입한 riscon-cpp-kernels 3대 커널(Core 21 컬럼형 비트 패킹, Core 22 AAD 테이프 미분, Core 24 Sparse LDLT Proximal Mehrotra IPM QP)과 포트폴리오 Monte Carlo(<span class="ko-keep">RQMC·GPU</span>), 합성 L2 호가장 재생, 격리 금융보안 <span class="ko-keep">연구를 수</span>행합니다.</dd>
+            <dt><span class="ko-keep">핵심 신뢰</span> 약속</dt><dd>엔진 빌드와 벤치마크, 연구 판단은 채점 전에 해시로 잠그고 재실행에서 비트 단위로 일치하며, 보안 실험은 격리된 실험실 밖으로 나가지 않습니다.</dd>
             <dt><span class="ko-keep">증명 요건</span></dt>
             <dd><ul class="dom-list">
-              <li>판단 확정 시각을 기록하고 이후 <span class="ko-keep">원장이 수</span>정되지 않았음을 증명합니다.</li>
-              <li><span class="ko-keep">프로덕션 환경의</span> 알고리즘이 시험 기록이 보관된 빌드와 동일합니다.</li>
-              <li>공격 연구는 격리된 실험실에서 실험실 소유 대상에 <span class="ko-keep">한해 수</span>행했으며, 승인 내역<span class="ko-keep">이 기록으로</span> 남아 있습니다.</li>
-              <li><span class="ko-keep">계좌·거래소</span> 키가 코드나 로그에 포함된 적이 없습니다.</li>
-              <li>장기 보관 기록의 서명은 현재 알고리즘이 약화되면 <span class="ko-keep">갱신할 수 있습니다.</span></li>
+              <li>Vericull에서 개발해 WSTiger 자산으로 편입한 Core 21(비트 패킹)·Core 22(AAD)·Core 24(Sparse IPM QP) 커널은 <span class="ko-keep">형식 검증</span>(CBMC), 결함 주입 대조, 동결 명세 기준 재현 검사를 통과합니다.</li>
+              <li>벤치마크 매니페스트와 연구 원장은 실행 전에 <span class="ko-keep">입력·비교</span> <span class="ko-keep">대상·채점</span> 규칙을 확정해 봉인하고 <span class="ko-keep">이후 수</span>정하지 않습니다.</li>
+              <li>벤치마크와 운영에 쓰는 엔진 빌드는 시험 기록이 남은 산출물 해시와 일치합니다.</li>
+              <li>금융 침해와 암호 공격 연구는 소유 대상이 있는 격리 실험<span class="ko-keep">실에서만 수</span>행하며, <span class="ko-keep">계좌·거래소</span> 키나 실주문 자격은 코드와 로그에 넣지 않습니다.</li>
+              <li>장기 보관하는 엔진 검증 기록의 서명은 현재 암호 알고리즘이 약화되면 <span class="ko-keep">갱신할 수 있습니다.</span></li>
             </ul></dd>
-            <dt><span class="ko-keep">담당 검사</span></dt><dd>v5 패밀리 게이트(`wstiger`): 결과 이전 시각 봉인 검사, <span class="ko-keep">운영·시험</span> 빌드 해시 대조, 격리 실험실 대상 허용 목록, 비밀값 검사, 서명 갱신 확인.</dd>
+            <dt><span class="ko-keep">담당 검사</span></dt><dd>v5 패밀리 게이트(`wstiger`) 및 Vericull 엔진 검증: 실행 전 <span class="ko-keep">시각·벤치마크</span> 잠금 검사, 시험 빌드 해시 대조, riscon-cpp-kernels(Core <span class="ko-keep">21·22·24</span> QP) 0-ULP 재현 및 <span class="ko-keep">CBMC·부정</span> 대조 영수증, 격리 실험실 대상 허용 목록, 비밀값 검사, 서명 갱신 확인.</dd>
           </dl>
         </article>
         <article class="case-card" id="case-testied">

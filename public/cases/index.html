@@ -198,20 +198,20 @@
           </dl>
         </article>
         <article class="case-card" id="case-wstiger">
-          <p class="case-chips"><span class="case-field">Finance</span><span class="case-chip">Data</span><span class="case-chip">Software</span><span class="case-chip">Company</span><span class="case-state case-state-suite">In the suite</span></p>
+          <p class="case-chips"><span class="case-field">Finance · Engine Research</span><span class="case-chip">Data</span><span class="case-chip">Software</span><span class="case-chip">Company</span><span class="case-state case-state-suite">In the suite</span></p>
           <h2 class="heading"><a href="https://wstiger.risconlabs.com/" target="_blank" rel="noopener noreferrer">WSTiger</a></h2>
           <dl class="case-facts">
-            <dt>The business</dt><dd>Market judgment with its evidence today. Ahead: trading algorithms pushed as far as they go, and research into financial intrusion, attacks on blockchains and their cryptography in the quantum era, and cyber financial crime.</dd>
-            <dt>The promise it rests on</dt><dd>A judgment was fixed before the outcome, the algorithm that trades is the one that was tested, and attack research never touches a live target.</dd>
+            <dt>The business</dt><dd>Financial research group focused on developing SOTA numerical and quantitative engines (not stock picks or retail auto-trading). Its asset line incorporates three C++20 kernels developed and verified in Vericull (riscon-cpp-kernels: Core 21 columnar bit-packing, Core 22 AAD tape differentiation, and Core 24 sparse LDLT proximal Mehrotra IPM QP) alongside portfolio Monte Carlo (RQMC and GPU), synthetic L2 order-book replay, and isolated financial-security research.</dd>
+            <dt>The promise it rests on</dt><dd>Every engine build, benchmark, and research judgment is hash-locked before scoring, reproduces bit-for-bit across runs, and keeps financial security experiments inside an isolated lab.</dd>
             <dt>What has to be provable</dt>
             <dd><ul class="dom-list">
-              <li>The time a judgment was fixed, and that its ledger was not edited afterwards.</li>
-              <li>The algorithm in production is the build whose test record is on file.</li>
-              <li>Attack research ran in an isolated lab, on targets the lab owns, with the authorisation on record.</li>
-              <li>Keys for accounts and exchanges were never in code or logs.</li>
-              <li>Signatures on long-kept records can be renewed when today&#x27;s algorithms weaken.</li>
+              <li>Core 21 (bit-packing), Core 22 (AAD), and Core 24 (sparse IPM QP) kernels developed in Vericull and incorporated into WSTiger pass formal checks (CBMC), negative fault-injection controls, and deterministic replay against frozen specs.</li>
+              <li>Pre-locked benchmark manifests and research ledgers fix inputs, baselines, and scoring rules before execution and are not edited afterwards.</li>
+              <li>The engine build evaluated in benchmarks or deployed in production matches the tested artifact hash on file.</li>
+              <li>Financial intrusion and cryptographic attack research runs only in an isolated lab on owned targets, with no live exchange orders, account keys, or trading credentials in code or logs.</li>
+              <li>Signatures on long-kept engine benchmarks and records can be renewed when current cryptographic algorithms weaken.</li>
             </ul></dd>
-            <dt>Covered by</dt><dd>v5 Family Gate (`wstiger`), pre-outcome timestamp check, production-vs-tested build hash check, isolated-lab target allowlist, secret scan, and renewal chain check.</dd>
+            <dt>Covered by</dt><dd>v5 Family Gate (`wstiger`) and Vericull engine verification: pre-outcome timestamp and benchmark-lock check, tested-build hash check, 0-ULP replay and CBMC negative-control receipts for riscon-cpp-kernels (Core 21, Core 22, Core 24 QP), isolated-lab target allowlist, secret scan, and renewal chain check.</dd>
           </dl>
         </article>
         <article class="case-card" id="case-testied">
