@@ -151,8 +151,9 @@
               <p class="klab-panel-desc">core24_qp.wasm 안에서 팩터 포트폴리오 QP(최대 1,020변수) 또는 사용자 로컬 CSV를 풀고 독립 C11 Sterbenz-Neumaier 검증기로 KKT 잔차를 검산합니다(QP_VFY_OK는 1e-6 허용 오차 안의 KKT 점이며 최적은 P가 양의 준<span class="ko-keep">정부호일 때만</span> 성립합니다). 해 변조, 듀얼(dual) 부호 반전, 비볼록 P, NaN 입력 4종의 결함 주입 거부도 바로 확인합니다.</p>
             </div>
             <div class="klab-controls">
-              <label class="klab-field">팩터 QP 규모
+              <label class="klab-field">QP 문제 선택
                 <select id="lab-c24-preset">
+                  <option value="ecb_fx_10">실제 자료: ECB 유로 기준환율 10통화 최소분산 (n=10)</option>
                   <option value="200,10" selected>자산 200 + 팩터 10 (n=210)</option>
                   <option value="500,15">자산 500 + 팩터 15 (n=515)</option>
                   <option value="1000,20">자산 1,000 + 팩터 20 (n=1,020)</option>
@@ -233,7 +234,7 @@
             <button type="button" class="klab-btn" id="lab-receipt-dl" disabled>실행 영수증 내려받기 (.json)</button>
           </div>
 
-          <p class="klab-note"><span class="ko-keep">출처·경계</span> 안내: 위 3종 .wasm 바이너리는 Emscripten 7.0.3으로 C++20/C11 엔진 <span class="ko-keep">원본을 수</span>정 없이 컴파일한 산출물이며 매니페스트는 <a href="/cases/engines/SOURCE.json">/cases/engines/SOURCE.json</a>에 있습니다. Core 24 v6.8은 컴파일된 .wasm/.mjs만 포함하며 소스는 미공개이고, 포트폴리오 Monte Carlo와 합성 L2 호가장 재생도 미공개입니다. Core <span class="ko-keep">21·22</span> 원본(및 core24_sparse <span class="ko-keep">LDLT·ADMM</span>)은 <a href="https://github.com/RISCON-Labs/riscon-cpp-kernels-public" target="_blank" rel="noopener noreferrer">RISCON-Labs/riscon-cpp-kernels-public</a>에서 공개 확인합니다. 소요 시간은 현재 브라우저 기기 실측이며 네이티브 서버 처리량이 아닙니다. 네이티브 대조는 Apple M2 Max arm64 단일 장비와 Node.js Emscripten 7.0.3에서 측정했습니다. Core 24와 Core 21은 비트 단위 일치하며, Core 22는 가격과 델타가 비트 일치하고 <span class="ko-keep">변동성·금리</span> 민감도는 Apple libm 대 Emscripten musl의 <span class="ko-keep">sin·cos·exp</span> 차이로 252단계 기준 dvol 132개 항목(최대 98 ULP, 상대 1.5e-14)·drate 7개 항목에 차이가 발생합니다. Core 24 QP_VFY_OK는 1e-6 허용 오차 내 KKT 점이며(최적은 P가 양의 준<span class="ko-keep">정부호일 때만</span> 성립, 등식에 가까운 행 0 < u - l <= 1e-12 * scale에서는 행마다 1e-12 * scale * |y| / 2까지 gap 차이 가능), 올린 CSV 파일은 브라우저 밖으로 전송되지 않습니다.</p>
+          <p class="klab-note"><span class="ko-keep">출처·경계</span> 안내: 위 3종 .wasm 바이너리는 Emscripten 7.0.3으로 C++20/C11 엔진 <span class="ko-keep">원본을 수</span>정 없이 컴파일한 산출물이며 매니페스트는 <a href="/cases/engines/SOURCE.json">/cases/engines/SOURCE.json</a>에 있습니다. Core 24 v6.8은 컴파일된 .wasm/.mjs만 포함하며 소스는 미공개이고, 포트폴리오 Monte Carlo와 합성 L2 호가장 재생도 미공개입니다. Core <span class="ko-keep">21·22</span> 원본(및 core24_sparse <span class="ko-keep">LDLT·ADMM</span>)은 <a href="https://github.com/RISCON-Labs/riscon-cpp-kernels-public" target="_blank" rel="noopener noreferrer">RISCON-Labs/riscon-cpp-kernels-public</a>에서 공개 확인합니다. 실제 자료 프리셋 출처: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener noreferrer">European Central Bank (ECB)</a> 유로 기준환율(492영업일, 2025-01-03~2026-12-04; 일간 로그수익률과 표본 공분산으로 변형해 ecb-fx-10-cov.json<span class="ko-keep">에 수</span>록, 기대수익률과 신호는 넣지 않았다). 소요 시간은 현재 브라우저 기기 실측이며 네이티브 서버 처리량이 아닙니다. 네이티브 대조는 Apple M2 Max arm64 단일 장비와 Node.js Emscripten 7.0.3에서 측정했습니다. Core 24와 Core 21은 비트 단위 일치하며, Core 22는 가격과 델타가 비트 일치하고 <span class="ko-keep">변동성·금리</span> 민감도는 Apple libm 대 Emscripten musl의 <span class="ko-keep">sin·cos·exp</span> 차이로 252단계 기준 dvol 132개 항목(최대 98 ULP, 상대 1.5e-14)·drate 7개 항목에 차이가 발생합니다. Core 24 QP_VFY_OK는 표시된 허용 오차 내 KKT 점이며(최적은 P가 양의 준<span class="ko-keep">정부호일 때만</span> 성립, 등식에 가까운 행 0 < u - l <= 1e-12 * scale에서는 행마다 1e-12 * scale * |y| / 2까지 gap 차이 가능), 올린 CSV 파일은 브라우저 밖으로 전송되지 않습니다.</p>
         </div>
       </div>
     </section>

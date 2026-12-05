@@ -7,6 +7,7 @@
 const BASE = new URL("./", import.meta.url);
 let manifestPromise = null;
 const moduleCache = new Map();
+const datasetCache = new Map();
 
 async function sha256Hex(buffer) {
   const digest = await crypto.subtle.digest("SHA-256", buffer);
@@ -21,6 +22,26 @@ async function loadManifest() {
     });
   }
   return manifestPromise;
+}
+
+async function loadPublicDataset(filename) {
+  if (datasetCache.has(filename)) return datasetCache.get(filename);
+  const promise = (async () => {
+    const manifest = await loadManifest();
+    const meta = manifest.public_datasets?.[filename];
+    if (!meta?.sha256) throw new Error(`Missing pinned dataset sha256 for ${filename}`);
+    const resp = await fetch(new URL(filename, BASE), { cache: "no-cache" });
+    if (!resp.ok) throw new Error(`${filename} fetch failed (${resp.status})`);
+    const raw = new Uint8Array(await resp.arrayBuffer());
+    const observed = await sha256Hex(raw);
+    if (observed !== meta.sha256) {
+      throw new Error(`Dataset SHA-256 mismatch for ${filename}: expected ${meta.sha256}, got ${observed}`);
+    }
+    const data = JSON.parse(new TextDecoder().decode(raw));
+    return { data, filename, bytes: raw.length, sha256: observed, meta };
+  })();
+  datasetCache.set(filename, promise);
+  return promise;
 }
 
 async function getEngine(key, glueFile, wasmFile) {
@@ -52,6 +73,35 @@ function callJson(inst, fnName, ...args) {
 self.onmessage = async (event) => {
   const { id, action, params } = event.data || {};
   try {
+    if (action === "core24_ecb_minvar") {
+      const [eng, ds] = await Promise.all([
+        getEngine("c24", "core24_qp.mjs", "core24_qp.wasm"),
+        loadPublicDataset("ecb-fx-10-cov.json"),
+      ]);
+      const { faultMode = 0 } = params || {};
+      const cov = ds.data.daily_covariance;
+      const n = ds.data.assets.length;
+      const flat = new Float64Array(n * n);
+      for (let r = 0; r < n; r += 1) {
+        for (let c = 0; c < n; c += 1) flat[r * n + c] = cov[r][c];
+      }
+      const ptr = eng.instance._malloc(flat.byteLength);
+      try {
+        eng.instance.HEAPF64.set(flat, ptr >> 3);
+        const result = callJson(eng.instance, "c24_run_dense_minvar", n | 0, ptr, 1e-12, 1e-10, faultMode | 0);
+        self.postMessage({
+          id, ok: true, result,
+          assets: ds.data.assets,
+          datasetFile: ds.filename,
+          datasetSha256: ds.sha256,
+          datasetMeta: ds.meta,
+          wasmFile: eng.wasmFile, wasmBytes: eng.wasmBytes, wasmSha256: eng.wasmSha256, compiler: eng.manifest.compiler,
+        });
+      } finally {
+        eng.instance._free(ptr);
+      }
+      return;
+    }
     if (action === "core24_factor") {
       const eng = await getEngine("c24", "core24_qp.mjs", "core24_qp.wasm");
       const { nA = 200, k = 10, tau = 0.5, cap = 0.0, faultMode = 0, seed = 20261205 } = params || {};

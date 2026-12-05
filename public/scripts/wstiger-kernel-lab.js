@@ -110,6 +110,14 @@ function mountWasmLab() {
       user_agent: navigator.userAgent,
       result: payload.result,
     };
+    if (payload.datasetFile && payload.datasetSha256) {
+      latestReceipt.public_dataset = {
+        file: payload.datasetFile,
+        sha256_verified_against_source_json: payload.datasetSha256,
+        source: payload.datasetMeta?.source || "European Central Bank (ECB)",
+        modification: payload.datasetMeta?.modification || "",
+      };
+    }
     if (receiptBox) {
       receiptBox.textContent = (ko ? "검증된 WASM SHA-256: " : "Verified WASM SHA-256: ") +
         `${payload.wasmFile} (${payload.wasmBytes.toLocaleString()} B) · ${payload.wasmSha256.slice(0, 16)}…`;
@@ -148,22 +156,48 @@ function mountWasmLab() {
   function renderC24Payload(payload) {
     const r = payload.result;
     const ok = r.status === 0 && r.verify_code === 0;
+    const tolStr = r.verify_tol ? r.verify_tol.toExponential(0).replace("e-0", "e-") : "1e-6";
     const caughtBy = r.status !== 0
       ? (ko ? `엔진 자체 거부 (${r.status_name}, code=${r.status})` : `Rejected by engine (${r.status_name}, code=${r.status})`)
       : r.verify_code !== 0
         ? (ko ? `독립 C11 KKT 검증기 거부 (${r.verify_name}, code=${r.verify_code})` : `Rejected by C11 KKT verifier (${r.verify_name}, code=${r.verify_code})`)
-        : (ko ? "VERIFIED · Core 24 v6.8 WASM 풀이 · 허용 오차 안의 KKT 점 (QP_VFY_OK, tol=1e-6)" : "VERIFIED · Core 24 v6.8 WASM solve · KKT point within tolerances (QP_VFY_OK, tol=1e-6)");
+        : (ko ? `VERIFIED · Core 24 v6.8 WASM 풀이 · 허용 오차 안의 KKT 점 (QP_VFY_OK, tol=${tolStr})` : `VERIFIED · Core 24 v6.8 WASM solve · KKT point within tolerances (QP_VFY_OK, tol=${tolStr})`);
     c24Out.className = "klab-out " + (ok ? "is-pass" : "is-fail");
-    const topStr = (r.top_weights || []).slice(0, 6).map((t) => `a${t.idx + 1}=${(t.w * 100).toFixed(2)}%`).join("  ");
-    c24Out.textContent = [
+    const assetNames = payload.assets || null;
+    const topStr = (r.top_weights || []).slice(0, assetNames ? 10 : 6)
+      .map((t) => `${assetNames ? assetNames[t.idx] : `a${t.idx + 1}`}=${(t.w * 100).toFixed(2)}%`)
+      .join("  ");
+    const relGap = Number.isFinite(r.verify_rel_gap) ? r.verify_rel_gap : null;
+    const lines = [
       `[${caughtBy}]`,
       `WASM binary : ${payload.wasmFile} (${payload.wasmBytes.toLocaleString()} B, sha256=${payload.wasmSha256.slice(0, 16)}…)`,
-      (ko ? "문제 규모" : "Problem") + `    : source=${r.source}, n=${r.n} (${r.assets} assets + ${r.factors} factors), m=${r.m}, nnz(A)=${r.nnzA}, kkt_n=${r.kkt_n}, nnz(L)=${r.L_nnz}`,
-      (ko ? "이 기기 실측" : "This device") + ` : wall=${r.wall_ms.toFixed(2)} ms, iters=${r.iters}, obj=${fmtSci(r.obj)} (${r.obj_hex})`,
+    ];
+    if (payload.datasetFile) {
+      lines.push(
+        (ko ? "실제 자료 출처" : "Real dataset") + ` : European Central Bank (ECB) · ${payload.datasetFile} (sha256=${payload.datasetSha256.slice(0, 16)}…) · ` +
+        (ko ? "일간 로그수익률·표본 공분산 변형(492영업일, 기대수익률·신호 미포함)" : "daily log returns & sample covariance (492 business days, no expected returns/signals)")
+      );
+    }
+    const probDesc = r.factors > 0
+      ? `${r.assets} assets + ${r.factors} factors`
+      : `${r.assets} assets, full covariance P=2*Sigma, q=0`;
+    lines.push(
+      (ko ? "문제 규모" : "Problem") + `    : source=${r.source}, n=${r.n} (${probDesc}), m=${r.m}, nnz(A)=${r.nnzA}, kkt_n=${r.kkt_n}, nnz(L)=${r.L_nnz}`,
+      (ko ? "이 기기 실측" : "This device") + ` : wall=${r.wall_ms.toFixed(2)} ms, iters=${r.iters}, obj=${fmtSci(r.obj)} (${r.obj_hex})` +
+        (r.source === "real_ecb_fx_minvar_qp" && r.obj > 0 ? `, ann_vol=${(Math.sqrt(r.obj * 252) * 100).toFixed(2)}%` : ""),
       `x_hash / y_hash : ${r.x_hash} / ${r.y_hash}`,
-      `C11 KKT verify  : code=${r.verify_code} (${r.verify_name}) | primal=${fmtSci(r.verify_primal_res)} | dual=${fmtSci(r.verify_dual_res)} | sign=${fmtSci(r.verify_dual_sign_viol)} | gap=${fmtSci(r.verify_gap)}`,
-      (ko ? "비중 요약" : "Weights") + `     : active=${r.active_assets}/${r.assets}, sum=${r.weight_sum.toFixed(6)}, max=${(r.max_weight * 100).toFixed(2)}% | top: ${topStr}`,
-    ].join("\n");
+      `C11 KKT verify  : code=${r.verify_code} (${r.verify_name}, tol=${tolStr}) | primal=${fmtSci(r.verify_primal_res)} | dual=${fmtSci(r.verify_dual_res)} | sign=${fmtSci(r.verify_dual_sign_viol)} | gap=${fmtSci(r.verify_gap)}`,
+      (ko ? "상대 gap" : "Relative gap") + `   : rel_gap=${relGap == null ? "null" : relGap.toExponential(3)} (gap / |obj|)`
+    );
+    if (r.verify_code === 0 && relGap != null && relGap > 1e-3) {
+      lines.push(ko
+        ? `주의          : 허용 오차가 문제의 눈금보다 크다 (rel_gap=${relGap.toExponential(3)} > 1e-3)`
+        : `Scale warning : solver tolerance is larger than problem scale (rel_gap=${relGap.toExponential(3)} > 1e-3)`);
+    }
+    lines.push(
+      (ko ? "비중 요약" : "Weights") + `     : active=${r.active_assets}/${r.assets}, sum=${r.weight_sum.toFixed(6)}, max=${(r.max_weight * 100).toFixed(2)}% | top: ${topStr}`
+    );
+    c24Out.textContent = lines.join("\n");
     setReceipt("core24-v68", payload);
   }
 
@@ -177,6 +211,8 @@ function mountWasmLab() {
         payload = await callWorker("core24_custom", {
           mu: customPortfolio.mu, vol: customPortfolio.vol, ub: customPortfolio.ub, tau, faultMode,
         });
+      } else if (c24Preset.value === "ecb_fx_10") {
+        payload = await callWorker("core24_ecb_minvar", { faultMode });
       } else {
         const [nA, k] = c24Preset.value.split(",").map(Number);
         payload = await callWorker("core24_factor", { nA, k, tau, cap: 0.0, faultMode, seed: 20261205 });

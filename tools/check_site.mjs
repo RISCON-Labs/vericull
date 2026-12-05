@@ -1315,6 +1315,14 @@ for (const [name, entry] of Object.entries(manifest.artifacts)) {
       }),
       "WSTiger WASM lab: all 6 compiled .wasm/.mjs artifacts match SOURCE.json SHA-256 digests"
     );
+    const expectedDatasets = Object.entries(wasmManifest.public_datasets || {});
+    check(
+      expectedDatasets.length >= 1 && expectedDatasets.every(([name, meta]) => {
+        const bytes = readFileSync(join(PUB, "cases/engines", name));
+        return meta.redistribution === "ok" && bytes.length === meta.bytes && sha256(bytes) === meta.sha256;
+      }) && !existsSync(join(PUB, "cases/engines/returns.csv")) && !existsSync(join(PUB, "cases/engines/ticks_u64.bin")),
+      "WSTiger WASM lab: public dataset digests match SOURCE.json with redistribution=ok and zero unverified real-line-v1 files"
+    );
   }
   const domainScript = read("scripts/domain.js");
   check(

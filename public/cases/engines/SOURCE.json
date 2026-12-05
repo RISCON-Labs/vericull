@@ -32,12 +32,12 @@
   },
   "artifacts": {
     "core24_qp.wasm": {
-      "bytes": 260463,
-      "sha256": "67c263528f29772b48e68bd52e2032b9da4ffb81a7fc8daf2a120c8ff4c6cd6e"
+      "bytes": 267421,
+      "sha256": "0418d4f9a877de38397f2999a395c8da8eaa6656e12b20192d6659bde1e96f4f"
     },
     "core24_qp.mjs": {
-      "bytes": 8034,
-      "sha256": "edfb2056f47b3b2c929af2c068b831dfdc90aed3735dfbdbbbdcccd4136ee653"
+      "bytes": 8083,
+      "sha256": "b44cfcd58e81d8a99296092a94cc2dd8e4a20427f530242ac701e466b3d4c8f6"
     },
     "core21_codec.wasm": {
       "bytes": 280807,
@@ -56,8 +56,40 @@
       "sha256": "bfcef10a37dbf339ec36972c0f2c7d287b021ed5d214f802954ae542a108d367"
     }
   },
+  "public_datasets": {
+    "ecb-fx-10-cov.json": {
+      "bytes": 4412,
+      "sha256": "778faf1611f94b3066a57254c38eb945e7266d48a5885cbb2dddff68553d8fb6",
+      "source": "European Central Bank (ECB)",
+      "dataset": "Euro foreign exchange reference rates (10 currencies, 492 business days, 2025-01-03..2026-12-04)",
+      "modification": "Daily log returns ln(r_t / r_{t-1}) and sample covariance (ddof=1); no expected returns or alpha signals.",
+      "redistribution": "ok",
+      "source_url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+      "license_url": "https://www.ecb.europa.eu/home/disclaimer/html/index.en.html"
+    }
+  },
   "native_parity": {
     "core24": [
+      {
+        "preset": "ecb_fx_10_minvar",
+        "n": 10,
+        "m": 11,
+        "solver_tol": 1e-12,
+        "verify_tol": 1e-10,
+        "fault_mode": 0,
+        "bit_exact": true,
+        "status_name": "CORE24_SOLVED",
+        "verify_name": "QP_VFY_OK",
+        "iters": 11,
+        "obj": 2.6294904925619447e-06,
+        "obj_hex": "0x1.60ec9af93cf55p-19",
+        "verify_gap": 8.349754247798059e-14,
+        "verify_rel_gap": 3.175426673500839e-08,
+        "wall_ms_wasm": 6.685041,
+        "wall_ms_native": 0.258458,
+        "x_hash": "0x920a95487878910a",
+        "y_hash": "0x9f39bb56a16d56a7"
+      },
       {
         "nA": 200,
         "k": 10,

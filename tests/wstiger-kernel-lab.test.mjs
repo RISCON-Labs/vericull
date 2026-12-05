@@ -52,6 +52,40 @@ test("Real Core 24 v6.8 WASM solves n=210 and n=1020 factor QPs and catches all 
   assert.equal(callJson(m, "c24_run_factor_qp", 200, 10, 0.5, 0.0, 4, 20261205).status, 5);
 });
 
+test("Real Core 24 v6.8 WASM solves public ECB FX 10-currency full-covariance min-variance QP with rel_gap <= 1e-6 and catches all 4 faults", async () => {
+  const manifest = JSON.parse(readFileSync(join(ENG, "SOURCE.json"), "utf8"));
+  const dsMeta = manifest.public_datasets["ecb-fx-10-cov.json"];
+  const dsRaw = readFileSync(join(ENG, "ecb-fx-10-cov.json"));
+  assert.equal(dsRaw.length, dsMeta.bytes);
+  assert.equal(createHash("sha256").update(dsRaw).digest("hex"), dsMeta.sha256);
+  const covDoc = JSON.parse(dsRaw.toString("utf8"));
+  assert.equal(covDoc.redistribution, "ok");
+  assert.equal(covDoc.assets.length, 10);
+
+  const m = await loadWasm("core24_qp.mjs");
+  const n = covDoc.assets.length;
+  const flat = new Float64Array(n * n);
+  for (let r = 0; r < n; r += 1) {
+    for (let c = 0; c < n; c += 1) flat[r * n + c] = covDoc.daily_covariance[r][c];
+  }
+  const ptr = m._malloc(flat.byteLength);
+  try {
+    m.HEAPF64.set(flat, ptr >> 3);
+    const ok = callJson(m, "c24_run_dense_minvar", n, ptr, 1e-12, 1e-10, 0);
+    assert.equal(ok.status, 0);
+    assert.equal(ok.verify_code, 0);
+    assert.equal(ok.iters, 11);
+    assert.equal(ok.obj_hex, "0x1.60ec9af93cf55p-19");
+    assert.ok(ok.verify_rel_gap <= 1e-6);
+    assert.equal(callJson(m, "c24_run_dense_minvar", n, ptr, 1e-12, 1e-10, 1).verify_code, 6);
+    assert.equal(callJson(m, "c24_run_dense_minvar", n, ptr, 1e-12, 1e-10, 2).verify_code, 8);
+    assert.equal(callJson(m, "c24_run_dense_minvar", n, ptr, 1e-12, 1e-10, 3).status, 3);
+    assert.equal(callJson(m, "c24_run_dense_minvar", n, ptr, 1e-12, 1e-10, 4).status, 5);
+  } finally {
+    m._free(ptr);
+  }
+});
+
 test("Real Core 21 SIMD128 WASM packs/scans 1,048,576 ticks and catches zone-map & 1-bit payload faults", async () => {
   const m = await loadWasm("core21_codec.mjs");
   const ok = callJson(m, "c21_run_bench", 1048576, 999900, 1000100, 0);
