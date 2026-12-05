@@ -11,6 +11,16 @@ function fmtSci(v) {
   return Math.abs(v) < 1e-3 || Math.abs(v) >= 1e5 ? v.toExponential(3) : v.toFixed(6);
 }
 
+export function formatCore24Obj(r, ko) {
+  if (r.status !== 0 || !Number.isFinite(r.obj)) {
+    return ko ? "목적값 없음 (엔진이 풀이 전에 거부)" : "obj=none (rejected by engine before solve)";
+  }
+  const base = `obj=${fmtSci(r.obj)} (${r.obj_hex})`;
+  return r.source === "real_ecb_fx_minvar_qp" && r.obj > 0
+    ? `${base}, ann_vol=${(Math.sqrt(r.obj * 252) * 100).toFixed(2)}%`
+    : base;
+}
+
 function downloadText(filename, text, mime) {
   const blob = new Blob([text], { type: mime });
   const url = URL.createObjectURL(blob);
@@ -184,11 +194,14 @@ function mountWasmLab() {
       : `${r.assets} assets, full covariance P=2*Sigma, q=0`;
     lines.push(
       (ko ? "문제 규모" : "Problem") + `    : source=${r.source}, n=${r.n} (${probDesc}), m=${r.m}, nnz(A)=${r.nnzA}, kkt_n=${r.kkt_n}, nnz(L)=${r.L_nnz}`,
-      (ko ? "이 기기 실측" : "This device") + ` : wall=${r.wall_ms.toFixed(2)} ms, iters=${r.iters}, obj=${fmtSci(r.obj)} (${r.obj_hex})` +
-        (r.source === "real_ecb_fx_minvar_qp" && r.obj > 0 ? `, ann_vol=${(Math.sqrt(r.obj * 252) * 100).toFixed(2)}%` : ""),
+      (ko ? "이 기기 실측" : "This device") + ` : wall=${r.wall_ms.toFixed(2)} ms, iters=${r.iters}, ${formatCore24Obj(r, ko)}`,
       `x_hash / y_hash : ${r.x_hash} / ${r.y_hash}`,
       `C11 KKT verify  : code=${r.verify_code} (${r.verify_name}, tol=${tolStr}) | primal=${fmtSci(r.verify_primal_res)} | dual=${fmtSci(r.verify_dual_res)} | sign=${fmtSci(r.verify_dual_sign_viol)} | gap=${fmtSci(r.verify_gap)}`,
-      (ko ? "상대 gap" : "Relative gap") + `   : rel_gap=${relGap == null ? "null" : relGap.toExponential(3)} (gap / |obj|)`
+      (ko ? "상대 gap" : "Relative gap") + `   : ` + (
+        r.status !== 0 || relGap == null
+          ? (ko ? "없음 (엔진이 풀이 전에 거부)" : "n/a (rejected by engine before solve)")
+          : `rel_gap=${relGap.toExponential(3)} (gap / |obj|)`
+      )
     );
     if (r.verify_code === 0 && relGap != null && relGap > 1e-3) {
       lines.push(ko

@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { parsePortfolioCsv, parseUint32Csv } from "../public/scripts/wstiger-kernel-lab.js";
+import { formatCore24Obj, parsePortfolioCsv, parseUint32Csv } from "../public/scripts/wstiger-kernel-lab.js";
 import { runPitGatekeeperLab, runPitGatekeeperSelfTest } from "../public/scripts/wstiger-pit-gatekeeper-lab.js";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -72,8 +72,12 @@ test("Real Core 24 v6.8 WASM solves n=210 and n=1020 factor QPs and catches all 
 
   assert.equal(callJson(m, "c24_run_factor_qp", 200, 10, 0.5, 0.0, 1, 20261205).verify_code, 6);
   assert.equal(callJson(m, "c24_run_factor_qp", 200, 10, 0.5, 0.0, 2, 20261205).verify_code, 8);
-  assert.equal(callJson(m, "c24_run_factor_qp", 200, 10, 0.5, 0.0, 3, 20261205).status, 3);
-  assert.equal(callJson(m, "c24_run_factor_qp", 200, 10, 0.5, 0.0, 4, 20261205).status, 5);
+  const f3 = callJson(m, "c24_run_factor_qp", 200, 10, 0.5, 0.0, 3, 20261205);
+  const f4 = callJson(m, "c24_run_factor_qp", 200, 10, 0.5, 0.0, 4, 20261205);
+  assert.equal(f3.status, 3);
+  assert.equal(f4.status, 5);
+  assert.equal(formatCore24Obj(f3, true), "목적값 없음 (엔진이 풀이 전에 거부)");
+  assert.equal(formatCore24Obj(f4, false), "obj=none (rejected by engine before solve)");
 });
 
 test("Real Core 24 v6.8 WASM solves public ECB FX 10-currency full-covariance min-variance QP with rel_gap <= 1e-6 and catches all 4 faults", async () => {
