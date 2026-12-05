@@ -137,14 +137,14 @@ CASES = [
       ("The program at a receiving station is the released one.", "수신 거점에서 구동되는 프로그램이 릴리스된 프로그램과 동일합니다.")],
      ("v5 Family Gate (`aegis`), guardrail-bound run receipts, deny-default zero-egress containment proof, rule ledger chain, station binary digest check, and NTSB link.", "v5 패밀리 게이트(`aegis`): 가드레일 설정 실행 영수증, 기본 거부(deny-default) 무유출 격리 증명, 규칙 원장 체인, 거점 바이너리 해시 대조, NTSB 연계."), "suite"),
     ("WSTiger", ("Finance · Engine Research", "금융 · 엔진 연구"), "https://wstiger.risconlabs.com/", ("data", "software", "company"),
-     ("Financial research group focused on developing SOTA numerical and quantitative engines (not stock picks or retail auto-trading). Its asset line incorporates three C++20 kernels developed and verified in Vericull (riscon-cpp-kernels: Core 21 columnar bit-packing, Core 22 AAD tape differentiation, and Core 24 sparse LDLT proximal Mehrotra IPM QP) alongside portfolio Monte Carlo (RQMC and GPU), synthetic L2 order-book replay, and isolated financial-security research.", "SOTA급 금융·수치 연산 엔진 개발을 주력으로 하는 금융연구그룹입니다(종목 제안이나 자동매매 서비스가 아닙니다). Vericull에서 개발·검증해 WSTiger 금융연구그룹 자산으로 편입한 riscon-cpp-kernels 3대 커널(Core 21 컬럼형 비트 패킹, Core 22 AAD 테이프 미분, Core 24 Sparse LDLT Proximal Mehrotra IPM QP)과 포트폴리오 Monte Carlo(RQMC·GPU), 합성 L2 호가장 재생, 격리 금융보안 연구를 수행합니다."),
+     ("Financial research group designing and verifying core numerical and quantitative engines. Its asset line incorporates three C++20 kernels developed and verified in Vericull (riscon-cpp-kernels: Core 21 columnar bit-packing, Core 22 AAD tape differentiation, and Core 24 sparse LDLT proximal Mehrotra IPM QP) alongside portfolio Monte Carlo (RQMC and GPU), synthetic L2 order-book replay, and isolated financial-security research.", "금융·수치 연산 엔진을 직접 설계하고 검증하는 금융연구그룹입니다. Vericull에서 개발·검증해 WSTiger 자산으로 편입한 riscon-cpp-kernels C++20 핵심 커널 3종(Core 21 컬럼형 비트 패킹, Core 22 AAD 테이프 미분, Core 24 Sparse LDLT Proximal Mehrotra IPM QP)과 포트폴리오 Monte Carlo(RQMC·GPU), 합성 L2 호가장 재생, 격리 금융보안 연구를 수행합니다."),
      ("Every engine build, benchmark, and research judgment is hash-locked before scoring, reproduces bit-for-bit across runs, and keeps financial security experiments inside an isolated lab.", "엔진 빌드와 벤치마크, 연구 판단은 채점 전에 해시로 잠그고 재실행에서 비트 단위로 일치하며, 보안 실험은 격리된 실험실 밖으로 나가지 않습니다."),
-     [("Core 21 (bit-packing), Core 22 (AAD), and Core 24 (sparse IPM QP) kernels developed in Vericull and incorporated into WSTiger pass formal checks (CBMC), negative fault-injection controls, and deterministic replay against frozen specs.", "Vericull에서 개발해 WSTiger 자산으로 편입한 Core 21(비트 패킹)·Core 22(AAD)·Core 24(Sparse IPM QP) 커널은 형식 검증(CBMC), 결함 주입 대조, 동결 명세 기준 재현 검사를 통과합니다."),
+     [("Core 21 (bit-packing), Core 22 (AAD), and Core 24 (sparse IPM QP) kernels developed in Vericull and incorporated into WSTiger pass internal formal checks (unpublished CBMC records), public-repo negative fault-injection controls, and deterministic replay against frozen specs.", "Vericull에서 개발해 WSTiger 자산으로 편입한 Core 21(비트 패킹)·Core 22(AAD)·Core 24(Sparse IPM QP) 커널은 내부 형식 검증(미공개 CBMC 기록), 공개 저장소의 결함 주입 대조, 동결 명세 기준 재현 검사를 통과합니다."),
       ("Pre-locked benchmark manifests and research ledgers fix inputs, baselines, and scoring rules before execution and are not edited afterwards.", "벤치마크 매니페스트와 연구 원장은 실행 전에 입력·비교 대상·채점 규칙을 확정해 봉인하고 이후 수정하지 않습니다."),
       ("The engine build evaluated in benchmarks or deployed in production matches the tested artifact hash on file.", "벤치마크와 운영에 쓰는 엔진 빌드는 시험 기록이 남은 산출물 해시와 일치합니다."),
       ("Financial intrusion and cryptographic attack research runs only in an isolated lab on owned targets, with no live exchange orders, account keys, or trading credentials in code or logs.", "금융 침해와 암호 공격 연구는 소유 대상이 있는 격리 실험실에서만 수행하며, 계좌·거래소 키나 실주문 자격은 코드와 로그에 넣지 않습니다."),
       ("Signatures on long-kept engine benchmarks and records can be renewed when current cryptographic algorithms weaken.", "장기 보관하는 엔진 검증 기록의 서명은 현재 암호 알고리즘이 약화되면 갱신할 수 있습니다.")],
-     ("v5 Family Gate (`wstiger`) and Vericull engine verification: pre-outcome timestamp and benchmark-lock check, tested-build hash check, 0-ULP replay and CBMC negative-control receipts for riscon-cpp-kernels (Core 21, Core 22, Core 24 QP), isolated-lab target allowlist, secret scan, and renewal chain check.", "v5 패밀리 게이트(`wstiger`) 및 Vericull 엔진 검증: 실행 전 시각·벤치마크 잠금 검사, 시험 빌드 해시 대조, riscon-cpp-kernels(Core 21·22·24 QP) 0-ULP 재현 및 CBMC·부정 대조 영수증, 격리 실험실 대상 허용 목록, 비밀값 검사, 서명 갱신 확인."), "suite"),
+     ("v5 Family Gate (`wstiger`) and Vericull engine verification: pre-outcome timestamp and benchmark-lock check, tested-build hash check, deterministic replay and negative fault-injection controls for riscon-cpp-kernels (Core 21, Core 22, Core 24 QP; CBMC formal records held internally), isolated-lab target allowlist, secret scan, and renewal chain check.", "v5 패밀리 게이트(`wstiger`) 및 Vericull 엔진 검증: 실행 전 시각·벤치마크 잠금 검사, 시험 빌드 해시 대조, riscon-cpp-kernels(Core 21·22·24 QP) 결정론적 재현 및 부정 대조 검증(CBMC 형식 검증 기록은 내부 보관), 격리 실험실 대상 허용 목록, 비밀값 검사, 서명 갱신 확인."), "suite"),
     ("Testied", ("Medical records", "의무기록"), "https://testied.risconlabs.com/", ("data", "software"),
      ("Seals medical records as they are made. The records have to stay provable for as long as they are kept, which is permanently.", "의무기록을 작성하는 즉시 봉인합니다. 의무기록은 영구 보관 대상이므로, 보관 기간 내내 증명 가능한 상태를 유지해야 합니다."),
      ("A record sealed today can still be proved unaltered decades from now, to someone who trusts neither the hospital nor the key holder.", "오늘 봉인한 기록이 수십 년 뒤에도 변조되지 않았음을, 병원과 키 보유자를 모두 신뢰하지 않는 사람에게도 증명할 수 있습니다."),
@@ -189,6 +189,9 @@ def render_cases(lang: str, head: str, nav: str, footer: str) -> str:
         href = link if link.startswith("http") else ("/ko" if lang == "ko" and not link.startswith("/downloads/#") else "") + link
         if link.startswith("/downloads/#") and lang == "ko":
             href = "/ko" + link
+        jump = ""
+        if name == "WSTiger":
+            jump = f'\n          <p class="case-lab-jump"><a href="#wstiger-kernel-lab">{L("Run Core 21 · Core 22 · Core 24 QP · Monte Carlo · L2 Replay in this browser →", "이 브라우저에서 Core 21 · Core 22 · Core 24 QP · Monte Carlo · L2 재생 바로 확인 →")}</a></p>'
         cards.append(f"""        <article class="case-card" id="case-{name.lower().replace(' ', '-')}">
           <p class="case-chips">{chips}<span class="case-state case-state-{state}">{L(*STATES[state])}</span></p>
           <h2 class="heading"><a href="{href}"{external}>{html.escape(name)}</a></h2>
@@ -200,9 +203,128 @@ def render_cases(lang: str, head: str, nav: str, footer: str) -> str:
 {points}
             </ul></dd>
             <dt>{L("To be covered by", "도입 예정 검사") if state == "defined" else L("Covered by", "담당 검사")}</dt><dd>{html.escape(L(*cover))}</dd>
-          </dl>
+          </dl>{jump}
         </article>""")
     counts = {state: sum(1 for case in CASES if case[-1] == state) for state in STATES}   # the state is each case's last field
+    wstiger_lab = f"""    <section class="dom-band" id="wstiger-kernel-lab" aria-labelledby="klab-title">
+      <div class="wrap">
+        <p class="eyebrow">WSTIGER · {L("LIVE ENGINE VERIFICATION", "엔진 라이브 검증")} · <span class="ember-inline">{L("DEVELOPED IN VERICULL", "VERICULL 개발")}</span></p>
+        <h2 class="heading" id="klab-title">{L("Verify WSTiger's five core engines in this browser", "WSTiger 5대 핵심 엔진 브라우저 바로 검증")}</h2>
+        <p class="body-sm mt-8">{L("Run the three C++20 kernels developed in Vericull (Core 21, Core 22, Core 24 QP) alongside Portfolio Monte Carlo and Synthetic L2 Order-Book Replay directly in this browser, including tamper and fault-injection negative controls. Zero network calls.", "Vericull에서 개발·검증해 WSTiger 자산으로 편입한 핵심 커널 3종(Core 21 · Core 22 · Core 24 QP)과 포트폴리오 Monte Carlo, 합성 L2 호가장 재생을 네트워크 요청 없이 이 브라우저에서 바로 실행하고 변조·결함 주입 거부까지 확인합니다.")}</p>
+
+        <div class="klab-shell">
+          <div class="klab-tabs" role="tablist" aria-label="{L("WSTiger engines", "WSTiger 엔진 선택")}">
+            <button type="button" class="klab-tab is-active" role="tab" aria-selected="true" data-lab-tab="c21">{L("Core 21 · Bit-Packing", "Core 21 · 비트 패킹")}</button>
+            <button type="button" class="klab-tab" role="tab" aria-selected="false" data-lab-tab="c22">{L("Core 22 · AAD Tape", "Core 22 · AAD 미분")}</button>
+            <button type="button" class="klab-tab" role="tab" aria-selected="false" data-lab-tab="c24">{L("Core 24 · IPM QP", "Core 24 · IPM QP")}</button>
+            <button type="button" class="klab-tab" role="tab" aria-selected="false" data-lab-tab="mc">{L("Portfolio Monte Carlo", "포트폴리오 Monte Carlo")}</button>
+            <button type="button" class="klab-tab" role="tab" aria-selected="false" data-lab-tab="l2">{L("Synthetic L2 Replay", "합성 L2 호가장 재생")}</button>
+          </div>
+
+          <div data-lab-panel="c21">
+            <div class="klab-panel-head">
+              <h3 class="klab-panel-title">{L("Core 21: Columnar Delta-Seq Bit-Packing and NC-01 1-bit flip check", "Core 21: 컬럼형 순차 Delta 비트 패킹과 NC-01 1비트 변조 탐지")}</h3>
+              <p class="klab-panel-desc">{L("Packs and decodes a monotonic uint32 stream at the selected bit-width, checks 0-diff FNV-64 parity against the original stream, and shows how a 1-bit flip at word 5 bit 16 diverges on decode (NC-01).", "단조 정수 열을 지정한 비트 크기로 패킹·복원해 원본과의 0-diff·FNV-64 일치를 확인하고, word 5 bit 16의 1비트 반전 시 복원 결과가 원본과 달라져 불일치가 탐지되는지(NC-01) 확인합니다.")}</p>
+            </div>
+            <div class="klab-controls">
+              <label class="klab-field">{L("Bit-width", "비트 크기")}
+                <select id="lab-c21-bw"><option value="4">4 bit</option><option value="8">8 bit</option><option value="12" selected>12 bit</option><option value="16">16 bit</option><option value="20">20 bit</option></select>
+              </label>
+              <label class="klab-field">{L("Elements", "원소 수")}
+                <select id="lab-c21-n"><option value="256">256</option><option value="1024" selected>1,024</option><option value="4096">4,096</option></select>
+              </label>
+            </div>
+            <div class="klab-actions">
+              <button type="button" class="klab-btn klab-btn-primary" id="lab-c21-run">{L("Run pack & decode check", "패킹·복원 실행")}</button>
+              <button type="button" class="klab-btn klab-btn-fault" id="lab-c21-fault">{L("Inject 1-bit flip (NC-01)", "1비트 변조 주입 (NC-01)")}</button>
+            </div>
+            <pre class="klab-out" id="lab-c21-out" aria-live="polite"></pre>
+          </div>
+
+          <div data-lab-panel="c22" hidden>
+            <div class="klab-panel-head">
+              <h3 class="klab-panel-title">{L("Core 22: Statement-level Reverse-Mode AAD Tape vs Exact & Finite Difference", "Core 22: 문장 단위 역방향 자동미분(AAD) 테이프와 유한차분 대조")}</h3>
+              <p class="klab-panel-desc">{L("Computes all four BSM Greeks (Delta, Vega, Rho, dV/dT) in one reverse sweep and compares relative error against closed-form analytical Greeks and symmetric finite differences.", "단 1회 역전파로 4개 민감도(Delta·Vega·Rho·dV/dT)를 동시에 계산해 해석해 및 유한차분(FD)과 상대 오차를 비교합니다.")}</p>
+            </div>
+            <div class="klab-controls">
+              <label class="klab-field">{L("Spot S0", "기초 가격")}<input id="lab-c22-s" type="number" step="1" value="100"></label>
+              <label class="klab-field">{L("Vol sigma", "변동성")}<input id="lab-c22-v" type="number" step="0.01" value="0.25"></label>
+              <label class="klab-field">{L("Rate r", "금리")}<input id="lab-c22-r" type="number" step="0.005" value="0.04"></label>
+              <label class="klab-field">{L("Maturity T", "만기(년)")}<input id="lab-c22-t" type="number" step="0.25" value="1.0"></label>
+            </div>
+            <div class="klab-actions">
+              <button type="button" class="klab-btn klab-btn-primary" id="lab-c22-run">{L("Run 1-sweep AAD", "AAD 역전파 실행")}</button>
+              <button type="button" class="klab-btn" data-c22-preset="100,0.25,0.04,1.0">{L("ATM baseline", "ATM 기준")}</button>
+              <button type="button" class="klab-btn" data-c22-preset="95,0.65,0.05,2.0">{L("High-vol stress", "고변동 스트레스")}</button>
+            </div>
+            <pre class="klab-out" id="lab-c22-out" aria-live="polite"></pre>
+          </div>
+
+          <div data-lab-panel="c24" hidden>
+            <div class="klab-panel-head">
+              <h3 class="klab-panel-title">{L("Core 24: Mehrotra IPM Portfolio QP and Independent KKT Verifier", "Core 24: Mehrotra IPM 포트폴리오 QP 풀이와 독립 KKT 검증")}</h3>
+              <p class="klab-panel-desc">{L("Solves a constrained portfolio QP via primal-dual interior-point steps and checks Primal, Dual, Complementarity, and Gap residuals (<= 1e-9) with a Neumaier-summed verifier.", "포트폴리오 이차 최적화(QP) 문제를 내부점법으로 풀고 Neumaier 보정 합산 기반 독립 KKT 검증기(Primal·Dual·Complementarity·Gap <= 1e-9)로 검산합니다.")}</p>
+            </div>
+            <div class="klab-controls">
+              <label class="klab-field">{L("Assets n", "자산 수")}
+                <select id="lab-c24-n"><option value="4">4</option><option value="8" selected>8</option><option value="12">12</option></select>
+              </label>
+              <label class="klab-field">{L("Risk aversion gamma", "위험 회피 계수")}
+                <select id="lab-c24-g"><option value="0.5">0.5</option><option value="2.0" selected>2.0</option><option value="5.0">5.0</option></select>
+              </label>
+              <label class="klab-check"><input id="lab-c24-stress" type="checkbox"> {L("Ill-conditioned stress matrix", "악조건 스트레스 행렬")}</label>
+            </div>
+            <div class="klab-actions">
+              <button type="button" class="klab-btn klab-btn-primary" id="lab-c24-run">{L("Solve QP & verify KKT", "QP 풀이 · KKT 검증")}</button>
+              <button type="button" class="klab-btn klab-btn-fault" id="lab-c24-tamper">{L("Tamper 1 weight (+1e-3)", "해 1원소 변조 (+1e-3)")}</button>
+            </div>
+            <pre class="klab-out" id="lab-c24-out" aria-live="polite"></pre>
+          </div>
+
+          <div data-lab-panel="mc" hidden>
+            <div class="klab-panel-head">
+              <h3 class="klab-panel-title">{L("Portfolio Monte Carlo: Stratified RQMC+CV vs Naive PRNG", "포트폴리오 Monte Carlo: RQMC+제어변량과 해석해 대조")}</h3>
+              <p class="klab-panel-desc">{L("Compares Cranley-Patterson shifted antithetic RQMC with analytical control variate against naive PRNG on Mean, VaR, and Expected Shortfall at equal path budgets.", "동일 경로 예산에서 Cranley-Patterson 이동 기반 RQMC+제어변량과 일반 PRNG의 Mean·VaR·ES 오차를 닫힌 해석해와 대조합니다.")}</p>
+            </div>
+            <div class="klab-controls">
+              <label class="klab-field">{L("Paths N", "경로 수")}
+                <select id="lab-mc-n"><option value="4096">4,096</option><option value="8192" selected>8,192</option><option value="16384">16,384</option></select>
+              </label>
+              <label class="klab-field">{L("Confidence alpha", "신뢰 수준")}
+                <select id="lab-mc-a"><option value="0.95">0.95</option><option value="0.99" selected>0.99</option></select>
+              </label>
+              <label class="klab-field">{L("Vol sigma", "변동성")}
+                <select id="lab-mc-v"><option value="0.20">0.20</option><option value="0.25" selected>0.25</option><option value="0.45">0.45</option></select>
+              </label>
+            </div>
+            <div class="klab-actions">
+              <button type="button" class="klab-btn klab-btn-primary" id="lab-mc-run">{L("Run RQMC+CV check", "RQMC+CV 대조 실행")}</button>
+              <button type="button" class="klab-btn klab-btn-fault" id="lab-mc-corrupt">{L("Inject path-count mismatch", "경로 수 불일치 주입")}</button>
+            </div>
+            <pre class="klab-out" id="lab-mc-out" aria-live="polite"></pre>
+          </div>
+
+          <div data-lab-panel="l2" hidden>
+            <div class="klab-panel-head">
+              <h3 class="klab-panel-title">{L("Synthetic L2 Order-Book Replay: Conservation Law & Oracle Parity", "합성 L2 호가장 재생: 장부 보존식과 참조 오라클 대조")}</h3>
+              <p class="klab-panel-desc">{L("Replays an integer-tick price-time priority order stream across two independent book engines, verifies FNV-64 parity and quantity conservation, and rejects negative-qty orders.", "정수 tick 기반 매수·매도 호가장 재생 엔진과 독립 참조 장부의 FNV-64 해시·보존식·비교차 불변식을 대조하고 음수 수량 주문을 즉시 거부합니다.")}</p>
+            </div>
+            <div class="klab-controls">
+              <label class="klab-field">{L("Events", "이벤트 수")}
+                <select id="lab-l2-n"><option value="500">500</option><option value="1000" selected>1,000</option><option value="2500">2,500</option></select>
+              </label>
+            </div>
+            <div class="klab-actions">
+              <button type="button" class="klab-btn klab-btn-primary" id="lab-l2-run">{L("Replay & check parity", "호가장 재생 · 대조")}</button>
+              <button type="button" class="klab-btn klab-btn-fault" id="lab-l2-bad">{L("Inject negative-qty order", "음수 수량 주문 주입")}</button>
+            </div>
+            <pre class="klab-out" id="lab-l2-out" aria-live="polite"></pre>
+          </div>
+
+          <p class="klab-note">{L("Scope: this panel runs pure-JavaScript algorithmic checks and negative controls in your browser. Reproduce native C++20 SIMD/AVX-512 throughput and 0-ULP seals offline from ", "실행 범위 안내: 이 화면은 브라우저 순수 JavaScript로 알고리즘 불변식과 부정 대조를 즉시 확인하는 검증기입니다. 네이티브 C++20 SIMD/AVX-512 처리량과 0-ULP 봉인은 공개 저장소 ")}<a href="https://github.com/RISCON-Labs/riscon-cpp-kernels-public" target="_blank" rel="noopener noreferrer">RISCON-Labs/riscon-cpp-kernels-public</a>{L(".", "에서 오프라인으로 재현합니다.")}</p>
+        </div>
+      </div>
+    </section>"""
     return f"""{head}
 {nav}
 
@@ -216,6 +338,8 @@ def render_cases(lang: str, head: str, nav: str, footer: str) -> str:
       </div>
     </section>
 
+{wstiger_lab}
+
     <section class="dom-band" aria-label="{L("Businesses and their security", "사업과 보안")}">
       <div class="wrap case-grid">
 {chr(10).join(cards)}
@@ -224,6 +348,7 @@ def render_cases(lang: str, head: str, nav: str, footer: str) -> str:
   </main>
 
 {footer}
+  <script type="module" src="/scripts/wstiger-kernel-lab.js"></script>
 </body>
 </html>
 """

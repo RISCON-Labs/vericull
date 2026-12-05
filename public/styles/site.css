@@ -3571,3 +3571,190 @@ html.rav-scroll-lock {
   }
 }
 /* === RISCON ARTIFACT VIEWER END === */
+
+/* === WSTIGER INTERACTIVE KERNEL LAB === */
+.case-lab-jump {
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.case-lab-jump a {
+  color: var(--ember-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.klab-shell {
+  margin-top: 20px;
+  padding: 24px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bone);
+}
+
+.klab-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.klab-tab {
+  appearance: none;
+  padding: 8px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.klab-tab.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--parchment);
+}
+
+.klab-tab:focus-visible,
+.klab-btn:focus-visible,
+.klab-field input:focus-visible,
+.klab-field select:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.klab-panel-head {
+  margin-bottom: 12px;
+}
+
+.klab-panel-title {
+  margin: 0 0 6px;
+  font-size: 1.0625rem;
+  color: var(--ink);
+}
+
+.klab-panel-desc {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--driftwood);
+}
+
+.klab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+  margin: 14px 0;
+}
+
+.klab-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--driftwood);
+}
+
+.klab-field input,
+.klab-field select {
+  min-width: 96px;
+  padding: 7px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.klab-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 0;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink);
+}
+
+.klab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.klab-btn {
+  appearance: none;
+  padding: 8px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.klab-btn-primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--parchment);
+}
+
+.klab-btn-fault {
+  border-color: var(--crimson-text);
+  color: var(--crimson-text);
+}
+
+.klab-out {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--driftwood);
+  border-radius: var(--radius);
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.klab-out.is-pass {
+  border-left-color: var(--verdant-text);
+}
+
+.klab-out.is-fail {
+  border-left-color: var(--crimson-text);
+}
+
+.klab-note {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 0.875rem;
+  color: var(--driftwood);
+}
+
+.klab-note code {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink);
+}
+
+@media (max-width: 720px) {
+  .klab-shell {
+    padding: 16px;
+  }
+}
+/* === WSTIGER INTERACTIVE KERNEL LAB END === */
