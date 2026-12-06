@@ -2698,14 +2698,60 @@ if (process.argv.includes("--python")) {
   };
   check(Object.entries(expectedVerdicts).every(([id, v]) => (triage.entries.find((e) => e.case_id === id) || {}).presealed_verdict === v),
     "S1-4 external-triage.json: presealed verdicts match original sealed records (EXT-TRIAGE-001=FALSE_POSITIVE, 002/003=CONFIRMED_VULN, 004=PARTIAL_SCOPE)");
+  // Per-row pairing: each case_id must sit in exactly one <tr> whose own cells carry that entry's target, language,
+  // pre-sealed verdict and line_sha256 prefix, so swapping two rows' verdicts (or case IDs) fails.
+  const triageCells = (tr) => [...tr.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g)].map((c) => c[1]);
+  const triageRowsPaired = (tableHtml) => {
+    const trs = [...tableHtml.matchAll(/<tr><td[\s\S]*?<\/tr>/g)].map((x) => x[0]);
+    return trs.length === triage.entries.length && triage.entries.every((e) => {
+      const mine = trs.filter((tr) => triageCells(tr)[0] === `<code>${e.case_id}</code>`);
+      if (mine.length !== 1) return false;
+      const c = triageCells(mine[0]);
+      return c.length === 8
+        && c[1] === `<a href="${e.issue_url}" target="_blank" rel="noopener noreferrer">${e.target}</a>`
+        && c[2] === e.language
+        && c[3] === `<code>${e.presealed_verdict}</code>`
+        && c[6] === `<code class="triage-hash" title="${e.line_sha256}">${e.line_sha256.slice(0, 16)}…</code>`;
+    });
+  };
   for (const [lang, rel] of [["en", "cases/index.html"], ["ko", "ko/cases/index.html"]]) {
     const html = read(rel);
     const table = (html.match(/<table class="dom-table triage-table" id="external-triage-table">([\s\S]*?)<\/table>/) || ["", ""])[1];
     const rows = [...table.matchAll(/<tr><td/g)].length;
+    // Mutation self-test: swapping the EXT-TRIAGE-001 and EXT-TRIAGE-002 case IDs between their rows must fail the pairing.
+    const swapped = table.replace("<code>EXT-TRIAGE-001</code>", "<code>EXT-TRIAGE-TMP</code>").replace("<code>EXT-TRIAGE-002</code>", "<code>EXT-TRIAGE-001</code>").replace("<code>EXT-TRIAGE-TMP</code>", "<code>EXT-TRIAGE-002</code>");
+    const swappedVerdicts = table.replace("<code>FALSE_POSITIVE</code>", "<code>VERDICT-TMP</code>").replace("<code>CONFIRMED_VULN</code>", "<code>FALSE_POSITIVE</code>").replace("<code>VERDICT-TMP</code>", "<code>CONFIRMED_VULN</code>");
+    check(triageRowsPaired(table) && swapped !== table && !triageRowsPaired(swapped) && swappedVerdicts !== table && !triageRowsPaired(swappedVerdicts),
+      `S1-4 ${rel}: every triage row pairs its own case_id with its exact target, language, pre-sealed verdict and line_sha256 prefix (swapping EXT-TRIAGE-001/002 case IDs or verdicts fails)`);
     check(triage.resolved_count === 0 && triage.open_presealed_count === 4 && triage.entries.length === 4 && rows === 4
-        && triage.entries.every((e) => table.includes(e.target) && table.includes(`title="${e.line_sha256}">${e.line_sha256.slice(0, 16)}…`) && table.includes(e.presealed_verdict) && table.includes(e.language) && html.includes(e.commit_sha256))
+        && triage.entries.every((e) => html.includes(e.commit_sha256))
         && textOf9(html).includes("RESOLVED: 0 · PRE-SEALED OPEN: 4") && html.includes("sillok.risconlabs.com/api/chain"),
       `S1-4 ${rel}: external triage ledger renders RESOLVED 0 and the 4 pre-sealed entries (grype#3941, cargo#17853, grype#3979, valkey#5756) with verdict, language, line and commit SHA-256`);
+  }
+
+  // F2 regression gates: Tier 2 openness forms, Stage 2 intro/accounting/PQ counts, verified-bytes-only WASM loading, reqSeq.
+  {
+    const pq = { rows: "2,860", tail: "74", at: "2026-12-06 03:30 UTC" };
+    for (const [lang, rel] of [["en", "cases/index.html"], ["ko", "ko/cases/index.html"]]) {
+      const html = read(rel);
+      const tier2 = textOf9(html.slice(html.indexOf('id="tier-2"'), html.indexOf('id="tier-3"')));
+      const deep = textOf9(html.slice(html.indexOf('id="deep-audit-tracks"'), html.indexOf("</table>", html.indexOf('id="deep-audit-table"'))));
+      check(lang === "en"
+        ? ["frozen source closed: Core 24 v6.8 and Core 21 Rev 3", "pure-Python engine with the Capstone WASM disassembler", "this source is not closed", "it does not run in this browser"].every((w) => tier2.includes(w)) && !tier2.includes("the frozen source stays closed: Core 24 v6.8, Core 21 Rev 3, DomainRE")
+        : ["동결 소스 비공개: Core 24 v6.8과 Core 21 Rev 3", "순수 Python 엔진과 Capstone WASM 명령어 디코더", "이 소스는 비공개가 아닙니다", "이 브라우저에서 실행하지 않습니다"].every((w) => tier2.includes(w)),
+        `F2 ${rel}: Tier 2 separates closed compiled .wasm (Core 24 v6.8, Core 21 Rev 3), the readable pure-Python + Capstone WASM bundle (DomainRE v0.6.0) and records-only GALENOS`);
+      check((lang === "en"
+          ? ["(C11, C++20, Python and Z3)", "13/13 normal and rigged controls", "identity check on all 20 years", `${pq.rows}-row chain`, `the next ${pq.tail} rows`, pq.at, "0e75fb74"]
+          : ["(C11, C++20, Python과 Z3)", "정상·조작 대조 13/13개", "20년 전체 항등식 검사", `체인 ${pq.rows}행`, `이후 ${pq.tail}행`, pq.at, "0e75fb74"]).every((w) => deep.includes(w))
+          && !deep.includes("12/12") && !deep.includes("2,797") && !deep.includes("(C11, C++20, Z3)") && !deep.includes("(C11·C++20·Z3)"),
+        `F2 ${rel}: Stage 2 intro names C11, C++20, Python and Z3; accounting controls 13/13 with the 20-year identity check; PQ replica ${pq.rows} rows, ${pq.tail}-row unsigned tail, receipt ${pq.at}`);
+    }
+    const w = read("cases/engines/kernel-worker.mjs");
+    check(w.includes("export async function instantiateVerified(") && w.includes("WebAssembly.instantiate(verifiedBytes, imports)") && w.includes("await instantiateVerified(glue.default, wasmBytes)") && !/glue\.default\(\s*\{\s*wasmBinary/.test(w),
+      "F2 kernel-worker.mjs: every WASM loader instantiates only the SHA-256-verified bytes through instantiateWasm (no wasmBinary-only path that the glue ignores)");
+    const v = read("scripts/cases-receipt-verifier.js");
+    check(v.includes("export function createCardRunner(") && v.includes("const seq = ++reqSeq;") && v.includes("if (seq !== reqSeq) return { applied: false, seq };"),
+      "F2 cases-receipt-verifier.js: per-card monotonic reqSeq, a superseded click never writes its result");
   }
 
   // S1-5 deep audit tracks.

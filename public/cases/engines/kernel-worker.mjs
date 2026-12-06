@@ -3,7 +3,7 @@
 //   - core21_codec.wasm (Core 21 WASM SIMD128 Columnar Bit-Packing + Zone Map + Fused Range Scan)
 //   - core22_aad.wasm   (Core 22 Statement-Level Reverse-Mode AAD Tape + Asian Option Monte Carlo)
 //   - core21_rev3.wasm  (Core 21 Rev 3 frozen A2 sequential-delta header behind a C++20 wrapper; Tier 2, source closed)
-// Verifies every .wasm binary's SHA-256 against SOURCE.json before instantiating (fail-closed).
+// Verifies every .wasm binary's SHA-256 against SOURCE.json and instantiates exactly those bytes (fail-closed).
 
 const BASE = new URL("./", import.meta.url);
 let manifestPromise = null;
@@ -45,6 +45,30 @@ async function loadPublicDataset(filename) {
   return promise;
 }
 
+// Instantiates an Emscripten glue factory from the SHA-256-verified bytes only.
+// The Emscripten 7.0.3 glue ignores Module.wasmBinary and would fetch the .wasm again from its URL,
+// so the bytes are handed over through instantiateWasm(imports, receive) and locateFile is made to throw.
+// If the verified bytes do not compile, the returned promise rejects; nothing is fetched from disk or URL.
+export async function instantiateVerified(glueFactory, verifiedBytes) {
+  if (!(verifiedBytes instanceof Uint8Array)) throw new TypeError("instantiateVerified needs the verified Uint8Array bytes");
+  let rejectInit;
+  const failed = new Promise((_, reject) => { rejectInit = reject; });
+  const ready = glueFactory({
+    locateFile(path) {
+      throw new Error(`Refusing to locate ${path}: only SHA-256-verified bytes may be instantiated`);
+    },
+    instantiateWasm(imports, receiveInstance) {
+      WebAssembly.instantiate(verifiedBytes, imports).then(
+        ({ instance, module }) => receiveInstance(instance, module),
+        (err) => rejectInit(new Error(`Verified WASM bytes failed to instantiate: ${err instanceof Error ? err.message : String(err)}`)),
+      );
+      return {};
+    },
+  });
+  ready.catch(rejectInit);
+  return Promise.race([ready, failed]);
+}
+
 async function getEngine(key, glueFile, wasmFile) {
   if (moduleCache.has(key)) return moduleCache.get(key);
   const promise = (async () => {
@@ -59,7 +83,7 @@ async function getEngine(key, glueFile, wasmFile) {
       throw new Error(`WASM SHA-256 mismatch for ${wasmFile}: expected ${expected}, got ${observed}`);
     }
     const glue = await import(new URL(glueFile, BASE).href);
-    const instance = await glue.default({ wasmBinary: wasmBytes });
+    const instance = await instantiateVerified(glue.default, wasmBytes);
     return { instance, wasmFile, wasmBytes: wasmBytes.length, wasmSha256: observed, manifest };
   })();
   moduleCache.set(key, promise);
@@ -71,7 +95,7 @@ function callJson(inst, fnName, ...args) {
   return JSON.parse(inst.UTF8ToString(ptr));
 }
 
-self.onmessage = async (event) => {
+if (typeof self !== "undefined") self.onmessage = async (event) => {
   const { id, action, params } = event.data || {};
   try {
     if (action === "core24_ecb_minvar") {

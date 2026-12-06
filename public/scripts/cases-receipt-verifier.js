@@ -72,6 +72,30 @@ export function formatReceiptResult(business, kind, outcome, receiptSha256, ko) 
 }
 // </review-pure>
 
+// Per-card latest-click-wins runner. Each click takes the next value of a monotonic request sequence (reqSeq);
+// a result is written to the card only if no newer click has started since, so a slow earlier PASS can never
+// overwrite the result of a newer SIGNATURE_INVALID click (or the reverse).
+export function createCardRunner(out, verifyKind, pendingText) {
+  let reqSeq = 0;
+  return async function run(kind) {
+    const seq = ++reqSeq;
+    out.className = "case-verify-out";
+    out.textContent = pendingText;
+    let className, textContent;
+    try {
+      ({ className, textContent } = await verifyKind(kind));
+    } catch (error) {
+      className = "case-verify-out is-fail";
+      textContent = `ERROR: ${error && error.message ? error.message : error}`;
+    }
+    if (seq !== reqSeq) return { applied: false, seq };
+    out.className = className;
+    out.textContent = textContent;
+    out.setAttribute?.("data-req-seq", String(seq));
+    return { applied: true, seq };
+  };
+}
+
 async function fetchPinned(path, sha256) {
   const response = await fetch(path, { cache: "no-cache" });
   if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
@@ -95,33 +119,28 @@ function mount() {
   for (const widget of widgets) {
     const business = widget.getAttribute("data-receipt-business");
     const out = widget.querySelector(".case-verify-out");
+    const run = createCardRunner(out, async (kind) => {
+      const m = await manifest();
+      const entry = m.businesses[business].receipts[kind];
+      const key = await fetchPinned(`${base}${m.verifier_key.file}`, m.verifier_key.sha256);
+      if (key.json.is_production_publisher_key !== false || key.json.demo_public_key_hex !== m.verifier_key.demo_public_key_hex) {
+        throw new Error("the verifier key file is not the offline demo key the manifest names");
+      }
+      const receipt = await fetchPinned(`${base}${business}/${entry.file}`, entry.sha256);
+      const payloadMeta = m.businesses[business].payloads[entry.payload];
+      const payload = await fetchPinned(`${base}${business}/${entry.payload}`, payloadMeta.sha256);
+      const outcome = await reverifyReceipt(receipt.json, payload.json, key.json.demo_public_key_hex);
+      const expected = entry.expect.verdict === outcome.verdict && (entry.expect.gate_status == null || entry.expect.gate_status === outcome.gate_status);
+      return {
+        className: `case-verify-out ${outcome.verdict === "VERIFIED_VALID" && outcome.gate_status === "PASS" ? "is-pass" : "is-fail"}`,
+        textContent: formatReceiptResult(business, kind, outcome, receipt.sha256, ko) + "\n"
+          + (expected ? (ko ? "기대 판정과 일치" : "Matches the expected verdict") : (ko ? "기대 판정과 다름" : "Differs from the expected verdict"))
+          + ` (${entry.expect.verdict}${entry.expect.gate_status ? ` · ${entry.expect.gate_status}` : ""})`,
+      };
+    }, ko ? "WebCrypto Ed25519로 검증 중…" : "Verifying with WebCrypto Ed25519…");
     for (const button of widget.querySelectorAll("[data-receipt-kind]")) {
       button.disabled = false;
-      button.addEventListener("click", async () => {
-        const kind = button.getAttribute("data-receipt-kind");
-        out.className = "case-verify-out";
-        out.textContent = ko ? "WebCrypto Ed25519로 검증 중…" : "Verifying with WebCrypto Ed25519…";
-        try {
-          const m = await manifest();
-          const entry = m.businesses[business].receipts[kind];
-          const key = await fetchPinned(`${base}${m.verifier_key.file}`, m.verifier_key.sha256);
-          if (key.json.is_production_publisher_key !== false || key.json.demo_public_key_hex !== m.verifier_key.demo_public_key_hex) {
-            throw new Error("the verifier key file is not the offline demo key the manifest names");
-          }
-          const receipt = await fetchPinned(`${base}${business}/${entry.file}`, entry.sha256);
-          const payloadMeta = m.businesses[business].payloads[entry.payload];
-          const payload = await fetchPinned(`${base}${business}/${entry.payload}`, payloadMeta.sha256);
-          const outcome = await reverifyReceipt(receipt.json, payload.json, key.json.demo_public_key_hex);
-          const expected = entry.expect.verdict === outcome.verdict && (entry.expect.gate_status == null || entry.expect.gate_status === outcome.gate_status);
-          out.className = `case-verify-out ${outcome.verdict === "VERIFIED_VALID" && outcome.gate_status === "PASS" ? "is-pass" : "is-fail"}`;
-          out.textContent = formatReceiptResult(business, kind, outcome, receipt.sha256, ko) + "\n"
-            + (expected ? (ko ? "기대 판정과 일치" : "Matches the expected verdict") : (ko ? "기대 판정과 다름" : "Differs from the expected verdict"))
-            + ` (${entry.expect.verdict}${entry.expect.gate_status ? ` · ${entry.expect.gate_status}` : ""})`;
-        } catch (error) {
-          out.className = "case-verify-out is-fail";
-          out.textContent = `ERROR: ${error && error.message ? error.message : error}`;
-        }
-      });
+      button.addEventListener("click", () => { run(button.getAttribute("data-receipt-kind")); });
     }
   }
 }

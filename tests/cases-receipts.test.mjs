@@ -9,7 +9,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as srcGates from "../src/family-gates.js";
 import { canonicalJsonValue, bytesToHex } from "../public/scripts/verifier-core.js";
-import { reverifyReceipt, formatReceiptResult, RECEIPT_KINDS } from "../public/scripts/cases-receipt-verifier.js";
+import { reverifyReceipt, formatReceiptResult, RECEIPT_KINDS, createCardRunner } from "../public/scripts/cases-receipt-verifier.js";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const PUB = join(ROOT, "public");
@@ -122,4 +122,65 @@ test("both /cases/ pages carry six receipt widgets, the manifest hash and the de
   }
   const js = readFileSync(join(PUB, "scripts/cases-receipt-verifier.js"), "utf8");
   assert.deepEqual([...new Set(js.match(/[가-힣]/g) || [])].filter((ch) => !subset.has(ch)), []);
+});
+
+test("per-card reqSeq: a delayed earlier PASS click never overwrites a newer SIGNATURE_INVALID click (and the reverse)", async () => {
+  const deferred = () => { let resolve, reject; const promise = new Promise((a, b) => { resolve = a; reject = b; }); return { promise, resolve, reject }; };
+  const fakeOut = () => ({ className: "", textContent: "", attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } });
+
+  // Order 1: PASS clicked first (slow), SIGNATURE_INVALID clicked second (fast). PASS resolves last.
+  {
+    const out = fakeOut();
+    const pending = { pass: deferred(), tampered_sig: deferred() };
+    const run = createCardRunner(out, (kind) => pending[kind].promise, "verifying");
+    const first = run("pass");
+    const second = run("tampered_sig");
+    assert.equal(out.textContent, "verifying");
+    pending.tampered_sig.resolve({ className: "case-verify-out is-fail", textContent: "SIGNATURE_INVALID" });
+    assert.deepEqual(await second, { applied: true, seq: 2 });
+    pending.pass.resolve({ className: "case-verify-out is-pass", textContent: "VERIFIED_VALID · PASS" });
+    assert.deepEqual(await first, { applied: false, seq: 1 });
+    assert.equal(out.textContent, "SIGNATURE_INVALID");
+    assert.equal(out.className, "case-verify-out is-fail");
+    assert.equal(out.attrs["data-req-seq"], "2");
+  }
+
+  // Order 2: newer click resolves after the older one; the older one is shown only until the newer arrives,
+  // and an older ERROR also cannot overwrite a newer result.
+  {
+    const out = fakeOut();
+    const pending = { pass: deferred(), tampered_sig: deferred() };
+    const run = createCardRunner(out, (kind) => pending[kind].promise, "verifying");
+    const first = run("pass");
+    const second = run("tampered_sig");
+    pending.pass.reject(new Error("network"));
+    assert.deepEqual(await first, { applied: false, seq: 1 });
+    assert.equal(out.textContent, "verifying", "a superseded failure does not replace the pending state");
+    pending.tampered_sig.resolve({ className: "case-verify-out is-fail", textContent: "SIGNATURE_INVALID" });
+    assert.deepEqual(await second, { applied: true, seq: 2 });
+    assert.equal(out.textContent, "SIGNATURE_INVALID");
+  }
+
+  // Real verdicts through the runner: a real PASS receipt held back behind a real tampered_sig click.
+  {
+    const m = json(join(RC, "manifest.json"));
+    const key = json(join(RC, m.verifier_key.file));
+    const biz = "pro-se";
+    const real = async (kind) => {
+      const entry = m.businesses[biz].receipts[kind];
+      const outcome = await reverifyReceipt(json(join(RC, biz, entry.file)), json(join(RC, biz, entry.payload)), key.demo_public_key_hex);
+      return { className: outcome.verdict === "VERIFIED_VALID" && outcome.gate_status === "PASS" ? "is-pass" : "is-fail", textContent: outcome.verdict };
+    };
+    const gate = deferred();
+    const out = fakeOut();
+    const run = createCardRunner(out, async (kind) => { if (kind === "pass") await gate.promise; return real(kind); }, "verifying");
+    const slowPass = run("pass");
+    const sig = await run("tampered_sig");
+    assert.equal(sig.applied, true);
+    assert.equal(out.textContent, "SIGNATURE_INVALID");
+    gate.resolve();
+    assert.equal((await slowPass).applied, false);
+    assert.equal(out.textContent, "SIGNATURE_INVALID");
+    assert.equal(out.className, "is-fail");
+  }
 });

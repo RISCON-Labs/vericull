@@ -314,3 +314,68 @@ test("Core 21 Rev 3: a pinned row that does not match is reported as DIFFERS, ne
   assert.equal(core21Rev3Verdict({ result: { ...result, status: "rejected", roundtrip_exact: false, fault_detected: true }, hashes, reference: null }, 0).verdict, "FAILED");
   assert.equal(core21Rev3Verdict({ result, hashes, reference: null }, 1).verdict, "MISSED");
 });
+
+// ------------------------------------------------------------------ verified-bytes-only instantiation (all WASM loaders)
+async function withFetchGuard(fn) {
+  const original = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (...args) => { calls.push(String(args[0])); throw new Error("fetch is forbidden during verified instantiation"); };
+  try {
+    return { value: await fn(), calls };
+  } finally {
+    globalThis.fetch = original;
+  }
+}
+
+function withTimeout(promise, ms, label) {
+  let timer;
+  return Promise.race([promise, new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(`${label}: timed out (loader hung)`)), ms); })])
+    .finally(() => clearTimeout(timer));
+}
+
+test("Kernel worker instantiates Core 21 Rev 3 from the SHA-256-verified bytes only; invalid bytes reject with no disk/URL fallback", async () => {
+  const { instantiateVerified } = await import(pathToFileURL(join(ENG, "kernel-worker.mjs")).href);
+  const glue = (await import(pathToFileURL(join(ENG, "core21_rev3.mjs")).href)).default;
+  const manifest = JSON.parse(readFileSync(join(ENG, "SOURCE.json"), "utf8"));
+
+  // Positive: the pinned bytes instantiate, run, and nothing is fetched.
+  const good = new Uint8Array(readFileSync(join(ENG, "core21_rev3.wasm")));
+  assert.equal(sha256Bytes(good), manifest.artifacts["core21_rev3.wasm"].sha256);
+  const okRun = await withFetchGuard(() => withTimeout(instantiateVerified(glue, good), 10000, "valid bytes"));
+  assert.deepEqual(okRun.calls, []);
+  assert.equal(rev3Run(okRun.value, 65536, 8, 0).r.roundtrip_exact, true);
+
+  // Negative: Uint8Array.of(0) must reject. If the glue fell back to core21_rev3.wasm on disk or by URL it would resolve.
+  const bad = await withFetchGuard(() => withTimeout(instantiateVerified(glue, Uint8Array.of(0)), 10000, "invalid bytes").then(
+    () => assert.fail("invalid verifiedBytes must not instantiate"),
+    (err) => err,
+  ));
+  assert.match(bad.value.message, /Verified WASM bytes failed to instantiate/);
+  assert.deepEqual(bad.calls, [], "no fetch fallback");
+
+  // A different well-formed module (Core 22) handed to the Rev 3 glue: whatever happens, the disk Rev 3 binary is never
+  // swapped in. Either instantiation fails, or the instance is the Core 22 module and has no Rev 3 entry points.
+  const other = new Uint8Array(readFileSync(join(ENG, "core22_aad.wasm")));
+  const foreign = await withFetchGuard(() => withTimeout(instantiateVerified(glue, other), 10000, "foreign bytes").catch((err) => err));
+  assert.deepEqual(foreign.calls, []);
+  if (!(foreign.value instanceof Error)) {
+    assert.throws(() => foreign.value._c21r3_run_delta_bench(65536, 8, 17043, 0), "Core 22 bytes must not expose a working Rev 3 bench");
+  }
+
+  // Non-Uint8Array input is refused before any instantiation.
+  await assert.rejects(instantiateVerified(glue, null), TypeError);
+
+  // Every loader in the worker goes through instantiateVerified, and none hands the glue a wasmBinary it would ignore.
+  const workerSrc = readFileSync(join(ENG, "kernel-worker.mjs"), "utf8");
+  assert.ok(workerSrc.includes("await instantiateVerified(glue.default, wasmBytes)"));
+  assert.equal(/glue\.default\(\s*\{\s*wasmBinary/.test(workerSrc), false);
+  for (const glueName of ["core24_qp.mjs", "core21_codec.mjs", "core22_aad.mjs", "core21_rev3.mjs"]) {
+    const g = (await import(pathToFileURL(join(ENG, glueName)).href)).default;
+    const wasm = new Uint8Array(readFileSync(join(ENG, glueName.replace(".mjs", ".wasm"))));
+    const r = await withFetchGuard(() => withTimeout(instantiateVerified(g, wasm), 10000, glueName));
+    assert.deepEqual(r.calls, [], `${glueName} fetched nothing`);
+    assert.equal(typeof r.value.UTF8ToString, "function", `${glueName} instantiated`);
+    assert.ok(Object.keys(r.value).some((k) => /^_c2[124]/.test(k) && typeof r.value[k] === "function"), `${glueName} exports its kernel entry points`);
+    await assert.rejects(withTimeout(instantiateVerified(g, Uint8Array.of(0)), 10000, `${glueName} invalid`), /Verified WASM bytes failed to instantiate/);
+  }
+});
