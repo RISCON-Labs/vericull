@@ -2690,6 +2690,14 @@ if (process.argv.includes("--python")) {
 
   // S1-4 external triage ledger.
   const triage = JSON.parse(read("cases/external-triage.json"));
+  const expectedVerdicts = {
+    "EXT-TRIAGE-001": "FALSE_POSITIVE",
+    "EXT-TRIAGE-002": "CONFIRMED_VULN",
+    "EXT-TRIAGE-003": "CONFIRMED_VULN",
+    "EXT-TRIAGE-004": "PARTIAL_SCOPE",
+  };
+  check(Object.entries(expectedVerdicts).every(([id, v]) => (triage.entries.find((e) => e.case_id === id) || {}).presealed_verdict === v),
+    "S1-4 external-triage.json: presealed verdicts match original sealed records (EXT-TRIAGE-001=FALSE_POSITIVE, 002/003=CONFIRMED_VULN, 004=PARTIAL_SCOPE)");
   for (const [lang, rel] of [["en", "cases/index.html"], ["ko", "ko/cases/index.html"]]) {
     const html = read(rel);
     const table = (html.match(/<table class="dom-table triage-table" id="external-triage-table">([\s\S]*?)<\/table>/) || ["", ""])[1];
