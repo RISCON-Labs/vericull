@@ -21,6 +21,36 @@ export function formatCore24Obj(r, ko) {
     : base;
 }
 
+// Faults 3 and 4 are rejected by the engine before it solves, so the C11 KKT verifier never runs.
+// Its four residual fields are then reported as "not run" instead of a zero that reads as a pass.
+export function formatCore24Verify(r, ko, tolStr) {
+  const head = `C11 KKT verify  : code=${r.verify_code} (${r.verify_name}, tol=${tolStr})`;
+  if (r.status !== 0) {
+    const nr = ko ? "미실행" : "not run";
+    return `${head} | primal=${nr} | dual=${nr} | sign=${nr} | gap=${nr}`;
+  }
+  return `${head} | primal=${fmtSci(r.verify_primal_res)} | dual=${fmtSci(r.verify_dual_res)} | sign=${fmtSci(r.verify_dual_sign_viol)} | gap=${fmtSci(r.verify_gap)}`;
+}
+
+// Tab 4 display text. The demo module's own scope_disclaimer string is English and lists only
+// G4/G5/G6 as omitted; the page text lists G4–G6, PIT2 and PIT5. The module bytes are pinned in
+// SOURCE.json, so the screen line is written here instead of changing the module.
+export const PIT_OMITTED_GATES = ["G4", "G5", "G6", "PIT2", "PIT5"];
+
+export function formatPitScope(ko) {
+  return ko
+    ? "누설·시점 무결성 검사만 합니다 (합성 자료 JavaScript 축약 시연, 전략 성과 승인이 아니며 Python 관문 본체를 실행하지 않습니다. 빠진 관문: G4–G6·PIT2·PIT5)"
+    : "Leak and point-in-time integrity checks only (synthetic JavaScript abbreviated demo; not strategy performance approval and not a run of the Python leak gate; omitted gates: G4–G6, PIT2, PIT5)";
+}
+
+export function formatPitCheckDetail(c, metrics, ko) {
+  if (c.gate_id !== "G3" || !metrics) return c.detail;
+  const shifts = metrics.g3NullShifts;
+  return ko
+    ? `${c.detail} (통과 기준 p ≤ 0.10, 이동 ${shifts}회, 가장 작은 값 1/${shifts + 1})`
+    : `${c.detail} (pass if p ≤ 0.10; ${shifts} shifts, smallest possible p = 1/${shifts + 1})`;
+}
+
 function downloadText(filename, text, mime) {
   const blob = new Blob([text], { type: mime });
   const url = URL.createObjectURL(blob);
@@ -196,7 +226,7 @@ function mountWasmLab() {
       (ko ? "문제 규모" : "Problem") + `    : source=${r.source}, n=${r.n} (${probDesc}), m=${r.m}, nnz(A)=${r.nnzA}, kkt_n=${r.kkt_n}, nnz(L)=${r.L_nnz}`,
       (ko ? "이 기기 실측" : "This device") + ` : wall=${r.wall_ms.toFixed(2)} ms, iters=${r.iters}, ${formatCore24Obj(r, ko)}`,
       `x_hash / y_hash : ${r.x_hash} / ${r.y_hash}`,
-      `C11 KKT verify  : code=${r.verify_code} (${r.verify_name}, tol=${tolStr}) | primal=${fmtSci(r.verify_primal_res)} | dual=${fmtSci(r.verify_dual_res)} | sign=${fmtSci(r.verify_dual_sign_viol)} | gap=${fmtSci(r.verify_gap)}`,
+      formatCore24Verify(r, ko, tolStr),
       (ko ? "상대 gap" : "Relative gap") + `   : ` + (
         r.status !== 0 || relGap == null
           ? (ko ? "없음 (엔진이 풀이 전에 거부)" : "n/a (rejected by engine before solve)")
@@ -410,10 +440,10 @@ function mountWasmLab() {
       const badge = tamperCertificate
         ? (ko ? `REJECTED · SHA-256 영수증 1B 변조 검출 (${r.receipt.integrity})` : `REJECTED · SHA-256 receipt 1B tamper detected (${r.receipt.integrity})`)
         : `${r.verdict} · ${ko ? "합성 자료 JS 축약 시연 (WebAssembly 제외 · 전략 성과 승인 제외)" : "Synthetic JS abbreviated demo (Not WASM · Not performance approval)"}`;
-      const checkLines = r.checks.map((c) => `  [${c.passed ? "PASS" : "FAIL"}] ${c.gate_id.padEnd(5)} (${c.severity.padEnd(10)}) ${c.name} — ${c.detail}`);
+      const checkLines = r.checks.map((c) => `  [${c.passed ? "PASS" : "FAIL"}] ${c.gate_id.padEnd(5)} (${c.severity.padEnd(10)}) ${c.name} — ${formatPitCheckDetail(c, r.metrics, ko)}`);
       pitOut.textContent = [
         `[${badge}]`,
-        (ko ? "실행 범위" : "Scope") + `      : ${r.scope_disclaimer}`,
+        (ko ? "실행 범위" : "Scope") + `      : ${formatPitScope(ko)}`,
         (ko ? "시나리오" : "Scenario") + `    : ${r.scenario} (nBars=${r.metrics.nBars}, nAssets=${r.metrics.nAssets}, elapsed=${r.elapsedMs} ms)`,
         (ko ? "영수증 검증" : "Receipt") + `     : algo=${r.receipt.algorithm}, integrity=${r.receipt.integrity}, sha256=${(r.receipt.hash || "none").slice(0, 16)}…`,
         "",
@@ -425,6 +455,7 @@ function mountWasmLab() {
         host_scope: "this_device_browser_js_synthetic_demo",
         kernel: "pit-gatekeeper-js-demo-v1.1",
         abbreviated_demo_scope: true,
+        omitted_gates: PIT_OMITTED_GATES,
         result: r,
       };
       if (receiptBox) {

@@ -4,7 +4,9 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { formatCore24Obj, parsePortfolioCsv, parseUint32Csv } from "../public/scripts/wstiger-kernel-lab.js";
+import {
+  formatCore24Obj, formatCore24Verify, formatPitScope, formatPitCheckDetail, PIT_OMITTED_GATES, parsePortfolioCsv, parseUint32Csv,
+} from "../public/scripts/wstiger-kernel-lab.js";
 import { runPitGatekeeperLab, runPitGatekeeperSelfTest } from "../public/scripts/wstiger-pit-gatekeeper-lab.js";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -167,4 +169,69 @@ test("Abbreviated JS PIT leak gatekeeper demo v1.1 passes all 7 scenarios, WebCr
   assert.equal(clean.abbreviated_demo_scope, true);
   assert.equal(clean.receipt.algorithm, "SHA-256 (WebCrypto)");
   assert.equal(/sharpe|realSr|nullMeanSr|RELEASED/i.test(JSON.stringify(clean)), false);
+});
+
+test("V7: Core 24 faults 3 and 4 print the C11 verifier residuals as not run instead of 0.00e+0", async () => {
+  const m = await loadWasm("core24_qp.mjs");
+  const ok = callJson(m, "c24_run_factor_qp", 200, 10, 0.5, 0.0, 0, 20261205);
+  const okLine = formatCore24Verify(ok, true, "1e-6");
+  assert.match(okLine, /primal=[0-9.e+-]+ \| dual=[0-9.e+-]+ \| sign=[0-9.e+-]+ \| gap=[0-9.e+-]+$/);
+  assert.equal(okLine.includes("미실행"), false);
+  for (const fault of [3, 4]) {
+    const r = callJson(m, "c24_run_factor_qp", 200, 10, 0.5, 0.0, fault, 20261205);
+    assert.notEqual(r.status, 0);
+    const ko = formatCore24Verify(r, true, "1e-6");
+    const en = formatCore24Verify(r, false, "1e-6");
+    assert.equal(ko.includes("0.00e+0"), false, `fault ${fault} ko`);
+    assert.equal(en.includes("0.00e+0"), false, `fault ${fault} en`);
+    assert.equal((ko.match(/=미실행/g) || []).length, 4);
+    assert.equal((en.match(/=not run/g) || []).length, 4);
+    assert.ok(ko.endsWith("primal=미실행 | dual=미실행 | sign=미실행 | gap=미실행"));
+    assert.ok(en.endsWith("primal=not run | dual=not run | sign=not run | gap=not run"));
+  }
+  // Faults 1 and 2 reach the verifier, so their residuals stay numeric.
+  for (const fault of [1, 2]) {
+    const r = callJson(m, "c24_run_factor_qp", 200, 10, 0.5, 0.0, fault, 20261205);
+    assert.equal(r.status, 0);
+    assert.equal(formatCore24Verify(r, false, "1e-6").includes("not run"), false);
+  }
+});
+
+test("V7: Tab 4 scope line is Korean on the Korean page and lists the same omitted gates as the page text", async () => {
+  const pitBuf = readFileSync(join(ROOT, "public/scripts/wstiger-pit-gatekeeper-lab.js"));
+  assert.equal(createHash("sha256").update(pitBuf).digest("hex"), "91d14bbcff1aa9a63f83af9eff929c23cbe9f4fc310075569de8364fec3f420c");
+  assert.deepEqual(PIT_OMITTED_GATES, ["G4", "G5", "G6", "PIT2", "PIT5"]);
+  const ko = formatPitScope(true);
+  const en = formatPitScope(false);
+  assert.ok(ko.includes("G4–G6·PIT2·PIT5"));
+  assert.equal(/[A-Za-z]{4,}/.test(ko.replace("JavaScript", "").replace("Python", "")), false, "ko scope has no English words");
+  assert.ok(en.includes("G4–G6, PIT2, PIT5"));
+  for (const lang of ["en", "ko"]) {
+    const page = readFileSync(join(ROOT, "public", lang === "ko" ? "ko/cases/index.html" : "cases/index.html"), "utf8").replace(/<[^>]+>/g, "");
+    assert.ok(lang === "ko" ? page.includes("G4–G6·PIT2·PIT5") : page.includes("G4-G6, PIT2, and PIT5"), `${lang} page lists the same omitted gates`);
+  }
+});
+
+test("V7: Tab 4 G3 line states the pass rule p <= 0.10, 16 shifts and the smallest possible p 1/17", async () => {
+  const r = await runPitGatekeeperLab({ scenario: "clean_causal" });
+  const g3 = r.checks.find((c) => c.gate_id === "G3");
+  assert.equal(r.metrics.g3NullShifts, 16);
+  const ko = formatPitCheckDetail(g3, r.metrics, true);
+  const en = formatPitCheckDetail(g3, r.metrics, false);
+  assert.ok(ko.includes(g3.detail) && ko.includes("통과 기준 p ≤ 0.10") && ko.includes("이동 16회") && ko.includes("1/17"));
+  assert.ok(en.includes(g3.detail) && en.includes("pass if p ≤ 0.10") && en.includes("16 shifts") && en.includes("1/17"));
+  const g1 = r.checks.find((c) => c.gate_id === "G1");
+  assert.equal(formatPitCheckDetail(g1, r.metrics, true), g1.detail);
+});
+
+test("V7: the internal repository name stays out of the case pages and SOURCE.json marks it unpublished", () => {
+  for (const rel of ["public/cases/index.html", "public/ko/cases/index.html"]) {
+    const html = readFileSync(join(ROOT, rel), "utf8");
+    assert.equal(html.includes("wst-alpha-factory"), false, rel);
+  }
+  assert.ok(readFileSync(join(ROOT, "public/cases/index.html"), "utf8").includes("WSTiger's unpublished leak gate"));
+  assert.ok(readFileSync(join(ROOT, "public/ko/cases/index.html"), "utf8").includes("WSTiger의 미공개 누설 관문"));
+  const manifest = JSON.parse(readFileSync(join(ENG, "SOURCE.json"), "utf8"));
+  const scope = manifest.js_reference_demos["wstiger-pit-gatekeeper-lab.js"].scope;
+  assert.ok(scope.includes("unpublished wst-alpha-factory"));
 });

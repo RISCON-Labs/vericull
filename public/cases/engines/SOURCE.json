@@ -40,7 +40,7 @@
       "path": "/scripts/wstiger-pit-gatekeeper-lab.js",
       "bytes": 18071,
       "sha256": "91d14bbcff1aa9a63f83af9eff929c23cbe9f4fc310075569de8364fec3f420c",
-      "scope": "Abbreviated pure-JavaScript demo on synthetic data porting a subset of wst-alpha-factory gatekeeper checks (PIT1, PIT3, PIT4A, PIT4B, G1-G3; omits G4-G6, PIT2, PIT5). Not a WebAssembly binary and not strategy performance approval."
+      "scope": "Abbreviated pure-JavaScript demo on synthetic data porting a subset of the unpublished wst-alpha-factory gatekeeper checks (PIT1, PIT3, PIT4A, PIT4B, G1-G3; omits G4-G6, PIT2, PIT5). Not a WebAssembly binary and not strategy performance approval."
     }
   },
   "artifacts": {
