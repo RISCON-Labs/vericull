@@ -1,0 +1,200 @@
+{
+  "schema": "vericull.stage2-cloud-results.v1",
+  "title": "Vericull Stage 2 deep engineering audit: AWS Seoul cloud runs",
+  "region": "ap-northeast-2",
+  "region_name": "AWS Seoul",
+  "as_of": "2026-12-06",
+  "source_report": "REPORT-STAGE2-CLOUD.md",
+  "cost": {
+    "waves": ["Wave 1", "Wave 2"],
+    "total_usd": 2.83,
+    "total_usd_is_estimate": true,
+    "estimated_usd_unrounded": 2.8254,
+    "estimate_basis": "AWS Seoul on-demand rates x billed seconds; rounded to $2.83; not the final invoice",
+    "cap_usd": 124,
+    "share_of_cap_percent": 2.28,
+    "after_teardown": {
+      "running_instances": 0,
+      "orphan_ebs_volumes": 0,
+      "attached_existing_ebs_volumes": 2,
+      "attached_existing_ebs_volumes_note": "volumes attached to existing stopped instances, kept",
+      "stage2_security_groups": 0
+    },
+    "receipt": "stage2/cloud_results/aws_cost_reconciliation_final.json"
+  },
+  "audit_trail": {
+    "auditor": "Codex gpt-6.2-astra",
+    "sillok_chain": "https://sillok.risconlabs.com/api/chain",
+    "api_line_hash_field": "lineSha256",
+    "how_to_check": "Open https://sillok.risconlabs.com/api/chain and, at each seq, compare the API field lineSha256 with the line_sha256 below. The portal shows only the sequence, hashes, kind and time.",
+    "rounds": [
+      { "round": "R1", "verdict": "NEEDS_FIX", "sillok": { "seq": 2888, "line_sha256": "4748096daecc180c80349999e77ae9adb53fa727b7f42cde5aae93e8e728668a", "report_sha256": "827ccfa6f196647819ab2bd641af6977bd0f2078a339e47d8e59e96140137c33" } },
+      { "round": "R2", "verdict": "ACCEPT", "checks_passed": 7, "checks_total": 7, "sillok": { "seq": 2900, "line_sha256": "b614cd517d67d2baa58a7c65bd87f2f7186822fd32df9998dc0fbc5fa90dfbf7", "report_sha256": "7c003fbcf4eb617c37a1791ae9b619611bc4a50aa4a33b2d20e225b6309ee9f1" }, "report": "stage2/cloud_results/codex_astra_hostile_audit_r2.md" }
+    ]
+  },
+  "summary": {
+    "tracks": 6,
+    "failures_disclosed": [
+      "Track 01: x86_64 constant-time test failed 5/5 before the ct_value_barrier_u32 patch",
+      "Track 02: zero-shot 1.5B triage classifier disqualified (sample accuracy 47.50%, Cohen's kappa -0.0500)",
+      "Track 03: RFC 4180 strict parsing passed 14 of 33 CourtListener files and failed on 19; those 19 were re-verified under PostgreSQL COPY escaping"
+    ]
+  },
+  "tracks": [
+    {
+      "track": "01",
+      "name": "Cryptography: constant-time re-measurement",
+      "hosts": [
+        { "arch": "x86_64", "cpu": "Intel Xeon 8488C" },
+        { "arch": "arm64", "cpu": "AWS Graviton3" }
+      ],
+      "toolchain": "Ubuntu Clang 18.1.3, -O2",
+      "before_patch": {
+        "source_sha256": "4bc114a21b2d6a6eded9dc0c5ca9115fc16e57f1414be2ddbea38a9641691785",
+        "x86_64": { "runs": 5, "passed": 0, "failed": 5, "welch_t_range": [-104.55, -103.48], "exit_code": 1, "cause": "secret-dependent branch emitted by the compiler", "ct_memcmp_safe_max_abs_t": 0.7927 },
+        "arm64": { "runs": 5, "passed": 5, "failed": 0, "ct_scalar_select_safe_max_abs_t": 1.2222, "ct_memcmp_safe_max_abs_t": 1.5026 }
+      },
+      "after_patch": {
+        "patch": "ct_value_barrier_u32",
+        "source_sha256": "0f11d3a41773ef110b10ec6fb8ecf1c5a0be8b0157c0010be078e860a7b43c12",
+        "x86_64_binary_sha256": "7556e086f2be95665f13f61abe8e82cc81c38738e2149fd97a3f625ae2dda56d",
+        "arm64_binary_sha256": "e1f12396c4ea251876f8abbefb7760012f261382fab6cab9318dd81db3e898bf",
+        "objdump": { "function": "ct_scalar_select_safe", "x86_64": { "branches": 0, "cmov": 0 }, "arm64": { "branches": 0, "cmov": 0 } },
+        "runs": 10,
+        "passed": 10,
+        "failed": 0,
+        "exit_code": 0,
+        "x86_64_ct_scalar_select_safe_max_abs_t": 1.3411,
+        "x86_64_ct_memcmp_safe_max_abs_t": 0.7105,
+        "arm64_ct_scalar_select_safe_max_abs_t": 2.2073,
+        "arm64_ct_memcmp_safe_max_abs_t": 2.5835,
+        "cpu_steal_delta_ticks": 0,
+        "cpu_steal_note": "CPU steal ticks added during the measurement window"
+      },
+      "outcome": "FAIL_BEFORE_PATCH_PASS_AFTER_PATCH"
+    },
+    {
+      "track": "02",
+      "name": "Forensics: full CVE pipeline",
+      "host": "NVIDIA L4 GPU",
+      "inputs": {
+        "datasets": ["CVEfixes v1.0.8", "OSV", "NVD"],
+        "input_sha256_ok": [27, 27],
+        "model": "Qwen2.5-Coder-1.5B",
+        "model_files_sha256_ok": [10, 10],
+        "model_weight_files": 1,
+        "model_manifest_sha256": "ab130ab9aa2d1cdd615b9f81b793a94c8681d712d18467bc32cee501a9a10f4e"
+      },
+      "pipeline": {
+        "rows_completed": 51342,
+        "rows_total": 51342,
+        "seconds": 2820,
+        "output": "file-reviews.jsonl",
+        "output_sha256": "74b0889d718fe4057ccc3d821d3ed2af19c522767ccf0295ce2eb12c18cf89ea",
+        "static_hunk_match": 37635,
+        "static_hunk_match_percent": 73.3,
+        "postimage_mismatch": 13377,
+        "postimage_mismatch_percent": 26.1,
+        "osv_joined": 47342,
+        "nvd_joined": 51342
+      },
+      "blind_accuracy_eval": {
+        "grader": "Codex gpt-6.2-astra",
+        "design": "isolated, blind, stratified cross-model sample",
+        "n": 200,
+        "blind_200_sha256": "773ea95d964c67fda5e581c4a7c6901e0f8881a0c9f5fe1dc209201860e6f190",
+        "blind_judge_sha256": "7c9ff0c7029e3995660727d543015134761a67407fe2af2911321ea6aca5029d",
+        "tp": 56,
+        "fp": 44,
+        "fn": 61,
+        "tn": 39,
+        "sample_accuracy_percent": 47.50,
+        "sample_cohens_kappa": -0.0500,
+        "population_weighted": {
+          "accuracy_percent": 43.95,
+          "accuracy_ci95_percent": [36.57, 51.33],
+          "recall_percent": 27.38,
+          "cohens_kappa": -0.0382
+        },
+        "receipt": "stage2/cloud_results/reverify_0256/02_accuracy/accuracy_eval_200.json"
+      },
+      "outcome": "PIPELINE_COMPLETE_CLASSIFIER_DISQUALIFIED",
+      "verdict_note": "A zero-shot base 1.5B model reading a single logit token without the file name does not agree with the labels better than chance. It is disqualified as a standalone triage classifier."
+    },
+    {
+      "track": "03",
+      "name": "Public sector: CourtListener bulk CSV structure check",
+      "host": "c7i.4xlarge",
+      "inputs": { "snapshot": "2026-09-30", "files": 33, "format": "CSV.bz2", "gigabytes": 65.09, "sha256_ok": [33, 33] },
+      "rfc4180_strict": { "strict": true, "files_total": 33, "files_passed": 14, "files_failed": 19, "example_file": "courts-2026-09-30", "failed_after_row": 90, "failed_on_data_row": 91, "local_smoke_row_cap": 64 },
+      "pg_copy_recheck": { "escapechar": "\\", "doublequote": false, "strict": true, "files_rechecked_and_passed": 19, "courts_pg_copy_rows": 3361, "combined_files_passed": 33, "combined_files_total": 33, "combined_rows": 229511178, "combined_width_errors": 0, "combined_note": "14 files passed RFC 4180 strict + 19 failed files re-verified under PostgreSQL COPY escaping" },
+      "code_change": "cloud_courtlistener.py now defaults to pg-copy",
+      "outcome": "FAIL_RFC4180_PASS_PG_COPY"
+    },
+    {
+      "track": "04",
+      "name": "Disaster: catastrophe Monte Carlo",
+      "host": "c7i.4xlarge",
+      "shards": 32,
+      "years_per_shard": 1000000,
+      "simulated_years": 32000000,
+      "seconds": 15,
+      "joint_exceedances": {
+        "gaussian": { "count": 108141, "z_vs_quadrature": -0.7673 },
+        "student_t3": { "count": 216923, "z_vs_quadrature": -1.6843 },
+        "ratio_t_over_gaussian": 2.0059
+      },
+      "acceptance": "both counts within 5 binomial standard errors of local quadrature",
+      "outcome": "PASS"
+    },
+    {
+      "track": "05",
+      "name": "Infrastructure: sparse steel mesh FEM",
+      "hosts": ["c7i.4xlarge", "c7i.xlarge"],
+      "meshes": ["baseline", "1,001 nodes", "4,001 nodes", "10,001 nodes"],
+      "wave1_ten_thousand_node_seconds": 8.29,
+      "wave1_ten_thousand_node_seconds_note": "Wave 1 c7i.4xlarge wall-clock seconds of the 10,001-node solve",
+      "tolerance": "absolute residual <= 1e-10 * scale (relative residual <= 1e-10, cloud_mesh.py)",
+      "cloud_mesh_py_sha256": "25b45929aa6483201f1c5483bd31320bee60ec027a943de9217091e0e82af08b",
+      "generate_meshes_py_sha256": "40b7ccd0b82a07c81d60d796189870c989791b683b15c619891693e192302884",
+      "max_relative_residuals": { "force": 5.99e-13, "moment": 2.42e-13, "nodal": 6.34e-15, "energy": 1.86e-14 },
+      "caveat": { "nodes": 10001, "absolute_moment_residual_kNm": 2.692e-8, "moment_scale_kNm": 111100 },
+      "fault_controls": [
+        { "fault": "buckling", "verdict": "REJECT", "exit_code": 1 },
+        { "fault": "mechanism", "verdict": "MECHANISM_OR_ILL_CONDITIONED", "exit_code": 1 }
+      ],
+      "generated_meshes_archived": 5,
+      "generated_meshes_sha256_ok": [5, 5],
+      "outcome": "PASS"
+    },
+    {
+      "track": "06",
+      "name": "Space: LEO conjunction screening",
+      "shards": 4,
+      "pairs_per_shard": 1000,
+      "unique_pair_ids": 4000,
+      "duplicate_ids_across_shards": 0,
+      "leo_conjunction_audit_c_sha256": "1b333cb1d0f7a4a804e20d658ff8661d66391d219c54f96cac2b9559f0f2a3b6",
+      "catalog_offload_py_sha256": "af15bb6c68cf749a220353f5b646f197c9ee9bca64199f0e5df437c7613a048d",
+      "verdicts": {
+        "SCREENED_SAFE": 2023,
+        "CONJUNCTION_ALERT": 600,
+        "COVARIANCE_UNDERESTIMATION_REJECT": 400,
+        "INVALID_INPUT": 400,
+        "OUTSIDE_SCREENING_DOMAIN": 377,
+        "SENSITIVITY_CHECK_INCOMPLETE_REJECT": 200
+      },
+      "caveat": { "distinct_non_id_inputs": 3602, "reason": "rejection controls repeat the same inputs under different IDs" },
+      "r2_audit_finding": {
+        "summary": "Generator comments label a 200-row control bucket OUTSIDE_SCREENING_DOMAIN, but it actually returned INVALID_INPUT; the 377 actual OUTSIDE_SCREENING_DOMAIN rows came from the bucket commented SCREENED_SAFE. The receipt counts match the actual execution.",
+        "mislabelled_bucket_rows": 200,
+        "mislabelled_bucket_comment_verdict": "OUTSIDE_SCREENING_DOMAIN",
+        "mislabelled_bucket_actual_verdict": "INVALID_INPUT",
+        "actual_outside_screening_domain_rows": 377,
+        "actual_outside_screening_domain_source_comment": "SCREENED_SAFE",
+        "receipt_counts_match_execution": true
+      },
+      "outcome": "PASS"
+    }
+  ]
+}

@@ -2772,6 +2772,214 @@ if (process.argv.includes("--python")) {
       `S1-5 ${rel}: six Stage 2 kernels with favourable and unfavourable numbers (Juliet FN 22, F1 69.14%, 61.05x covariance understatement, 100/100 KKT, IEEE 14-bus, Copenhagen Re 2,167)`);
   }
 
+  // S1-5b Stage 2 AWS Seoul (ap-northeast-2) cloud results: the receipt summary and the audited figures, failures included.
+  {
+    const s2 = JSON.parse(read("cases/stage2-cloud-results.json"));
+    const t = Object.fromEntries((s2.tracks || []).map((x) => [x.track, x]));
+    const v6 = t["06"]?.verdicts || {};
+    const ev = t["02"]?.blind_accuracy_eval || {};
+    check(s2.region === "ap-northeast-2" && JSON.stringify(Object.keys(t)) === JSON.stringify(["01", "02", "03", "04", "05", "06"])
+        && s2.cost?.total_usd === 2.83 && s2.cost?.cap_usd === 124 && s2.cost?.share_of_cap_percent === 2.28
+        && s2.cost?.after_teardown?.running_instances === 0 && s2.cost?.after_teardown?.orphan_ebs_volumes === 0 && s2.cost?.after_teardown?.stage2_security_groups === 0
+        && s2.audit_trail?.sillok_chain === "https://sillok.risconlabs.com/api/chain"
+        && s2.audit_trail.rounds?.[0]?.verdict === "NEEDS_FIX" && s2.audit_trail.rounds[0].sillok?.seq === 2888
+        && s2.audit_trail.rounds[0].sillok.line_sha256 === "4748096daecc180c80349999e77ae9adb53fa727b7f42cde5aae93e8e728668a"
+        && s2.audit_trail.rounds[0].sillok.report_sha256 === "827ccfa6f196647819ab2bd641af6977bd0f2078a339e47d8e59e96140137c33"
+        && s2.audit_trail.rounds[1]?.verdict === "ACCEPT" && s2.audit_trail.rounds[1].sillok?.seq === 2900
+        && s2.audit_trail.rounds[1].sillok.line_sha256 === "b614cd517d67d2baa58a7c65bd87f2f7186822fd32df9998dc0fbc5fa90dfbf7"
+        && s2.audit_trail.rounds[1].sillok.report_sha256 === "7c003fbcf4eb617c37a1791ae9b619611bc4a50aa4a33b2d20e225b6309ee9f1"
+        && s2.audit_trail.rounds[1].checks_passed === 7 && s2.audit_trail.rounds[1].checks_total === 7
+        && !("sha256_note" in s2) && !/sha256_prefix/.test(JSON.stringify(s2)),
+      "S1-5b stage2-cloud-results.json: ap-northeast-2, tracks 01..06, $2.83 of $124 (2.28%), 0 running / 0 orphan EBS / 0 Stage 2 SGs, Codex R1 NEEDS_FIX (Sillok seq 2888, line_sha256 4748096d…) -> R2 ACCEPT 7/7 (Sillok seq 2900, line_sha256 b614cd51…), no 8-hex prefixes");
+    {
+      const HEX64 = /^[0-9a-f]{64}$/;
+      const keyHashes = {
+        "01 before source": [t["01"]?.before_patch?.source_sha256, "4bc114a21b2d6a6eded9dc0c5ca9115fc16e57f1414be2ddbea38a9641691785"],
+        "01 after source": [t["01"]?.after_patch?.source_sha256, "0f11d3a41773ef110b10ec6fb8ecf1c5a0be8b0157c0010be078e860a7b43c12"],
+        "01 x86_64 binary": [t["01"]?.after_patch?.x86_64_binary_sha256, "7556e086f2be95665f13f61abe8e82cc81c38738e2149fd97a3f625ae2dda56d"],
+        "01 arm64 binary": [t["01"]?.after_patch?.arm64_binary_sha256, "e1f12396c4ea251876f8abbefb7760012f261382fab6cab9318dd81db3e898bf"],
+        "02 output": [t["02"]?.pipeline?.output_sha256, "74b0889d718fe4057ccc3d821d3ed2af19c522767ccf0295ce2eb12c18cf89ea"],
+        "02 model manifest": [t["02"]?.inputs?.model_manifest_sha256, "ab130ab9aa2d1cdd615b9f81b793a94c8681d712d18467bc32cee501a9a10f4e"],
+        "02 blind 200": [ev.blind_200_sha256, "773ea95d964c67fda5e581c4a7c6901e0f8881a0c9f5fe1dc209201860e6f190"],
+        "02 blind judge": [ev.blind_judge_sha256, "7c9ff0c7029e3995660727d543015134761a67407fe2af2911321ea6aca5029d"],
+        "05 cloud_mesh.py": [t["05"]?.cloud_mesh_py_sha256, "25b45929aa6483201f1c5483bd31320bee60ec027a943de9217091e0e82af08b"],
+        "05 generate_meshes.py": [t["05"]?.generate_meshes_py_sha256, "40b7ccd0b82a07c81d60d796189870c989791b683b15c619891693e192302884"],
+        "06 leo_conjunction_audit.c": [t["06"]?.leo_conjunction_audit_c_sha256, "1b333cb1d0f7a4a804e20d658ff8661d66391d219c54f96cac2b9559f0f2a3b6"],
+        "06 catalog_offload.py": [t["06"]?.catalog_offload_py_sha256, "af15bb6c68cf749a220353f5b646f197c9ee9bca64199f0e5df437c7613a048d"],
+        "R1 line": [s2.audit_trail?.rounds?.[0]?.sillok?.line_sha256, "4748096daecc180c80349999e77ae9adb53fa727b7f42cde5aae93e8e728668a"],
+        "R1 report": [s2.audit_trail?.rounds?.[0]?.sillok?.report_sha256, "827ccfa6f196647819ab2bd641af6977bd0f2078a339e47d8e59e96140137c33"],
+        "R2 line": [s2.audit_trail?.rounds?.[1]?.sillok?.line_sha256, "b614cd517d67d2baa58a7c65bd87f2f7186822fd32df9998dc0fbc5fa90dfbf7"],
+        "R2 report": [s2.audit_trail?.rounds?.[1]?.sillok?.report_sha256, "7c003fbcf4eb617c37a1791ae9b619611bc4a50aa4a33b2d20e225b6309ee9f1"],
+      };
+      const badHashes = Object.entries(keyHashes).filter(([, [got, want]]) => typeof got !== "string" || !HEX64.test(got) || got !== want).map(([k]) => k);
+      check(badHashes.length === 0 && t["05"]?.wave1_ten_thousand_node_seconds === 8.29 && !("seconds" in (t["05"] || {})) && !("ten_thousand_node_seconds" in (t["05"] || {})),
+        `S1-5b stage2-cloud-results.json: ${Object.keys(keyHashes).length} key hashes are full 64-hex SHA-256 and match the verified values; Track 05 names 8.29 s as wave1_ten_thousand_node_seconds` +
+          (badHashes.length ? ` (bad: ${JSON.stringify(badHashes)})` : ""));
+    }
+    {
+      // Every number in the receipt, pinned exactly: mutating any one of them fails closed (self-tested below over every numeric leaf).
+      const stage2Pins = (s2) => {
+      const t = Object.fromEntries((s2.tracks || []).map((x) => [x.track, x]));
+      const v6 = t["06"]?.verdicts || {};
+      const ev = t["02"]?.blind_accuracy_eval || {};
+      const c = s2.cost || {}, td = c.after_teardown || {};
+      const r1 = s2.audit_trail?.rounds?.[0] || {}, r2 = s2.audit_trail?.rounds?.[1] || {};
+      const b1 = t["01"]?.before_patch || {}, a1 = t["01"]?.after_patch || {};
+      const i2 = t["02"]?.inputs || {}, p2 = t["02"]?.pipeline || {}, pw = ev.population_weighted || {};
+      const r3 = t["03"]?.rfc4180_strict || {}, g3 = t["03"]?.pg_copy_recheck || {};
+      const j4 = t["04"]?.joint_exceedances || {};
+      const m5 = t["05"]?.max_relative_residuals || {}, k5 = t["05"]?.caveat || {};
+      const f6 = t["06"]?.r2_audit_finding || {};
+      return {
+        "summary.tracks": [s2.summary?.tracks, 6],
+        "audit.R1.seq": [r1.sillok?.seq, 2888], "audit.R2.seq": [r2.sillok?.seq, 2900],
+        "audit.R2.checks_passed": [r2.checks_passed, 7], "audit.R2.checks_total": [r2.checks_total, 7],
+        "cost.total_usd": [c.total_usd, 2.83], "cost.total_usd_is_estimate": [c.total_usd_is_estimate, true],
+        "cost.estimated_usd_unrounded": [c.estimated_usd_unrounded, 2.8254], "cost.cap_usd": [c.cap_usd, 124],
+        "cost.share_of_cap_percent": [c.share_of_cap_percent, 2.28],
+        "teardown.running_instances": [td.running_instances, 0], "teardown.orphan_ebs_volumes": [td.orphan_ebs_volumes, 0],
+        "teardown.stage2_security_groups": [td.stage2_security_groups, 0], "teardown.attached_existing_ebs_volumes": [td.attached_existing_ebs_volumes, 2],
+        "audit.api_line_hash_field": [s2.audit_trail?.api_line_hash_field, "lineSha256"],
+        "01.before.x86_64.runs": [b1.x86_64?.runs, 5], "01.before.x86_64.passed": [b1.x86_64?.passed, 0], "01.before.x86_64.failed": [b1.x86_64?.failed, 5],
+        "01.before.x86_64.welch_t_range": [b1.x86_64?.welch_t_range, [-104.55, -103.48]], "01.before.x86_64.exit_code": [b1.x86_64?.exit_code, 1],
+        "01.before.arm64.runs": [b1.arm64?.runs, 5], "01.before.arm64.passed": [b1.arm64?.passed, 5], "01.before.arm64.failed": [b1.arm64?.failed, 0],
+        "01.before.x86_64.ct_memcmp_safe_max_abs_t": [b1.x86_64?.ct_memcmp_safe_max_abs_t, 0.7927],
+        "01.before.arm64.ct_scalar_select_safe_max_abs_t": [b1.arm64?.ct_scalar_select_safe_max_abs_t, 1.2222],
+        "01.before.arm64.ct_memcmp_safe_max_abs_t": [b1.arm64?.ct_memcmp_safe_max_abs_t, 1.5026],
+        "01.before.arm64.no_unscoped_max_abs_t": ["max_abs_t" in (b1.arm64 || {}), false],
+        "01.after.objdump": [a1.objdump, { function: "ct_scalar_select_safe", x86_64: { branches: 0, cmov: 0 }, arm64: { branches: 0, cmov: 0 } }],
+        "01.after.runs": [a1.runs, 10], "01.after.passed": [a1.passed, 10], "01.after.failed": [a1.failed, 0], "01.after.exit_code": [a1.exit_code, 0],
+        "01.after.x86_64_ct_scalar_select_safe_max_abs_t": [a1.x86_64_ct_scalar_select_safe_max_abs_t, 1.3411],
+        "01.after.x86_64_ct_memcmp_safe_max_abs_t": [a1.x86_64_ct_memcmp_safe_max_abs_t, 0.7105],
+        "01.after.arm64_ct_scalar_select_safe_max_abs_t": [a1.arm64_ct_scalar_select_safe_max_abs_t, 2.2073],
+        "01.after.arm64_ct_memcmp_safe_max_abs_t": [a1.arm64_ct_memcmp_safe_max_abs_t, 2.5835],
+        "01.after.no_unscoped_max_abs_t": ["x86_64_max_abs_t" in a1 || "arm64_max_abs_t" in a1, false],
+        "01.after.cpu_steal_delta_ticks": [a1.cpu_steal_delta_ticks, 0], "01.after.no_bare_cpu_steal": ["cpu_steal" in a1, false],
+        "02.inputs.input_sha256_ok": [i2.input_sha256_ok, [27, 27]], "02.inputs.model_files_sha256_ok": [i2.model_files_sha256_ok, [10, 10]],
+        "02.inputs.model_weight_files": [i2.model_weight_files, 1], "02.inputs.no_model_sha256_ok": ["model_sha256_ok" in i2, false],
+        "02.rows_completed": [p2.rows_completed, 51342], "02.rows_total": [p2.rows_total, 51342], "02.seconds": [p2.seconds, 2820],
+        "02.static_hunk_match": [p2.static_hunk_match, 37635], "02.static_hunk_match_percent": [p2.static_hunk_match_percent, 73.3],
+        "02.postimage_mismatch": [p2.postimage_mismatch, 13377], "02.postimage_mismatch_percent": [p2.postimage_mismatch_percent, 26.1],
+        "02.osv_joined": [p2.osv_joined, 47342], "02.nvd_joined": [p2.nvd_joined, 51342],
+        "02.eval.n": [ev.n, 200], "02.eval.tp": [ev.tp, 56], "02.eval.fp": [ev.fp, 44], "02.eval.fn": [ev.fn, 61], "02.eval.tn": [ev.tn, 39],
+        "02.eval.sample_accuracy_percent": [ev.sample_accuracy_percent, 47.5], "02.eval.sample_cohens_kappa": [ev.sample_cohens_kappa, -0.05],
+        "02.eval.pw.accuracy_percent": [pw.accuracy_percent, 43.95], "02.eval.pw.accuracy_ci95_percent": [pw.accuracy_ci95_percent, [36.57, 51.33]],
+        "02.eval.pw.recall_percent": [pw.recall_percent, 27.38], "02.eval.pw.cohens_kappa": [pw.cohens_kappa, -0.0382],
+        "02.outcome": [t["02"]?.outcome, "PIPELINE_COMPLETE_CLASSIFIER_DISQUALIFIED"],
+        "03.inputs.files": [t["03"]?.inputs?.files, 33], "03.inputs.sha256_ok": [t["03"]?.inputs?.sha256_ok, [33, 33]], "03.inputs.gigabytes": [t["03"]?.inputs?.gigabytes, 65.09],
+        "03.rfc4180.files_total": [r3.files_total, 33], "03.rfc4180.files_passed": [r3.files_passed, 14], "03.rfc4180.files_failed": [r3.files_failed, 19],
+        "03.rfc4180.failed_after_row": [r3.failed_after_row, 90], "03.rfc4180.failed_on_data_row": [r3.failed_on_data_row, 91],
+        "03.rfc4180.local_smoke_row_cap": [r3.local_smoke_row_cap, 64], "03.rfc4180.example_file": [r3.example_file, "courts-2026-09-30"],
+        "03.pg_copy.files_rechecked_and_passed": [g3.files_rechecked_and_passed, 19], "03.pg_copy.courts_pg_copy_rows": [g3.courts_pg_copy_rows, 3361],
+        "03.pg_copy.combined_files_passed": [g3.combined_files_passed, 33], "03.pg_copy.combined_files_total": [g3.combined_files_total, 33],
+        "03.pg_copy.combined_rows": [g3.combined_rows, 229511178],
+        "03.pg_copy.combined_width_errors": [g3.combined_width_errors, 0], "03.no_pg_copy_escaping": ["pg_copy_escaping" in (t["03"] || {}), false],
+        "03.passed_sum": [(r3.files_passed ?? NaN) + (g3.files_rechecked_and_passed ?? NaN), 33],
+        "04.shards": [t["04"]?.shards, 32], "04.years_per_shard": [t["04"]?.years_per_shard, 1000000], "04.simulated_years": [t["04"]?.simulated_years, 32000000],
+        "04.seconds": [t["04"]?.seconds, 15], "04.gaussian.count": [j4.gaussian?.count, 108141], "04.gaussian.z": [j4.gaussian?.z_vs_quadrature, -0.7673],
+        "04.student_t3.count": [j4.student_t3?.count, 216923], "04.student_t3.z": [j4.student_t3?.z_vs_quadrature, -1.6843],
+        "04.ratio_t_over_gaussian": [j4.ratio_t_over_gaussian, 2.0059],
+        "05.wave1_ten_thousand_node_seconds": [t["05"]?.wave1_ten_thousand_node_seconds, 8.29],
+        "05.tolerance": [t["05"]?.tolerance, "absolute residual <= 1e-10 * scale (relative residual <= 1e-10, cloud_mesh.py)"],
+        "05.max_rel.force": [m5.force, 5.99e-13], "05.max_rel.moment": [m5.moment, 2.42e-13], "05.max_rel.nodal": [m5.nodal, 6.34e-15], "05.max_rel.energy": [m5.energy, 1.86e-14],
+        "05.caveat.nodes": [k5.nodes, 10001], "05.caveat.absolute_moment_residual_kNm": [k5.absolute_moment_residual_kNm, 2.692e-8], "05.caveat.moment_scale_kNm": [k5.moment_scale_kNm, 111100],
+        "05.fault_controls": [t["05"]?.fault_controls, [{ fault: "buckling", verdict: "REJECT", exit_code: 1 }, { fault: "mechanism", verdict: "MECHANISM_OR_ILL_CONDITIONED", exit_code: 1 }]],
+        "05.generated_meshes_archived": [t["05"]?.generated_meshes_archived, 5], "05.generated_meshes_sha256_ok": [t["05"]?.generated_meshes_sha256_ok, [5, 5]],
+        "06.shards": [t["06"]?.shards, 4], "06.pairs_per_shard": [t["06"]?.pairs_per_shard, 1000],
+        "06.unique_pair_ids": [t["06"]?.unique_pair_ids, 4000], "06.duplicate_ids_across_shards": [t["06"]?.duplicate_ids_across_shards, 0],
+        "06.no_old_pair_keys": ["unique_pairs" in (t["06"] || {}) || "duplicates_across_shards" in (t["06"] || {}), false],
+        "06.verdicts": [v6, { SCREENED_SAFE: 2023, CONJUNCTION_ALERT: 600, COVARIANCE_UNDERESTIMATION_REJECT: 400, INVALID_INPUT: 400, OUTSIDE_SCREENING_DOMAIN: 377, SENSITIVITY_CHECK_INCOMPLETE_REJECT: 200 }],
+        "06.verdict_sum": [Object.values(v6).reduce((a, b) => a + b, 0), 4000],
+        "06.caveat.distinct_non_id_inputs": [t["06"]?.caveat?.distinct_non_id_inputs, 3602],
+        "06.r2.mislabelled_bucket_rows": [f6.mislabelled_bucket_rows, 200], "06.r2.mislabelled_bucket_comment_verdict": [f6.mislabelled_bucket_comment_verdict, "OUTSIDE_SCREENING_DOMAIN"],
+        "06.r2.mislabelled_bucket_actual_verdict": [f6.mislabelled_bucket_actual_verdict, "INVALID_INPUT"],
+        "06.r2.actual_outside_screening_domain_rows": [f6.actual_outside_screening_domain_rows, 377], "06.r2.actual_outside_screening_domain_source_comment": [f6.actual_outside_screening_domain_source_comment, "SCREENED_SAFE"],
+        "06.r2.receipt_counts_match_execution": [f6.receipt_counts_match_execution, true],
+      };
+      };
+      const badPinsOf = (obj) => Object.entries(stage2Pins(obj)).filter(([, [got, want]]) => JSON.stringify(got) !== JSON.stringify(want)).map(([k]) => k);
+      const pins = stage2Pins(s2);
+      const badPins = badPinsOf(s2);
+      check(badPins.length === 0 && (ev.tp + ev.tn) / ev.n === 0.475 && ev.tp + ev.fp + ev.fn + ev.tn === ev.n,
+        `S1-5b stage2-cloud-results.json: all ${Object.keys(pins).length} key values pinned exactly (estimated $2.83 from $2.8254 of $124 = 2.28%, teardown 0/0/0 + 2 attached EBS kept; Track 01 ct_scalar_select_safe max |t| 1.2222 / 1.3411 / 2.2073, ct_memcmp_safe max |t| 0.7927 / 1.5026 / 0.7105 / 2.5835, t -104.55..-103.48; Track 02 51,342 rows, 56/44/61/39, 47.50%, kappa -0.05, 43.95% [36.57, 51.33]; Track 03 14 strict + 19 pg-copy = 33, row 90 / data row 91, 3,361; Track 04 32,000,000 years; Track 05 8.29 s, residuals; Track 06 2023/600/400/400/377/200, 3,602, R2 bucket 200 -> INVALID_INPUT, 377 from SCREENED_SAFE comment)` +
+          (badPins.length ? ` (bad: ${JSON.stringify(badPins)})` : ""));
+      // Mutation self-test: change each numeric leaf of the receipt by +1, one at a time; every single mutation must break a pin.
+      const numericLeaves = [];
+      const walkNumeric = (node, path) => {
+        if (typeof node === "number") numericLeaves.push(path);
+        else if (node && typeof node === "object") for (const [k, v] of Object.entries(node)) walkNumeric(v, [...path, k]);
+      };
+      walkNumeric(s2, []);
+      const escaped = numericLeaves.filter((path) => {
+        const mutated = structuredClone(s2);
+        let o = mutated;
+        for (const k of path.slice(0, -1)) o = o[k];
+        o[path.at(-1)] += 1;
+        return badPinsOf(mutated).length === 0;
+      }).map((path) => path.join("."));
+      check(badPins.length === 0 && numericLeaves.length >= 115 && escaped.length === 0,
+        `S1-5b stage2-cloud-results.json: ${numericLeaves.length - escaped.length}/${numericLeaves.length} numeric leaves fail closed when mutated one at a time (100% required, including summary.tracks, combined_files_total, generated_meshes_archived and the 4 ct_memcmp_safe max |t|)` +
+          (escaped.length ? ` (unpinned: ${JSON.stringify(escaped)})` : ""));
+    }
+    // Per-item pins: each FEM relative residual with its own quantity, and each LEO verdict label with its own count, in both languages.
+    const fem = {
+      en: ["force 5.99e-13", "moment 2.42e-13", "nodal 6.34e-15", "energy 1.86e-14"],
+      ko: ["하중 5.99e-13", "moment 2.42e-13", "절점 6.34e-15", "에너지 1.86e-14"],
+    };
+    const leo = ["SCREENED_SAFE 2,023", "CONJUNCTION_ALERT 600", "COVARIANCE_UNDERESTIMATION_REJECT 400", "INVALID_INPUT 400", "OUTSIDE_SCREENING_DOMAIN 377", "SENSITIVITY_CHECK_INCOMPLETE_REJECT 200"];
+    const stale = ["Not run", "Not submitted", "not submitted", "Awaiting approval", "waiting for approval", "No cloud job was submitted", "Cloud offload", "미실행", "승인 대기", "제출하지 않음", "승인을 기다립니다", "클라우드 실행안"];
+    for (const [lang, rel] of [["en", "cases/index.html"], ["ko", "ko/cases/index.html"]]) {
+      const html = read(rel);
+      const band = html.slice(html.indexOf('id="deep-audit-tracks"'), html.indexOf("</section>", html.indexOf('id="deep-audit-tracks"')));
+      const text = textOf9(band);
+      const head = (band.match(/<thead>([\s\S]*?)<\/thead>/) || ["", ""])[1];
+      const words = lang === "en"
+        ? ["AWS Seoul run (ap-northeast-2)", "an estimated $2.83 against a $124 cap (2.28%)", "an estimated $2.8254", "not the final invoice", "0 orphaned (unattached) EBS volumes", "2 volumes attached to existing stopped instances were kept",
+           "Sillok seq 2888, line_sha256 4748096daecc180c80349999e77ae9adb53fa727b7f42cde5aae93e8e728668a", "Sillok seq 2900, line_sha256 b614cd517d67d2baa58a7c65bd87f2f7186822fd32df9998dc0fbc5fa90dfbf7", "https://sillok.risconlabs.com/api/chain", "API field lineSha256", "7/7 checks passed",
+           "4bc114a2", "0f11d3a4", "failed 5/5 runs", "t = -103.48 to -104.55", "ct_scalar_select_safe max |t| 1.2222", "ct_memcmp_safe max |t| 0.7927 on x86_64 and 1.5026 on arm64", "objdump of ct_scalar_select_safe", "10/10 runs pass",
+           "ct_scalar_select_safe max |t| 1.3411 on x86_64 and 2.2073 on arm64", "ct_memcmp_safe max |t| 0.7105 on x86_64 and 2.5835 on arm64", "ct_memcmp_safe stays at max |t| ≤ 2.5835", "CPU steal delta 0 ticks over the measurement window",
+           "10/10 model files (1 weight file)", "51,342/51,342 rows", "74b0889d", "TP 56, FP 44, FN 61, TN 39", "accuracy 47.50%", "κ -0.0500", "43.95%", "recall 27.38%", "disqualified as a standalone triage classifier",
+           "14 of 33 files passed and 19 broke", "failed after 90 rows (on data row 91)", "The 19 failed files were re-verified", "all 3,361 rows", "33/33 files (14 strict + 19 pg-copy)", "229,511,178 rows", "0 width errors", "defaults to pg-copy",
+           "32,000,000 simulated years", "108,141", "216,923", "2.0059x",
+           "Wave 1 c7i.4xlarge 10,001-node solve took 8.29 s", "absolute residual ≤ 1e-10 × scale (relative residual ≤ 1e-10)", "5.99e-13", "2.692e-8 kNm", "111,100 kNm", "MECHANISM_OR_ILL_CONDITIONED",
+           ...fem.en, `Largest relative residuals: ${fem.en.join(", ")}.`, ...leo, `${leo.join(", ")}.`,
+           "4,000 LEO conjunction pairs with 4,000 unique pair IDs (0 duplicate IDs across shards)", "2,023", "3,602 inputs differ", "R2 audit finding", "200-row control bucket", "The receipt counts match what actually ran"]
+        : ["AWS Seoul 실측(ap-northeast-2)", "합계 추정 $2.83", "$124의 2.28%", "추정 $2.8254", "최종 청구액이 아닙니다", "미연결 EBS 디스크 0개(기존 중지 인스턴스 연결 2개 유지)",
+           "실록 seq 2888, line_sha256 4748096daecc180c80349999e77ae9adb53fa727b7f42cde5aae93e8e728668a", "실록 seq 2900, line_sha256 b614cd517d67d2baa58a7c65bd87f2f7186822fd32df9998dc0fbc5fa90dfbf7", "https://sillok.risconlabs.com/api/chain", "API 필드 lineSha256", "검사 7/7 통과",
+           "4bc114a2", "0f11d3a4", "5/5회 실패", "t = -103.48~-104.55", "ct_scalar_select_safe 최대 |t| 1.2222", "ct_memcmp_safe 최대 |t| x86_64 0.7927·arm64 1.5026", "ct_scalar_select_safe 함수에서", "10/10회 통과",
+           "ct_scalar_select_safe 최대 |t| x86_64 1.3411·arm64 2.2073", "ct_memcmp_safe 최대 |t| x86_64 0.7105·arm64 2.5835", "ct_memcmp_safe는 최대 |t| ≤ 2.5835", "측정 구간 CPU steal 증가분 0 tick",
+           "모델 파일 10/10(가중치 파일 1개 포함)", "51,342/51,342행", "74b0889d", "TP 56, FP 44, FN 61, TN 39", "정확도 47.50%", "κ -0.0500", "43.95%", "재현율 27.38%", "단독 분류기로는 쓸 수 없다고 판정",
+           "33개 중 14개만 통과하고 19개에서 멈췄으며", "90행까지 읽은 뒤 91번째 자료 행에서 실패", "실패한 19개는", "3,361행 전체가 통과", "33/33개(엄격 14개 + pg-copy 19개)", "229,511,178행", "열 개수 오류 0건", "pg-copy로 고쳤습니다",
+           "3,200만 모의 연도", "108,141", "216,923", "2.0059배",
+           "1차 실행 c7i.4xlarge의 10,001절점 풀이 8.29초", "절대 잔차 ≤ 1e-10 × 규모, 즉 상대 잔차 ≤ 1e-10", "5.99e-13", "2.692e-8 kNm", "111,100 kNm", "MECHANISM_OR_ILL_CONDITIONED",
+           ...fem.ko, `최대 상대 잔차는 ${fem.ko.join(", ")}입니다`, ...leo, `${leo.join(", ")}.`,
+           "조우 ID 4,000개가 모두 고유하고(분할 간 중복 ID 0건)", "2,023", "3,602개", "R2 감사 지적", "200행 대조 묶음", "영수증의 건수는 실제 실행 결과와 일치합니다"];
+      const missing = words.filter((w) => !text.includes(w));
+      // Wording the R1 precision audit replaced: rounded-down |t| bounds, "remaining EBS", weight-only hash count, and the inaccurate 33/33 pg-copy claim.
+      const imprecise = ["|t| ≤ 1.22", "|t| ≤ 1.34", "|t| ≤ 2.21", "steal time 0", "steal 0)", "남은 EBS", "가중치 해시 10/10", "weight hashes 10/10", "stopped at row 90", "90행에서 실패", "all 33/33 files parse", "33/33개 모두", "0 duplicates across shards"];
+      const staleHits = stale.filter((w) => band.includes(w)).concat(imprecise.filter((w) => text.includes(w)));
+      check(missing.length === 0 && staleHits.length === 0 && band.includes('<a href="/cases/stage2-cloud-results.json">/cases/stage2-cloud-results.json</a>')
+          && head.includes(lang === "en" ? "AWS Seoul run (ap-northeast-2)" : "AWS Seoul 실측(ap-northeast-2)") && !band.includes("riscon-cpp-kernels"),
+        `S1-5b ${rel}: Stage 2 band shows the audited AWS Seoul figures and failures, links /cases/stage2-cloud-results.json, and has no stale not-run / awaiting-approval wording` +
+          (missing.length || staleHits.length ? ` (missing: ${JSON.stringify(missing)}; stale: ${JSON.stringify(staleHits)})` : ""));
+      // Mutation self-test on the rendered text: a changed residual exponent or two swapped verdict counts must fail the pins.
+      const pinsHold = (txt) => words.every((w) => txt.includes(w));
+      const swapCounts = (txt, a, b) => {   // "LABEL_A n" and "LABEL_B m" become "LABEL_A m" and "LABEL_B n"
+        const cut = (s) => [s.slice(0, s.lastIndexOf(" ")), s.slice(s.lastIndexOf(" ") + 1)];
+        const [la, ca] = cut(a), [lb, cb] = cut(b);
+        return txt.replace(a, "\u0000").replace(b, `${lb} ${ca}`).replace("\u0000", `${la} ${cb}`);
+      };
+      const mutants = [
+        ...["5.99e-13", "2.42e-13", "6.34e-15", "1.86e-14"].map((r) => text.replace(r, r.replace("e-1", "e-"))),
+        swapCounts(text, "CONJUNCTION_ALERT 600", "INVALID_INPUT 400"),
+        swapCounts(text, "SCREENED_SAFE 2,023", "OUTSIDE_SCREENING_DOMAIN 377"),
+      ];
+      const survivors = mutants.filter((m) => m === text || pinsHold(m)).length;
+      check(pinsHold(text) && survivors === 0,
+        `S1-5b ${rel}: the 4 FEM relative residuals (force/moment/nodal/energy) and the 6 LEO verdict label+count pairs are pinned per item; 2.42e-13 -> 2.42e-3 style exponent changes and CONJUNCTION_ALERT 600 / INVALID_INPUT 400 or SCREENED_SAFE 2,023 / OUTSIDE_SCREENING_DOMAIN 377 count swaps all fail (${mutants.length - survivors}/${mutants.length} mutants caught)`);
+    }
+  }
+
   // S1-6 DomainRE v0.6.0: engine, sample, reader page and record page.
   const dm = JSON.parse(read("domainre/engine/manifest.json"));
   check(pinned("domainre/engine/engine.zip", "01debc38e9f60bcde9deaff1d95911b6dacce3ef3843aae9e0c707d47d292330", 103807)

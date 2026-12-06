@@ -3847,6 +3847,10 @@ html.rav-scroll-lock {
   line-height: 1.5;
 }
 
+.deep-audit-table code {
+  overflow-wrap: anywhere;
+}
+
 #vd-elf-holdout-ci th:first-child,
 #vd-elf-holdout-ci td:first-child,
 #vd-elf-holdout-table th:first-child,
