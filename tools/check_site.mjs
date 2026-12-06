@@ -2705,9 +2705,20 @@ if (process.argv.includes("--python")) {
     "EXT-TRIAGE-002": "CONFIRMED_VULN",
     "EXT-TRIAGE-003": "CONFIRMED_VULN",
     "EXT-TRIAGE-004": "PARTIAL_SCOPE",
+    "EXT-TRIAGE-005": "CONFIRMED_VULN",
+    "EXT-TRIAGE-006": "CONFIRMED_VULN",
+    "EXT-TRIAGE-007": "FALSE_POSITIVE",
   };
-  check(Object.entries(expectedVerdicts).every(([id, v]) => (triage.entries.find((e) => e.case_id === id) || {}).presealed_verdict === v),
-    "S1-4 external-triage.json: presealed verdicts match original sealed records (EXT-TRIAGE-001=FALSE_POSITIVE, 002/003=CONFIRMED_VULN, 004=PARTIAL_SCOPE)");
+  const expectedTargets = ["anchore/grype#3941", "rust-lang/cargo#17853", "anchore/grype#3979", "valkey-io/valkey#5756", "openssl/openssl#34239", "aquasecurity/trivy#11833", "anchore/grype#3984"];
+  check(Object.entries(expectedVerdicts).every(([id, v]) => (triage.entries.find((e) => e.case_id === id) || {}).presealed_verdict === v)
+      && JSON.stringify(triage.entries.map((e) => e.case_id)) === JSON.stringify(Object.keys(expectedVerdicts))
+      && JSON.stringify(triage.entries.map((e) => e.target)) === JSON.stringify(expectedTargets)
+      && triage.entries.every((e) => /^[0-9a-f]{64}$/.test(e.line_sha256) && /^[0-9a-f]{64}$/.test(e.commit_sha256) && e.resolution === "PENDING_UPSTREAM"
+        && e.issue_url.startsWith(`https://github.com/${e.target.split("#")[0]}/`) && e.issue_url.endsWith(`/${e.target.split("#")[1]}`))
+      && new Set(triage.entries.map((e) => e.line_sha256)).size === 7 && new Set(triage.entries.map((e) => e.commit_sha256)).size === 7
+      && triage.updated_utc === "2026-12-06T12:09Z"
+      && triage.entries.slice(4).every((e) => e.sealed_date === "2026-12-06" && e.resolve_by === "2027-01-05" && e.pr_url === null && typeof e.verdict_note === "string" && e.verdict_note.startsWith("Source-verified in ")),
+    "S1-4 external-triage.json: 7 entries in order with their targets, full 64-hex line and commit SHA-256, all PENDING_UPSTREAM; presealed verdicts match the sealed records (EXT-TRIAGE-001=FALSE_POSITIVE, 002/003=CONFIRMED_VULN, 004=PARTIAL_SCOPE, 005 openssl#34239=CONFIRMED_VULN, 006 trivy#11833=CONFIRMED_VULN, 007 grype#3984=FALSE_POSITIVE)");
   // Per-row pairing: each case_id must sit in exactly one <tr> whose own cells carry that entry's target, language,
   // pre-sealed verdict and line_sha256 prefix, so swapping two rows' verdicts (or case IDs) fails.
   const triageCells = (tr) => [...tr.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g)].map((c) => c[1]);
@@ -2733,10 +2744,10 @@ if (process.argv.includes("--python")) {
     const swappedVerdicts = table.replace("<code>FALSE_POSITIVE</code>", "<code>VERDICT-TMP</code>").replace("<code>CONFIRMED_VULN</code>", "<code>FALSE_POSITIVE</code>").replace("<code>VERDICT-TMP</code>", "<code>CONFIRMED_VULN</code>");
     check(triageRowsPaired(table) && swapped !== table && !triageRowsPaired(swapped) && swappedVerdicts !== table && !triageRowsPaired(swappedVerdicts),
       `S1-4 ${rel}: every triage row pairs its own case_id with its exact target, language, pre-sealed verdict and line_sha256 prefix (swapping EXT-TRIAGE-001/002 case IDs or verdicts fails)`);
-    check(triage.resolved_count === 0 && triage.open_presealed_count === 4 && triage.entries.length === 4 && rows === 4
+    check(triage.resolved_count === 0 && triage.open_presealed_count === 7 && triage.entries.length === 7 && rows === 7
         && triage.entries.every((e) => html.includes(e.commit_sha256))
-        && textOf9(html).includes("RESOLVED: 0 · PRE-SEALED OPEN: 4") && html.includes("sillok.risconlabs.com/api/chain"),
-      `S1-4 ${rel}: external triage ledger renders RESOLVED 0 and the 4 pre-sealed entries (grype#3941, cargo#17853, grype#3979, valkey#5756) with verdict, language, line and commit SHA-256`);
+        && textOf9(html).includes("RESOLVED: 0 · PRE-SEALED OPEN: 7") && expectedTargets.every((tg) => table.includes(`>${tg}</a>`)) && html.includes("sillok.risconlabs.com/api/chain"),
+      `S1-4 ${rel}: external triage ledger renders RESOLVED 0 and the 7 pre-sealed entries (grype#3941, cargo#17853, grype#3979, valkey#5756, openssl#34239, trivy#11833, grype#3984) with verdict, language, line and commit SHA-256`);
   }
 
   // F2 regression gates: Tier 2 openness forms, Stage 2 intro/accounting/PQ counts, verified-bytes-only WASM loading, reqSeq.
@@ -2779,7 +2790,8 @@ if (process.argv.includes("--python")) {
     const v6 = t["06"]?.verdicts || {};
     const ev = t["02"]?.blind_accuracy_eval || {};
     check(s2.region === "ap-northeast-2" && JSON.stringify(Object.keys(t)) === JSON.stringify(["01", "02", "03", "04", "05", "06"])
-        && s2.cost?.total_usd === 2.83 && s2.cost?.cap_usd === 124 && s2.cost?.share_of_cap_percent === 2.28
+        && s2.cost?.total_usd === 5.09 && s2.cost?.cap_usd === 124 && s2.cost?.share_of_cap_percent === 4.11
+        && s2.cost?.ephemeral_instances_launched === 9 && s2.cost?.ephemeral_instances_terminated === 9
         && s2.cost?.after_teardown?.running_instances === 0 && s2.cost?.after_teardown?.orphan_ebs_volumes === 0 && s2.cost?.after_teardown?.stage2_security_groups === 0
         && s2.audit_trail?.sillok_chain === "https://sillok.risconlabs.com/api/chain"
         && s2.audit_trail.rounds?.[0]?.verdict === "NEEDS_FIX" && s2.audit_trail.rounds[0].sillok?.seq === 2888
@@ -2789,8 +2801,16 @@ if (process.argv.includes("--python")) {
         && s2.audit_trail.rounds[1].sillok.line_sha256 === "b614cd517d67d2baa58a7c65bd87f2f7186822fd32df9998dc0fbc5fa90dfbf7"
         && s2.audit_trail.rounds[1].sillok.report_sha256 === "7c003fbcf4eb617c37a1791ae9b619611bc4a50aa4a33b2d20e225b6309ee9f1"
         && s2.audit_trail.rounds[1].checks_passed === 7 && s2.audit_trail.rounds[1].checks_total === 7
+        && s2.audit_trail.rounds.length === 4 && JSON.stringify(s2.audit_trail.rounds.map((r) => r.round)) === JSON.stringify(["R1", "R2", "Wave3-R1", "Wave3-R2"])
+        && s2.audit_trail.rounds[2].verdict === "NEEDS_FIX" && s2.audit_trail.rounds[2].sillok?.seq === 3033
+        && s2.audit_trail.rounds[2].sillok.line_sha256 === "15552cb4aa75da1ea143b73dcd4c173e384a53a3f3fef69225e28252a2702cad"
+        && s2.audit_trail.rounds[2].sillok.report_sha256 === "07e580c9b366f6cd1b9f667ee3def71c81f757f2c6670cf0403dec61b5d60e13"
+        && s2.audit_trail.rounds[3].verdict === "ACCEPT" && s2.audit_trail.rounds[3].sillok?.seq === 3039
+        && s2.audit_trail.rounds[3].sillok.line_sha256 === "e9a782e850c9427c704ac758795728137f721f4a940184ce790517f1e63ca042"
+        && s2.audit_trail.rounds[3].sillok.report_sha256 === "119988e3e3134768599e17d146f7d37673419fd0fb06d3a8bbcfa679363700e4"
+        && s2.audit_trail.rounds[3].checks_passed === 4 && s2.audit_trail.rounds[3].checks_total === 4
         && !("sha256_note" in s2) && !/sha256_prefix/.test(JSON.stringify(s2)),
-      "S1-5b stage2-cloud-results.json: ap-northeast-2, tracks 01..06, $2.83 of $124 (2.28%), 0 running / 0 orphan EBS / 0 Stage 2 SGs, Codex R1 NEEDS_FIX (Sillok seq 2888, line_sha256 4748096d…) -> R2 ACCEPT 7/7 (Sillok seq 2900, line_sha256 b614cd51…), no 8-hex prefixes");
+      "S1-5b stage2-cloud-results.json: ap-northeast-2, tracks 01..06, Waves 1-3 $5.09 of $124 (4.11%), 9/9 ephemeral instances terminated, 0 running / 0 orphan EBS / 0 Stage 2 SGs, Codex R1 NEEDS_FIX (Sillok seq 2888, line_sha256 4748096d…) -> R2 ACCEPT 7/7 (Sillok seq 2900, line_sha256 b614cd51…), Wave 3 R1 NEEDS_FIX (Sillok seq 3033, line_sha256 15552cb4…) -> R2 ACCEPT 4/4 (Sillok seq 3039, line_sha256 e9a782e8…), no 8-hex prefixes");
     {
       const HEX64 = /^[0-9a-f]{64}$/;
       const keyHashes = {
@@ -2810,6 +2830,19 @@ if (process.argv.includes("--python")) {
         "R1 report": [s2.audit_trail?.rounds?.[0]?.sillok?.report_sha256, "827ccfa6f196647819ab2bd641af6977bd0f2078a339e47d8e59e96140137c33"],
         "R2 line": [s2.audit_trail?.rounds?.[1]?.sillok?.line_sha256, "b614cd517d67d2baa58a7c65bd87f2f7186822fd32df9998dc0fbc5fa90dfbf7"],
         "R2 report": [s2.audit_trail?.rounds?.[1]?.sillok?.report_sha256, "7c003fbcf4eb617c37a1791ae9b619611bc4a50aa4a33b2d20e225b6309ee9f1"],
+        "Wave3-R1 line": [s2.audit_trail?.rounds?.[2]?.sillok?.line_sha256, "15552cb4aa75da1ea143b73dcd4c173e384a53a3f3fef69225e28252a2702cad"],
+        "Wave3-R1 report": [s2.audit_trail?.rounds?.[2]?.sillok?.report_sha256, "07e580c9b366f6cd1b9f667ee3def71c81f757f2c6670cf0403dec61b5d60e13"],
+        "Wave3-R2 line": [s2.audit_trail?.rounds?.[3]?.sillok?.line_sha256, "e9a782e850c9427c704ac758795728137f721f4a940184ce790517f1e63ca042"],
+        "Wave3-R2 report": [s2.audit_trail?.rounds?.[3]?.sillok?.report_sha256, "119988e3e3134768599e17d146f7d37673419fd0fb06d3a8bbcfa679363700e4"],
+        "02 v2 model manifest": [t["02"]?.v2_wave3?.inputs?.model_manifest_sha256, "6d0844868e5fec87a216791f3f282e037657bd7852f83d49b696d26de5d8b5ac"],
+        "02 v2 output": [t["02"]?.v2_wave3?.pipeline?.output_sha256, "7d99b376013e70ee21bca5a18d99ec1be01db0c8202ec9a922967ae337709061"],
+        "02 v2 output gz": [t["02"]?.v2_wave3?.pipeline?.gz_sha256, "36bff8c7ae914f6356219a67235732454be3994dde62116ac6fcec1dd779f4d8"],
+        "02 v2 paired": [t["02"]?.v2_wave3?.paired_eval_on_blind_200?.paired_sha256, "b1d041fbdccc4eb41b8883f50fbfe83f2539b094e3719015eac6fb466940862b"],
+        "02 v2 blind holdout": [t["02"]?.v2_wave3?.holdout_200_eval?.blind_holdout_sha256, "c5f774e94a83a1bee6681d936a1a8230d425712a3b65d4774a1c9b163fddc8a1"],
+        "02 v2 judge holdout": [t["02"]?.v2_wave3?.holdout_200_eval?.judge_holdout_sha256, "983aa6cf336a3b5f22e223d530eee2bdf8c6a2cb40fe8a78476efe99c391a314"],
+        "06 robotics_cbf_batch.cpp": [t["06"]?.wave3_robotics_cbf_qp?.source_sha256?.robotics_cbf_batch_cpp, "c6a75d68ae56b959524da7e21978d1991847751f4c10c85ecceedaedf568859c"],
+        "06 core24_qp_capi.cpp": [t["06"]?.wave3_robotics_cbf_qp?.source_sha256?.core24_qp_capi_cpp, "a53a484993659c4a7288d39cd9feda1a82bc2474054b4f85eea88c53ca53ddfb"],
+        "06 qp_kkt_verify.c": [t["06"]?.wave3_robotics_cbf_qp?.source_sha256?.qp_kkt_verify_c, "da8954867dd378c46c18aefdc0eec21f9d222267e82f20535ff925f6fa76c5ac"],
       };
       const badHashes = Object.entries(keyHashes).filter(([, [got, want]]) => typeof got !== "string" || !HEX64.test(got) || got !== want).map(([k]) => k);
       check(badHashes.length === 0 && t["05"]?.wave1_ten_thousand_node_seconds === 8.29 && !("seconds" in (t["05"] || {})) && !("ten_thousand_node_seconds" in (t["05"] || {})),
@@ -2830,13 +2863,61 @@ if (process.argv.includes("--python")) {
       const j4 = t["04"]?.joint_exceedances || {};
       const m5 = t["05"]?.max_relative_residuals || {}, k5 = t["05"]?.caveat || {};
       const f6 = t["06"]?.r2_audit_finding || {};
+      const w3r1 = s2.audit_trail?.rounds?.[2] || {}, w3r2 = s2.audit_trail?.rounds?.[3] || {};
+      const v2 = t["02"]?.v2_wave3 || {}, v2p = v2.pipeline || {}, v2h = v2.holdout_200_eval || {}, v2c = v2h.v2c_hybrid_and || {};
+      const leo3 = t["06"]?.v3_wave3_leo || {}, cbf = t["06"]?.wave3_robotics_cbf_qp || {};
+      const wb = c.wave_breakdown_usd || {};
       return {
+        // Wave 3 (audited ACCEPT at Sillok seq 3039): whole-object pins, so every leaf of the new blocks is exact.
+        "audit.rounds": [(s2.audit_trail?.rounds || []).map((r) => r.round), ["R1", "R2", "Wave3-R1", "Wave3-R2"]],
+        "audit.Wave3-R1": [[w3r1.verdict, w3r1.sillok?.seq], ["NEEDS_FIX", 3033]],
+        "audit.Wave3-R2": [[w3r2.verdict, w3r2.sillok?.seq, w3r2.checks_passed, w3r2.checks_total, w3r2.report], ["ACCEPT", 3039, 4, 4, "stage2/cloud_results/wave3_v2/codex_astra_wave3_hostile_audit_r2.md"]],
+        "cost.waves": [c.waves, ["Wave 1", "Wave 2", "Wave 3"]],
+        "cost.wave_breakdown_usd": [wb, { wave1: 2.7138, wave2: 0.1116, wave3: 2.2667 }],
+        "cost.wave_breakdown_sum": [Math.round((wb.wave1 + wb.wave2 + wb.wave3) * 1e4) / 1e4, 5.0921],
+        "cost.share_recomputed": [Math.round((c.estimated_usd_unrounded / c.cap_usd) * 1e4) / 100, 4.11],
+        "cost.estimate_basis": [c.estimate_basis, "AWS Seoul on-demand rates ($1.20208/hr for g6.2xlarge) x billed seconds across 9 ephemeral instances; the estimate includes EC2, EBS and public IPv4 charges (Wave 3: EC2 $2.2228 + EBS $0.0347 + public IPv4 $0.0092 = $2.2667); rounded to $5.09; not the final invoice"],
+        "cost.ephemeral_instances": [[c.ephemeral_instances_launched, c.ephemeral_instances_terminated], [9, 9]],
+        "cost.receipt": [c.receipt, "stage2/cloud_results/wave3_v2/aws_cost_reconciliation_wave3.json"],
+        "teardown.stage2_key_pairs": [td.stage2_key_pairs, 0],
+        "02.v2_wave3.inputs": [v2.inputs, { input_sha256_ok: [27, 27], model: "Qwen2.5-Coder-3B-Instruct", model_files_sha256_ok: [12, 12], model_manifest_sha256: "6d0844868e5fec87a216791f3f282e037657bd7852f83d49b696d26de5d8b5ac" }],
+        "02.v2_wave3.pipeline": [v2p, { rows_completed: 51342, rows_total: 51342, seconds: 5741.83, output: "file-reviews-v2.jsonl",
+          output_sha256: "7d99b376013e70ee21bca5a18d99ec1be01db0c8202ec9a922967ae337709061", gz_sha256: "36bff8c7ae914f6356219a67235732454be3994dde62116ac6fcec1dd779f4d8",
+          structural_logic: 34729, structural_other: 16613, model_logic: 46065, model_other: 5277, consensus_logic: 34218, consensus_other: 4766, disagreement_review_queue: 12358, exact_corpus_consensus_percent: 75.93 }],
+        "02.v2_wave3.pipeline_sums": [[v2p.structural_logic + v2p.structural_other, v2p.model_logic + v2p.model_other, v2p.consensus_logic + v2p.consensus_other + v2p.disagreement_review_queue,
+          Math.round(((v2p.consensus_logic + v2p.consensus_other) / v2p.rows_total) * 1e4) / 100], [51342, 51342, 51342, 75.93]],
+        "02.v2_wave3.paired_eval_on_blind_200": [v2.paired_eval_on_blind_200, { n: 200, paired_sha256: "b1d041fbdccc4eb41b8883f50fbfe83f2539b094e3719015eac6fb466940862b", v1_acc_percent: 47.5, v1_kappa: -0.05,
+          v2a_structural: { acc_percent: 83.5, f1_percent: 86.19, kappa: 0.6572, mcnemar_b: 85, mcnemar_c: 13, mcnemar_p_exact: 3.98e-14 },
+          v2b_3b_instruct: { acc_percent: 67.5, recall_percent: 98.29, f1_percent: 77.97, kappa: 0.2506, fp: 63, mcnemar_b: 69, mcnemar_c: 29, mcnemar_p_exact: 6.57e-5 },
+          v2c_hybrid_and: { acc_percent: 83.5, precision_percent: 85, recall_percent: 87.18, f1_percent: 86.08, kappa: 0.6584, mcnemar_b: 84, mcnemar_c: 12, mcnemar_p_exact: 1.83e-14 } }],
+        "02.v2_wave3.holdout_200_eval": [v2h, { n: 200, seed: 20261207, grader: "Codex gpt-6.2-astra (2 physically isolated read-only sessions)",
+          disjointness_unit: "file_change_id", file_change_id_overlap_with_wave2: 0, diff_sha256_overlap_with_wave2: 2, shared_commits_with_wave2: 22, shared_commit_rows: 78,
+          blind_holdout_sha256: "c5f774e94a83a1bee6681d936a1a8230d425712a3b65d4774a1c9b163fddc8a1", judge_holdout_sha256: "983aa6cf336a3b5f22e223d530eee2bdf8c6a2cb40fe8a78476efe99c391a314",
+          v2a_structural: { sample_acc_percent: 90.5, sample_kappa: 0.7994, pop_acc_percent: 87.72, pop_ci95_percent: [81.76, 93.68], pop_f1_percent: 90.49, pop_kappa: 0.7358 },
+          v2b_3b_instruct: { sample_acc_percent: 81.5, sample_kappa: 0.63, pop_acc_percent: 68.39, pop_ci95_percent: [59.97, 76.82], pop_recall_percent: 99.65, pop_f1_percent: 78.68, pop_kappa: 0.2687 },
+          v2c_hybrid_and: { sample_tp: 65, sample_fp: 13, sample_fn: 2, sample_tn: 120, sample_acc_percent: 92.5, sample_kappa: 0.8383, pop_acc_percent: 88.13, pop_ci95_percent: [82.19, 94.07], pop_precision_percent: 83.33, pop_recall_percent: 99.65, pop_f1_percent: 90.76, pop_kappa: 0.7452 },
+          strict_commit_disjoint_sensitivity_n122: { n: 122, v2a_acc_percent: 90.16, v2a_kappa: 0.8045, v2b_acc_percent: 80.33, v2b_kappa: 0.6152, v2c_acc_percent: 91.8, v2c_f1_percent: 91.38, v2c_kappa: 0.8361 },
+          receipt: "stage2/cloud_results/wave3_v2/accuracy_eval_v2_holdout_200.json" }],
+        "02.v2_wave3.holdout_sums": [[v2c.sample_tp + v2c.sample_fp + v2c.sample_fn + v2c.sample_tn, ((v2c.sample_tp + v2c.sample_tn) / v2h.n) * 100, v2h.n - v2h.shared_commit_rows], [200, 92.5, 122]],
+        "02.v2_wave3.keys": [Object.keys(v2), ["inputs", "pipeline", "paired_eval_on_blind_200", "holdout_200_eval"]],
+        "06.name": [t["06"]?.name, "Space & robotics: LEO conjunction screening + Core 24 v6.8 CBF-QP batch"],
+        "06.v3_wave3_leo": [leo3, { shards: 4, pairs_per_shard: 1000, unique_pair_ids: 4000, distinct_non_id_inputs: 4000, bucket_to_verdict_mismatches: 0, wall_seconds: 12.893,
+          verdicts: { SCREENED_SAFE: 2400, CONJUNCTION_ALERT: 600, COVARIANCE_UNDERESTIMATION_REJECT: 400, SENSITIVITY_CHECK_INCOMPLETE_REJECT: 200, INVALID_INPUT: 200, OUTSIDE_SCREENING_DOMAIN: 200 },
+          resolves_prior_r2_finding: true, receipt: "stage2/cloud_results/wave3_v2/receipt_06_cloud_leo_v3.json" }],
+        "06.v3_wave3_leo.verdict_sum": [Object.values(leo3.verdicts || {}).reduce((a, b) => a + b, 0), 4000],
+        "06.wave3_robotics_cbf_qp": [cbf, { engine: "Core 24 v6.8 (wstiger-cpp-kernels) + C11 qp_kkt_verify", trajectories: 1000, steps_per_trajectory: 100, total_qp_solves_and_kkt_checks: 100000, kkt_verified_pass: 100000,
+          continuous_barrier_violations: 0, min_segment_h_m2: 0.00458902088872, max_primal_residual: 0, max_dual_residual: 9.99755833675e-13, max_duality_gap: 9.99936244916e-13, max_step_ms: 0.558325, wall_seconds: 2.2602,
+          forged_commands_tested: 1000, forged_commands_rejected: 1000, closing_estop_tested: 1000, closing_estop_infeasible: 1000,
+          scope_note: "Verifies solver-level CORE24_PRIMAL_INFEASIBLE detection (1,000/1,000); physical actuator stopping command transmission and braking kinematics are outside solver scope.",
+          source_sha256: { robotics_cbf_batch_cpp: "c6a75d68ae56b959524da7e21978d1991847751f4c10c85ecceedaedf568859c", core24_qp_capi_cpp: "a53a484993659c4a7288d39cd9feda1a82bc2474054b4f85eea88c53ca53ddfb", qp_kkt_verify_c: "da8954867dd378c46c18aefdc0eec21f9d222267e82f20535ff925f6fa76c5ac" },
+          receipt: "stage2/cloud_results/wave3_v2/receipt_06_cloud_robotics_cbf.json" }],
+        "06.wave3_robotics_cbf_qp.bounds": [[cbf.trajectories * cbf.steps_per_trajectory, cbf.max_dual_residual <= 1e-12, cbf.max_duality_gap <= 1e-12, cbf.min_segment_h_m2 > 0], [100000, true, true, true]],
         "summary.tracks": [s2.summary?.tracks, 6],
         "audit.R1.seq": [r1.sillok?.seq, 2888], "audit.R2.seq": [r2.sillok?.seq, 2900],
         "audit.R2.checks_passed": [r2.checks_passed, 7], "audit.R2.checks_total": [r2.checks_total, 7],
-        "cost.total_usd": [c.total_usd, 2.83], "cost.total_usd_is_estimate": [c.total_usd_is_estimate, true],
-        "cost.estimated_usd_unrounded": [c.estimated_usd_unrounded, 2.8254], "cost.cap_usd": [c.cap_usd, 124],
-        "cost.share_of_cap_percent": [c.share_of_cap_percent, 2.28],
+        "cost.total_usd": [c.total_usd, 5.09], "cost.total_usd_is_estimate": [c.total_usd_is_estimate, true],
+        "cost.estimated_usd_unrounded": [c.estimated_usd_unrounded, 5.0921], "cost.cap_usd": [c.cap_usd, 124],
+        "cost.share_of_cap_percent": [c.share_of_cap_percent, 4.11],
         "teardown.running_instances": [td.running_instances, 0], "teardown.orphan_ebs_volumes": [td.orphan_ebs_volumes, 0],
         "teardown.stage2_security_groups": [td.stage2_security_groups, 0], "teardown.attached_existing_ebs_volumes": [td.attached_existing_ebs_volumes, 2],
         "audit.api_line_hash_field": [s2.audit_trail?.api_line_hash_field, "lineSha256"],
@@ -2865,7 +2946,8 @@ if (process.argv.includes("--python")) {
         "02.eval.sample_accuracy_percent": [ev.sample_accuracy_percent, 47.5], "02.eval.sample_cohens_kappa": [ev.sample_cohens_kappa, -0.05],
         "02.eval.pw.accuracy_percent": [pw.accuracy_percent, 43.95], "02.eval.pw.accuracy_ci95_percent": [pw.accuracy_ci95_percent, [36.57, 51.33]],
         "02.eval.pw.recall_percent": [pw.recall_percent, 27.38], "02.eval.pw.cohens_kappa": [pw.cohens_kappa, -0.0382],
-        "02.outcome": [t["02"]?.outcome, "PIPELINE_COMPLETE_CLASSIFIER_DISQUALIFIED"],
+        "02.outcome": [t["02"]?.outcome, "V1_DISQUALIFIED_V2_HYBRID_PASS"],
+        "02.verdict_note": [["43.95%", "kappa -0.0382", "51,342", "over-flags", "68.39%", "kappa 0.2687", "87.72%", "kappa 0.7358", "88.13% [82.19-94.07%]", "F1 90.76%", "kappa 0.7452", "n=122: 91.80%", "kappa 0.8361"].filter((w) => !(t["02"]?.verdict_note || "").includes(w)), []],
         "03.inputs.files": [t["03"]?.inputs?.files, 33], "03.inputs.sha256_ok": [t["03"]?.inputs?.sha256_ok, [33, 33]], "03.inputs.gigabytes": [t["03"]?.inputs?.gigabytes, 65.09],
         "03.rfc4180.files_total": [r3.files_total, 33], "03.rfc4180.files_passed": [r3.files_passed, 14], "03.rfc4180.files_failed": [r3.files_failed, 19],
         "03.rfc4180.failed_after_row": [r3.failed_after_row, 90], "03.rfc4180.failed_on_data_row": [r3.failed_on_data_row, 91],
@@ -2901,7 +2983,7 @@ if (process.argv.includes("--python")) {
       const pins = stage2Pins(s2);
       const badPins = badPinsOf(s2);
       check(badPins.length === 0 && (ev.tp + ev.tn) / ev.n === 0.475 && ev.tp + ev.fp + ev.fn + ev.tn === ev.n,
-        `S1-5b stage2-cloud-results.json: all ${Object.keys(pins).length} key values pinned exactly (estimated $2.83 from $2.8254 of $124 = 2.28%, teardown 0/0/0 + 2 attached EBS kept; Track 01 ct_scalar_select_safe max |t| 1.2222 / 1.3411 / 2.2073, ct_memcmp_safe max |t| 0.7927 / 1.5026 / 0.7105 / 2.5835, t -104.55..-103.48; Track 02 51,342 rows, 56/44/61/39, 47.50%, kappa -0.05, 43.95% [36.57, 51.33]; Track 03 14 strict + 19 pg-copy = 33, row 90 / data row 91, 3,361; Track 04 32,000,000 years; Track 05 8.29 s, residuals; Track 06 2023/600/400/400/377/200, 3,602, R2 bucket 200 -> INVALID_INPUT, 377 from SCREENED_SAFE comment)` +
+        `S1-5b stage2-cloud-results.json: all ${Object.keys(pins).length} key values pinned exactly (Waves 1-3 estimated $5.09 from $5.0921 = 2.7138 + 0.1116 + 2.2667 of $124 = 4.11%, 9/9 ephemeral instances terminated, teardown 0/0/0 + 0 key pairs + 2 attached EBS kept; Track 01 ct_scalar_select_safe max |t| 1.2222 / 1.3411 / 2.2073, ct_memcmp_safe max |t| 0.7927 / 1.5026 / 0.7105 / 2.5835, t -104.55..-103.48; Track 02 51,342 rows, 56/44/61/39, 47.50%, kappa -0.05, 43.95% [36.57, 51.33]; Track 03 14 strict + 19 pg-copy = 33, row 90 / data row 91, 3,361; Track 04 32,000,000 years; Track 05 8.29 s, residuals; Track 06 2023/600/400/400/377/200, 3,602, R2 bucket 200 -> INVALID_INPUT, 377 from SCREENED_SAFE comment; Wave 3 Track 02 v2a 87.72% / v2b 68.39% / v2c 88.13% [82.19, 94.07] F1 90.76% kappa 0.7452, paired McNemar 84/12 p 1.83e-14, strict commit-disjoint n=122 91.80%; Track 06 LEO v3 4,000/4,000 distinct, 0 bucket mismatches, CBF-QP 100,000/100,000 KKT, 1,000/1,000 forged rejected, 1,000/1,000 solver-level PRIMAL_INFEASIBLE)` +
           (badPins.length ? ` (bad: ${JSON.stringify(badPins)})` : ""));
       // Mutation self-test: change each numeric leaf of the receipt by +1, one at a time; every single mutation must break a pin.
       const numericLeaves = [];
@@ -2917,8 +2999,8 @@ if (process.argv.includes("--python")) {
         o[path.at(-1)] += 1;
         return badPinsOf(mutated).length === 0;
       }).map((path) => path.join("."));
-      check(badPins.length === 0 && numericLeaves.length >= 115 && escaped.length === 0,
-        `S1-5b stage2-cloud-results.json: ${numericLeaves.length - escaped.length}/${numericLeaves.length} numeric leaves fail closed when mutated one at a time (100% required, including summary.tracks, combined_files_total, generated_meshes_archived and the 4 ct_memcmp_safe max |t|)` +
+      check(badPins.length === 0 && numericLeaves.length >= 234 && escaped.length === 0,
+        `S1-5b stage2-cloud-results.json: ${numericLeaves.length - escaped.length}/${numericLeaves.length} numeric leaves fail closed when mutated one at a time (100% required, including summary.tracks, combined_files_total, generated_meshes_archived, the 4 ct_memcmp_safe max |t| and every Wave 3 leaf under cost, v2_wave3, v3_wave3_leo and wave3_robotics_cbf_qp)` +
           (escaped.length ? ` (unpinned: ${JSON.stringify(escaped)})` : ""));
     }
     // Per-item pins: each FEM relative residual with its own quantity, and each LEO verdict label with its own count, in both languages.
@@ -2927,6 +3009,32 @@ if (process.argv.includes("--python")) {
       ko: ["하중 5.99e-13", "moment 2.42e-13", "절점 6.34e-15", "에너지 1.86e-14"],
     };
     const leo = ["SCREENED_SAFE 2,023", "CONJUNCTION_ALERT 600", "COVARIANCE_UNDERESTIMATION_REJECT 400", "INVALID_INPUT 400", "OUTSIDE_SCREENING_DOMAIN 377", "SENSITIVITY_CHECK_INCOMPLETE_REJECT 200"];
+    // Wave 3 claims on the rendered page (Track 02 before/after and limits, Track 06 LEO v3 and the robot CBF-QP batch), in both languages.
+    const leo3 = ["SCREENED_SAFE 2,400", "CONJUNCTION_ALERT 600", "COVARIANCE_UNDERESTIMATION_REJECT 400", "SENSITIVITY_CHECK_INCOMPLETE_REJECT 200", "INVALID_INPUT 200", "OUTSIDE_SCREENING_DOMAIN 200"];
+    const wave3 = {
+      en: ["Wave 3 follow-up: Tracks 02 and 06", "Qwen2.5-Coder-3B-Instruct (input hashes 27/27, model files 12/12 SHA-256 matched)", "51,342/51,342 rows again", "5,741.83 s", "7d99b376",
+           "deterministic structural rules and no model", "given the file name and a chat template", "only when v2a and v2b both do", "seed 20261207, two isolated read-only grading sessions",
+           "Over-flags: recall 99.65%, F1 78.68%", "It is not used on its own", "Passes. F1 90.49%", "Passes. Precision 83.33%, recall 99.65%, F1 90.76%",
+           "disjoint from the Wave 2 sample by file_change_id (0 shared)", "that is the unit of disjointness", "2 diffs (by SHA-256) and 22 commits appear in both samples", "78 holdout rows belong to those commits",
+           "On the 122 rows whose commits are not in the Wave 2 sample", "v2a 90.16% (κ 0.8045), v2b 80.33% (κ 0.6152) and v2c 91.80% (F1 91.38%, κ 0.8361)", "TP 65, FP 13, FN 2, TN 120 (accuracy 92.50%, κ 0.8383)",
+           "Paired with v1 (47.50%) on the Wave 2 blind 200: v2a 83.50%, v2b 67.50% with 63 false positives (precision about 65%, recall 98.29%), v2c 83.50% (precision 85.00%, recall 87.18%, F1 86.08%, κ 0.6584)",
+           "exact McNemar test of v2c against v1 gives b = 84, c = 12, p = 1.83e-14", "does not show the model improving on the rules", "agree on 38,984 (75.93%: logic 34,218, other 4,766)", "the remaining 12,358 go to a review queue",
+           "4,000 pairs in 12.89 s", "4,000/4,000 distinct inputs (3,602 before)", "0 bucket-to-verdict mismatches", "closes the R2 audit finding above", `${leo3.join(", ")}.`,
+           "Core 24 v6.8 (wstiger-cpp-kernels) solved 1,000 trajectories × 100 steps = 100,000 QPs", "C11 KKT verifier passed 100,000/100,000 in 2.26 s (slowest step 0.558 ms)", "0 continuous barrier violations", "+0.004589 m²",
+           "largest primal residual 0, dual residual 9.998e-13 and duality gap 9.999e-13 (both ≤ 1e-12)", "1,000/1,000 forged commands were rejected", "in 1,000/1,000 closing emergency-stop cases the solver returned CORE24_PRIMAL_INFEASIBLE",
+           "this verifies detection at the solver level only", "outside the solver's scope and were not tested"],
+      ko: ["3차 실행 후속: 영역 02와 06", "Qwen2.5-Coder-3B-Instruct(입력 해시 27/27, 모델 파일 12/12 SHA-256 일치)", "51,342/51,342행을 5,741.83초에 다시 처리", "7d99b376",
+           "모델 없이 구조 규칙만 쓰는 결정적 방식", "파일 이름과 chat template을 준 3B-Instruct", "v2a와 v2b가 모두 logic", "seed 20261207, 서로 격리된 읽기 전용 채점 세션 2개",
+           "과다 검출: 재현율 99.65%, F1 78.68%", "단독으로 쓰지 않습니다", "통과. F1 90.49%", "통과. 정밀도 83.33%, 재현율 99.65%, F1 90.76%",
+           "file_change_id 기준으로 분리되어 있습니다(공유 0건)", "분리 단위가 file_change_id", "diff 2개(SHA-256 기준)와 commit 22개는 두 표본에 함께 들어 있고", "홀드아웃 78행이 이 commit에 속합니다",
+           "commit을 공유하지 않는 122행만 보면", "v2a 90.16%(κ 0.8045), v2b 80.33%(κ 0.6152), v2c 91.80%(F1 91.38%, κ 0.8361)", "TP 65, FP 13, FN 2, TN 120(정확도 92.50%, κ 0.8383)",
+           "v2a 83.50%, v2b 67.50%(오탐 63건, 정밀도 약 65%, 재현율 98.29%), v2c 83.50%(정밀도 85.00%, 재현율 87.18%, F1 86.08%, κ 0.6584)",
+           "정확 McNemar 검정은 b = 84, c = 12, p = 1.83e-14", "모델이 규칙보다 정확하다고", "38,984행(75.93%: logic 34,218, other 4,766)", "나머지 12,358행은 검토 대기열로 보냅니다",
+           "4,000건을 12.89초에 다시 돌렸습니다", "입력 4,000/4,000개가 서로 다릅니다(이전 3,602개)", "묶음과 판정 불일치 0건", "R2 감사 지적을 해소했습니다", `${leo3.join(", ")}.`,
+           "Core 24 v6.8(wstiger-cpp-kernels)로 주행 경로 1,000개 × 100단계 = QP 100,000개", "C11 KKT 검증기가 100,000/100,000개를 통과로 판정했습니다(2.26초, 가장 느린 단계 0.558 ms)", "연속 구간 barrier 위반 0건", "+0.004589 m²",
+           "최대 원시 잔차 0, dual 잔차 9.998e-13, duality gap 9.999e-13(둘 다 1e-12 이하)", "위조 명령 1,000/1,000개를 거부", "비상 정지 상황 1,000/1,000개에서 솔버가 CORE24_PRIMAL_INFEASIBLE",
+           "솔버 단계의 검출만 확인했습니다", "솔버 범위 밖이라 시험하지 않았습니다"],
+    };
     const stale = ["Not run", "Not submitted", "not submitted", "Awaiting approval", "waiting for approval", "No cloud job was submitted", "Cloud offload", "미실행", "승인 대기", "제출하지 않음", "승인을 기다립니다", "클라우드 실행안"];
     for (const [lang, rel] of [["en", "cases/index.html"], ["ko", "ko/cases/index.html"]]) {
       const html = read(rel);
@@ -2934,7 +3042,9 @@ if (process.argv.includes("--python")) {
       const text = textOf9(band);
       const head = (band.match(/<thead>([\s\S]*?)<\/thead>/) || ["", ""])[1];
       const words = lang === "en"
-        ? ["AWS Seoul run (ap-northeast-2)", "an estimated $2.83 against a $124 cap (2.28%)", "an estimated $2.8254", "not the final invoice", "0 orphaned (unattached) EBS volumes", "2 volumes attached to existing stopped instances were kept",
+        ? ["AWS Seoul run (ap-northeast-2)", "Waves 1 to 3 together cost an estimated $5.09 against a $124 cap (4.11%)", "an estimated $5.0921 (Wave 1 $2.7138, Wave 2 $0.1116, Wave 3 $2.2667)", "All 9/9 ephemeral instances were terminated", "0 Stage 2 key pairs",
+           "Sillok seq 3033, line_sha256 15552cb4aa75da1ea143b73dcd4c173e384a53a3f3fef69225e28252a2702cad", "Sillok seq 3039, line_sha256 e9a782e850c9427c704ac758795728137f721f4a940184ce790517f1e63ca042", "R2 ACCEPT with 4/4 checks passed", "3B-Instruct model on its own still over-flags",
+           ...wave3.en, "not the final invoice", "The estimate includes EC2, EBS and public IPv4 charges (Wave 3: EC2 $2.2228 + EBS $0.0347 + public IPv4 $0.0092 = $2.2667)", "0 orphaned (unattached) EBS volumes", "2 volumes attached to existing stopped instances were kept",
            "Sillok seq 2888, line_sha256 4748096daecc180c80349999e77ae9adb53fa727b7f42cde5aae93e8e728668a", "Sillok seq 2900, line_sha256 b614cd517d67d2baa58a7c65bd87f2f7186822fd32df9998dc0fbc5fa90dfbf7", "https://sillok.risconlabs.com/api/chain", "API field lineSha256", "7/7 checks passed",
            "4bc114a2", "0f11d3a4", "failed 5/5 runs", "t = -103.48 to -104.55", "ct_scalar_select_safe max |t| 1.2222", "ct_memcmp_safe max |t| 0.7927 on x86_64 and 1.5026 on arm64", "objdump of ct_scalar_select_safe", "10/10 runs pass",
            "ct_scalar_select_safe max |t| 1.3411 on x86_64 and 2.2073 on arm64", "ct_memcmp_safe max |t| 0.7105 on x86_64 and 2.5835 on arm64", "ct_memcmp_safe stays at max |t| ≤ 2.5835", "CPU steal delta 0 ticks over the measurement window",
@@ -2944,7 +3054,9 @@ if (process.argv.includes("--python")) {
            "Wave 1 c7i.4xlarge 10,001-node solve took 8.29 s", "absolute residual ≤ 1e-10 × scale (relative residual ≤ 1e-10)", "5.99e-13", "2.692e-8 kNm", "111,100 kNm", "MECHANISM_OR_ILL_CONDITIONED",
            ...fem.en, `Largest relative residuals: ${fem.en.join(", ")}.`, ...leo, `${leo.join(", ")}.`,
            "4,000 LEO conjunction pairs with 4,000 unique pair IDs (0 duplicate IDs across shards)", "2,023", "3,602 inputs differ", "R2 audit finding", "200-row control bucket", "The receipt counts match what actually ran"]
-        : ["AWS Seoul 실측(ap-northeast-2)", "합계 추정 $2.83", "$124의 2.28%", "추정 $2.8254", "최종 청구액이 아닙니다", "미연결 EBS 디스크 0개(기존 중지 인스턴스 연결 2개 유지)",
+        : ["AWS Seoul 실측(ap-northeast-2)", "1~3차 실행 비용은 합계 추정 $5.09", "$124의 4.11%", "추정 $5.0921", "1차 $2.7138, 2차 $0.1116, 3차 $2.2667", "임시 인스턴스 9/9개를 모두 종료", "2단계 key pair 0개",
+           "실록 seq 3033, line_sha256 15552cb4aa75da1ea143b73dcd4c173e384a53a3f3fef69225e28252a2702cad", "실록 seq 3039, line_sha256 e9a782e850c9427c704ac758795728137f721f4a940184ce790517f1e63ca042", "R2 ACCEPT, 검사 4/4 통과", "3B-Instruct 모델 단독은 과다 검출이 남았고",
+           ...wave3.ko, "최종 청구액이 아닙니다", "EC2, EBS, 공인 IPv4 요금을 포함하고 최종 청구액이 아닙니다", "3차 내역은 EC2 $2.2228 + EBS $0.0347 + 공인 IPv4 $0.0092 = $2.2667입니다", "미연결 EBS 디스크 0개(기존 중지 인스턴스 연결 2개 유지)",
            "실록 seq 2888, line_sha256 4748096daecc180c80349999e77ae9adb53fa727b7f42cde5aae93e8e728668a", "실록 seq 2900, line_sha256 b614cd517d67d2baa58a7c65bd87f2f7186822fd32df9998dc0fbc5fa90dfbf7", "https://sillok.risconlabs.com/api/chain", "API 필드 lineSha256", "검사 7/7 통과",
            "4bc114a2", "0f11d3a4", "5/5회 실패", "t = -103.48~-104.55", "ct_scalar_select_safe 최대 |t| 1.2222", "ct_memcmp_safe 최대 |t| x86_64 0.7927·arm64 1.5026", "ct_scalar_select_safe 함수에서", "10/10회 통과",
            "ct_scalar_select_safe 최대 |t| x86_64 1.3411·arm64 2.2073", "ct_memcmp_safe 최대 |t| x86_64 0.7105·arm64 2.5835", "ct_memcmp_safe는 최대 |t| ≤ 2.5835", "측정 구간 CPU steal 증가분 0 tick",
@@ -2956,12 +3068,47 @@ if (process.argv.includes("--python")) {
            "조우 ID 4,000개가 모두 고유하고(분할 간 중복 ID 0건)", "2,023", "3,602개", "R2 감사 지적", "200행 대조 묶음", "영수증의 건수는 실제 실행 결과와 일치합니다"];
       const missing = words.filter((w) => !text.includes(w));
       // Wording the R1 precision audit replaced: rounded-down |t| bounds, "remaining EBS", weight-only hash count, and the inaccurate 33/33 pg-copy claim.
-      const imprecise = ["|t| ≤ 1.22", "|t| ≤ 1.34", "|t| ≤ 2.21", "steal time 0", "steal 0)", "남은 EBS", "가중치 해시 10/10", "weight hashes 10/10", "stopped at row 90", "90행에서 실패", "all 33/33 files parse", "33/33개 모두", "0 duplicates across shards"];
+      const imprecise = ["|t| ≤ 1.22", "|t| ≤ 1.34", "|t| ≤ 2.21", "steal time 0", "steal 0)", "남은 EBS", "가중치 해시 10/10", "weight hashes 10/10", "stopped at row 90", "90행에서 실패", "all 33/33 files parse", "33/33개 모두", "0 duplicates across shards",
+        "$2.83", "(2.28%)", "$124의 2.28%", "Waves 1 and 2 together cost", "1·2차 실행 비용은"];
       const staleHits = stale.filter((w) => band.includes(w)).concat(imprecise.filter((w) => text.includes(w)));
       check(missing.length === 0 && staleHits.length === 0 && band.includes('<a href="/cases/stage2-cloud-results.json">/cases/stage2-cloud-results.json</a>')
           && head.includes(lang === "en" ? "AWS Seoul run (ap-northeast-2)" : "AWS Seoul 실측(ap-northeast-2)") && !band.includes("riscon-cpp-kernels"),
         `S1-5b ${rel}: Stage 2 band shows the audited AWS Seoul figures and failures, links /cases/stage2-cloud-results.json, and has no stale not-run / awaiting-approval wording` +
           (missing.length || staleHits.length ? ` (missing: ${JSON.stringify(missing)}; stale: ${JSON.stringify(staleHits)})` : ""));
+      {
+        // Track 02 before/after table: 4 rows in the order v1 -> v2b -> v2a -> v2c, each pairing its own variant with the JSON's
+        // population-weighted accuracy, 95% CI and kappa; the rounded page figures for the CBF-QP batch must round from the JSON.
+        const h2 = t["02"]?.v2_wave3?.holdout_200_eval || {}, pw1 = ev.population_weighted || {};
+        const want = [
+          ["v1 · ", pw1.accuracy_percent, pw1.accuracy_ci95_percent, pw1.cohens_kappa],
+          ["v2b · ", h2.v2b_3b_instruct?.pop_acc_percent, h2.v2b_3b_instruct?.pop_ci95_percent, h2.v2b_3b_instruct?.pop_kappa],
+          ["v2a · ", h2.v2a_structural?.pop_acc_percent, h2.v2a_structural?.pop_ci95_percent, h2.v2a_structural?.pop_kappa],
+          ["v2c · ", h2.v2c_hybrid_and?.pop_acc_percent, h2.v2c_hybrid_and?.pop_ci95_percent, h2.v2c_hybrid_and?.pop_kappa],
+        ];
+        const sep = lang === "en" ? "–" : "~";
+        const t02Paired = (tableHtml) => {
+          const trs = [...tableHtml.matchAll(/<tr><td[\s\S]*?<\/tr>/g)].map((x) => x[0]);
+          return trs.length === 4 && want.every(([tag, acc, ci, kappa], i) => {
+            const c = triageCells(trs[i]);
+            return c.length === 4 && c[0].startsWith(`<strong>${tag}`) && typeof acc === "number" && Array.isArray(ci)
+              && c[1] === `${acc.toFixed(2)}% (${ci[0].toFixed(2)}${sep}${ci[1].toFixed(2)}%)` && c[2] === kappa.toFixed(4);
+          });
+        };
+        const t02 = (band.match(/<table class="dom-table" id="stage2-track02-table">([\s\S]*?)<\/table>/) || ["", ""])[1];
+        const t02Mutants = [
+          t02.replace(">0.7358<", ">\u0000<").replace(">0.7452<", ">0.7358<").replace(">\u0000<", ">0.7452<"),
+          t02.replace("88.13%", "\u0000").replace("87.72%", "88.13%").replace("\u0000", "87.72%"),
+          t02.replace("68.39%", "86.39%"),
+          t02.replace("<strong>v2b · ", "<strong>\u0000").replace("<strong>v2c · ", "<strong>v2b · ").replace("<strong>\u0000", "<strong>v2c · "),
+        ];
+        const t02Survivors = t02Mutants.filter((m) => m === t02 || t02Paired(m)).length;
+        const cbf = t["06"]?.wave3_robotics_cbf_qp || {};
+        const rounded = [`${cbf.wall_seconds?.toFixed(2)}`, `${cbf.max_step_ms?.toFixed(3)} ms`, `+${cbf.min_segment_h_m2?.toFixed(6)} m²`, `${cbf.max_dual_residual?.toExponential(3)}`, `${cbf.max_duality_gap?.toExponential(3)}`,
+          `${(t["02"]?.v2_wave3?.pipeline?.consensus_logic + t["02"]?.v2_wave3?.pipeline?.consensus_other).toLocaleString("en-US")}`];
+        const afterMain = band.indexOf('id="stage2-wave3"') > band.indexOf('id="deep-audit-table"') && band.indexOf('id="stage2-wave3"') > 0;
+        check(t02Paired(t02) && t02Survivors === 0 && afterMain && rounded.every((w) => text.includes(w)) && JSON.stringify(rounded) === JSON.stringify(["2.26", "0.558 ms", "+0.004589 m²", "9.998e-13", "9.999e-13", "38,984"]),
+          `S1-5b ${rel}: Wave 3 Track 02 before/after table pairs v1 43.95% (κ -0.0382) -> v2b 68.39% (κ 0.2687) -> v2a 87.72% (κ 0.7358) -> v2c 88.13% [82.19, 94.07] (κ 0.7452) with the JSON per row (${t02Mutants.length - t02Survivors}/${t02Mutants.length} swap/typo mutants caught); CBF-QP figures 2.26 s, 0.558 ms, +0.004589 m², 9.998e-13, 9.999e-13 and the 38,984 consensus rows round from the JSON`);
+      }
       // Mutation self-test on the rendered text: a changed residual exponent or two swapped verdict counts must fail the pins.
       const pinsHold = (txt) => words.every((w) => txt.includes(w));
       const swapCounts = (txt, a, b) => {   // "LABEL_A n" and "LABEL_B m" become "LABEL_A m" and "LABEL_B n"

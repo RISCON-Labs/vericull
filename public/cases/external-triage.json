@@ -1,8 +1,8 @@
 {
   "schema": "vericull.external-triage-ledger.v1",
-  "updated_utc": "2026-12-06T01:14Z",
+  "updated_utc": "2026-12-06T12:09Z",
   "resolved_count": 0,
-  "open_presealed_count": 4,
+  "open_presealed_count": 7,
   "entries": [
     {
       "case_id": "EXT-TRIAGE-001",
@@ -68,6 +68,57 @@
       "commit_sha256": "1ec8fabd69d8959a9d23ed9a8eb75bf327af8a40f9fd94eb069754050fe6b376",
       "made_at_utc": "2026-12-06T01:13:59Z",
       "timestamp_proof": "RFC3161 FreeTSA + DigiCert VERIFIED; OpenTimestamps submitted; public hash at sillok.risconlabs.com"
+    },
+    {
+      "case_id": "EXT-TRIAGE-005",
+      "target": "openssl/openssl#34239",
+      "issue_url": "https://github.com/openssl/openssl/issues/34239",
+      "pr_url": null,
+      "language": "C",
+      "presealed_verdict": "CONFIRMED_VULN",
+      "sealed_date": "2026-12-06",
+      "resolve_by": "2027-01-05",
+      "upstream_status": "OPEN (0 comments as of 2026-12-06)",
+      "resolution": "PENDING_UPSTREAM",
+      "line_sha256": "ac38fedd63551cc3f3464cc5c5dd8e22dca2d4281a8611cedaae3d076fe56aac",
+      "commit_sha256": "9241d9e22269c4482a898361c5abc02385aab7a56b4ea2c9d45045919e193a42",
+      "made_at_utc": "2026-12-06T12:08:34Z",
+      "timestamp_proof": "RFC3161 FreeTSA + DigiCert VERIFIED; OpenTimestamps submitted; public hash at sillok.risconlabs.com",
+      "verdict_note": "Source-verified in openssl/openssl master: streaming empty-message ETM decrypt skips tag verification via ciphercommon.c early return; one-shot EVP_Cipher passes len==0 directly to AArch64 stitched assembly."
+    },
+    {
+      "case_id": "EXT-TRIAGE-006",
+      "target": "aquasecurity/trivy#11833",
+      "issue_url": "https://github.com/aquasecurity/trivy/issues/11833",
+      "pr_url": null,
+      "language": "Go",
+      "presealed_verdict": "CONFIRMED_VULN",
+      "sealed_date": "2026-12-06",
+      "resolve_by": "2027-01-05",
+      "upstream_status": "OPEN (1 reporter follow-up, 0 maintainer rulings as of 2026-12-06)",
+      "resolution": "PENDING_UPSTREAM",
+      "line_sha256": "d080c3cb4d5519c25a4d2b8dfeda79f07cdac09bd76d4b033c370b8a155f558b",
+      "commit_sha256": "f961ad076d2874a9b887000d7314d46e6274c1d06743d17086fd45922a7d6210",
+      "made_at_utc": "2026-12-06T12:08:53Z",
+      "timestamp_proof": "RFC3161 FreeTSA + DigiCert VERIFIED; OpenTimestamps submitted; public hash at sillok.risconlabs.com",
+      "verdict_note": "Source-verified in aquasecurity/trivy main cargo.go: maps.Copy collapses multi-version workspace crates by name and removeDevDependencies breaks on first match, silently dropping additional crate versions and their CVEs."
+    },
+    {
+      "case_id": "EXT-TRIAGE-007",
+      "target": "anchore/grype#3984",
+      "issue_url": "https://github.com/anchore/grype/issues/3984",
+      "pr_url": null,
+      "language": "Go",
+      "presealed_verdict": "FALSE_POSITIVE",
+      "sealed_date": "2026-12-06",
+      "resolve_by": "2027-01-05",
+      "upstream_status": "OPEN (0 comments as of 2026-12-06)",
+      "resolution": "PENDING_UPSTREAM",
+      "line_sha256": "352bdb3b068683a203ffd389abd4d7753cccb122f23c192fdd0af6928c544e4c",
+      "commit_sha256": "a38c0f8f6589cf0967d1a5ff466a058919eab5836a6f208b44ce8454e31510d4",
+      "made_at_utc": "2026-12-06T12:09:11Z",
+      "timestamp_proof": "RFC3161 FreeTSA + DigiCert VERIFIED; OpenTimestamps submitted; public hash at sillok.risconlabs.com",
+      "verdict_note": "Source-verified in anchore/grype main dpkg matcher/distro.go: queries Ubuntu source-package DB under binary name coreutils alongside upstream coreutils-from, matching GNU coreutils CVEs against Ubuntu 26.04 metapackage."
     }
   ]
 }

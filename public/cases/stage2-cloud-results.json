@@ -6,21 +6,25 @@
   "as_of": "2026-12-06",
   "source_report": "REPORT-STAGE2-CLOUD.md",
   "cost": {
-    "waves": ["Wave 1", "Wave 2"],
-    "total_usd": 2.83,
+    "waves": ["Wave 1", "Wave 2", "Wave 3"],
+    "total_usd": 5.09,
     "total_usd_is_estimate": true,
-    "estimated_usd_unrounded": 2.8254,
-    "estimate_basis": "AWS Seoul on-demand rates x billed seconds; rounded to $2.83; not the final invoice",
+    "estimated_usd_unrounded": 5.0921,
+    "wave_breakdown_usd": { "wave1": 2.7138, "wave2": 0.1116, "wave3": 2.2667 },
+    "estimate_basis": "AWS Seoul on-demand rates ($1.20208/hr for g6.2xlarge) x billed seconds across 9 ephemeral instances; the estimate includes EC2, EBS and public IPv4 charges (Wave 3: EC2 $2.2228 + EBS $0.0347 + public IPv4 $0.0092 = $2.2667); rounded to $5.09; not the final invoice",
     "cap_usd": 124,
-    "share_of_cap_percent": 2.28,
+    "share_of_cap_percent": 4.11,
+    "ephemeral_instances_launched": 9,
+    "ephemeral_instances_terminated": 9,
     "after_teardown": {
       "running_instances": 0,
       "orphan_ebs_volumes": 0,
       "attached_existing_ebs_volumes": 2,
       "attached_existing_ebs_volumes_note": "volumes attached to existing stopped instances, kept",
-      "stage2_security_groups": 0
+      "stage2_security_groups": 0,
+      "stage2_key_pairs": 0
     },
-    "receipt": "stage2/cloud_results/aws_cost_reconciliation_final.json"
+    "receipt": "stage2/cloud_results/wave3_v2/aws_cost_reconciliation_wave3.json"
   },
   "audit_trail": {
     "auditor": "Codex gpt-6.2-astra",
@@ -29,7 +33,9 @@
     "how_to_check": "Open https://sillok.risconlabs.com/api/chain and, at each seq, compare the API field lineSha256 with the line_sha256 below. The portal shows only the sequence, hashes, kind and time.",
     "rounds": [
       { "round": "R1", "verdict": "NEEDS_FIX", "sillok": { "seq": 2888, "line_sha256": "4748096daecc180c80349999e77ae9adb53fa727b7f42cde5aae93e8e728668a", "report_sha256": "827ccfa6f196647819ab2bd641af6977bd0f2078a339e47d8e59e96140137c33" } },
-      { "round": "R2", "verdict": "ACCEPT", "checks_passed": 7, "checks_total": 7, "sillok": { "seq": 2900, "line_sha256": "b614cd517d67d2baa58a7c65bd87f2f7186822fd32df9998dc0fbc5fa90dfbf7", "report_sha256": "7c003fbcf4eb617c37a1791ae9b619611bc4a50aa4a33b2d20e225b6309ee9f1" }, "report": "stage2/cloud_results/codex_astra_hostile_audit_r2.md" }
+      { "round": "R2", "verdict": "ACCEPT", "checks_passed": 7, "checks_total": 7, "sillok": { "seq": 2900, "line_sha256": "b614cd517d67d2baa58a7c65bd87f2f7186822fd32df9998dc0fbc5fa90dfbf7", "report_sha256": "7c003fbcf4eb617c37a1791ae9b619611bc4a50aa4a33b2d20e225b6309ee9f1" }, "report": "stage2/cloud_results/codex_astra_hostile_audit_r2.md" },
+      { "round": "Wave3-R1", "verdict": "NEEDS_FIX", "sillok": { "seq": 3033, "line_sha256": "15552cb4aa75da1ea143b73dcd4c173e384a53a3f3fef69225e28252a2702cad", "report_sha256": "07e580c9b366f6cd1b9f667ee3def71c81f757f2c6670cf0403dec61b5d60e13" } },
+      { "round": "Wave3-R2", "verdict": "ACCEPT", "checks_passed": 4, "checks_total": 4, "sillok": { "seq": 3039, "line_sha256": "e9a782e850c9427c704ac758795728137f721f4a940184ce790517f1e63ca042", "report_sha256": "119988e3e3134768599e17d146f7d37673419fd0fb06d3a8bbcfa679363700e4" }, "report": "stage2/cloud_results/wave3_v2/codex_astra_wave3_hostile_audit_r2.md" }
     ]
   },
   "summary": {
@@ -37,7 +43,8 @@
     "failures_disclosed": [
       "Track 01: x86_64 constant-time test failed 5/5 before the ct_value_barrier_u32 patch",
       "Track 02: zero-shot 1.5B triage classifier disqualified (sample accuracy 47.50%, Cohen's kappa -0.0500)",
-      "Track 03: RFC 4180 strict parsing passed 14 of 33 CourtListener files and failed on 19; those 19 were re-verified under PostgreSQL COPY escaping"
+      "Track 03: RFC 4180 strict parsing passed 14 of 33 CourtListener files and failed on 19; those 19 were re-verified under PostgreSQL COPY escaping",
+      "Track 02 Wave 3: Qwen2.5-Coder-3B-Instruct alone (v2b) still over-flags (63 false positives on the paired blind 200; holdout population-weighted accuracy 68.39%, Cohen's kappa 0.2687); only the deterministic structural rules (v2a) and the Hybrid AND consensus (v2c) pass the holdout"
     ]
   },
   "tracks": [
@@ -118,8 +125,53 @@
         },
         "receipt": "stage2/cloud_results/reverify_0256/02_accuracy/accuracy_eval_200.json"
       },
-      "outcome": "PIPELINE_COMPLETE_CLASSIFIER_DISQUALIFIED",
-      "verdict_note": "A zero-shot base 1.5B model reading a single logit token without the file name does not agree with the labels better than chance. It is disqualified as a standalone triage classifier."
+      "outcome": "V1_DISQUALIFIED_V2_HYBRID_PASS",
+      "verdict_note": "v1: a zero-shot base 1.5B model reading a single logit token without the file name was disqualified as a standalone triage classifier (43.95% population-weighted accuracy, Cohen's kappa -0.0382). Wave 3 v2 re-ran all 51,342 rows with deterministic structural rules (v2a), Qwen2.5-Coder-3B-Instruct given the file name and a chat template (v2b), and a Hybrid AND consensus of the two (v2c). On a new blind holdout of 200, unaided 3B-Instruct still over-flags (68.39% population-weighted accuracy, kappa 0.2687), while deterministic v2a (87.72%, kappa 0.7358) and Hybrid AND v2c (88.13% [82.19-94.07%], F1 90.76%, kappa 0.7452) pass and hold on the strict commit-disjoint rows (n=122: 91.80%, kappa 0.8361).",
+      "v2_wave3": {
+        "inputs": { "input_sha256_ok": [27, 27], "model": "Qwen2.5-Coder-3B-Instruct", "model_files_sha256_ok": [12, 12], "model_manifest_sha256": "6d0844868e5fec87a216791f3f282e037657bd7852f83d49b696d26de5d8b5ac" },
+        "pipeline": {
+          "rows_completed": 51342,
+          "rows_total": 51342,
+          "seconds": 5741.83,
+          "output": "file-reviews-v2.jsonl",
+          "output_sha256": "7d99b376013e70ee21bca5a18d99ec1be01db0c8202ec9a922967ae337709061",
+          "gz_sha256": "36bff8c7ae914f6356219a67235732454be3994dde62116ac6fcec1dd779f4d8",
+          "structural_logic": 34729,
+          "structural_other": 16613,
+          "model_logic": 46065,
+          "model_other": 5277,
+          "consensus_logic": 34218,
+          "consensus_other": 4766,
+          "disagreement_review_queue": 12358,
+          "exact_corpus_consensus_percent": 75.93
+        },
+        "paired_eval_on_blind_200": {
+          "n": 200,
+          "paired_sha256": "b1d041fbdccc4eb41b8883f50fbfe83f2539b094e3719015eac6fb466940862b",
+          "v1_acc_percent": 47.50,
+          "v1_kappa": -0.0500,
+          "v2a_structural": { "acc_percent": 83.50, "f1_percent": 86.19, "kappa": 0.6572, "mcnemar_b": 85, "mcnemar_c": 13, "mcnemar_p_exact": 3.98e-14 },
+          "v2b_3b_instruct": { "acc_percent": 67.50, "recall_percent": 98.29, "f1_percent": 77.97, "kappa": 0.2506, "fp": 63, "mcnemar_b": 69, "mcnemar_c": 29, "mcnemar_p_exact": 6.57e-5 },
+          "v2c_hybrid_and": { "acc_percent": 83.50, "precision_percent": 85.00, "recall_percent": 87.18, "f1_percent": 86.08, "kappa": 0.6584, "mcnemar_b": 84, "mcnemar_c": 12, "mcnemar_p_exact": 1.83e-14 }
+        },
+        "holdout_200_eval": {
+          "n": 200,
+          "seed": 20261207,
+          "grader": "Codex gpt-6.2-astra (2 physically isolated read-only sessions)",
+          "disjointness_unit": "file_change_id",
+          "file_change_id_overlap_with_wave2": 0,
+          "diff_sha256_overlap_with_wave2": 2,
+          "shared_commits_with_wave2": 22,
+          "shared_commit_rows": 78,
+          "blind_holdout_sha256": "c5f774e94a83a1bee6681d936a1a8230d425712a3b65d4774a1c9b163fddc8a1",
+          "judge_holdout_sha256": "983aa6cf336a3b5f22e223d530eee2bdf8c6a2cb40fe8a78476efe99c391a314",
+          "v2a_structural": { "sample_acc_percent": 90.50, "sample_kappa": 0.7994, "pop_acc_percent": 87.72, "pop_ci95_percent": [81.76, 93.68], "pop_f1_percent": 90.49, "pop_kappa": 0.7358 },
+          "v2b_3b_instruct": { "sample_acc_percent": 81.50, "sample_kappa": 0.6300, "pop_acc_percent": 68.39, "pop_ci95_percent": [59.97, 76.82], "pop_recall_percent": 99.65, "pop_f1_percent": 78.68, "pop_kappa": 0.2687 },
+          "v2c_hybrid_and": { "sample_tp": 65, "sample_fp": 13, "sample_fn": 2, "sample_tn": 120, "sample_acc_percent": 92.50, "sample_kappa": 0.8383, "pop_acc_percent": 88.13, "pop_ci95_percent": [82.19, 94.07], "pop_precision_percent": 83.33, "pop_recall_percent": 99.65, "pop_f1_percent": 90.76, "pop_kappa": 0.7452 },
+          "strict_commit_disjoint_sensitivity_n122": { "n": 122, "v2a_acc_percent": 90.16, "v2a_kappa": 0.8045, "v2b_acc_percent": 80.33, "v2b_kappa": 0.6152, "v2c_acc_percent": 91.80, "v2c_f1_percent": 91.38, "v2c_kappa": 0.8361 },
+          "receipt": "stage2/cloud_results/wave3_v2/accuracy_eval_v2_holdout_200.json"
+        }
+      }
     },
     {
       "track": "03",
@@ -169,7 +221,7 @@
     },
     {
       "track": "06",
-      "name": "Space: LEO conjunction screening",
+      "name": "Space & robotics: LEO conjunction screening + Core 24 v6.8 CBF-QP batch",
       "shards": 4,
       "pairs_per_shard": 1000,
       "unique_pair_ids": 4000,
@@ -193,6 +245,45 @@
         "actual_outside_screening_domain_rows": 377,
         "actual_outside_screening_domain_source_comment": "SCREENED_SAFE",
         "receipt_counts_match_execution": true
+      },
+      "v3_wave3_leo": {
+        "shards": 4,
+        "pairs_per_shard": 1000,
+        "unique_pair_ids": 4000,
+        "distinct_non_id_inputs": 4000,
+        "bucket_to_verdict_mismatches": 0,
+        "wall_seconds": 12.893,
+        "verdicts": {
+          "SCREENED_SAFE": 2400,
+          "CONJUNCTION_ALERT": 600,
+          "COVARIANCE_UNDERESTIMATION_REJECT": 400,
+          "SENSITIVITY_CHECK_INCOMPLETE_REJECT": 200,
+          "INVALID_INPUT": 200,
+          "OUTSIDE_SCREENING_DOMAIN": 200
+        },
+        "resolves_prior_r2_finding": true,
+        "receipt": "stage2/cloud_results/wave3_v2/receipt_06_cloud_leo_v3.json"
+      },
+      "wave3_robotics_cbf_qp": {
+        "engine": "Core 24 v6.8 (wstiger-cpp-kernels) + C11 qp_kkt_verify",
+        "trajectories": 1000,
+        "steps_per_trajectory": 100,
+        "total_qp_solves_and_kkt_checks": 100000,
+        "kkt_verified_pass": 100000,
+        "continuous_barrier_violations": 0,
+        "min_segment_h_m2": 0.00458902088872,
+        "max_primal_residual": 0,
+        "max_dual_residual": 9.99755833675e-13,
+        "max_duality_gap": 9.99936244916e-13,
+        "max_step_ms": 0.558325,
+        "wall_seconds": 2.2602,
+        "forged_commands_tested": 1000,
+        "forged_commands_rejected": 1000,
+        "closing_estop_tested": 1000,
+        "closing_estop_infeasible": 1000,
+        "scope_note": "Verifies solver-level CORE24_PRIMAL_INFEASIBLE detection (1,000/1,000); physical actuator stopping command transmission and braking kinematics are outside solver scope.",
+        "source_sha256": { "robotics_cbf_batch_cpp": "c6a75d68ae56b959524da7e21978d1991847751f4c10c85ecceedaedf568859c", "core24_qp_capi_cpp": "a53a484993659c4a7288d39cd9feda1a82bc2474054b4f85eea88c53ca53ddfb", "qp_kkt_verify_c": "da8954867dd378c46c18aefdc0eec21f9d222267e82f20535ff925f6fa76c5ac" },
+        "receipt": "stage2/cloud_results/wave3_v2/receipt_06_cloud_robotics_cbf.json"
       },
       "outcome": "PASS"
     }
