@@ -10,9 +10,9 @@
   },
   "disclosure": {
     "core24_v68": "Compiled WebAssembly binary (.wasm + glue .mjs) only; Core 24 v6.8 C++20 source is not published in this repository.",
-    "core21_public": "Compiled from public repository RISCON-Labs/riscon-cpp-kernels-public (MIT OR Apache-2.0).",
-    "core22_public": "Compiled from public repository RISCON-Labs/riscon-cpp-kernels-public (MIT OR Apache-2.0).",
-    "unpublished_assets": "Core 24 v6.8 IPM QP source, Portfolio Monte Carlo, and Synthetic L2 Order-Book Replay are unpublished (not in RISCON-Labs/riscon-cpp-kernels-public; public core24_sparse holds LDLT/ordering/ADMM only).",
+    "core21_public": "Compiled from public repository RISCON-Labs/wstiger-cpp-kernels-public (MIT OR Apache-2.0).",
+    "core22_public": "Compiled from public repository RISCON-Labs/wstiger-cpp-kernels-public (MIT OR Apache-2.0).",
+    "unpublished_assets": "Core 24 v6.8 IPM QP source, Portfolio Monte Carlo, and Synthetic L2 Order-Book Replay are unpublished (not in RISCON-Labs/wstiger-cpp-kernels-public; public core24_sparse holds LDLT/ordering/ADMM only).",
     "qp_verifier_scope": "QP_VFY_OK certifies a KKT point within tolerances (tol_p=1e-6, tol_d=1e-6, tol_gap=1e-6); optimality holds only when P is positive semidefinite (not checked by qp_kkt_verify.c). On near-equality rows with 0 < u - l <= 1e-12 * scale, midpoint bound evaluation can shift gap by up to 1e-12 * scale * |y| / 2 per row.",
     "native_parity_scope": "Measured on one Apple M2 Max arm64 host (Apple clang 21.0.0) against Node.js running Emscripten 7.0.3 .wasm binaries; does not claim bit-identity on untested platforms or browsers.",
     "core21_rev3": "Tier 2: compiled WebAssembly binary (.wasm + glue .mjs) and SHA-256 only. The frozen Rev 3 header (qc/bitpack_vnext.hpp, A2 sequential delta pack/unpack) is not published; only its SHA-256 is pinned below. The thin C++20 wrapper (frame layout, fault injection, FNV-1a hashes) is pinned by SHA-256 under wrapper_source_sha256."

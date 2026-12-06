@@ -1337,6 +1337,16 @@ for (const [name, entry] of Object.entries(manifest.artifacts)) {
       "WSTiger WASM lab: SOURCE.json pins all 4 wrapper source SHA-256 digests and matches JS reference demo digest on disk"
     );
   }
+  {
+    // Directive 15 (S-20261206-2860): web-exposed name is wstiger-cpp-kernels; the former name must not reappear.
+    const d15 = ["cases/index.html", "ko/cases/index.html", "cases/engines/SOURCE.json"].map((rel) => read(rel));
+    check(
+      d15.every((text) => !text.includes("riscon-cpp-kernels"))
+        && d15.every((text) => text.includes("wstiger-cpp-kernels-public"))
+        && d15.slice(0, 2).every((text) => text.includes('href="https://github.com/RISCON-Labs/wstiger-cpp-kernels-public"')),
+      "Directive 15: /cases/ (EN/KO) and SOURCE.json carry 0 'riscon-cpp-kernels' and name RISCON-Labs/wstiger-cpp-kernels-public"
+    );
+  }
   const domainScript = read("scripts/domain.js");
   check(
     !/innerHTML|insertAdjacentHTML|document\.write|eval\(|new Function/.test(domainScript)
