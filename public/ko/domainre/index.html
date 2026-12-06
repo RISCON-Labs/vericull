@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vericull Domain — 브라우저에서 수행하는 실행 파일 역설계</title>
-  <meta name="description" content="컴파일된 Mach-O arm64 프로그램을 브라우저에서 분석합니다. 함수 시작 위치와 호출 관계에 엔진 일치 수에 따른 등급을 매겨 보여 주며, 파일은 브라우저 밖으로 나가지 않습니다.">
+  <meta name="description" content="컴파일된 Mach-O arm64 또는 스트립된 ELF64 AArch64 프로그램을 브라우저에서 분석합니다. 함수 시작 위치와 호출 관계에 엔진 일치 수에 따른 등급을 매겨 보여 주며, 파일은 브라우저 밖으로 나가지 않습니다.">
   <link rel="canonical" href="https://vericull.risconlabs.com/ko/domainre/">
   <link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/domainre/">
   <link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/domainre/">
   <link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/domainre/">
   <meta property="og:title" content="Vericull Domain — 브라우저에서 수행하는 실행 파일 역설계">
-  <meta property="og:description" content="컴파일된 Mach-O arm64 프로그램을 브라우저에서 분석합니다. 함수 시작 위치와 호출 관계에 엔진 일치 수에 따른 등급을 매겨 보여 주며, 파일은 브라우저 밖으로 나가지 않습니다.">
+  <meta property="og:description" content="컴파일된 Mach-O arm64 또는 스트립된 ELF64 AArch64 프로그램을 브라우저에서 분석합니다. 함수 시작 위치와 호출 관계에 엔진 일치 수에 따른 등급을 매겨 보여 주며, 파일은 브라우저 밖으로 나가지 않습니다.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vericull.risconlabs.com/ko/domainre/">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://vericull.risconlabs.com/ko/domainre/","url":"https://vericull.risconlabs.com/ko/domainre/","name":"Vericull Domain | 브라우저에서 수행하는 실행 파일 역설계","description":"컴파일된 Mach-O arm64 프로그램을 브라우저에서 분석합니다. 함수 시작 위치와 호출 관계에 엔진 일치 수에 따른 등급을 매겨 보여 주며, 파일은 브라우저 밖으로 나가지 않습니다.","inLanguage":"ko","isPartOf":{"@type":"WebSite","@id":"https://vericull.risconlabs.com/#website","url":"https://vericull.risconlabs.com/","name":"Vericull"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://vericull.risconlabs.com/ko/domainre/","url":"https://vericull.risconlabs.com/ko/domainre/","name":"Vericull Domain | 브라우저에서 수행하는 실행 파일 역설계","description":"컴파일된 Mach-O arm64 또는 스트립된 ELF64 AArch64 프로그램을 브라우저에서 분석합니다. 함수 시작 위치와 호출 관계에 엔진 일치 수에 따른 등급을 매겨 보여 주며, 파일은 브라우저 밖으로 나가지 않습니다.","inLanguage":"ko","isPartOf":{"@type":"WebSite","@id":"https://vericull.risconlabs.com/#website","url":"https://vericull.risconlabs.com/","name":"Vericull"}}</script>
   <link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/red-hat-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -78,9 +78,9 @@
           <section class="site-menu-section">
             <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL DOMAIN</span> 실행 파일 역설계</h2>
             <ul class="site-menu-list">
-              <li><a href="/ko/domainre/" aria-current="page"><strong>분석기</strong><span>Mach-O arm64 프로그램을 브라우저 안에서 분석합니다. 파일은 브라우저 밖으로 전송되지 않습니다.</span></a></li>
+              <li><a href="/ko/domainre/" aria-current="page"><strong>분석기</strong><span>Mach-O arm64·스트립된 ELF64 AArch64 프로그램을 브라우저 안에서 분석합니다. 파일은 브라우저 밖으로 전송되지 않습니다.</span></a></li>
               <li><a href="/ko/domainre/how/"><strong>분석 방법</strong><span>분석기 네 가지와 등급 체계, 봉인 방식, 브라우저 실행 환경을 설명합니다.</span></a></li>
-              <li><a href="/ko/domainre/record/"><strong>실측 기록</strong><span>엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지 측정한 기록입니다.</span></a></li>
+              <li><a href="/ko/domainre/record/"><strong>실측 기록</strong><span>엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지, 그리고 ELF v0.6.0 홀드아웃 점수를 공개 도구 5종과 비교한 기록입니다.</span></a></li>
               <li><a href="/ko/domainre/limits/"><strong>범위와 한계</strong><span>분석 범위, 판정 유보 항목, 미지원 범위를 안내합니다.</span></a></li>
             </ul>
           </section>
@@ -143,7 +143,10 @@
           <div class="dom-drop" id="vd-drop">
             <input class="visually-hidden" type="file" id="vd-file" disabled>
             <label class="btn btn-primary" for="vd-file">파일 선택</label>
-            <p class="body-sm">여기에 끌어다 놓아도 됩니다. Mach-O arm64, <span id="vd-limit">…</span>까지.</p>
+            <p class="body-sm">여기에 끌어다 놓아도 됩니다. Mach-O arm64 또는 ELF64 AArch64, <span id="vd-limit">…</span>까지.</p>
+            <p class="body-sm dom-sample"><button type="button" class="btn btn-secondary btn-compact" id="vd-sample" disabled data-sample="/domainre/samples/cjson-aarch64.elf" data-sha256="e479613f6783b7593589d4b85ac06d44ddbed17120ef0a754546811ddc36060d" data-bytes="67784" data-say-fetching="이 사이트에서 예제 파일을 받는 중…" data-say-verified="예제 SHA-256 확인, 엔진에 전달합니다:" data-say-failed="예제 파일을 쓸 수 없습니다">cJSON AArch64 ELF 예제 분석(67 KB)</button>
+              <span id="vd-sample-status" role="status" aria-live="polite"></span></p>
+            <p class="body-sm">예제는 AArch64 Linux용으로 스트립한 cJSON 1.7.18 빌드입니다(Clang -O2, MIT 라이선스: <a href="/domainre/samples/cJSON-LICENSE.txt">cJSON-LICENSE.txt</a>), 67,784바이트, SHA-256 <code>e479613f6783b759…</code>을 쓰기 전에 확인합니다. 바이트로 읽기만 하고 실행하지 않습니다.</p>
           </div>
           <div class="dom-statusrow">
             <p class="body-sm" id="vd-status" role="status" aria-live="polite"></p>
@@ -195,9 +198,10 @@
           </details>
           <h2 class="heading-sm dom-gap" id="vd-scope-title">지원 범위와 한계</h2>
           <ul class="dom-list" id="vd-scope">
-          <li>Mach-O arm64 파일을 읽습니다(<span class="ko-keep">단일·유니버설</span>).</li>
+          <li>Mach-O arm64 파일(<span class="ko-keep">단일·유니버설</span>)과 .text 구역이 있는 스트립된 little-endian ELF64 AArch64 파일을 읽습니다(ELF는 흐름 엔진 0.6.0).</li>
           <li>함수 시작 위치, 함수 간 호출, 점프 테이블, 그리고 설명하지 못한 항목을 보고합니다.</li>
-          <li>디컴파일하지 않고, 함수의 용도를 설명하지 않으며, <span class="ko-keep">ELF·PE·x86</span>_64 코드는 읽지 않습니다.</li>
+          <li>디컴파일하지 않고, 함수의 용도를 설명하지 않으며, PE <span class="ko-keep">파일·32비트</span> <span class="ko-keep">ELF·x86</span>_64 코드는 읽지 않습니다.</li>
+          <li>ELF 파일에서는 등급표 기록이 ‘측정 없음’으로 나옵니다. 등급 기록은 Mach-O로 <span class="ko-keep">보정했기 때</span>문입니다. ELF 기록은 실측 기록 페이지에 함수 <span class="ko-keep">시작·경계에</span> 대한 별도 홀드아웃 점수로 있습니다.</li>
           <li>브라우저 엔진에는 Ghidra가 포함되지 않습니다. 여기서 일치란 흐름 엔진과 파일 자체의 언와인드 <span class="ko-keep">테이블·심볼</span> <span class="ko-keep">테이블·스텁</span> 테이블 사이의 일치입니다.</li>
           <li>이 페이지의 디코더는 WebAssembly로 컴파일한 Capstone이고, 명령줄 엔진은 LLVM을 씁니다. 실측 차이는 ‘이 엔진’ 항목에 있습니다.</li>
           </ul>
@@ -292,10 +296,11 @@
   "done": "{seconds}초 만에 끝났습니다.",
   "stopped": "멈췄습니다. 다음 파일에서 엔진을 다시 불러옵니다.",
   "errors": {
-    "not-macho": "Mach-O 파일이 아닙니다. 이 페이지는 Mach-O arm64만 읽습니다.",
-    "no-arm64": "arm64 부분이 없는 파일입니다. x86_64 코드만 있는 파일은 읽지 않습니다.",
+    "not-macho": "Mach-O·ELF 파일이 아닙니다. 이 페이지는 Mach-O arm64와 ELF64 AArch64를 읽습니다.",
+    "invalid-elf": "완전한 little-endian ELF64 파일이 아닙니다.",
+    "no-arm64": "arm64(AArch64) 부분이 없는 파일입니다. x86_64 코드만 있는 파일은 읽지 않습니다.",
     "too-large": "파일 크기가 {size}입니다. 이 페이지는 {limit}까지 받습니다.",
-    "no-code": "읽을 코드 구역(__TEXT,__text)이 없는 파일입니다.",
+    "no-code": "읽을 코드 구역(__TEXT,__text 또는 .text)이 없는 파일입니다.",
     "encrypted": "코드가 암호화된 채 저장된 파일입니다(App Store에서 받은 그대로의 앱). 읽을 수 없습니다.",
     "busy": "앞선 분석이 아직 끝나지 않았습니다.",
     "engine-failed": "이 파일에서 엔진이 실패했습니다"
@@ -352,5 +357,6 @@
 }
   </script>
   <script type="module" src="/scripts/domain.js"></script>
+  <script type="module" src="/scripts/domain-sample.js"></script>
 </body>
 </html>

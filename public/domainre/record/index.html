@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vericull Domain — Measured Record</title>
-  <meta name="description" content="How often each grade was right, on programs the engine had never seen.">
+  <meta name="description" content="How often each grade was right on programs the engine had never seen, and the ELF v0.6.0 held-out score against five public tools.">
   <link rel="canonical" href="https://vericull.risconlabs.com/domainre/record/">
   <link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/domainre/record/">
   <link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/domainre/record/">
   <link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/domainre/record/">
   <meta property="og:title" content="Vericull Domain — Measured Record">
-  <meta property="og:description" content="How often each grade was right, on programs the engine had never seen.">
+  <meta property="og:description" content="How often each grade was right on programs the engine had never seen, and the ELF v0.6.0 held-out score against five public tools.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vericull.risconlabs.com/domainre/record/">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://vericull.risconlabs.com/domainre/record/","url":"https://vericull.risconlabs.com/domainre/record/","name":"Vericull Domain | Measured Record","description":"How often each grade was right, on programs the engine had never seen.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://vericull.risconlabs.com/#website","url":"https://vericull.risconlabs.com/","name":"Vericull"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://vericull.risconlabs.com/domainre/record/","url":"https://vericull.risconlabs.com/domainre/record/","name":"Vericull Domain | Measured Record","description":"How often each grade was right on programs the engine had never seen, and the ELF v0.6.0 held-out score against five public tools.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://vericull.risconlabs.com/#website","url":"https://vericull.risconlabs.com/","name":"Vericull"}}</script>
   <link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/red-hat-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -77,9 +77,9 @@
           <section class="site-menu-section">
             <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL DOMAIN</span> Executable reverse engineering</h2>
             <ul class="site-menu-list">
-              <li><a href="/domainre/"><strong>Reader</strong><span>Read a Mach-O arm64 program in this browser. The file does not leave it.</span></a></li>
+              <li><a href="/domainre/"><strong>Reader</strong><span>Read a Mach-O arm64 or stripped ELF64 AArch64 program in this browser. The file does not leave it.</span></a></li>
               <li><a href="/domainre/how/"><strong>How it reads</strong><span>Four readers, the grades they give, the seal, and what runs in your browser.</span></a></li>
-              <li><a href="/domainre/record/" aria-current="page"><strong>Measured record</strong><span>How often each grade was right, on programs the engine had never seen.</span></a></li>
+              <li><a href="/domainre/record/" aria-current="page"><strong>Measured record</strong><span>How often each grade was right on programs the engine had never seen, and the ELF v0.6.0 held-out score against five public tools.</span></a></li>
               <li><a href="/domainre/limits/"><strong>Scope and limits</strong><span>What it reads, what it leaves open, and what it does not do.</span></a></li>
             </ul>
           </section>
@@ -153,6 +153,35 @@
           <h2 class="heading dom-gap">This page's engine against the command line</h2>
           <p class="body-sm mt-8" id="vd-record-path">Measured 2026-11-14 on development programs only. Of 24 programs with 186,706 functions, 23 gave statements identical down to the hash. The other: docker-credential-osxkeychain (flow:unknown).</p>
           <p class="body-sm mt-8">The decoder here is Capstone; the command line uses LLVM. On 8 real programs, 5,386,176 of 5,386,177 instruction words read the same; 1 was read by LLVM only.</p>
+
+          <h2 class="heading dom-gap" id="vd-elf-holdout">ELF64 AArch64, v0.6.0: held-out score against five public tools</h2>
+          <p class="body-sm mt-8">112 stripped programs: 7 open-source C/C++ projects never used in development (brotli, expat, jsoncpp, libtommath, libyaml, pcre2, zstd) x 2 compilers (GCC 13.3.0, Clang 18.1.3) x 4 optimisation levels (-O0, -O2, -O3, -Os) x 2 conditions (with and without .eh_frame), all stripped. Ground truth was taken from .symtab and DWARF before stripping; 0 boundary disagreements between the two. DomainRE v0.6.0 scored start F1 0.9963 and exact bound F1 0.9941 with .eh_frame, and 0.9967 and 0.9955 without. Measured with the command-line engine (LLVM decoder), on one Apple Silicon host, all tools re-run on the same hardware.</p>
+          <table class="dom-table" id="vd-elf-holdout-table"><thead><tr><th scope="col">Tool</th><th scope="col">With .eh_frame: start F1</th><th scope="col">With .eh_frame: exact bound F1</th><th scope="col">Without: start F1</th><th scope="col">Without: exact bound F1</th><th scope="col">Mean seconds per program</th></tr></thead><tbody>
+            <tr><td data-label="Tool"><strong>DomainRE v0.6.0 (command-line engine, LLVM decoder)</strong></td><td data-label="With .eh_frame: start F1" class="num">0.9963</td><td data-label="With .eh_frame: exact bound F1" class="num">0.9941</td><td data-label="Without: start F1" class="num">0.9967</td><td data-label="Without: exact bound F1" class="num">0.9955</td><td data-label="Mean seconds per program" class="num">1.10</td></tr>
+            <tr><td data-label="Tool">Ghidra 12.2</td><td data-label="With .eh_frame: start F1" class="num">0.8757</td><td data-label="With .eh_frame: exact bound F1" class="num">0.8379</td><td data-label="Without: start F1" class="num">0.9040</td><td data-label="Without: exact bound F1" class="num">0.8996</td><td data-label="Mean seconds per program" class="num">21.32</td></tr>
+            <tr><td data-label="Tool">FunProbe (ESEC/FSE 2023)</td><td data-label="With .eh_frame: start F1" class="num">0.0000 (0/56 ran)</td><td data-label="With .eh_frame: exact bound F1" class="num">—</td><td data-label="Without: start F1" class="num">0.9658</td><td data-label="Without: exact bound F1" class="num">—</td><td data-label="Mean seconds per program" class="num">0.61</td></tr>
+            <tr><td data-label="Tool">angr 10.0.8 (CFGFast)</td><td data-label="With .eh_frame: start F1" class="num">0.8331</td><td data-label="With .eh_frame: exact bound F1" class="num">0.7788</td><td data-label="Without: start F1" class="num">0.8404</td><td data-label="Without: exact bound F1" class="num">0.8312</td><td data-label="Mean seconds per program" class="num">4.45</td></tr>
+            <tr><td data-label="Tool">rizin 0.9.1 (aaa)</td><td data-label="With .eh_frame: start F1" class="num">0.8837</td><td data-label="With .eh_frame: exact bound F1" class="num">0.8050</td><td data-label="Without: start F1" class="num">0.8822</td><td data-label="Without: exact bound F1" class="num">0.8273</td><td data-label="Mean seconds per program" class="num">2.23</td></tr>
+            <tr><td data-label="Tool">objdump prologue baseline</td><td data-label="With .eh_frame: start F1" class="num">0.4648</td><td data-label="With .eh_frame: exact bound F1" class="num">0.2665</td><td data-label="Without: start F1" class="num">0.4600</td><td data-label="Without: exact bound F1" class="num">0.2614</td><td data-label="Mean seconds per program" class="num">0.26</td></tr>
+          </tbody></table>
+          <h3 class="heading-sm dom-gap">DomainRE F1 minus each tool's F1, with 95% interval</h3>
+          <table class="dom-table" id="vd-elf-holdout-ci"><thead><tr><th scope="col">Against</th><th scope="col">With .eh_frame: start</th><th scope="col">With .eh_frame: bound</th><th scope="col">Without: start</th><th scope="col">Without: bound</th></tr></thead><tbody>
+            <tr><td data-label="Against">Ghidra 12.2</td><td data-label="With .eh_frame: start" class="num">+0.1206<br>[+0.0837, +0.2024]</td><td data-label="With .eh_frame: bound" class="num">+0.1562<br>[+0.0900, +0.2454]</td><td data-label="Without: start" class="num">+0.0928<br>[+0.0668, +0.1454]</td><td data-label="Without: bound" class="num">+0.0960<br>[+0.0692, +0.1499]</td></tr>
+            <tr><td data-label="Against">FunProbe (ESEC/FSE 2023)</td><td data-label="With .eh_frame: start" class="num">+0.9963<br>[+0.9912, +0.9989]</td><td data-label="With .eh_frame: bound" class="num">—</td><td data-label="Without: start" class="num">+0.0310<br>[+0.0155, +0.0676]</td><td data-label="Without: bound" class="num">—</td></tr>
+            <tr><td data-label="Against">angr 10.0.8 (CFGFast)</td><td data-label="With .eh_frame: start" class="num">+0.1632<br>[+0.0441, +0.2867]</td><td data-label="With .eh_frame: bound" class="num">+0.2154<br>[+0.0489, +0.3922]</td><td data-label="Without: start" class="num">+0.1564<br>[+0.0656, +0.3144]</td><td data-label="Without: bound" class="num">+0.1644<br>[+0.0700, +0.3328]</td></tr>
+            <tr><td data-label="Against">rizin 0.9.1 (aaa)</td><td data-label="With .eh_frame: start" class="num">+0.1126<br>[+0.0782, +0.1881]</td><td data-label="With .eh_frame: bound" class="num">+0.1891<br>[+0.1359, +0.2618]</td><td data-label="Without: start" class="num">+0.1145<br>[+0.0794, +0.1897]</td><td data-label="Without: bound" class="num">+0.1682<br>[+0.1332, +0.2366]</td></tr>
+            <tr><td data-label="Against">objdump prologue baseline</td><td data-label="With .eh_frame: start" class="num">+0.5315<br>[+0.4914, +0.5589]</td><td data-label="With .eh_frame: bound" class="num">+0.7276<br>[+0.6929, +0.7442]</td><td data-label="Without: start" class="num">+0.5368<br>[+0.4971, +0.5615]</td><td data-label="Without: bound" class="num">+0.7342<br>[+0.6991, +0.7520]</td></tr>
+          </tbody></table>
+          <p class="body-sm mt-8">Interval: 95% paired bootstrap over projects (7 clusters, B=10,000, seed 20261204) of DomainRE F1 minus tool F1. Every lower bound is above 0 (smallest +0.0155). FunProbe crashed on 56/56 with_eh_frame binaries (B2R2 NotImplementedException on the AArch64 PAC CFI instruction DW_CFA_AARCH64_negate_ra_state, 0x2d), so its with_eh_frame F1 is 0 and that interval says nothing about accuracy. It reports starts only, so it has no bound score. IDA Pro: IDA Free does not support AArch64 and no commercial licence was bought or run; only published literature values exist, which are not comparable to this holdout.</p>
+
+          <h2 class="heading dom-gap" id="vd-elf-browser">The ELF engine in this browser against the command line</h2>
+          <table class="dom-table" id="vd-elf-browser-table"><thead><tr><th scope="col">What was compared</th><th scope="col">This page (Capstone WebAssembly)</th><th scope="col">Command line (LLVM)</th></tr></thead><tbody>
+            <tr><td data-label="What was compared">Function starts, 16 DEV ELF programs (TP / FP / FN, F1)</td><td data-label="This page (Capstone WebAssembly)" class="num">2,014 / 0 / 0 · 1.000</td><td data-label="Command line (LLVM)" class="num">2,014 / 0 / 0 · 1.000</td></tr>
+            <tr><td data-label="What was compared">Exact start-and-end pairs, same programs</td><td data-label="This page (Capstone WebAssembly)" class="num">1,950 / 0 / 0 · 1.000</td><td data-label="Command line (LLVM)" class="num">1,950 / 0 / 0 · 1.000</td></tr>
+            <tr><td data-label="What was compared">Instruction text, cjson__clang__O2__no_eh_frame (6,294 words: mnemonic, operands, direct branch target)</td><td data-label="This page (Capstone WebAssembly)" class="num">0 differences (the earlier Mach-O adapter had 172)</td><td data-label="Command line (LLVM)" class="num">reference</td></tr>
+            <tr><td data-label="What was compared">Mach-O non-regression, 3 stripped programs: whole report hash, old bundle against new</td><td data-label="This page (Capstone WebAssembly)" class="num">3/3</td><td data-label="Command line (LLVM)" class="num">—</td></tr>
+          </tbody></table>
+          <p class="body-sm mt-8">Selection: All O2 DEV entries for bzip2, cjson, cmark, zlib, both compilers and both EH conditions; these DEV programs are not the held-out set. In a real browser the sample on the reader page (67,784 bytes) matched its 123 true starts and 119 exact bounds with 0 false positives; the previous bundle answered <code>not-macho</code> for the same file. Evidence file: <a href="/domainre/evidence/elf-v06-record.json">/domainre/evidence/elf-v06-record.json</a>.</p>
 
           <h2 class="heading dom-gap">How long it takes</h2>
           <table class="dom-table"><thead><tr><th scope="col">Program</th><th scope="col">Size</th><th scope="col">Seconds</th><th scope="col">Same seal as the command line</th></tr></thead><tbody>

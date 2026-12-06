@@ -5,7 +5,8 @@
   "flags": {
     "core24_qp": "-std=c++20 -O3 -ffp-contract=off -fwasm-exceptions -fno-ident (C11 verifier: -std=c11 -O2 -ffp-contract=off)",
     "core21_codec": "-std=c++20 -O3 -ffp-contract=off -msimd128 -fwasm-exceptions -fno-ident",
-    "core22_aad": "-std=c++20 -O3 -ffp-contract=off -fwasm-exceptions -fno-ident"
+    "core22_aad": "-std=c++20 -O3 -ffp-contract=off -fwasm-exceptions -fno-ident",
+    "core21_rev3": "-std=c++20 -O3 -fno-ident -msimd128 -fwasm-exceptions -sMODULARIZE -sEXPORT_ES6 (two independent builds, byte-identical .wasm and .mjs)"
   },
   "disclosure": {
     "core24_v68": "Compiled WebAssembly binary (.wasm + glue .mjs) only; Core 24 v6.8 C++20 source is not published in this repository.",
@@ -13,7 +14,8 @@
     "core22_public": "Compiled from public repository RISCON-Labs/riscon-cpp-kernels-public (MIT OR Apache-2.0).",
     "unpublished_assets": "Core 24 v6.8 IPM QP source, Portfolio Monte Carlo, and Synthetic L2 Order-Book Replay are unpublished (not in RISCON-Labs/riscon-cpp-kernels-public; public core24_sparse holds LDLT/ordering/ADMM only).",
     "qp_verifier_scope": "QP_VFY_OK certifies a KKT point within tolerances (tol_p=1e-6, tol_d=1e-6, tol_gap=1e-6); optimality holds only when P is positive semidefinite (not checked by qp_kkt_verify.c). On near-equality rows with 0 < u - l <= 1e-12 * scale, midpoint bound evaluation can shift gap by up to 1e-12 * scale * |y| / 2 per row.",
-    "native_parity_scope": "Measured on one Apple M2 Max arm64 host (Apple clang 21.0.0) against Node.js running Emscripten 7.0.3 .wasm binaries; does not claim bit-identity on untested platforms or browsers."
+    "native_parity_scope": "Measured on one Apple M2 Max arm64 host (Apple clang 21.0.0) against Node.js running Emscripten 7.0.3 .wasm binaries; does not claim bit-identity on untested platforms or browsers.",
+    "core21_rev3": "Tier 2: compiled WebAssembly binary (.wasm + glue .mjs) and SHA-256 only. The frozen Rev 3 header (qc/bitpack_vnext.hpp, A2 sequential delta pack/unpack) is not published; only its SHA-256 is pinned below. The thin C++20 wrapper (frame layout, fault injection, FNV-1a hashes) is pinned by SHA-256 under wrapper_source_sha256."
   },
   "source_sha256": {
     "core21/qc/bitpack.hpp": "1e19502ebaab6315b3c1663402a77dbe7912510bd301c317fad206f5f8ce0753",
@@ -33,7 +35,8 @@
   "wrapper_source_sha256": {
     "entry/wasm_core21.cpp": "ae42e6acf021e4c4c9a65ad9f2577d2a06675b92b43f263a9be409413147f920",
     "entry/wasm_core22.cpp": "74ebbd93f512a270796da1fe378c66ed1a6e08190f0df047b3ddbab702b26f8a",
-    "entry/wasm_core24.cpp": "54d3ea4010c836bd37ffbb97c1d9530574a80b009b7bd34da92ed262b875d255"
+    "entry/wasm_core24.cpp": "54d3ea4010c836bd37ffbb97c1d9530574a80b009b7bd34da92ed262b875d255",
+    "entry/wasm_core21_rev3.cpp": "2de13709b5c0ea3ec3b3a2349d671aa8ae6ea5e8aa7e7bb4bd1527940001de4f"
   },
   "js_reference_demos": {
     "wstiger-pit-gatekeeper-lab.js": {
@@ -67,6 +70,14 @@
     "core22_aad.mjs": {
       "bytes": 7874,
       "sha256": "bfcef10a37dbf339ec36972c0f2c7d287b021ed5d214f802954ae542a108d367"
+    },
+    "core21_rev3.wasm": {
+      "bytes": 91092,
+      "sha256": "e5c9d43e1009585dce7821fbd27f637210a7660b71d3cfb98e0bf10025b5ad18"
+    },
+    "core21_rev3.mjs": {
+      "bytes": 8115,
+      "sha256": "45033c42b7b49c94aeb6e01ab0da911c12b2af1061c20223230395888d8b3c8c"
     }
   },
   "public_datasets": {
@@ -264,6 +275,452 @@
         "fault_caught": true,
         "fault_detail": "mc_asian: vol and rate curves must be non-empty and equal length"
       }
+    ],
+    "core21_rev3": [
+      {
+        "n": 65536,
+        "width": 4,
+        "seed": 17043,
+        "fault": 0,
+        "status": "ok",
+        "compressed_bytes": 41224,
+        "compression_ratio": 6.359014167,
+        "compressed_fnv1a64": "b1f700b4394e08c1",
+        "output_fnv1a64": "8cef6965acc83b3b",
+        "frame_sha256": "d628a8d8561cc37a86c91c2e37c6378bbf847ba619a90ce459c23733267edd4f",
+        "output_sha256": "3a28617766f24047cb3a75c4593ea437ba518a363f9b765a80048e4938398425",
+        "native_bytes_identical": true
+      },
+      {
+        "n": 65536,
+        "width": 4,
+        "seed": 17043,
+        "fault": 1,
+        "status": "rejected",
+        "compressed_bytes": 41224,
+        "compression_ratio": 6.359014167,
+        "compressed_fnv1a64": "9f165224b2569811",
+        "output_fnv1a64": "9bc15d801116266c",
+        "frame_sha256": "3af065267952de5df96ebb1de8bb7e1c26f9d3dd2c5994e58b4ab6168e31273a",
+        "output_sha256": "07e7b396798cefb6e05a523d111a688dbec25d0aa64ee2196a2e11723bd9466c",
+        "native_bytes_identical": true
+      },
+      {
+        "n": 65536,
+        "width": 4,
+        "seed": 17043,
+        "fault": 2,
+        "status": "rejected",
+        "compressed_bytes": 41224,
+        "compression_ratio": 6.359014167,
+        "compressed_fnv1a64": "7d9a6c2641edce30",
+        "output_fnv1a64": null,
+        "frame_sha256": "a1dad47ef407e41042e12c72a911c219113a324ec744f463f630ea44e5635a0d",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native_bytes_identical": true
+      },
+      {
+        "n": 65536,
+        "width": 8,
+        "seed": 17043,
+        "fault": 0,
+        "status": "ok",
+        "compressed_bytes": 73992,
+        "compression_ratio": 3.542869499,
+        "compressed_fnv1a64": "61f99ed64aa9b70a",
+        "output_fnv1a64": "5d24222cf54e961b",
+        "frame_sha256": "0e091e92a41494d69dbbf97ee2bcb39d9f7812c452d44b05887d4245128a067f",
+        "output_sha256": "60000cf25a45b9a7f9612ccfb9872d13b411a5085e23cafc1ebf5bedaff5afb3",
+        "native_bytes_identical": true
+      },
+      {
+        "n": 65536,
+        "width": 8,
+        "seed": 17043,
+        "fault": 1,
+        "status": "rejected",
+        "compressed_bytes": 73992,
+        "compression_ratio": 3.542869499,
+        "compressed_fnv1a64": "85a3c66da27e89b9",
+        "output_fnv1a64": "ec19dd2a204b0994",
+        "frame_sha256": "27edb3ab606495a30c4ae9f910a0476c5ee103d20fa2dd5f1ce2291b81746031",
+        "output_sha256": "c313f1833f0cded39892268975d1436e2eb28190d40d682f20d193fcf927d775",
+        "native_bytes_identical": true
+      },
+      {
+        "n": 65536,
+        "width": 8,
+        "seed": 17043,
+        "fault": 2,
+        "status": "rejected",
+        "compressed_bytes": 73992,
+        "compression_ratio": 3.542869499,
+        "compressed_fnv1a64": "8bc1d9b4495c56bb",
+        "output_fnv1a64": null,
+        "frame_sha256": "94226285caba8e0cac108bc91e7e7a8fc54dfce86b7fc4399324f740c7066ae6",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native_bytes_identical": true
+      },
+      {
+        "n": 65536,
+        "width": 12,
+        "seed": 17043,
+        "fault": 0,
+        "status": "ok",
+        "compressed_bytes": 106760,
+        "compression_ratio": 2.45545148,
+        "compressed_fnv1a64": "5e98b95d4d34506f",
+        "output_fnv1a64": "ec3186d10f46d58c",
+        "frame_sha256": "521bacce7646fb063614cee5d36c28ea4203ab1f9c6ace764f76e2b37c40a319",
+        "output_sha256": "0b0964bb9029fcfbb8e034be70fb6775315ee038eac19e5da6cd840a9df19365",
+        "native_bytes_identical": true
+      },
+      {
+        "n": 65536,
+        "width": 12,
+        "seed": 17043,
+        "fault": 1,
+        "status": "rejected",
+        "compressed_bytes": 106760,
+        "compression_ratio": 2.45545148,
+        "compressed_fnv1a64": "64753da6bbad6d3f",
+        "output_fnv1a64": "214d9bd0ac41dfd7",
+        "frame_sha256": "f4d467cd0b872c1e6932f92b2fe9facf800430565ce762058592100ab6fc8162",
+        "output_sha256": "e06187548ede07ac802cf549bbe708a53f6efee58960a62ce27ba65154a4d4d5",
+        "native_bytes_identical": true
+      },
+      {
+        "n": 65536,
+        "width": 12,
+        "seed": 17043,
+        "fault": 2,
+        "status": "rejected",
+        "compressed_bytes": 106760,
+        "compression_ratio": 2.45545148,
+        "compressed_fnv1a64": "9290d958569ab38a",
+        "output_fnv1a64": null,
+        "frame_sha256": "4bc6989ebe333a02ebd66dc614e92ed8ebbf4b924bc67c540c21adffab516dce",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native_bytes_identical": true
+      },
+      {
+        "n": 65536,
+        "width": 16,
+        "seed": 17043,
+        "fault": 0,
+        "status": "ok",
+        "compressed_bytes": 139528,
+        "compression_ratio": 1.878791354,
+        "compressed_fnv1a64": "dd3a198ee236863b",
+        "output_fnv1a64": "034128fc80559825",
+        "frame_sha256": "a9bb065af318695f2cf4c7e3cc4517f8828d05cc244c175b5065a82cd2effa29",
+        "output_sha256": "6bd13eed6be1a0f7eebaaeece6f51e621d832bad5376a9caefbb27a950d04342",
+        "native_bytes_identical": true
+      },
+      {
+        "n": 65536,
+        "width": 16,
+        "seed": 17043,
+        "fault": 1,
+        "status": "rejected",
+        "compressed_bytes": 139528,
+        "compression_ratio": 1.878791354,
+        "compressed_fnv1a64": "3c63c66adc62e69e",
+        "output_fnv1a64": "6a75120655f6bc7a",
+        "frame_sha256": "039a984363138ca12b5a42f261bb0a1f339edc9509ea90c170ef8caaa65c8912",
+        "output_sha256": "2a702bda0b7d9550713308d6bd8ea7fcc262f69a5bbe3fea4d57c62e8f1f4e0e",
+        "native_bytes_identical": true
+      },
+      {
+        "n": 65536,
+        "width": 16,
+        "seed": 17043,
+        "fault": 2,
+        "status": "rejected",
+        "compressed_bytes": 139528,
+        "compression_ratio": 1.878791354,
+        "compressed_fnv1a64": "2000e280c30c9142",
+        "output_fnv1a64": null,
+        "frame_sha256": "c9be810e55159e202333613dfbe38bacb180bcfd3e07ade4ca4d979795bfd0bf",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native_bytes_identical": true
+      },
+      {
+        "n": 65536,
+        "width": 20,
+        "seed": 17043,
+        "fault": 0,
+        "status": "ok",
+        "compressed_bytes": 172296,
+        "compression_ratio": 1.521474671,
+        "compressed_fnv1a64": "7a27f7a3bbafccf6",
+        "output_fnv1a64": "502ebf4ef1634d39",
+        "frame_sha256": "47963596adfd4034fdcf24b0742f589b590fb1262425e3ef0a88e030fa3f428b",
+        "output_sha256": "bcef916ffa54e513f9d9dc20a23c16aa990bd60b9aee14d695080d70d626361a",
+        "native_bytes_identical": true
+      },
+      {
+        "n": 65536,
+        "width": 20,
+        "seed": 17043,
+        "fault": 1,
+        "status": "rejected",
+        "compressed_bytes": 172296,
+        "compression_ratio": 1.521474671,
+        "compressed_fnv1a64": "72d1747b2f916446",
+        "output_fnv1a64": "d66ae3dc2c2d9d0a",
+        "frame_sha256": "cb9951ea68d5cde270267e8c30251efa679328347570df2cb37b94656aba1b9e",
+        "output_sha256": "d557e9c98a6c7755042c81d136edd207ee468e21d94b5640992d1f4d7f826c0a",
+        "native_bytes_identical": true
+      },
+      {
+        "n": 65536,
+        "width": 20,
+        "seed": 17043,
+        "fault": 2,
+        "status": "rejected",
+        "compressed_bytes": 172296,
+        "compression_ratio": 1.521474671,
+        "compressed_fnv1a64": "6119ded4673b9d67",
+        "output_fnv1a64": null,
+        "frame_sha256": "4d216a437df15a5782191473af2c3e20593e3d9e54ad177209fee13b0da5fad6",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native_bytes_identical": true
+      },
+      {
+        "n": 1048576,
+        "width": 4,
+        "seed": 17043,
+        "fault": 0,
+        "status": "ok",
+        "compressed_bytes": 659464,
+        "compression_ratio": 6.360171291,
+        "compressed_fnv1a64": "1a663f41fb82a8da",
+        "output_fnv1a64": "329fd47fe3f9b4cb",
+        "frame_sha256": "ee12d1d862df9a2d0f7c5f82f88a17c49f11879c0b75db160d12c908c6d2f799",
+        "output_sha256": "b019107014eede2a85e68e1c53c018a7369f181a3e1de668216dd804e53a4940",
+        "native_bytes_identical": true
+      },
+      {
+        "n": 1048576,
+        "width": 4,
+        "seed": 17043,
+        "fault": 1,
+        "status": "rejected",
+        "compressed_bytes": 659464,
+        "compression_ratio": 6.360171291,
+        "compressed_fnv1a64": "729aefef9424d4aa",
+        "output_fnv1a64": "2ca52845ecc41194",
+        "frame_sha256": "946d97bd3dade672b75587f586db6561c37e0af6fa4eb15ed216ae9a91606c91",
+        "output_sha256": "5925e57ab65b62349a51cac7612184a6880795ac3d266d8ffdd3b6738978477d",
+        "native_bytes_identical": true
+      },
+      {
+        "n": 1048576,
+        "width": 4,
+        "seed": 17043,
+        "fault": 2,
+        "status": "rejected",
+        "compressed_bytes": 659464,
+        "compression_ratio": 6.360171291,
+        "compressed_fnv1a64": "03c9bc64fdb7fd7b",
+        "output_fnv1a64": null,
+        "frame_sha256": "12c0640e86b2d8e8cf21b969501cffd92cccbe217a2fa98b5befdef9156a7c77",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native_bytes_identical": true
+      },
+      {
+        "n": 1048576,
+        "width": 8,
+        "seed": 17043,
+        "fault": 0,
+        "status": "ok",
+        "compressed_bytes": 1183752,
+        "compression_ratio": 3.543228649,
+        "compressed_fnv1a64": "b744a68b2f5f6c63",
+        "output_fnv1a64": "6382f8275bc17cee",
+        "frame_sha256": "cee8e0f8b18918bc06c329bbc3c8b69f41441e16ac8156f071b855c5711b819a",
+        "output_sha256": "81f145f451cd67ed3487953ec61b7600b6b0a05c576ded3fe0f83edf8bf3e55a",
+        "native_bytes_identical": true
+      },
+      {
+        "n": 1048576,
+        "width": 8,
+        "seed": 17043,
+        "fault": 1,
+        "status": "rejected",
+        "compressed_bytes": 1183752,
+        "compression_ratio": 3.543228649,
+        "compressed_fnv1a64": "52166c61f66b09a4",
+        "output_fnv1a64": "604a4d9be189ee81",
+        "frame_sha256": "6b61c5fbd4851b01fd659a35e15f9b3d362ed64b11994da30f78759d3a47e40f",
+        "output_sha256": "3237278433d790a6a6ba331766972db84cba467e3de80612d3180237497d751e",
+        "native_bytes_identical": true
+      },
+      {
+        "n": 1048576,
+        "width": 8,
+        "seed": 17043,
+        "fault": 2,
+        "status": "rejected",
+        "compressed_bytes": 1183752,
+        "compression_ratio": 3.543228649,
+        "compressed_fnv1a64": "4f4741585e7ef866",
+        "output_fnv1a64": null,
+        "frame_sha256": "c3b9092bd1c8dc4308c91ba347eb9fcc6a313298d2f1aaa5bfbaa1e71814d22d",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native_bytes_identical": true
+      },
+      {
+        "n": 1048576,
+        "width": 12,
+        "seed": 17043,
+        "fault": 0,
+        "status": "ok",
+        "compressed_bytes": 1708040,
+        "compression_ratio": 2.45562399,
+        "compressed_fnv1a64": "375a9740db066f1e",
+        "output_fnv1a64": "29467ba97212c654",
+        "frame_sha256": "43eeac06b0080003b989b75ed8da45c7dfbda97eabe6c741f6bbecfe2a8be8d4",
+        "output_sha256": "009f2ba014b1f556a10d96fb8a494ed9ecbb9e246a87a990a770838aa1d5707f",
+        "native_bytes_identical": true
+      },
+      {
+        "n": 1048576,
+        "width": 12,
+        "seed": 17043,
+        "fault": 1,
+        "status": "rejected",
+        "compressed_bytes": 1708040,
+        "compression_ratio": 2.45562399,
+        "compressed_fnv1a64": "2badf4028c3872ee",
+        "output_fnv1a64": "e913fd7ecaed51c7",
+        "frame_sha256": "b9b045dc0060f034cf226e040603e3706ab098747adf26d33ffb313ec5284d9a",
+        "output_sha256": "a7c318f5c75951c800b4a28b8794ea31bc48a62b5ea13c6e4b157d47848399f2",
+        "native_bytes_identical": true
+      },
+      {
+        "n": 1048576,
+        "width": 12,
+        "seed": 17043,
+        "fault": 2,
+        "status": "rejected",
+        "compressed_bytes": 1708040,
+        "compression_ratio": 2.45562399,
+        "compressed_fnv1a64": "ea344ac4e99eb307",
+        "output_fnv1a64": null,
+        "frame_sha256": "93247cbe2c5de7e353f20925b86cd5043ea13a40c2dce79bd111aa87e09dd650",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native_bytes_identical": true
+      },
+      {
+        "n": 1048576,
+        "width": 16,
+        "seed": 17043,
+        "fault": 0,
+        "status": "ok",
+        "compressed_bytes": 2232328,
+        "compression_ratio": 1.878892349,
+        "compressed_fnv1a64": "f3b63281b38914b3",
+        "output_fnv1a64": "047353fd0bbcd557",
+        "frame_sha256": "4624905f162c37a87677702117a2c0f3765792d6810f6b991583670c93f5f566",
+        "output_sha256": "c977a2b55f2df814897fe9a4c610336b17a1e8e58b4c805cb411b4b83b25d9e5",
+        "native_bytes_identical": true
+      },
+      {
+        "n": 1048576,
+        "width": 16,
+        "seed": 17043,
+        "fault": 1,
+        "status": "rejected",
+        "compressed_bytes": 2232328,
+        "compression_ratio": 1.878892349,
+        "compressed_fnv1a64": "f0b4ec55d3034596",
+        "output_fnv1a64": "4260675585577adc",
+        "frame_sha256": "720936ed19019eb54a02be89ba68966cffd291b6173a60f55dc1b979ecd93a18",
+        "output_sha256": "f3ba97fa6cf017d9bec058898c3c0a88bae3dfb8d1be14f5ff4f5aa978a360a1",
+        "native_bytes_identical": true
+      },
+      {
+        "n": 1048576,
+        "width": 16,
+        "seed": 17043,
+        "fault": 2,
+        "status": "rejected",
+        "compressed_bytes": 2232328,
+        "compression_ratio": 1.878892349,
+        "compressed_fnv1a64": "ca523f20f57bc64a",
+        "output_fnv1a64": null,
+        "frame_sha256": "c2cf6b2d343d80891d92a2030dbb0c4d8e03009d02ca343173ef5f6e64c30ee5",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native_bytes_identical": true
+      },
+      {
+        "n": 1048576,
+        "width": 20,
+        "seed": 17043,
+        "fault": 0,
+        "status": "ok",
+        "compressed_bytes": 2756616,
+        "compression_ratio": 1.521540904,
+        "compressed_fnv1a64": "87e75d3687f2de65",
+        "output_fnv1a64": "0b4ab6b16a445e9e",
+        "frame_sha256": "54b40f2005eac0f462ab379e2c499ad9fde5cc71fcb913bef39d421d4cac3751",
+        "output_sha256": "a34c173c80b8a923267699aa11be6d4199f65871b0520da477287caf6d91c090",
+        "native_bytes_identical": true
+      },
+      {
+        "n": 1048576,
+        "width": 20,
+        "seed": 17043,
+        "fault": 1,
+        "status": "rejected",
+        "compressed_bytes": 2756616,
+        "compression_ratio": 1.521540904,
+        "compressed_fnv1a64": "8b32d2ae3ddfa5d5",
+        "output_fnv1a64": "f0b4743606b488c5",
+        "frame_sha256": "b37719b08469f154773c559ebfa959604d787a848984064ea856ac7d226af64b",
+        "output_sha256": "5ba5387d98942d0840475680622d993e99de2c49c3dd84055e55eec5a8ce1301",
+        "native_bytes_identical": true
+      },
+      {
+        "n": 1048576,
+        "width": 20,
+        "seed": 17043,
+        "fault": 2,
+        "status": "rejected",
+        "compressed_bytes": 2756616,
+        "compression_ratio": 1.521540904,
+        "compressed_fnv1a64": "8321196186382504",
+        "output_fnv1a64": null,
+        "frame_sha256": "4fb81a96d69e62812a295de9fb3f7d0b59e0175cab9b8c345b5d144550b65952",
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native_bytes_identical": true
+      }
     ]
+  },
+  "core21_rev3": {
+    "source_visibility": "closed-frozen-header",
+    "tier": 2,
+    "frozen_header_sha256": {
+      "qc/bitpack.hpp": "e4e863cec69530361f34198cbfc21bda9bd352452b4bc8ffe9d41882ee0cc7ef",
+      "qc/bitpack_vnext.hpp": "f2b49fa01aa90a323ec5825a6628fea0d7dee693296dcf5c61f3b8b3da0a5686"
+    },
+    "wrapper_native_boundary": "The wrapper calls only qc::vnext::delta_pack_1024 and qc::vnext::delta_unpack_seq_1024 from the frozen header. Frame: little-endian u32 magic 0x33524443 and count, then per 1,024-value block the bit width, 32 lane bases and the packed deltas; the last short block repeats the final value as padding. Fault 1 flips one payload bit (or the first base when there are no delta bits); fault 2 sets the first block width to 33. Detection is width validation plus exact comparison with the supplied input: the frame carries no authenticated checksum.",
+    "wasm_simd_mode": "wasm-autovec-scalar",
+    "native_simd_mode": "native-neon (Apple M2 Max, Apple clang 21.0.0)",
+    "toolchain": {
+      "emscripten": "7.0.3 (6503d1c639b451875dddf2391902505bc7a1f3ce)",
+      "binaryen": "wasm-opt 134 (Emscripten expected 133; warning recorded)",
+      "native": "Apple clang 21.0.0"
+    },
+    "parity": {
+      "cases": 42,
+      "bench_cases": 30,
+      "custom_cases": 12,
+      "result": "42/42 cases: native and WASM produced identical frames, decoded bytes and result fields (platform name and timings excluded). 14 normal cases restored every value; 14 one-bit payload flips were rejected by comparison with the input; 14 block-width tampers were rejected by the structural check.",
+      "local_path_hits_in_artifacts": 0
+    },
+    "sota_scope": "The WASM build is for function and bit-exact verification in a browser, not a speed claim. The pre-locked native grading (A2 sequential Delta decode of a synthetic 16M u32 stream, bit widths 1-20, geometric mean with 95% bootstrap interval, 3 setups x 4 competitors: Apple M2 Max NEON, AMD Zen 4 AVX-512, AMD Zen 4 AVX2 vs FastLanes, TurboPFor, simdcomp, FastPFor) put every one of the 12 lower bounds above 1.00, from 1.347 (Zen 4 AVX-512 vs TurboPFor, point 1.386) to 3.840 (M2 Max vs FastLanes, point 3.951), winning 20/20 widths in each cell. Unfavourable: compression ratio on the same task is 3.31x for Core 21 against 3.69-3.81x for TurboPFor, simdcomp and FastPFor; on two real monotone columns chosen after the lock, both constant, Core 21 was 0.908-0.932x of TurboPFor and simdcomp on Zen 4 (M2 Max: 0.999x and 1.029x). These figures are native measurements and do not describe this browser build."
   }
 }

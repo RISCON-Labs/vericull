@@ -1,0 +1,340 @@
+{
+  "schema": "vericull.cases-receipts-manifest.v1",
+  "receipt_schema": "vericull.family-gate-receipt.v5",
+  "verifier_module": "/scripts/family-gates.js (src/family-gates.js, imports pointed at /scripts/)",
+  "verifier_key": {
+    "file": "demo_verifier_pubkey.json",
+    "sha256": "1dd211db5973b72b7de178f923918f127fabb793aaf70e3c083d338aee1f8ddb",
+    "demo_public_key_hex": "b96089ab88481e1da2013628e66d3264900160fb6d4cc9080c1db6389c0262bc",
+    "is_production_publisher_key": false,
+    "production_publisher_public_key_hex": "418f3ba915d9efa93729d6db323f307b65ffdf476c7228247320542a2b17e03e",
+    "scope": "Offline demonstration verifier key. Its private seed was deleted after signing; it is not the production publisher key."
+  },
+  "fixtures": "Deterministic Phase 20 reference and negative-control payloads, not live production telemetry.",
+  "businesses": {
+    "pro-se": {
+      "receipts": {
+        "pass": {
+          "file": "receipt.pass.json",
+          "sha256": "e414f985a9f4b930dab2eb504fc9eb96c36666dc52de11e9958cc574c0ff192d",
+          "bytes": 1380,
+          "payload": "payload.pass.json",
+          "expect": {
+            "verdict": "VERIFIED_VALID",
+            "gate_status": "PASS"
+          }
+        },
+        "gate_fail": {
+          "file": "receipt.gate_fail.json",
+          "sha256": "2630a2b14c3038d87bc203d791b3a5e8c8e4cc40d147eccbde53c61b8ad54e37",
+          "bytes": 1395,
+          "payload": "payload.gate_fail.json",
+          "expect": {
+            "verdict": "VERIFIED_VALID",
+            "gate_status": "FAIL"
+          }
+        },
+        "tampered": {
+          "file": "receipt.tampered.json",
+          "sha256": "870e74c9c24827160d5876c50cc0ab999b4012d583de28dc43bf7f928060ddc2",
+          "bytes": 1395,
+          "payload": "payload.gate_fail.json",
+          "expect": {
+            "verdict": "SIGNATURE_INVALID",
+            "gate_status": null
+          }
+        },
+        "tampered_sig": {
+          "file": "receipt.tampered_sig.json",
+          "sha256": "d30a82f2977b4a32bc48032644be05aeea30e833d09175b287af91d81f8b92f1",
+          "bytes": 1380,
+          "payload": "payload.pass.json",
+          "expect": {
+            "verdict": "SIGNATURE_INVALID",
+            "gate_status": null
+          }
+        }
+      },
+      "payloads": {
+        "payload.gate_fail.json": {
+          "sha256": "358ea1085602930986bdacd4de18eea7c50755988d5fce4426243c13149c7398",
+          "bytes": 2805
+        },
+        "payload.pass.json": {
+          "sha256": "8155e6232cda83379c3aeec0d22ed10d6d570f6fff147958642971d2ac38719d",
+          "bytes": 2775
+        }
+      }
+    },
+    "aegis": {
+      "receipts": {
+        "pass": {
+          "file": "receipt.pass.json",
+          "sha256": "eb166f38f3a2002c75321599c326b7fcadd3f5996b950d1196bc906d8771ce02",
+          "bytes": 1455,
+          "payload": "payload.pass.json",
+          "expect": {
+            "verdict": "VERIFIED_VALID",
+            "gate_status": "PASS"
+          }
+        },
+        "gate_fail": {
+          "file": "receipt.gate_fail.json",
+          "sha256": "270a11770aad1f2190171a8d3ae75b6af7cceb90c393f8136dd8fe2b7b92c83c",
+          "bytes": 1469,
+          "payload": "payload.gate_fail.json",
+          "expect": {
+            "verdict": "VERIFIED_VALID",
+            "gate_status": "FAIL"
+          }
+        },
+        "tampered": {
+          "file": "receipt.tampered.json",
+          "sha256": "0f7c25f89c0d32abdfa947e5718a0c49e0293bb69d1680327675ab443dbbc7e6",
+          "bytes": 1469,
+          "payload": "payload.gate_fail.json",
+          "expect": {
+            "verdict": "SIGNATURE_INVALID",
+            "gate_status": null
+          }
+        },
+        "tampered_sig": {
+          "file": "receipt.tampered_sig.json",
+          "sha256": "fe2796194fe4e423bf3a4ed985f4cb658d41fed97a63b0161634b91c323bf16c",
+          "bytes": 1455,
+          "payload": "payload.pass.json",
+          "expect": {
+            "verdict": "SIGNATURE_INVALID",
+            "gate_status": null
+          }
+        }
+      },
+      "payloads": {
+        "payload.gate_fail.json": {
+          "sha256": "18d002f9b5aad04e0fc3745d4ba8aca0ba66f30bef697dfd41db7edcac342dfa",
+          "bytes": 1395
+        },
+        "payload.pass.json": {
+          "sha256": "220f7670dbfc9d5c293babc49369d07d961d4a9c5ea581d2213831ab35f7ee74",
+          "bytes": 1394
+        }
+      }
+    },
+    "testied": {
+      "receipts": {
+        "pass": {
+          "file": "receipt.pass.json",
+          "sha256": "9f10cba677bbd1b36d4bccf25fdd1f87c18c91989058f4a9eeff182655a3ee5f",
+          "bytes": 1316,
+          "payload": "payload.pass.json",
+          "expect": {
+            "verdict": "VERIFIED_VALID",
+            "gate_status": "PASS"
+          }
+        },
+        "gate_fail": {
+          "file": "receipt.gate_fail.json",
+          "sha256": "4a6e300252003686485837abf3c35dc5d773ec7287e7f740c809e67f352894fe",
+          "bytes": 1322,
+          "payload": "payload.gate_fail.json",
+          "expect": {
+            "verdict": "VERIFIED_VALID",
+            "gate_status": "FAIL"
+          }
+        },
+        "tampered": {
+          "file": "receipt.tampered.json",
+          "sha256": "b261ba19122e2ae7f3c24e8b6a64a9b06d36b9de37e7a9060e37562229776874",
+          "bytes": 1322,
+          "payload": "payload.gate_fail.json",
+          "expect": {
+            "verdict": "SIGNATURE_INVALID",
+            "gate_status": null
+          }
+        },
+        "tampered_sig": {
+          "file": "receipt.tampered_sig.json",
+          "sha256": "73aa56019658c690bcd976cb5f5a2599697147a9a2741b2e4fa1776cde3f7f84",
+          "bytes": 1316,
+          "payload": "payload.pass.json",
+          "expect": {
+            "verdict": "SIGNATURE_INVALID",
+            "gate_status": null
+          }
+        }
+      },
+      "payloads": {
+        "payload.gate_fail.json": {
+          "sha256": "bca5f6956becda962a1ba5fe8a5d98647143da874cf5889822f21cca994e7848",
+          "bytes": 1748
+        },
+        "payload.pass.json": {
+          "sha256": "d02fa2ee9e35f5474f3d591acaf79120cbfa652eb995b1ba9b0777a006e349c5",
+          "bytes": 1747
+        }
+      }
+    },
+    "corvel": {
+      "receipts": {
+        "pass": {
+          "file": "receipt.pass.json",
+          "sha256": "58a199b64975e67c037b3c17757a7f62c40d0da2275a48321b1cca393cbd8802",
+          "bytes": 1201,
+          "payload": "payload.pass.json",
+          "expect": {
+            "verdict": "VERIFIED_VALID",
+            "gate_status": "PASS"
+          }
+        },
+        "gate_fail": {
+          "file": "receipt.gate_fail.json",
+          "sha256": "41828ea25beef7b22d41feb5760564729e4f17aeec473f46bee8c0afd6300abe",
+          "bytes": 1221,
+          "payload": "payload.gate_fail.json",
+          "expect": {
+            "verdict": "VERIFIED_VALID",
+            "gate_status": "FAIL"
+          }
+        },
+        "tampered": {
+          "file": "receipt.tampered.json",
+          "sha256": "d24897e337ddef5a820be090212d7150b352ccdcc6ad326d2578cc7f3a59030a",
+          "bytes": 1221,
+          "payload": "payload.gate_fail.json",
+          "expect": {
+            "verdict": "SIGNATURE_INVALID",
+            "gate_status": null
+          }
+        },
+        "tampered_sig": {
+          "file": "receipt.tampered_sig.json",
+          "sha256": "935c506f6e1bd0f8b3e7747abe2ec538d42bc31ffe23d46d4579c2618d397a3e",
+          "bytes": 1201,
+          "payload": "payload.pass.json",
+          "expect": {
+            "verdict": "SIGNATURE_INVALID",
+            "gate_status": null
+          }
+        }
+      },
+      "payloads": {
+        "payload.gate_fail.json": {
+          "sha256": "096eeb3175b9e3df16dbd46e821e4e9c060a08dc74ab1cf0ac4f8c6e32753258",
+          "bytes": 683
+        },
+        "payload.pass.json": {
+          "sha256": "d769ef8619b0a0e7b039398012236487e8cf4cf4955b8669cc96e49ab02fd574",
+          "bytes": 659
+        }
+      }
+    },
+    "apostolus": {
+      "receipts": {
+        "pass": {
+          "file": "receipt.pass.json",
+          "sha256": "daddf04cfe8f0071135a840a03ad189d1636badc9f80a07196abafc927847814",
+          "bytes": 1167,
+          "payload": "payload.pass.json",
+          "expect": {
+            "verdict": "VERIFIED_VALID",
+            "gate_status": "PASS"
+          }
+        },
+        "gate_fail": {
+          "file": "receipt.gate_fail.json",
+          "sha256": "e0d3dcdb74f26d73eb8979bbf6d75a29bdd57db9ff89f6ad76f7a1b0c79b2430",
+          "bytes": 1212,
+          "payload": "payload.gate_fail.json",
+          "expect": {
+            "verdict": "VERIFIED_VALID",
+            "gate_status": "FAIL"
+          }
+        },
+        "tampered": {
+          "file": "receipt.tampered.json",
+          "sha256": "73ee0dc621e2080c9f0fe0d3d3418f200680aca2558215087fb347b4330d05b8",
+          "bytes": 1212,
+          "payload": "payload.gate_fail.json",
+          "expect": {
+            "verdict": "SIGNATURE_INVALID",
+            "gate_status": null
+          }
+        },
+        "tampered_sig": {
+          "file": "receipt.tampered_sig.json",
+          "sha256": "4d239962a51d2dcf43a0e380400e7e91c1b70383d0b47e683cb128249804acbb",
+          "bytes": 1167,
+          "payload": "payload.pass.json",
+          "expect": {
+            "verdict": "SIGNATURE_INVALID",
+            "gate_status": null
+          }
+        }
+      },
+      "payloads": {
+        "payload.gate_fail.json": {
+          "sha256": "d1b1849e51aa3cc169bca962215909d9bfda6eece29881cf9fb513f5937a0051",
+          "bytes": 1059
+        },
+        "payload.pass.json": {
+          "sha256": "35671c41c3d1ec12f670cf2626ca972f5524c58d422e1d5ab93cef1aeba5a4cb",
+          "bytes": 1236
+        }
+      }
+    },
+    "riscon-account": {
+      "receipts": {
+        "pass": {
+          "file": "receipt.pass.json",
+          "sha256": "0019281427ecaf0e0f174a0bbb7206daed7e6558d5c15dde284a69605474e20a",
+          "bytes": 1124,
+          "payload": "payload.pass.json",
+          "expect": {
+            "verdict": "VERIFIED_VALID",
+            "gate_status": "PASS"
+          }
+        },
+        "gate_fail": {
+          "file": "receipt.gate_fail.json",
+          "sha256": "2cdee1a958d723ca2486d89beee672e4526d1c06bf6f5967403e5664bafdf032",
+          "bytes": 1165,
+          "payload": "payload.gate_fail.json",
+          "expect": {
+            "verdict": "VERIFIED_VALID",
+            "gate_status": "FAIL"
+          }
+        },
+        "tampered": {
+          "file": "receipt.tampered.json",
+          "sha256": "4d5a1c1571421e2b295c083eaa5fec65237b7df4a4885d35342712ded474bfca",
+          "bytes": 1165,
+          "payload": "payload.gate_fail.json",
+          "expect": {
+            "verdict": "SIGNATURE_INVALID",
+            "gate_status": null
+          }
+        },
+        "tampered_sig": {
+          "file": "receipt.tampered_sig.json",
+          "sha256": "14c90ef2c53a6fc714e37364058c56cd21120cff0a495f58c5cd611eede4a034",
+          "bytes": 1124,
+          "payload": "payload.pass.json",
+          "expect": {
+            "verdict": "SIGNATURE_INVALID",
+            "gate_status": null
+          }
+        }
+      },
+      "payloads": {
+        "payload.gate_fail.json": {
+          "sha256": "cbbcb3fbb3650a9416c865ea28a17c4f1ee2422165ed7e92ab7d87a1a5428845",
+          "bytes": 703
+        },
+        "payload.pass.json": {
+          "sha256": "151c6817bb47c87012d3be4055891516fcfa6b888acdb6bd88c0e098f68c9134",
+          "bytes": 759
+        }
+      }
+    }
+  }
+}

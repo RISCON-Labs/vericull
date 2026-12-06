@@ -1,5 +1,5 @@
 // Browser UI controller for the real Emscripten 7.0.3 C++20/C11 WebAssembly kernel lab
-// (Core 24 v6.8, Core 21 SIMD128, Core 22 AAD) plus the clearly separated abbreviated JS
+// (Core 24 v6.8, Core 21 SIMD128 and Core 21 Rev 3, Core 22 AAD) plus the clearly separated abbreviated JS
 // synthetic PIT leak gatekeeper reference demo (Tab 4).
 import { runPitGatekeeperLab } from "./wstiger-pit-gatekeeper-lab.js";
 
@@ -49,6 +49,57 @@ export function formatPitCheckDetail(c, metrics, ko) {
   return ko
     ? `${c.detail} (통과 기준 p ≤ 0.10, 이동 ${shifts}회, 가장 작은 값 1/${shifts + 1})`
     : `${c.detail} (pass if p ≤ 0.10; ${shifts} shifts, smallest possible p = 1/${shifts + 1})`;
+}
+
+// Core 21 Rev 3 (frozen header, compiled WASM). `payload` is the worker answer: the engine's own
+// JSON result, SHA-256 of the frame and of the decoded bytes read back from WASM memory, and the
+// native M2 Max parity row pinned in SOURCE.json for the same (n, width, seed, fault), if any.
+// The verdict comes from the engine fields; the native comparison is reported next to it.
+export function core21Rev3Verdict(payload, faultMode) {
+  const r = payload.result;
+  const ref = payload.reference;
+  const fields = ["status", "compressed_bytes", "compressed_fnv1a64", "output_fnv1a64"];
+  const native = ref
+    ? (fields.every((k) => ref[k] === r[k]) && ref.frame_sha256 === payload.hashes.frame_sha256 && ref.output_sha256 === payload.hashes.output_sha256 ? "MATCH" : "DIFFERS")
+    : "NO_REFERENCE";
+  let verdict;
+  if (faultMode === 0) verdict = r.status === "ok" && r.roundtrip_exact === true && r.fault_detected === false ? "VERIFIED" : "FAILED";
+  else verdict = r.status === "rejected" && r.fault_detected === true && r.roundtrip_exact === false ? "REJECTED" : "MISSED";
+  return { verdict, native };
+}
+
+export function formatCore21Rev3(payload, faultMode, ko) {
+  const r = payload.result;
+  const h = payload.hashes;
+  const { verdict, native } = core21Rev3Verdict(payload, faultMode);
+  const faultText = faultMode === 1
+    ? (ko ? "압축 본문 1비트 반전" : "1-bit payload flip")
+    : faultMode === 2 ? (ko ? "블록 너비 33 변조" : "block width set to 33") : "";
+  const badge = verdict === "VERIFIED"
+    ? (ko ? "VERIFIED · Core 21 Rev 3 압축·복원 원본 일치" : "VERIFIED · Core 21 Rev 3 pack/unpack restores every value")
+    : verdict === "REJECTED"
+      ? (ko ? `REJECTED · ${faultText} 거부` : `REJECTED · ${faultText} rejected`)
+      : verdict === "MISSED" ? (ko ? `MISSED · ${faultText} 통과 (결함)` : `MISSED · ${faultText} passed (defect)`) : (ko ? "FAILED · 복원 불일치" : "FAILED · roundtrip mismatch");
+  const nativeLine = native === "MATCH"
+    ? (ko ? "네이티브 대조 : SOURCE.json의 M2 Max 네이티브 프레임·복원 SHA-256과 일치" : "Native parity : frame and decoded SHA-256 match the pinned M2 Max native row in SOURCE.json")
+    : native === "DIFFERS"
+      ? (ko ? "네이티브 대조 : 고정된 네이티브 값과 다름" : "Native parity : differs from the pinned native row")
+      : (ko ? "네이티브 대조 : 로컬 CSV 입력이라 고정 기준 없음 (입력 SHA-256과 복원 SHA-256 비교)" : "Native parity : local CSV input, no pinned row (input SHA-256 compared with decoded SHA-256)");
+  const lines = [
+    `[${badge}]`,
+    `WASM binary   : ${payload.wasmFile} (${payload.wasmBytes.toLocaleString()} B, simd=${r.simd_mode}, sha256=${payload.wasmSha256.slice(0, 16)}…)`,
+    (ko ? "입력         " : "Input         ") + `: n=${r.n_values.toLocaleString()} u32, bit_width=${r.bit_width}, fault_mode=${r.fault_mode}`,
+    (ko ? "압축         " : "Frame         ") + `: ${r.compressed_bytes.toLocaleString()} B, ratio=${r.compression_ratio.toFixed(3)}x, fnv1a64=${r.compressed_fnv1a64}`,
+    (ko ? "복원         " : "Decode        ") + `: status=${r.status}, roundtrip_exact=${r.roundtrip_exact}, fault_detected=${r.fault_detected}, fnv1a64=${r.output_fnv1a64}`,
+    `frame_sha256  : ${h.frame_sha256}`,
+    `output_sha256 : ${h.output_sha256}` + (h.input_sha256 ? ` (input ${h.input_sha256 === h.output_sha256 ? "=" : "≠"} ${h.input_sha256.slice(0, 16)}…)` : ""),
+    nativeLine,
+    (ko ? "이 기기 실측  " : "This device   ") + `: pack=${r.pack_ms.toFixed(3)} ms | unpack=${r.unpack_ms.toFixed(3)} ms`,
+    ko
+      ? "범위         : 브라우저 WASM은 기능·비트 일치 검증용입니다. 속도·압축률 비교는 네이티브 M2 Max·Zen 4 실측이며 이 기기 값이 아닙니다."
+      : "Scope         : this browser WASM run checks function and bit-exactness. Speed and ratio comparisons are native M2 Max / Zen 4 measurements, not this device.",
+  ];
+  return { verdict, native, text: lines.join("\n") };
 }
 
 function downloadText(filename, text, mime) {
@@ -151,6 +202,11 @@ function mountWasmLab() {
       user_agent: navigator.userAgent,
       result: payload.result,
     };
+    if (payload.hashes) {
+      latestReceipt.read_back_sha256 = payload.hashes;
+      latestReceipt.native_parity_reference = payload.reference || null;
+      latestReceipt.verdict = payload.verdict || null;
+    }
     if (payload.datasetFile && payload.datasetSha256) {
       latestReceipt.public_dataset = {
         file: payload.datasetFile,
@@ -362,6 +418,57 @@ function mountWasmLab() {
     }
   });
 
+  // ------------------------------------------------------------------- Tab 2, Rev 3 mode: frozen header
+  const c21Mode = root.querySelector("#lab-c21-mode");
+  const c21r3N = root.querySelector("#lab-c21r3-n");
+  const c21r3Width = root.querySelector("#lab-c21r3-width");
+  const c21r3Csv = root.querySelector("#lab-c21r3-csv");
+  const c21r3Out = root.querySelector("#lab-c21r3-out");
+  let rev3Values = null;
+
+  async function runC21Rev3(faultMode) {
+    if (!c21r3Out) return;
+    c21r3Out.className = "klab-out";
+    c21r3Out.textContent = ko ? "Core 21 Rev 3 WebAssembly 실행 중..." : "Running Core 21 Rev 3 WebAssembly...";
+    try {
+      const payload = rev3Values
+        ? await callWorker("core21_rev3_custom", { values: rev3Values, faultMode })
+        : await callWorker("core21_rev3_bench", { n: Number(c21r3N.value), width: Number(c21r3Width.value), seed: 17043, faultMode });
+      const shown = formatCore21Rev3(payload, faultMode, ko);
+      const good = (faultMode === 0 ? shown.verdict === "VERIFIED" : shown.verdict === "REJECTED") && shown.native !== "DIFFERS";
+      c21r3Out.className = "klab-out " + (faultMode === 0 && good ? "is-pass" : "is-fail");
+      c21r3Out.textContent = shown.text;
+      setReceipt("core21-rev3", { ...payload, verdict: { engine: shown.verdict, native_parity: shown.native } });
+    } catch (err) {
+      c21r3Out.className = "klab-out is-fail";
+      c21r3Out.textContent = `ERROR: ${err.message}`;
+    }
+  }
+
+  let rev3Ran = false;
+  function selectC21Mode(mode) {
+    root.querySelectorAll("[data-c21-mode]").forEach((block) => { block.hidden = block.getAttribute("data-c21-mode") !== mode; });
+    if (mode === "rev3" && !rev3Ran) { rev3Ran = true; runC21Rev3(0); }
+  }
+  c21Mode?.addEventListener("change", () => selectC21Mode(c21Mode.value));
+  root.querySelector("#lab-c21r3-run")?.addEventListener("click", () => runC21Rev3(0));
+  root.querySelector("#lab-c21r3-f1")?.addEventListener("click", () => runC21Rev3(1));
+  root.querySelector("#lab-c21r3-f2")?.addEventListener("click", () => runC21Rev3(2));
+  for (const sel of [c21r3N, c21r3Width]) {
+    sel?.addEventListener("change", () => { rev3Values = null; if (c21r3Csv) c21r3Csv.value = ""; runC21Rev3(0); });
+  }
+  c21r3Csv?.addEventListener("change", async () => {
+    const file = c21r3Csv.files?.[0];
+    if (!file) return;
+    try {
+      rev3Values = parseUint32Csv(await file.text());
+      await runC21Rev3(0);
+    } catch (err) {
+      c21r3Out.className = "klab-out is-fail";
+      c21r3Out.textContent = `CSV ERROR: ${err.message}`;
+    }
+  });
+
   // ------------------------------------------------------------------------- Tab 3: Core 22 AAD
   const c22Preset = root.querySelector("#lab-c22-preset");
   const c22Spot = root.querySelector("#lab-c22-spot");
@@ -480,7 +587,7 @@ function mountWasmLab() {
   tabs.forEach((btn) => {
     btn.addEventListener("click", () => {
       const k = btn.getAttribute("data-lab-tab");
-      if (k === "c21" && !c21Ran) { c21Ran = true; runC21(0); }
+      if (k === "c21" && !c21Ran) { c21Ran = true; if (c21Mode?.value === "rev3") selectC21Mode("rev3"); else runC21(0); }
       if (k === "c22" && !c22Ran) { c22Ran = true; runC22(0); }
       if (k === "pit" && !pitRan) { pitRan = true; runPit(false); }
     });

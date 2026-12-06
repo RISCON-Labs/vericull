@@ -32,7 +32,7 @@
 - [Security](https://vericull.risconlabs.com/security/): supply-chain evidence review in the browser and the security scope
 - [Security by business](https://vericull.risconlabs.com/cases/): what each RISCON Labs business has to prove and the check that covers it
 - [Vericull NTSB](https://vericull.risconlabs.com/ntsb/): AI incident investigation: log custody and scenario replay
-- [Vericull Domain](https://vericull.risconlabs.com/domainre/): reads a compiled Mach-O arm64 program inside the browser
+- [Vericull Domain](https://vericull.risconlabs.com/domainre/): reads a compiled Mach-O arm64 or stripped ELF64 AArch64 program inside the browser
 - [Vericull Domain: how it reads](https://vericull.risconlabs.com/domainre/how/): the readers, the grades and the seal
 - [Vericull Domain: measured record](https://vericull.risconlabs.com/domainre/record/): how often each grade was right on unseen programs
 - [Vericull Domain: scope and limits](https://vericull.risconlabs.com/domainre/limits/): what it reads and what it does not do
@@ -50,7 +50,7 @@
 - [보안](https://vericull.risconlabs.com/ko/security/): 브라우저에서 하는 공급망 근거 검토와 보안 범위
 - [사업별 보안](https://vericull.risconlabs.com/ko/cases/): 리스콘랩스 사업별 증명 요건과 담당 검사
 - [Vericull NTSB](https://vericull.risconlabs.com/ko/ntsb/): AI 사고조사: 로그 원본 보관과 시나리오 재현
-- [Vericull Domain](https://vericull.risconlabs.com/ko/domainre/): 컴파일된 Mach-O arm64 프로그램을 브라우저 안에서 분석합니다
+- [Vericull Domain](https://vericull.risconlabs.com/ko/domainre/): 컴파일된 Mach-O arm64·스트립된 ELF64 AArch64 프로그램을 브라우저 안에서 분석합니다
 - [Vericull Domain: 분석 방법](https://vericull.risconlabs.com/ko/domainre/how/): 분석기, 등급, 봉인
 - [Vericull Domain: 실측 기록](https://vericull.risconlabs.com/ko/domainre/record/): 처음 접한 프로그램에서 측정한 등급별 적중 빈도
 - [Vericull Domain: 범위와 한계](https://vericull.risconlabs.com/ko/domainre/limits/): 분석 범위와 미지원 범위

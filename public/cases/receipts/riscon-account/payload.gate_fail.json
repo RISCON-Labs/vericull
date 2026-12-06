@@ -1,0 +1,29 @@
+{
+  "audit_id": "RISCON-ACCOUNT-P20-001",
+  "session_cookie": {
+    "name": "__Host-riscon_session",
+    "http_only": false,
+    "secure": true,
+    "same_site": "Lax",
+    "domain": "risconlabs.com",
+    "path": "/",
+    "max_age_sec": 86400
+  },
+  "sites": [
+    {
+      "origin": "https://vericull.risconlabs.com",
+      "headers": {
+        "content-security-policy": "default-src 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY"
+      },
+      "scripts": [
+        {
+          "src": "/scripts/verifier-core.js",
+          "same_origin": true
+        }
+      ]
+    }
+  ]
+}

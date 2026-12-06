@@ -3790,3 +3790,66 @@ html.rav-scroll-lock {
   }
 }
 /* === WSTIGER INTERACTIVE KERNEL LAB END === */
+
+/* /cases/: tiered openness, in-card receipt re-verification, external triage and deep audit tables */
+.case-tier-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.case-tier {
+  padding: 16px 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+}
+
+.case-tier .heading-sm {
+  margin: 0 0 8px;
+}
+
+.case-verify {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.case-verify-title {
+  margin: 0 0 10px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.case-verify-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.case-verify-out:empty {
+  display: none;
+}
+
+.case-key-boundary code,
+.triage-hash {
+  overflow-wrap: anywhere;
+}
+
+.triage-table td,
+.deep-audit-table td {
+  vertical-align: top;
+}
+
+.deep-audit-table td {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+#vd-elf-holdout-ci th:first-child,
+#vd-elf-holdout-ci td:first-child,
+#vd-elf-holdout-table th:first-child,
+#vd-elf-holdout-table td:first-child {
+  min-width: 11rem;
+}

@@ -1,0 +1,16 @@
+{
+  "delivery_id": "CORVEL-RTL-P20-001",
+  "module_name": "corvel_q4_mac",
+  "delivered_rtl_sha256": "e7a486b88a95bc99ba53231dc2c9998c0eefffe07a6c3ba9374b85e365e0c86e",
+  "verified_rtl_sha256": "e7a486b88a95bc99ba53231dc2c9998c0eefffe07a6c3ba9374b85e365e0c86e",
+  "rtl_source": "module corvel_q4_mac(input clk, input rst_n, output reg done); always @(posedge clk) done <= rst_n; endmodule\n",
+  "spec_modules": [
+    "corvel_q4_mac"
+  ],
+  "delivered_modules": [
+    "corvel_q4_mac"
+  ],
+  "undocumented_logic_count": 0,
+  "customer_workload_confined": true,
+  "rtl_prover_receipt_sha256": "7fbd692b220f3e8d5b37a8c11a17ec039a9fe0a2eeed39726ae5618ddf60a86c"
+}

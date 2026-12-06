@@ -1,0 +1,466 @@
+{
+  "schema": "vericull.domainre-elf-v06-record.v1",
+  "engine": {
+    "name": "DomainRE",
+    "version": "0.6.0",
+    "format": "ELF64 little-endian AArch64",
+    "bundle_zip_sha256": "01debc38e9f60bcde9deaff1d95911b6dacce3ef3843aae9e0c707d47d292330"
+  },
+  "holdout": {
+    "binaries": 112,
+    "design": "7 open-source C/C++ projects never used in development (brotli, expat, jsoncpp, libtommath, libyaml, pcre2, zstd) x 2 compilers (GCC 13.3.0, Clang 18.1.3) x 4 optimisation levels (-O0, -O2, -O3, -Os) x 2 conditions (with and without .eh_frame), all stripped. Ground truth was taken from .symtab and DWARF before stripping; 0 boundary disagreements between the two.",
+    "truth_counts": {
+      "with_eh_frame": {
+        "starts": 23871,
+        "bounds": 23647
+      },
+      "no_eh_frame": {
+        "starts": 23668,
+        "bounds": 23444
+      }
+    },
+    "measured_with": "the command-line engine (LLVM decoder), on one Apple Silicon host, all tools re-run on the same hardware",
+    "interval": "95% paired bootstrap over projects (7 clusters, B=10,000, seed 20261204) of DomainRE F1 minus tool F1",
+    "tools": {
+      "domainre_v06": {
+        "label": "DomainRE v0.6.0 (command-line engine, LLVM decoder)",
+        "with_eh_frame": {
+          "ok_bins": 56,
+          "n_bins": 56,
+          "mean_seconds": 1.152,
+          "start": {
+            "tp": 23810,
+            "fp": 115,
+            "fn": 61,
+            "p": 0.995193,
+            "r": 0.997445,
+            "f1": 0.996318
+          },
+          "bound": {
+            "tp": 23535,
+            "fp": 166,
+            "fn": 112,
+            "p": 0.992996,
+            "r": 0.995264,
+            "f1": 0.994129
+          }
+        },
+        "no_eh_frame": {
+          "ok_bins": 56,
+          "n_bins": 56,
+          "mean_seconds": 1.046,
+          "start": {
+            "tp": 23604,
+            "fp": 91,
+            "fn": 64,
+            "p": 0.99616,
+            "r": 0.997296,
+            "f1": 0.996727
+          },
+          "bound": {
+            "tp": 23353,
+            "fp": 118,
+            "fn": 91,
+            "p": 0.994973,
+            "r": 0.996118,
+            "f1": 0.995545
+          }
+        }
+      },
+      "ghidra": {
+        "label": "Ghidra 12.2",
+        "with_eh_frame": {
+          "ok_bins": 56,
+          "n_bins": 56,
+          "mean_seconds": 21.251,
+          "start": {
+            "tp": 18895,
+            "fp": 387,
+            "fn": 4976,
+            "p": 0.979929,
+            "r": 0.791546,
+            "f1": 0.875721
+          },
+          "bound": {
+            "tp": 17888,
+            "fp": 1160,
+            "fn": 5759,
+            "p": 0.939101,
+            "r": 0.75646,
+            "f1": 0.837944
+          }
+        },
+        "no_eh_frame": {
+          "ok_bins": 56,
+          "n_bins": 56,
+          "mean_seconds": 21.388,
+          "start": {
+            "tp": 19901,
+            "fp": 462,
+            "fn": 3767,
+            "p": 0.977312,
+            "r": 0.84084,
+            "f1": 0.903954
+          },
+          "bound": {
+            "tp": 19598,
+            "fp": 529,
+            "fn": 3846,
+            "p": 0.973717,
+            "r": 0.835949,
+            "f1": 0.899589
+          }
+        }
+      },
+      "funprobe": {
+        "label": "FunProbe (ESEC/FSE 2023)",
+        "with_eh_frame": {
+          "ok_bins": 0,
+          "n_bins": 56,
+          "mean_seconds": 0.143,
+          "start": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 23871,
+            "p": 0.0,
+            "r": 0.0,
+            "f1": 0.0
+          },
+          "bound": null
+        },
+        "no_eh_frame": {
+          "ok_bins": 56,
+          "n_bins": 56,
+          "mean_seconds": 1.071,
+          "start": {
+            "tp": 22688,
+            "fp": 629,
+            "fn": 980,
+            "p": 0.973024,
+            "r": 0.958594,
+            "f1": 0.965755
+          },
+          "bound": null
+        }
+      },
+      "angr": {
+        "label": "angr 10.0.8 (CFGFast)",
+        "with_eh_frame": {
+          "ok_bins": 56,
+          "n_bins": 56,
+          "mean_seconds": 4.523,
+          "start": {
+            "tp": 23842,
+            "fp": 9525,
+            "fn": 29,
+            "p": 0.714538,
+            "r": 0.998785,
+            "f1": 0.833083
+          },
+          "bound": {
+            "tp": 22113,
+            "fp": 11030,
+            "fn": 1534,
+            "p": 0.6672,
+            "r": 0.935129,
+            "f1": 0.778764
+          }
+        },
+        "no_eh_frame": {
+          "ok_bins": 56,
+          "n_bins": 56,
+          "mean_seconds": 4.375,
+          "start": {
+            "tp": 21859,
+            "fp": 6495,
+            "fn": 1809,
+            "p": 0.770932,
+            "r": 0.923568,
+            "f1": 0.840375
+          },
+          "bound": {
+            "tp": 21457,
+            "fp": 6729,
+            "fn": 1987,
+            "p": 0.761264,
+            "r": 0.915245,
+            "f1": 0.831183
+          }
+        }
+      },
+      "rizin": {
+        "label": "rizin 0.9.1 (aaa)",
+        "with_eh_frame": {
+          "ok_bins": 56,
+          "n_bins": 56,
+          "mean_seconds": 2.247,
+          "start": {
+            "tp": 19970,
+            "fp": 1356,
+            "fn": 3901,
+            "p": 0.936416,
+            "r": 0.83658,
+            "f1": 0.883687
+          },
+          "bound": {
+            "tp": 17957,
+            "fp": 3010,
+            "fn": 5690,
+            "p": 0.856441,
+            "r": 0.759378,
+            "f1": 0.804994
+          }
+        },
+        "no_eh_frame": {
+          "ok_bins": 56,
+          "n_bins": 56,
+          "mean_seconds": 2.218,
+          "start": {
+            "tp": 19704,
+            "fp": 1298,
+            "fn": 3964,
+            "p": 0.938196,
+            "r": 0.832516,
+            "f1": 0.882203
+          },
+          "bound": {
+            "tp": 18239,
+            "fp": 2409,
+            "fn": 5205,
+            "p": 0.88333,
+            "r": 0.777982,
+            "f1": 0.827316
+          }
+        }
+      },
+      "objdump_prologue": {
+        "label": "objdump prologue baseline",
+        "with_eh_frame": {
+          "ok_bins": 56,
+          "n_bins": 56,
+          "mean_seconds": 0.28,
+          "start": {
+            "tp": 7495,
+            "fp": 884,
+            "fn": 16376,
+            "p": 0.894498,
+            "r": 0.313979,
+            "f1": 0.464806
+          },
+          "bound": {
+            "tp": 4253,
+            "fp": 4014,
+            "fn": 19394,
+            "p": 0.514455,
+            "r": 0.179854,
+            "f1": 0.266529
+          }
+        },
+        "no_eh_frame": {
+          "ok_bins": 56,
+          "n_bins": 56,
+          "mean_seconds": 0.239,
+          "start": {
+            "tp": 7333,
+            "fp": 885,
+            "fn": 16335,
+            "p": 0.89231,
+            "r": 0.309828,
+            "f1": 0.459951
+          },
+          "bound": {
+            "tp": 4123,
+            "fp": 3983,
+            "fn": 19321,
+            "p": 0.508636,
+            "r": 0.175866,
+            "f1": 0.261363
+          }
+        }
+      }
+    },
+    "bootstrap": {
+      "with_eh_frame": {
+        "ghidra": {
+          "start": {
+            "diff": 0.120596,
+            "ci95_lo": 0.083735,
+            "ci95_hi": 0.202355
+          },
+          "bound": {
+            "diff": 0.156185,
+            "ci95_lo": 0.089995,
+            "ci95_hi": 0.245358
+          }
+        },
+        "funprobe": {
+          "start": {
+            "diff": 0.996318,
+            "ci95_lo": 0.99118,
+            "ci95_hi": 0.998925
+          },
+          "bound": null
+        },
+        "angr": {
+          "start": {
+            "diff": 0.163235,
+            "ci95_lo": 0.04412,
+            "ci95_hi": 0.286747
+          },
+          "bound": {
+            "diff": 0.215365,
+            "ci95_lo": 0.048874,
+            "ci95_hi": 0.392249
+          }
+        },
+        "rizin": {
+          "start": {
+            "diff": 0.112631,
+            "ci95_lo": 0.078217,
+            "ci95_hi": 0.188077
+          },
+          "bound": {
+            "diff": 0.189135,
+            "ci95_lo": 0.135942,
+            "ci95_hi": 0.261828
+          }
+        },
+        "objdump_prologue": {
+          "start": {
+            "diff": 0.531511,
+            "ci95_lo": 0.491433,
+            "ci95_hi": 0.558898
+          },
+          "bound": {
+            "diff": 0.7276,
+            "ci95_lo": 0.692895,
+            "ci95_hi": 0.744177
+          }
+        }
+      },
+      "no_eh_frame": {
+        "ghidra": {
+          "start": {
+            "diff": 0.092773,
+            "ci95_lo": 0.066828,
+            "ci95_hi": 0.145381
+          },
+          "bound": {
+            "diff": 0.095956,
+            "ci95_lo": 0.069163,
+            "ci95_hi": 0.149902
+          }
+        },
+        "funprobe": {
+          "start": {
+            "diff": 0.030972,
+            "ci95_lo": 0.015506,
+            "ci95_hi": 0.067588
+          },
+          "bound": null
+        },
+        "angr": {
+          "start": {
+            "diff": 0.156352,
+            "ci95_lo": 0.065557,
+            "ci95_hi": 0.314404
+          },
+          "bound": {
+            "diff": 0.164362,
+            "ci95_lo": 0.069966,
+            "ci95_hi": 0.33282
+          }
+        },
+        "rizin": {
+          "start": {
+            "diff": 0.114525,
+            "ci95_lo": 0.079383,
+            "ci95_hi": 0.18967
+          },
+          "bound": {
+            "diff": 0.16823,
+            "ci95_lo": 0.133186,
+            "ci95_hi": 0.236589
+          }
+        },
+        "objdump_prologue": {
+          "start": {
+            "diff": 0.536776,
+            "ci95_lo": 0.497136,
+            "ci95_hi": 0.561474
+          },
+          "bound": {
+            "diff": 0.734182,
+            "ci95_lo": 0.699112,
+            "ci95_hi": 0.751996
+          }
+        }
+      }
+    },
+    "not_compared": "IDA Pro: IDA Free does not support AArch64 and no commercial licence was bought or run; only published literature values exist, which are not comparable to this holdout.",
+    "funprobe_note": "FunProbe crashed on 56/56 with_eh_frame binaries (B2R2 NotImplementedException on the AArch64 PAC CFI instruction DW_CFA_AARCH64_negate_ra_state, 0x2d), so its with_eh_frame F1 is 0 and that interval says nothing about accuracy. It reports starts only, so it has no bound score."
+  },
+  "browser_vs_command_line": {
+    "selection": "All O2 DEV entries for bzip2, cjson, cmark, zlib, both compilers and both EH conditions",
+    "elf_binaries": 16,
+    "micro": {
+      "capstone": {
+        "tp_s": 2014,
+        "fp_s": 0,
+        "fn_s": 0,
+        "tp_b": 1950,
+        "fp_b": 0,
+        "fn_b": 0,
+        "start_f1": 1.0,
+        "exact_bound_f1": 1.0
+      },
+      "llvm": {
+        "tp_s": 2014,
+        "fp_s": 0,
+        "fn_s": 0,
+        "tp_b": 1950,
+        "fp_b": 0,
+        "fn_b": 0,
+        "start_f1": 1.0,
+        "exact_bound_f1": 1.0
+      }
+    },
+    "decoder_text": {
+      "binary": "cjson__clang__O2__no_eh_frame",
+      "words": 6294,
+      "compared": [
+        "mnemonic",
+        "operands",
+        "direct_target"
+      ],
+      "elf_adapter_differences": 0,
+      "previous_mach_o_adapter_differences": 172
+    },
+    "macho_non_regression": {
+      "binaries": 3,
+      "full_report_hash_equal": 3
+    },
+    "browser_sample": {
+      "file": "cjson-aarch64.elf",
+      "bytes": 67784,
+      "sha256": "e479613f6783b7593589d4b85ac06d44ddbed17120ef0a754546811ddc36060d",
+      "counts": {
+        "tp_s": 123,
+        "fp_s": 0,
+        "fn_s": 0,
+        "tp_b": 119,
+        "fp_b": 0,
+        "fn_b": 0
+      },
+      "truth_starts": 123,
+      "truth_bounds": 119,
+      "previous_bundle_answer": "not-macho"
+    }
+  },
+  "sources_sha256": {
+    "holdout_summary": "89be554fb351577c8b2c258c3f1898950bf900f1b7d71c1c0b23c2b3af1b5182",
+    "capstone_parity": "092a7f220d2fd64aeb4704be63edc49448e4312e20eddace2ad20b3010c06351",
+    "decoder_text": "f4684f470d288088f58bb0c8aca72b2d649a87afbeb54e9344fd1dc2f57837af",
+    "browser_sample_check": "d6dfb56e456a3755b71d9a13d0be5688adc3a59cc20d01f0c1b59ab6495373c1"
+  }
+}

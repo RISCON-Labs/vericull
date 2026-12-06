@@ -78,9 +78,9 @@
           <section class="site-menu-section">
             <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL DOMAIN</span> 실행 파일 역설계</h2>
             <ul class="site-menu-list">
-              <li><a href="/ko/domainre/"><strong>분석기</strong><span>Mach-O arm64 프로그램을 브라우저 안에서 분석합니다. 파일은 브라우저 밖으로 전송되지 않습니다.</span></a></li>
+              <li><a href="/ko/domainre/"><strong>분석기</strong><span>Mach-O arm64·스트립된 ELF64 AArch64 프로그램을 브라우저 안에서 분석합니다. 파일은 브라우저 밖으로 전송되지 않습니다.</span></a></li>
               <li><a href="/ko/domainre/how/" aria-current="page"><strong>분석 방법</strong><span>분석기 네 가지와 등급 체계, 봉인 방식, 브라우저 실행 환경을 설명합니다.</span></a></li>
-              <li><a href="/ko/domainre/record/"><strong>실측 기록</strong><span>엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지 측정한 기록입니다.</span></a></li>
+              <li><a href="/ko/domainre/record/"><strong>실측 기록</strong><span>엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지, 그리고 ELF v0.6.0 홀드아웃 점수를 공개 도구 5종과 비교한 기록입니다.</span></a></li>
               <li><a href="/ko/domainre/limits/"><strong>범위와 한계</strong><span>분석 범위, 판정 유보 항목, 미지원 범위를 안내합니다.</span></a></li>
             </ul>
           </section>
@@ -147,6 +147,7 @@
             <tr><td data-label="분석기">스텁 테이블</td><td data-label="분석 대상">다른 라이브러리에 있는 함수를 호출할 때 거치는 작은 진입점입니다.</td></tr>
           </tbody></table>
           <p class="body-sm mt-8">명령줄에서 <span class="ko-keep">다섯 번</span>째 분석기로 쓰는 Ghidra는 브라우저 엔진에 포함되지 않습니다.</p>
+          <p class="body-sm mt-8">ELF 파일에서는 같은 네 역할을 .eh_frame(언와인드), 심볼 테이블, PLT 임포트 스텁에서 읽습니다. 스트립된 파일에는 심볼이 없으며 결과에 그 사실이 표시됩니다.</p>
 
           <h2 class="heading dom-gap">등급은 일치한 <span class="ko-keep">분석기 수</span>를 나타냅니다</h2>
           <table class="dom-table"><thead><tr><th scope="col">등급</th><th scope="col">뜻</th></tr></thead><tbody>

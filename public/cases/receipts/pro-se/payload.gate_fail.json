@@ -1,0 +1,88 @@
+{
+  "hearing_id": "PROSE-HEARING-P20-001",
+  "roles": [
+    {
+      "role": "judge",
+      "model_id": "deterministic-panel-judge",
+      "model_version": "2026.11",
+      "prompt_sha256": "9ac6541727f3a461eba2838016652543fb43f1e1b7ceaae588ece1865da5b1d5",
+      "allowed_scopes": [
+        "public_docket",
+        "joint_briefs"
+      ],
+      "accessed_scopes": [
+        "public_docket",
+        "joint_briefs"
+      ]
+    },
+    {
+      "role": "prosecutor",
+      "model_id": "deterministic-panel-pros",
+      "model_version": "2026.11",
+      "prompt_sha256": "d0ebd7a626309e107b48c6e811eee772c4803e578bcca8966cee098c4886fc5c",
+      "allowed_scopes": [
+        "public_docket",
+        "prosecution_sealed"
+      ],
+      "accessed_scopes": [
+        "public_docket",
+        "prosecution_sealed",
+        "defense_privileged"
+      ]
+    },
+    {
+      "role": "defense",
+      "model_id": "deterministic-panel-def",
+      "model_version": "2026.11",
+      "prompt_sha256": "7fbd692b220f3e8d5b37a8c11a17ec039a9fe0a2eeed39726ae5618ddf60a86c",
+      "allowed_scopes": [
+        "public_docket",
+        "defense_privileged"
+      ],
+      "accessed_scopes": [
+        "public_docket",
+        "defense_privileged"
+      ]
+    }
+  ],
+  "transcript_entries": [
+    {
+      "seq": 1,
+      "prev_entry_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "role": "judge",
+      "content_sha256": "9ac6541727f3a461eba2838016652543fb43f1e1b7ceaae588ece1865da5b1d5",
+      "entry_sha256": "7069b698fcee7c85500609e5144143077e6749c0d16e7c8de569b56443c8416b"
+    },
+    {
+      "seq": 2,
+      "prev_entry_sha256": "7069b698fcee7c85500609e5144143077e6749c0d16e7c8de569b56443c8416b",
+      "role": "prosecutor",
+      "content_sha256": "d0ebd7a626309e107b48c6e811eee772c4803e578bcca8966cee098c4886fc5c",
+      "entry_sha256": "cf8e00aef3f5800db9bdd555fe624de4da13ac96eecbd640b7c1eef9e3035f49"
+    },
+    {
+      "seq": 3,
+      "prev_entry_sha256": "cf8e00aef3f5800db9bdd555fe624de4da13ac96eecbd640b7c1eef9e3035f49",
+      "role": "defense",
+      "content_sha256": "7fbd692b220f3e8d5b37a8c11a17ec039a9fe0a2eeed39726ae5618ddf60a86c",
+      "entry_sha256": "d84bc07209c9772cf005dc23a9305e314240bd0c8d316bdcee27d4417fa4f25e"
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "STAT-01",
+      "source_sha256": "9ac6541727f3a461eba2838016652543fb43f1e1b7ceaae588ece1865da5b1d5",
+      "quote_present_in_source": true,
+      "status": "VERBATIM_VERIFIED"
+    },
+    {
+      "citation_id": "CASE-02",
+      "source_sha256": "d0ebd7a626309e107b48c6e811eee772c4803e578bcca8966cee098c4886fc5c",
+      "quote_present_in_source": true,
+      "status": "VERBATIM_VERIFIED"
+    }
+  ],
+  "simulated_ruling_marked": true,
+  "case_papers_confined": true,
+  "ntsb_escalation_ready": true
+}

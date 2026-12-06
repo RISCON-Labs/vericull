@@ -1,0 +1,12 @@
+{
+  "schema": "vericull.demo-verifier-pubkey.v1",
+  "key_scope": "ephemeral_offline_demo_verifier_key_not_production_publisher",
+  "is_production_publisher_key": false,
+  "production_publisher_public_key_hex": "418f3ba915d9efa93729d6db323f307b65ffdf476c7228247320542a2b17e03e",
+  "production_publisher_fingerprint_sha256": "01805aa7bbb121f13be7eb03b5a541b9ce474a46c4ed73e88a38f9474c976c09",
+  "demo_public_key_hex": "b96089ab88481e1da2013628e66d3264900160fb6d4cc9080c1db6389c0262bc",
+  "demo_public_key_fingerprint_sha256": "b52295c716cfa10093b6cc77fcb13174a2c5ad8e7c13a9a2833fc96e63b55ba7",
+  "algorithm": "Ed25519 (RFC 8032)",
+  "private_key_retained": false,
+  "note": "Ephemeral Ed25519 key generated strictly for offline verification demos of Vericull v5 Family Gate receipts; private seed deleted immediately after signing. Never claims to be the production publisher key."
+}

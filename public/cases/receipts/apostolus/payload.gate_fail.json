@@ -1,0 +1,36 @@
+{
+  "study_id": "APOSTOLUS-STUDY-P20-001",
+  "data_lock": {
+    "locked_at_utc": "2026-11-20T00:00:00Z",
+    "first_viewed_at_utc": "2026-11-21T00:00:00Z",
+    "dataset_sha256": "9ac6541727f3a461eba2838016652543fb43f1e1b7ceaae588ece1865da5b1d5"
+  },
+  "audit_modules": [
+    {
+      "path": "cog16/audit.py",
+      "ast_summary": {
+        "source_sha256": "646ba58f245d0ee162f77a9d1f6973c9b7d472a31aff4ebbf0036f7eda6f66e4",
+        "imports": [
+          {
+            "scope": "<module>",
+            "target": "hashlib"
+          },
+          {
+            "scope": "<module>",
+            "target": "solver_engine"
+          }
+        ],
+        "forbidden_refs": []
+      },
+      "allowed_local_module_level": [
+        "._contract"
+      ],
+      "allowed_local_function_scoped": {}
+    }
+  ],
+  "output_replay": {
+    "recorded_output_sha256": "d0ebd7a626309e107b48c6e811eee772c4803e578bcca8966cee098c4886fc5c",
+    "replayed_output_sha256": "d0ebd7a626309e107b48c6e811eee772c4803e578bcca8966cee098c4886fc5c"
+  },
+  "controlled_data_confined": true
+}

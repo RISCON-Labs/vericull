@@ -2,6 +2,7 @@
 //   - core24_qp.wasm    (Core 24 v6.8 Sparse LDL^T + Proximal Mehrotra IPM QP + C11 KKT Verifier)
 //   - core21_codec.wasm (Core 21 WASM SIMD128 Columnar Bit-Packing + Zone Map + Fused Range Scan)
 //   - core22_aad.wasm   (Core 22 Statement-Level Reverse-Mode AAD Tape + Asian Option Monte Carlo)
+//   - core21_rev3.wasm  (Core 21 Rev 3 frozen A2 sequential-delta header behind a C++20 wrapper; Tier 2, source closed)
 // Verifies every .wasm binary's SHA-256 against SOURCE.json before instantiating (fail-closed).
 
 const BASE = new URL("./", import.meta.url);
@@ -147,6 +148,49 @@ self.onmessage = async (event) => {
         self.postMessage({ id, ok: true, result, wasmFile: eng.wasmFile, wasmBytes: eng.wasmBytes, wasmSha256: eng.wasmSha256, compiler: eng.manifest.compiler });
       } finally {
         eng.instance._free(ptr);
+      }
+      return;
+    }
+    if (action === "core21_rev3_bench" || action === "core21_rev3_custom") {
+      // Core 21 Rev 3: the frozen A2 sequential-delta header behind a thin C++20 wrapper (core21_rev3.wasm).
+      // The frame and decoded bytes are read back from WASM memory and hashed here, so the page can
+      // compare them with the native M2 Max parity hashes pinned in SOURCE.json.
+      const eng = await getEngine("c21r3", "core21_rev3.mjs", "core21_rev3.wasm");
+      const inst = eng.instance;
+      const { n = 65536, width = 8, seed = 17043, faultMode = 0, values = null } = params || {};
+      let ptr = 0;
+      let result;
+      try {
+        if (action === "core21_rev3_custom") {
+          if (!(values instanceof Uint32Array) || values.length === 0) throw new Error("core21_rev3_custom needs a non-empty Uint32Array");
+          ptr = inst._malloc(values.length * 4);
+          inst.HEAPU32.set(values, ptr >>> 2);
+          result = callJson(inst, "c21r3_run_custom", ptr, values.length >>> 0, faultMode | 0);
+        } else {
+          result = callJson(inst, "c21r3_run_delta_bench", n >>> 0, width >>> 0, seed >>> 0, faultMode | 0);
+        }
+        if (result.status === "invalid_input") throw new Error("core21_rev3.wasm rejected the parameters (invalid_input)");
+        const frame = new Uint8Array(inst.HEAPU32.buffer, inst._c21r3_frame(), result.compressed_bytes).slice();
+        const decodedBytes = result.output_fnv1a64 === null ? 0 : result.n_values * 4;
+        const decoded = new Uint8Array(inst.HEAPU32.buffer, inst._c21r3_decoded(), decodedBytes).slice();
+        let inputSha256 = null;
+        if (action === "core21_rev3_custom") {
+          inputSha256 = await sha256Hex(new Uint8Array(values.buffer, values.byteOffset, values.byteLength).slice());
+        }
+        const hashes = {
+          frame_sha256: await sha256Hex(frame),
+          output_sha256: await sha256Hex(decoded),
+          input_sha256: inputSha256,
+        };
+        const reference = action === "core21_rev3_bench"
+          ? (eng.manifest.native_parity?.core21_rev3 || []).find((row) => row.n === (n >>> 0) && row.width === (width >>> 0) && row.seed === (seed >>> 0) && row.fault === (faultMode | 0)) || null
+          : null;
+        self.postMessage({
+          id, ok: true, result, hashes, reference,
+          wasmFile: eng.wasmFile, wasmBytes: eng.wasmBytes, wasmSha256: eng.wasmSha256, compiler: eng.manifest.compiler,
+        });
+      } finally {
+        if (ptr) inst._free(ptr);
       }
       return;
     }

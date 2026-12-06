@@ -78,9 +78,9 @@
           <section class="site-menu-section">
             <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL DOMAIN</span> 실행 파일 역설계</h2>
             <ul class="site-menu-list">
-              <li><a href="/ko/domainre/"><strong>분석기</strong><span>Mach-O arm64 프로그램을 브라우저 안에서 분석합니다. 파일은 브라우저 밖으로 전송되지 않습니다.</span></a></li>
+              <li><a href="/ko/domainre/"><strong>분석기</strong><span>Mach-O arm64·스트립된 ELF64 AArch64 프로그램을 브라우저 안에서 분석합니다. 파일은 브라우저 밖으로 전송되지 않습니다.</span></a></li>
               <li><a href="/ko/domainre/how/"><strong>분석 방법</strong><span>분석기 네 가지와 등급 체계, 봉인 방식, 브라우저 실행 환경을 설명합니다.</span></a></li>
-              <li><a href="/ko/domainre/record/"><strong>실측 기록</strong><span>엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지 측정한 기록입니다.</span></a></li>
+              <li><a href="/ko/domainre/record/"><strong>실측 기록</strong><span>엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지, 그리고 ELF v0.6.0 홀드아웃 점수를 공개 도구 5종과 비교한 기록입니다.</span></a></li>
               <li><a href="/ko/domainre/limits/" aria-current="page"><strong>범위와 한계</strong><span>분석 범위, 판정 유보 항목, 미지원 범위를 안내합니다.</span></a></li>
             </ul>
           </section>
@@ -142,13 +142,15 @@
           <h2 class="heading">지원 기능</h2>
           <ul class="dom-list">
             <li>단일 <span class="ko-keep">아키텍처·유니버설</span> Mach-O arm64 파일을 8MB까지 읽습니다. 유니버설 파일에서는 arm64 슬라이스를 추출해 읽고 그 사실을 표시합니다.</li>
+            <li>스트립된 little-endian ELF64 AArch64 파일(.text 구역 필요)을 8MB까지 흐름 엔진 0.6.0로 읽습니다.</li>
             <li>함수 시작 위치, 함수 간 호출, 점프 테이블, 그리고 설명하지 못한 항목을 보고합니다.</li>
             <li>600초가 지나면 멈추고 그때까지 확인한 내용을 보여 줍니다.</li>
           </ul>
           <h2 class="heading dom-gap">미지원 범위</h2>
           <ul class="dom-list">
             <li>디컴파일하지 않으며, 함수의 용도를 설명하지 않습니다.</li>
-            <li>ELF, PE, x86_64 코드는 읽지 않습니다.</li>
+            <li>PE 파일, <span class="ko-keep">32비트·big-endian</span> ELF, x86_64 코드는 읽지 않습니다.</li>
+            <li>ELF 시작 위치에는 등급별 실측 기록을 붙이지 않습니다. 등급 기록은 Mach-O로 보정했으므로 ELF 결과에는 등급마다 ‘측정 없음’이 표시됩니다.</li>
             <li>App Store에서 내려받은 상태처럼 코드가 암호화되어 저장된 앱은 읽지 못합니다.</li>
             <li>파일을 업로드하지 않으며, 페이지를 닫으면 아무것도 남기지 않습니다.</li>
           </ul>

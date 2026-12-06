@@ -77,9 +77,9 @@
           <section class="site-menu-section">
             <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL DOMAIN</span> Executable reverse engineering</h2>
             <ul class="site-menu-list">
-              <li><a href="/domainre/"><strong>Reader</strong><span>Read a Mach-O arm64 program in this browser. The file does not leave it.</span></a></li>
+              <li><a href="/domainre/"><strong>Reader</strong><span>Read a Mach-O arm64 or stripped ELF64 AArch64 program in this browser. The file does not leave it.</span></a></li>
               <li><a href="/domainre/how/"><strong>How it reads</strong><span>Four readers, the grades they give, the seal, and what runs in your browser.</span></a></li>
-              <li><a href="/domainre/record/"><strong>Measured record</strong><span>How often each grade was right, on programs the engine had never seen.</span></a></li>
+              <li><a href="/domainre/record/"><strong>Measured record</strong><span>How often each grade was right on programs the engine had never seen, and the ELF v0.6.0 held-out score against five public tools.</span></a></li>
               <li><a href="/domainre/limits/"><strong>Scope and limits</strong><span>What it reads, what it leaves open, and what it does not do.</span></a></li>
             </ul>
           </section>
@@ -127,7 +127,29 @@
         <p class="eyebrow">VERICULL · AI INCIDENT SECURITY · <span class="ember-inline">SOFTWARE, COMPANY AND DATA</span></p>
         <h1 class="subpage-title" id="cases-title">Security by business: what each RISCON line has to be able to prove.</h1>
         <p class="serif-lead">Vericull is security for AI incidents. RISCON Labs works where a wrong answer costs most: law, defence and national security, semiconductors and design, medicine, finance, personal data. Each business below rests on a promise that holds only if something can be proved. This page names the promise, what has to be provable, the check that covers it, and how far that check is built.</p>
-        <p class="body-sm mt-8" id="cases-count">9 businesses: 2 with a published record, 7 with a check in the suite, 0 defined and not yet built. For those 0, what is listed is what has to be built, not what exists.</p>
+        <p class="body-sm mt-8 case-toc" id="cases-toc">On this page: <a href="#case-tiers">tiered openness</a> · <a href="#wstiger-kernel-lab">WebAssembly kernels</a> · <a href="#case-receipts">receipt re-verification</a> · <a href="#case-galenos">GALENOS</a> · <a href="#case-sillok">Sillok</a> · <a href="#case-simul">SIMUL</a> · <a href="#external-triage">external triage ledger</a> · <a href="#deep-audit-tracks">deep audit tracks</a></p>
+        <p class="body-sm mt-8" id="cases-count">12 businesses: 5 with a published record, 7 with a check in the suite, 0 defined and not yet built. For those 0, what is listed is what has to be built, not what exists.</p>
+      </div>
+    </section>
+
+    <section class="dom-band" id="case-tiers" aria-labelledby="case-tiers-title">
+      <div class="wrap">
+        <p class="eyebrow">VERICULL · TIERED OPENNESS</p>
+        <h2 class="heading" id="case-tiers-title">What is open, what ships compiled, and what never leaves</h2>
+        <div class="case-tier-grid">
+          <article class="case-tier" id="tier-1">
+            <h3 class="heading-sm">Tier 1 · open source</h3>
+            <p class="body-sm">Verifiers and sealers, 100% source: the Vericull verifier in three runtimes (C11, Python, JavaScript), the independent Core 24 C11 KKT verifier, the four PQC tools, and the Sillok verification rules. Anyone can rebuild them and check our receipts without us.</p>
+          </article>
+          <article class="case-tier" id="tier-2">
+            <h3 class="heading-sm">Tier 2 · compiled, hash first</h3>
+            <p class="body-sm">SOTA and core engines ship as compiled .wasm or executables with their SHA-256 published first; the frozen source stays closed: Core 24 v6.8, Core 21 Rev 3, DomainRE v0.6.0, GALENOS C11 kernel. You run the real binary in this browser; we do not publish how it is built inside.</p>
+          </article>
+          <article class="case-tier" id="tier-3">
+            <h3 class="heading-sm">Tier 3 · zero bytes out</h3>
+            <p class="body-sm">Private source data and strategy never leave: 0 bytes are published. What is shown instead is the wall itself: the OS Seatbelt denial, HSM signing receipts over digests only, and BLOCK records when a gate refuses.</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -135,12 +157,12 @@
       <div class="wrap">
         <p class="eyebrow">WSTIGER · COMPILED C++20/C11 WEBASSEMBLY · <span class="ember-inline">DEVELOPED IN VERICULL</span></p>
         <h2 class="heading" id="klab-title">Run WSTiger's compiled C++20/C11 kernels directly in this browser</h2>
-        <p class="body-sm mt-8">The first three tabs run real .wasm binaries compiled with Emscripten 7.0.3 inside a Web Worker. Each binary is checked against its SHA-256 in SOURCE.json before it runs, and nothing is sent to a server. The fourth tab is not WebAssembly. It is an abbreviated JavaScript demo on synthetic data that ports only some of the leak gate's rules. The three engines are Core 24 v6.8 (Sparse LDLᵀ + Proximal Mehrotra IPM QP + independent C11 KKT verifier), Core 21 (WASM SIMD128 columnar bit-packing + zone map) and Core 22 (reverse-mode AAD tape).</p>
+        <p class="body-sm mt-8">The first three tabs run real .wasm binaries compiled with Emscripten 7.0.3 inside a Web Worker. Each binary is checked against its SHA-256 in SOURCE.json before it runs, and nothing is sent to a server. The fourth tab is not WebAssembly. It is an abbreviated JavaScript demo on synthetic data that ports only some of the leak gate's rules. The three engines are Core 24 v6.8 (Sparse LDLᵀ + Proximal Mehrotra IPM QP + independent C11 KKT verifier), Core 21 (WASM SIMD128 columnar bit-packing + zone map) and Core 22 (reverse-mode AAD tape). The Core 21 tab also has a Rev 3 mode: core21_rev3.wasm, compiled from the frozen sequential-delta header whose source is not published.</p>
 
         <div class="klab-shell">
           <div class="klab-tabs" role="tablist" aria-label="WSTiger WebAssembly kernels and PIT demo">
             <button type="button" class="klab-tab is-active" role="tab" aria-selected="true" data-lab-tab="c24">Core 24 v6.8 · Sparse IPM QP</button>
-            <button type="button" class="klab-tab" role="tab" aria-selected="false" data-lab-tab="c21">Core 21 · SIMD128 Bit-Pack</button>
+            <button type="button" class="klab-tab" role="tab" aria-selected="false" data-lab-tab="c21">Core 21 · SIMD128 / Rev 3</button>
             <button type="button" class="klab-tab" role="tab" aria-selected="false" data-lab-tab="c22">Core 22 · Reverse-Mode AAD</button>
             <button type="button" class="klab-tab" role="tab" aria-selected="false" data-lab-tab="pit">PIT Leak Gate · JS Demo</button>
           </div>
@@ -178,6 +200,15 @@
           </div>
 
           <div data-lab-panel="c21" hidden>
+            <div class="klab-controls">
+              <label class="klab-field">Core 21 engine
+                <select id="lab-c21-mode">
+                  <option value="simd" selected>Core 21 · SIMD128 bit-pack + zone map (public source)</option>
+                  <option value="rev3">Core 21 Rev 3 (SOTA Frozen Header · Compiled WASM)</option>
+                </select>
+              </label>
+            </div>
+            <div data-c21-mode="simd">
             <div class="klab-panel-head">
               <h3 class="klab-panel-title">Core 21: WASM SIMD128 Columnar Bit-Packing, Zone Map, and Tamper Detection</h3>
               <p class="klab-panel-desc">Compresses up to 1,048,576 uint32 market ticks (or your own local uint32 CSV) inside core21_codec.wasm (-msimd128), runs fused zone-map range filter and sum against an exact reference, and rejects zone-map tampering or 1-bit payload flips.</p>
@@ -202,6 +233,40 @@
               <button type="button" class="klab-btn klab-btn-fault" id="lab-c21-f2">Fault: flip 1 payload bit</button>
             </div>
             <pre class="klab-out" id="lab-c21-out" aria-live="polite"></pre>
+            </div>
+            <div data-c21-mode="rev3" hidden>
+            <div class="klab-panel-head">
+              <h3 class="klab-panel-title">Core 21 Rev 3: Frozen A2 Sequential-Delta Header, Compiled WASM (Tier 2)</h3>
+              <p class="klab-panel-desc">Runs core21_rev3.wasm (91,092 B, SHA-256 checked against SOURCE.json before it runs): packs a seeded u32 delta stream of 65,536 or 1,048,576 values at the chosen bit width, decodes it, and compares every value. The frame and decoded bytes are read back from WASM memory, hashed with SHA-256 and compared with the native Apple M2 Max row pinned in SOURCE.json. Two faults: a 1-bit payload flip (rejected by comparison with the input) and a block width set to 33 (rejected by the structural check). The frame carries no authenticated checksum.</p>
+            </div>
+            <div class="klab-controls">
+              <label class="klab-field">Values
+                <select id="lab-c21r3-n">
+                  <option value="65536" selected>65,536 (256 KiB)</option>
+                  <option value="1048576">1,048,576 (4 MiB)</option>
+                </select>
+              </label>
+              <label class="klab-field">Delta bit width
+                <select id="lab-c21r3-width">
+                  <option value="4">4</option>
+                  <option value="8" selected>8</option>
+                  <option value="12">12</option>
+                  <option value="16">16</option>
+                  <option value="20">20</option>
+                </select>
+              </label>
+              <label class="klab-field">Or local uint32 CSV
+                <input id="lab-c21r3-csv" class="klab-file" type="file" accept=".csv,.txt,text/csv,text/plain">
+              </label>
+            </div>
+            <div class="klab-actions">
+              <button type="button" class="klab-btn klab-btn-primary" id="lab-c21r3-run">Pack, decode & compare (Rev 3 .wasm)</button>
+              <button type="button" class="klab-btn klab-btn-fault" id="lab-c21r3-f1">Fault: flip 1 payload bit</button>
+              <button type="button" class="klab-btn klab-btn-fault" id="lab-c21r3-f2">Fault: block width 33</button>
+            </div>
+            <pre class="klab-out" id="lab-c21r3-out" aria-live="polite"></pre>
+            <p class="klab-note" id="lab-c21r3-scope">Boundary: this browser run checks function and bit-exactness only (simd_mode wasm-autovec-scalar). The speed result is native and pre-locked: on A2 sequential Delta decode (16M u32, widths 1-20) the 95% lower bound of the speed ratio was above 1.00 in all 12 cells, from 1.347x (AMD Zen 4 AVX-512 vs TurboPFor) to 3.840x (Apple M2 Max vs FastLanes), 20/20 widths won in each. Unfavourable, also native: compression ratio 3.31x against 3.69-3.81x for TurboPFor, simdcomp and FastPFor; on two real constant columns Core 21 ran at 0.91-0.93x of TurboPFor and simdcomp on Zen 4. Native and WASM matched byte for byte in 42/42 cases.</p>
+            </div>
           </div>
 
           <div data-lab-panel="c22" hidden>
@@ -259,8 +324,17 @@
             <button type="button" class="klab-btn" id="lab-receipt-dl" disabled>Download run receipt (.json)</button>
           </div>
 
-          <p class="klab-note">Provenance & boundary: these three .wasm binaries are compiled from unmodified C++20/C11 engine sources with Emscripten 7.0.3 (manifest: <a href="/cases/engines/SOURCE.json">/cases/engines/SOURCE.json</a>). Core 24 v6.8 ships as compiled .wasm/.mjs only (source unpublished); Portfolio Monte Carlo and Synthetic L2 Replay are also unpublished. Core 21 and Core 22 sources (plus core24_sparse LDLT/ADMM) live in <a href="https://github.com/RISCON-Labs/riscon-cpp-kernels-public" target="_blank" rel="noopener noreferrer">RISCON-Labs/riscon-cpp-kernels-public</a>. Real-data preset source: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener noreferrer">European Central Bank (ECB)</a> Euro foreign exchange reference rates (492 business days, 2025-01-03 to 2026-12-04; modified to daily log returns and ddof=1 sample covariance in ecb-fx-10-cov.json; no expected returns or signals). Timings reflect this browser device, not native server throughput. Native parity was measured on one Apple M2 Max arm64 build vs Node.js Emscripten 7.0.3: Core 24 and Core 21 matched bit-for-bit, while Core 22 matched price and spot delta bit-for-bit and differed elementwise on volatility/rate sensitivities (252 steps: 132/252 dvol up to 98 ULP / 1.5e-14 rel, 7/252 drate) due to Apple libm vs Emscripten musl sin/cos/exp. For Core 24, QP_VFY_OK certifies a KKT point within the shown tolerances (optimum only when P is PSD; near-equality rows with 0 < u - l <= 1e-12 * scale can shift gap by up to 1e-12 * scale * |y| / 2 per row). Uploaded CSV files stay in your browser memory. The fourth tab (PIT Leak Gate) is an abbreviated JavaScript demo on synthetic data, separate from the three compiled WebAssembly engines. The leak gate it ports from belongs to WSTiger, and the gate itself is unpublished.</p>
+          <p class="klab-note">Provenance & boundary: these .wasm binaries are compiled from unmodified C++20/C11 engine sources with Emscripten 7.0.3 (manifest: <a href="/cases/engines/SOURCE.json">/cases/engines/SOURCE.json</a>). Core 24 v6.8 and Core 21 Rev 3 ship as compiled .wasm/.mjs only (source unpublished; Rev 3 pins its frozen header and wrapper by SHA-256); Portfolio Monte Carlo and Synthetic L2 Replay are also unpublished. Core 21 and Core 22 sources (plus core24_sparse LDLT/ADMM) live in <a href="https://github.com/RISCON-Labs/riscon-cpp-kernels-public" target="_blank" rel="noopener noreferrer">RISCON-Labs/riscon-cpp-kernels-public</a>. Real-data preset source: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener noreferrer">European Central Bank (ECB)</a> Euro foreign exchange reference rates (492 business days, 2025-01-03 to 2026-12-04; modified to daily log returns and ddof=1 sample covariance in ecb-fx-10-cov.json; no expected returns or signals). Timings reflect this browser device, not native server throughput. Native parity was measured on one Apple M2 Max arm64 build vs Node.js Emscripten 7.0.3: Core 24 and Core 21 matched bit-for-bit, while Core 22 matched price and spot delta bit-for-bit and differed elementwise on volatility/rate sensitivities (252 steps: 132/252 dvol up to 98 ULP / 1.5e-14 rel, 7/252 drate) due to Apple libm vs Emscripten musl sin/cos/exp. For Core 24, QP_VFY_OK certifies a KKT point within the shown tolerances (optimum only when P is PSD; near-equality rows with 0 < u - l <= 1e-12 * scale can shift gap by up to 1e-12 * scale * |y| / 2 per row). Uploaded CSV files stay in your browser memory. The fourth tab (PIT Leak Gate) is an abbreviated JavaScript demo on synthetic data, separate from the three compiled WebAssembly engines. The leak gate it ports from belongs to WSTiger, and the gate itself is unpublished.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="dom-band" id="case-receipts" aria-labelledby="case-receipts-title">
+      <div class="wrap">
+        <p class="eyebrow">VERICULL · V5 FAMILY GATE RECEIPTS · <span class="ember-inline">ED25519 · WEBCRYPTO</span></p>
+        <h2 class="heading" id="case-receipts-title">Six business cards carry a signed receipt you can check here</h2>
+        <p class="body-sm mt-8">PRO SE, AEGIS, Testied, Corvel, APOSTOLUS and RISCON account each carry four receipts from the real vericull family-gate: a PASS, a signed GATE_FAIL for a rule violation, a body forged from FAIL to PASS, and a signature with one changed nibble. The buttons fetch them from this site, check each file against the SHA-256 manifest, then run three steps in the browser: Ed25519 over the JCS form (the same src/family-gates.js the Worker runs), the payload hash against the signed input_sha256, and the gate run again on the payload. A forged body or signature is rejected as SIGNATURE_INVALID.</p>
+        <p class="body-sm mt-8 case-key-boundary" id="case-receipts-manifest" data-sha256="1cc2f17a60cbdc68f33599115b2806e3deef5306189cfb9a99fa763a919505d6">Key boundary: these receipts are signed with an offline demonstration key, <code>b96089ab88481e1d…</code> (<code>is_production_publisher_key: false</code>, private seed deleted after signing). It is separate from the production publisher key <code>418f3ba9…</code>, which signs releases and never signed these. The payloads are deterministic Phase 20 reference and negative-control fixtures, not live customer data. Manifest: <a href="/cases/receipts/manifest.json">/cases/receipts/manifest.json</a> (SHA-256 <code>1cc2f17a60cbdc68…</code>).</p>
       </div>
     </section>
 
@@ -312,6 +386,11 @@
             </ul></dd>
             <dt>Covered by</dt><dd>v5 Family Gate (`pro-se`), sealed hearing transcript hash chain, role-scope isolation check, verbatim citation lock, and NTSB escalation.</dd>
           </dl>
+          <div class="case-verify" data-receipt-business="pro-se">
+            <p class="case-verify-title">Re-verify the signed <code>pro-se</code> v5 receipt in this browser: WebCrypto Ed25519, JCS, payload hash and gate replay. Offline demo key, not the production publisher key.</p>
+            <div class="case-verify-actions"><button type="button" class="klab-btn klab-btn-primary" data-receipt-kind="pass" disabled>Verify PASS receipt</button><button type="button" class="klab-btn" data-receipt-kind="gate_fail" disabled>Verify GATE_FAIL receipt</button><button type="button" class="klab-btn klab-btn-fault" data-receipt-kind="tampered" disabled>Body tamper (FAIL→PASS)</button><button type="button" class="klab-btn klab-btn-fault" data-receipt-kind="tampered_sig" disabled>Signature tamper</button></div>
+            <pre class="klab-out case-verify-out" aria-live="polite"></pre>
+          </div>
         </article>
         <article class="case-card" id="case-aegis">
           <p class="case-chips"><span class="case-field">Defence and strategy</span><span class="case-chip">Software</span><span class="case-chip">Data</span><span class="case-chip">Company</span><span class="case-state case-state-suite">In the suite</span></p>
@@ -329,12 +408,17 @@
             </ul></dd>
             <dt>Covered by</dt><dd>v5 Family Gate (`aegis`), guardrail-bound run receipts, deny-default zero-egress containment proof, rule ledger chain, station binary digest check, and NTSB link.</dd>
           </dl>
+          <div class="case-verify" data-receipt-business="aegis">
+            <p class="case-verify-title">Re-verify the signed <code>aegis</code> v5 receipt in this browser: WebCrypto Ed25519, JCS, payload hash and gate replay. Offline demo key, not the production publisher key.</p>
+            <div class="case-verify-actions"><button type="button" class="klab-btn klab-btn-primary" data-receipt-kind="pass" disabled>Verify PASS receipt</button><button type="button" class="klab-btn" data-receipt-kind="gate_fail" disabled>Verify GATE_FAIL receipt</button><button type="button" class="klab-btn klab-btn-fault" data-receipt-kind="tampered" disabled>Body tamper (FAIL→PASS)</button><button type="button" class="klab-btn klab-btn-fault" data-receipt-kind="tampered_sig" disabled>Signature tamper</button></div>
+            <pre class="klab-out case-verify-out" aria-live="polite"></pre>
+          </div>
         </article>
         <article class="case-card" id="case-wstiger">
           <p class="case-chips"><span class="case-field">Finance · Engine Research</span><span class="case-chip">Data</span><span class="case-chip">Software</span><span class="case-chip">Company</span><span class="case-state case-state-suite">In the suite</span></p>
           <h2 class="heading"><a href="https://wstiger.risconlabs.com/" target="_blank" rel="noopener noreferrer">WSTiger</a></h2>
           <dl class="case-facts">
-            <dt>The business</dt><dd>Financial research group designing and verifying core numerical and quantitative engines. Its asset line incorporates three C++20 kernels developed and verified in Vericull (riscon-cpp-kernels: Core 21 columnar bit-packing, Core 22 AAD tape differentiation, and Core 24 sparse LDLT proximal Mehrotra IPM QP) alongside portfolio Monte Carlo (RQMC and GPU), synthetic L2 order-book replay, and isolated financial-security research.</dd>
+            <dt>The business</dt><dd>Financial research group designing and verifying core numerical and quantitative engines. Its asset line incorporates C++20 kernels developed and verified in Vericull (riscon-cpp-kernels: Core 21 columnar bit-packing and its Rev 3 frozen sequential-delta header, Core 22 AAD tape differentiation, and Core 24 sparse LDLT proximal Mehrotra IPM QP) alongside portfolio Monte Carlo (RQMC and GPU), synthetic L2 order-book replay, and isolated financial-security research.</dd>
             <dt>The promise it rests on</dt><dd>Every engine build, benchmark, and research judgment is hash-locked before scoring, reproduces bit-for-bit across runs, and keeps financial security experiments inside an isolated lab.</dd>
             <dt>What has to be provable</dt>
             <dd><ul class="dom-list">
@@ -343,10 +427,13 @@
               <li>The engine build evaluated in benchmarks or deployed in production matches the tested artifact hash on file.</li>
               <li>Financial intrusion and cryptographic attack research runs only in an isolated lab on owned targets, with no live exchange orders, account keys, or trading credentials in code or logs.</li>
               <li>Signatures on long-kept engine benchmarks and records can be renewed when current cryptographic algorithms weaken.</li>
+              <li>A8b real exchange replay: NASDAQ ITCH 5.0 messages run at 207.27M and 217.69M events/s (medians of two 25,000-message samples, 31 measured trials each), with the book checksum exact on 13,423/13,423 passes. One Apple Silicon host only; Linux x86_64 is not measured.</li>
+              <li>A9 limit kept on record: the 256-level price grid dropped 24.02% of the regular-hours sample (6,005 of 25,000 messages, 93.46% of them ordinary deep quotes). Against an unclipped book the best quote differed in 0.82% of steps and the top 10 levels in 67.42%. Measured only; the engine was not changed.</li>
+              <li>M1 formal proof of the C11 KKT verifier: 21 Lean 4 theorems in exact rational arithmetic (no sorry, no native_decide). The same proofs found two defects on near-equality rows, a non-optimal point that passes and a KKT point that fails, both reproduced on the unmodified C. IEEE-754 rounding is not part of the model.</li>
             </ul></dd>
             <dt>Covered by</dt><dd>v5 Family Gate (`wstiger`) and Vericull engine verification: pre-outcome timestamp and benchmark-lock check, tested-build hash check, deterministic replay and negative fault-injection controls for riscon-cpp-kernels (Core 21, Core 22, Core 24 QP; CBMC formal records held internally), isolated-lab target allowlist, secret scan, and renewal chain check.</dd>
           </dl>
-          <p class="case-lab-jump"><a href="#wstiger-kernel-lab">Run Core 24 v6.8 · Core 21 SIMD128 · Core 22 AAD WebAssembly binaries in this browser →</a></p>
+          <p class="case-lab-jump"><a href="#wstiger-kernel-lab">Run Core 24 v6.8 · Core 21 SIMD128 · Core 21 Rev 3 · Core 22 AAD WebAssembly binaries in this browser →</a></p>
         </article>
         <article class="case-card" id="case-testied">
           <p class="case-chips"><span class="case-field">Medical records</span><span class="case-chip">Data</span><span class="case-chip">Software</span><span class="case-state case-state-suite">In the suite</span></p>
@@ -364,6 +451,11 @@
             </ul></dd>
             <dt>Covered by</dt><dd>v5 Family Gate (`testied`), external TSA independence check, prior-head rewrite detection, algorithm renewal chain, multi-copy archive hash check, and historical verifier binding.</dd>
           </dl>
+          <div class="case-verify" data-receipt-business="testied">
+            <p class="case-verify-title">Re-verify the signed <code>testied</code> v5 receipt in this browser: WebCrypto Ed25519, JCS, payload hash and gate replay. Offline demo key, not the production publisher key.</p>
+            <div class="case-verify-actions"><button type="button" class="klab-btn klab-btn-primary" data-receipt-kind="pass" disabled>Verify PASS receipt</button><button type="button" class="klab-btn" data-receipt-kind="gate_fail" disabled>Verify GATE_FAIL receipt</button><button type="button" class="klab-btn klab-btn-fault" data-receipt-kind="tampered" disabled>Body tamper (FAIL→PASS)</button><button type="button" class="klab-btn klab-btn-fault" data-receipt-kind="tampered_sig" disabled>Signature tamper</button></div>
+            <pre class="klab-out case-verify-out" aria-live="polite"></pre>
+          </div>
         </article>
         <article class="case-card" id="case-corvel">
           <p class="case-chips"><span class="case-field">Semiconductor design</span><span class="case-chip">Software</span><span class="case-chip">Data</span><span class="case-state case-state-suite">In the suite</span></p>
@@ -378,6 +470,27 @@
               <li>A customer&#x27;s workload stays with the customer.</li>
             </ul></dd>
             <dt>Covered by</dt><dd>Dry-Lab RTL Checks plus v5 Family Gate (`corvel`) signed RTL delivery receipt verifying delivered-vs-verified hash, declared modules, and workload confinement.</dd>
+          </dl>
+          <div class="case-verify" data-receipt-business="corvel">
+            <p class="case-verify-title">Re-verify the signed <code>corvel</code> v5 receipt in this browser: WebCrypto Ed25519, JCS, payload hash and gate replay. Offline demo key, not the production publisher key.</p>
+            <div class="case-verify-actions"><button type="button" class="klab-btn klab-btn-primary" data-receipt-kind="pass" disabled>Verify PASS receipt</button><button type="button" class="klab-btn" data-receipt-kind="gate_fail" disabled>Verify GATE_FAIL receipt</button><button type="button" class="klab-btn klab-btn-fault" data-receipt-kind="tampered" disabled>Body tamper (FAIL→PASS)</button><button type="button" class="klab-btn klab-btn-fault" data-receipt-kind="tampered_sig" disabled>Signature tamper</button></div>
+            <pre class="klab-out case-verify-out" aria-live="polite"></pre>
+          </div>
+        </article>
+        <article class="case-card" id="case-galenos">
+          <p class="case-chips"><span class="case-field">Medicine · clinical audit</span><span class="case-chip">Data</span><span class="case-chip">Software</span><span class="case-state case-state-published">Record published</span></p>
+          <h2 class="heading"><a href="https://galenos.risconlabs.com/" target="_blank" rel="noopener noreferrer">GALENOS</a></h2>
+          <dl class="case-facts">
+            <dt>The business</dt><dd>The medical research group whose calculation and audit assets Vericull develops and checks: 66 registered units (48 assessed), 28 of them at D5/L5, the galenos-c11-kernel reference kernel and 12 core clinical tracks. Vericull also holds the PhysioNet and data-API material on its behalf.</dd>
+            <dt>The promise it rests on</dt><dd>Every clinical number replays from a public cohort pinned by SHA-256, through an audit that does not import the solver, and no result is presented as cleared for patient care.</dd>
+            <dt>What has to be provable</dt>
+            <dd><ul class="dom-list">
+              <li>C11 reference kernel, release galenos-1.0.0+6dbdeaa5e3: 3-way bit-identical build, 518/518 ABI v2 vectors identical to 0 ULP across C11, Python, JavaScript and a clean-room build, CBMC 12/12 and Z3 13/13 source-pinned proofs, and an Azure SEV-SNP quote matched 764/764 with 5/5 negative controls rejected.</li>
+              <li>Data held under Vericull: the PhysioNet credential was applied for on 2026-11-23 and awaits final review. Models, features, thresholds and HOLD rules were locked by SHA-256 before any full MIMIC-IV access, with a 2,000-sample patient-clustered bootstrap planned. Raw data stays in a git-ignored folder (0 tracked files) and is never copied into a site.</li>
+              <li>Status NOT_CLEARED_DRY_LAB_ONLY: 0 prospective IRB trials, 0 external CRO runs, no physician sign-off, and every SOTA column stays not_met. D5 means independent blind checks of specification, replay and cohort, not clinical or commercial clearance.</li>
+              <li>Unfavourable results kept: omics11_63 (IPF lung transcriptome) stays D4/L5 after 3 blind D5 misses; the C11 kernel keeps a 24-hour blind miss (1,413/1,419, pk 394/400) next to its D5 pass; ecg11_36 kept a first-attempt miss before its second cohort passed; 4 files drifted from the signed release and wait for re-signing.</li>
+            </ul></dd>
+            <dt>Covered by</dt><dd>Vericull audit gates M1-M5 and G1-G4 on the 14 live solvers (solver-free AST isolation, patient isolation, KR/EN MFDS DUR parity, oracle-copy and constant-collapse rejection, output_hash replay), a five-site federated Merkle root, and Sigstore Rekor, FreeTSA, DigiCert RFC 3161 and Sillok anchors.</dd>
           </dl>
         </article>
         <article class="case-card" id="case-apostolus">
@@ -395,6 +508,11 @@
             </ul></dd>
             <dt>Covered by</dt><dd>v5 Family Gate (`apostolus`), pre-view data-lock check, static AST audit-vs-solver import separation check (7/7 modules verified on 2026-11-26), output replay hash check, and non-egress confirmation.</dd>
           </dl>
+          <div class="case-verify" data-receipt-business="apostolus">
+            <p class="case-verify-title">Re-verify the signed <code>apostolus</code> v5 receipt in this browser: WebCrypto Ed25519, JCS, payload hash and gate replay. Offline demo key, not the production publisher key.</p>
+            <div class="case-verify-actions"><button type="button" class="klab-btn klab-btn-primary" data-receipt-kind="pass" disabled>Verify PASS receipt</button><button type="button" class="klab-btn" data-receipt-kind="gate_fail" disabled>Verify GATE_FAIL receipt</button><button type="button" class="klab-btn klab-btn-fault" data-receipt-kind="tampered" disabled>Body tamper (FAIL→PASS)</button><button type="button" class="klab-btn klab-btn-fault" data-receipt-kind="tampered_sig" disabled>Signature tamper</button></div>
+            <pre class="klab-out case-verify-out" aria-live="polite"></pre>
+          </div>
         </article>
         <article class="case-card" id="case-riscon-account">
           <p class="case-chips"><span class="case-field">Personal data</span><span class="case-chip">Company</span><span class="case-chip">Data</span><span class="case-state case-state-suite">In the suite</span></p>
@@ -410,7 +528,90 @@
             </ul></dd>
             <dt>Covered by</dt><dd>v5 Family Gate (`riscon-account`): cookie flag/scope check, cross-site security header baseline audit, and external script SRI pinning. Live HEAD audit on 2026-11-26 found 4/8 origins compliant and 4/8 missing HSTS (tracked in Phase 20 report).</dd>
           </dl>
+          <div class="case-verify" data-receipt-business="riscon-account">
+            <p class="case-verify-title">Re-verify the signed <code>riscon-account</code> v5 receipt in this browser: WebCrypto Ed25519, JCS, payload hash and gate replay. Offline demo key, not the production publisher key.</p>
+            <div class="case-verify-actions"><button type="button" class="klab-btn klab-btn-primary" data-receipt-kind="pass" disabled>Verify PASS receipt</button><button type="button" class="klab-btn" data-receipt-kind="gate_fail" disabled>Verify GATE_FAIL receipt</button><button type="button" class="klab-btn klab-btn-fault" data-receipt-kind="tampered" disabled>Body tamper (FAIL→PASS)</button><button type="button" class="klab-btn klab-btn-fault" data-receipt-kind="tampered_sig" disabled>Signature tamper</button></div>
+            <pre class="klab-out case-verify-out" aria-live="polite"></pre>
+          </div>
         </article>
+        <article class="case-card" id="case-sillok">
+          <p class="case-chips"><span class="case-field">Cryptographic seal ledger</span><span class="case-chip">Data</span><span class="case-chip">Company</span><span class="case-state case-state-published">Record published</span></p>
+          <h2 class="heading"><a href="https://sillok.risconlabs.com/" target="_blank" rel="noopener noreferrer">Sillok</a></h2>
+          <dl class="case-facts">
+            <dt>The business</dt><dd>RISCON&#x27;s append-only commitment ledger. Directives, reports, predictions and their grading are hash-chained before the outcome is known, then anchored outside RISCON.</dd>
+            <dt>The promise it rests on</dt><dd>No row can be changed, removed or back-dated without the public chain, the timestamp tokens and the Bitcoin anchors disagreeing with it.</dd>
+            <dt>What has to be provable</dt>
+            <dd><ul class="dom-list">
+              <li>Verify run of 2026-12-06: 2,796/2,796 chain rows and vault records consistent; 4,866 RFC 3161 tokens from FreeTSA and DigiCert checked against roots pinned in code up to row 2,796, with 0 unanchored rows.</li>
+              <li>OpenTimestamps confirmed in Bitcoin block 978,945 up to row 2,786, and 13 SLH-DSA-SHAKE-192s post-quantum anchors since 2026-11-23. The Stage 2 crypto kernel checked the 13 signatures again on a 2,797-row replica.</li>
+              <li>Public check: sillok.risconlabs.com publishes only sequence, previous and line SHA-256, kind and time. Its Worker recomputes the chain link and line hash before it accepts a row and refuses a conflicting one. A line_sha256 printed on this page can be looked up in /api/chain.</li>
+              <li>Limits: the same verify run reported 1 error, an indexed OpenTimestamps file for row 2,296 that is missing. Actor and author fields are self-reported, not signed by a model identity. A timestamp bounds when a line existed, not when a judgment was made; backfilled rows cannot prove they were sealed before the event.</li>
+            </ul></dd>
+            <dt>Covered by</dt><dd>Vericull seal verification: chain recompute, RFC 3161 token check against pinned roots, OpenTimestamps and SLH-DSA anchor check, and the public SHA-256 portal at sillok.risconlabs.com.</dd>
+          </dl>
+        </article>
+        <article class="case-card" id="case-simul">
+          <p class="case-chips"><span class="case-field">Synthetic data</span><span class="case-chip">Data</span><span class="case-chip">Software</span><span class="case-chip">Company</span><span class="case-state case-state-published">Record published</span></p>
+          <h2 class="heading"><a href="https://simul.risconlabs.com/" target="_blank" rel="noopener noreferrer">SIMUL</a></h2>
+          <dl class="case-facts">
+            <dt>The business</dt><dd>Builds synthetic datasets from protected production data. The raw data stays behind an operating-system wall that the coordinating session cannot open.</dd>
+            <dt>The promise it rests on</dt><dd>A dataset leaves only when it passes every pre-registered gate. When it does not, the factory blocks it and signs nothing.</dd>
+            <dt>What has to be provable</dt>
+            <dd><ul class="dom-list">
+              <li>Seatbelt guard: a macOS kernel profile (SHA-256 3eb63efb…) denies the coordinator every read of the raw volume. 10/10 bypass tests were refused (direct read, stat, open, relative path, symlink, nested process, nested sandbox, write), and live runs of the Claude CLI and of Python got EPERM (errno 1).</li>
+              <li>Wide-20 under criteria v1.4 (SHA-256 8a61de35…, unchanged before and after the run): 12 of 13 database domains BLOCKED (9 with a minority attribute share under 0.20, 1 under 300 rows, 1 with exact row copies, 1 with re-identification margin and copies). 1 passed internally only, while the release bar needed 6 of 13, so 0 HSM signatures and 0 uploads were issued. 24/24 counterfactual checks passed and two runs gave the same 7 hashes.</li>
+              <li>Companion release prod-v3: Azure Key Vault RSA-HSM PS256 signature over a 32-byte digest only, verified with OpenSSL and stored in a private, versioned Blob container. Its review verdict is CONDITIONAL_ACCEPT, not ACCEPT.</li>
+              <li>Limits: the factory missed its own release bar; the coordinator guard took effect from the audit addendum onward (the main run relied on instructions plus OS network and read denial for the workers); the Blob container separates versions by path and has no storage-level WORM policy yet.</li>
+            </ul></dd>
+            <dt>Covered by</dt><dd>Fail-closed factory gates (minority share, exact copies, nearest-record distance, membership inference, attribute margin), the Seatbelt OS profile, and the digest-only HSM signing receipt.</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="dom-band" id="external-triage" aria-labelledby="external-triage-title">
+      <div class="wrap">
+        <p class="eyebrow">VERICULL · PUBLIC EXTERNAL TRIAGE LEDGER</p>
+        <h2 class="heading" id="external-triage-title">Open-source security triage, sealed before upstream answers</h2>
+        <p class="body-sm mt-8" id="external-triage-count">RESOLVED: 0 · PRE-SEALED OPEN: 4. Each verdict below was written into the Sillok ledger with RFC 3161 timestamps (FreeTSA and DigiCert) and an OpenTimestamps submission before the maintainers ruled. A verdict is graded once, when upstream decides, and a miss stays on this table.</p>
+        <table class="dom-table triage-table" id="external-triage-table">
+          <thead><tr><th scope="col">Case</th><th scope="col">Target</th><th scope="col">Language</th><th scope="col">Pre-sealed verdict</th><th scope="col">Sealed (UTC)</th><th scope="col">Grade by</th><th scope="col">line_sha256</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Case"><code>EXT-TRIAGE-001</code></td><td data-label="Target"><a href="https://github.com/anchore/grype/issues/3941" target="_blank" rel="noopener noreferrer">anchore/grype#3941</a></td><td data-label="Language">Go</td><td data-label="Pre-sealed verdict"><code>CONFIRMED_VULN</code></td><td data-label="Sealed (UTC)">2026-11-27T05:37:54Z</td><td data-label="Grade by">2026-12-04</td><td data-label="line_sha256"><code class="triage-hash" title="c79d75bfebcc2305453c7e9bbc0d2e715020bb97adb6771dab31624cc29fb3c4">c79d75bfebcc2305…</code></td><td data-label="Status"><code>PENDING_UPSTREAM · past grade-by date, upstream still open</code></td></tr>
+            <tr><td data-label="Case"><code>EXT-TRIAGE-002</code></td><td data-label="Target"><a href="https://github.com/rust-lang/cargo/issues/17853" target="_blank" rel="noopener noreferrer">rust-lang/cargo#17853</a></td><td data-label="Language">Rust</td><td data-label="Pre-sealed verdict"><code>CONFIRMED_VULN</code></td><td data-label="Sealed (UTC)">2026-12-06T01:13:16Z</td><td data-label="Grade by">2027-01-05</td><td data-label="line_sha256"><code class="triage-hash" title="55899bd1495887f21438bae6b19e6eb07593bc9511896166119403b3bc1e89e3">55899bd1495887f2…</code></td><td data-label="Status"><code>PENDING_UPSTREAM</code></td></tr>
+            <tr><td data-label="Case"><code>EXT-TRIAGE-003</code></td><td data-label="Target"><a href="https://github.com/anchore/grype/issues/3979" target="_blank" rel="noopener noreferrer">anchore/grype#3979</a></td><td data-label="Language">Go</td><td data-label="Pre-sealed verdict"><code>CONFIRMED_VULN</code></td><td data-label="Sealed (UTC)">2026-12-06T01:13:38Z</td><td data-label="Grade by">2027-01-05</td><td data-label="line_sha256"><code class="triage-hash" title="45d10458bdc43fc30d2628e270b54e7af82fb5833694343831c0c17a52bddb13">45d10458bdc43fc3…</code></td><td data-label="Status"><code>PENDING_UPSTREAM</code></td></tr>
+            <tr><td data-label="Case"><code>EXT-TRIAGE-004</code></td><td data-label="Target"><a href="https://github.com/valkey-io/valkey/pull/5756" target="_blank" rel="noopener noreferrer">valkey-io/valkey#5756</a></td><td data-label="Language">C</td><td data-label="Pre-sealed verdict"><code>PARTIAL_SCOPE</code></td><td data-label="Sealed (UTC)">2026-12-06T01:13:59Z</td><td data-label="Grade by">2027-01-05</td><td data-label="line_sha256"><code class="triage-hash" title="d2d724c3f82e42a1da67bbea85399f0ee7f47bc7af536c9e95e66e5b10ae195e">d2d724c3f82e42a1…</code></td><td data-label="Status"><code>PENDING_UPSTREAM</code></td></tr>
+          </tbody>
+        </table>
+        <details class="dom-files mt-8">
+          <summary>Full line_sha256 and commit_sha256 of each entry</summary>
+          <ul class="dom-list">
+            <li><code>EXT-TRIAGE-001</code> line_sha256 <code>c79d75bfebcc2305453c7e9bbc0d2e715020bb97adb6771dab31624cc29fb3c4</code> · commit_sha256 <code>4ce4db10038feca4eb009ed8140328285a89d3745f9467c1313172abab963612</code></li>
+            <li><code>EXT-TRIAGE-002</code> line_sha256 <code>55899bd1495887f21438bae6b19e6eb07593bc9511896166119403b3bc1e89e3</code> · commit_sha256 <code>d9e54eef741b44810b7fa45e79e114c39d5cabd6b42f342929aecfe5e3934b19</code></li>
+            <li><code>EXT-TRIAGE-003</code> line_sha256 <code>45d10458bdc43fc30d2628e270b54e7af82fb5833694343831c0c17a52bddb13</code> · commit_sha256 <code>acfca4a073870472d4f495639f8839ef4af9b6cd87209a47566a6814855c34d4</code></li>
+            <li><code>EXT-TRIAGE-004</code> line_sha256 <code>d2d724c3f82e42a1da67bbea85399f0ee7f47bc7af536c9e95e66e5b10ae195e</code> · commit_sha256 <code>1ec8fabd69d8959a9d23ed9a8eb75bf327af8a40f9fd94eb069754050fe6b376</code></li>
+          </ul>
+        </details>
+        <p class="body-sm mt-8">How to check: open https://sillok.risconlabs.com/api/chain and find the line_sha256. The portal shows only the sequence, hashes, kind and time; the text of the verdict stays private until it is graded. Ledger file: <a href="/cases/external-triage.json">/cases/external-triage.json</a>.</p>
+      </div>
+    </section>
+
+    <section class="dom-band" id="deep-audit-tracks" aria-labelledby="deep-audit-title">
+      <div class="wrap">
+        <p class="eyebrow">VERICULL · DEEP ENGINEERING AUDIT TRACKS · <span class="ember-inline">STAGE 2 LOCAL VERIFICATION + CLOUD OFFLOAD SPEC</span></p>
+        <h2 class="heading" id="deep-audit-title">Seven audit areas, six kernels, measured on one machine</h2>
+        <p class="body-sm mt-8">Cryptography, forensics, public sector, disaster, infrastructure, space and robot safety. Each kernel was compiled from source (C11, C++20, Z3) and run on normal and fault-injected input with exit code 0; the numbers below are those runs, the favourable ones next to the unfavourable ones. No cloud job was submitted or billed: the offload column is a specification with input hashes, time and cost caps, waiting for approval.</p>
+        <table class="dom-table deep-audit-table" id="deep-audit-table">
+          <thead><tr><th scope="col">Track</th><th scope="col">Measured locally</th><th scope="col">Unfavourable and limits</th><th scope="col">Cloud offload</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Track"><strong>01</strong> Cryptography: constant time and PQ seals</td><td data-label="Measured locally">C11 timing audit with AppleClang 21, -O2, arm64: 24,000 samples per function, Welch t = 1.556 and -1.827 for the safe compare and select, 2,339.911 for the early-exit compare. Sillok replica: 2,797-row chain and 13 daily SLH-DSA-SHAKE-192s signatures checked; a 1-byte ledger change, a 1-byte signature change and a re-signed external hash were all rejected.</td><td data-label="Unfavourable and limits">A timing PASS holds for this compiler, machine and input distribution only. The signatures cover up to row 2,786; the next 11 rows are checked by chain only, and the trust point is a local public key.</td><td data-label="Cloud offload">x86 and arm64 re-measurement, 10 minutes per host, up to $2 in total. Not run.</td></tr>
+            <tr><td data-label="Track"><strong>02</strong> Forensics: CVE pipeline</td><td data-label="Measured locally">Juliet test suite, 5 CWEs, 50 real files and 121 functions: TP 28, FP 3, FN 22, TN 68, precision 90.32%, recall 56.00%, F1 69.14%. All 1,814 CISA KEV entries joined to 419,565 EPSS rows.</td><td data-label="Unfavourable and limits">22 of 50 vulnerable functions were missed; CWE-121 and CWE-122 caught 1 of 10 each. Mutating 14 guards re-detected only 4 of 11. Running the target programs or checking installed patches is out of scope.</td><td data-label="Cloud offload">Full CVEfixes, OSV and NVD on a Seoul GPU, 8 to 24 hours, $34 to $82, cap $100. Awaiting approval; no GPU run.</td></tr>
+            <tr><td data-label="Track"><strong>03</strong> Public sector: accounting and procurement</td><td data-label="Measured locally">20 years of balance and gross-margin identities with 0 won residual; bid rates of 2 real Seoul openings; 12/12 normal and rigged controls as expected. A 1-won asset change was rejected; injected fake sales moved the Sloan ratio from 0.1210 to 0.8417; split orders of 19.9M won × 3 and a 3-firm, 6-round rotation were caught. Z3 5.3.3 returned the expected SAT and UNSAT on tax and single-source contract rules.</td><td data-label="Unfavourable and limits">Cash roll-forward and receivable ratios are unverified (opening and closing balances missing). The rotation check ran on a controlled award record, not on real collusion: the real tenders had too little input to judge.</td><td data-label="Cloud offload">Full CourtListener CSV structure check (33 files, 65.1 GB) on a Seoul CPU, 2 to 8 hours, cap $10. Not run.</td></tr>
+            <tr><td data-label="Track"><strong>04</strong> Disaster: catastrophe losses and policy wording</td><td data-label="Measured locally">GPD fit to 109 of 2,167 Copenhagen Re fire losses (1980-1990) over threshold 10: shape 0.497, scale 6.975, gradients under 5e-11. 100-year VaR 427.61 and TVaR 855.52 (million 1985 DKK). A Student-t copula gave 2.01x the Gaussian joint exceedance. Z3 returned UNSAT for conflict and for gaps in a test policy, and a SAT counterexample for each of 3 injected wording faults.</td><td data-label="Unfavourable and limits">The return levels extrapolate 11 years of data under a stationary Poisson model. The two regions and the capital are fault-injection settings; no real insolvency rate was measured.</td><td data-label="Cloud offload">CAT Monte Carlo split job, within the shared 2-hour, $12 cap. Not submitted.</td></tr>
+            <tr><td data-label="Track"><strong>05</strong> Infrastructure: power dispatch and steel roof</td><td data-label="Measured locally">Real Core 24 v6.8 C++20 solved IEEE 14-bus DC-OPF (MATPOWER 8.1 costs, PGLib lines): 259.000 MW at 7,642.59 USD/h with KKT gap 7.24e-13, line 1-2 outage at 8,151.87 USD/h; the separate C11 KKT verifier rejected a tampered flow and a dropped limit (code 6). A C11 direct-stiffness truss of 10 members: residuals under 1.5e-12, roller supports caught as a mechanism, a thin flat bar caught with buckling factor 0.115.</td><td data-label="Unfavourable and limits">Lossless DC model with MVA ratings used as MW limits; line limits are benchmark values. The EIA demand scaling uses two hours only and is not an annual peak. Pin-jointed elastic truss with effective length factor 1.</td><td data-label="Cloud offload">Sparse truss FEM worker, run locally at small size; cloud run within the shared $12 cap not submitted.</td></tr>
+            <tr><td data-label="Track"><strong>06</strong> Space and robot safety</td><td data-label="Measured locally">C11 J2 orbit integration (RK4, 5 s steps, 3 h): relative energy error 1.95e-12 and 1.67e-12; a 300 s step was rejected at 1.55e-3. In a close approach, shrinking the covariance by 0.2 cut the collision probability from 1.827e-3 to 2.993e-5, a 61.05x understatement the audit flags. Real Core 24 v6.8 solved a mobile-robot control-barrier QP at every 0.05 s step; the C11 KKT verifier passed 100/100 steps, minimum barrier +0.043299 m², and rejected a forged command (primal residual 0.6615).</td><td data-label="Unfavourable and limits">The encounter is a constructed pair, not catalogue data. Robot limits are a 2-D model; no cFS, F Prime or ROS 2 integration and no hardware test. KKT checks are within a floating-point tolerance of 1e-10.</td><td data-label="Cloud offload">Pre-screened satellite-pair JSONL worker, reproduced locally; full catalogue run not submitted.</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
   </main>
@@ -486,5 +687,6 @@
     </div>
   </footer>
   <script type="module" src="/scripts/wstiger-kernel-lab.js"></script>
+  <script type="module" src="/scripts/cases-receipt-verifier.js"></script>
 </body>
 </html>

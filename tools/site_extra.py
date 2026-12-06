@@ -4,12 +4,14 @@ page, and the explanatory pages of Vericull Domain. tools/render_pages.py suppli
 Each text is written as (English, Korean); L picks one."""
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import zipfile
 from pathlib import Path
 
-PUB = Path(__file__).resolve().parent.parent / "public"
+SITE = Path(__file__).resolve().parent.parent
+PUB = SITE / "public"
 DOMAIN_ENGINE = PUB / "domainre" / "engine" / "manifest.json"
 
 
@@ -137,13 +139,16 @@ CASES = [
       ("The program at a receiving station is the released one.", "수신 거점에서 구동되는 프로그램이 릴리스된 프로그램과 동일합니다.")],
      ("v5 Family Gate (`aegis`), guardrail-bound run receipts, deny-default zero-egress containment proof, rule ledger chain, station binary digest check, and NTSB link.", "v5 패밀리 게이트(`aegis`): 가드레일 설정 실행 영수증, 기본 거부(deny-default) 무유출 격리 증명, 규칙 원장 체인, 거점 바이너리 해시 대조, NTSB 연계."), "suite"),
     ("WSTiger", ("Finance · Engine Research", "금융 · 엔진 연구"), "https://wstiger.risconlabs.com/", ("data", "software", "company"),
-     ("Financial research group designing and verifying core numerical and quantitative engines. Its asset line incorporates three C++20 kernels developed and verified in Vericull (riscon-cpp-kernels: Core 21 columnar bit-packing, Core 22 AAD tape differentiation, and Core 24 sparse LDLT proximal Mehrotra IPM QP) alongside portfolio Monte Carlo (RQMC and GPU), synthetic L2 order-book replay, and isolated financial-security research.", "금융·수치 연산 엔진을 직접 설계하고 검증하는 금융연구그룹입니다. Vericull에서 개발·검증해 WSTiger 자산으로 편입한 riscon-cpp-kernels C++20 핵심 커널 3종(Core 21 컬럼형 비트 패킹, Core 22 AAD 테이프 미분, Core 24 Sparse LDLT Proximal Mehrotra IPM QP)과 포트폴리오 Monte Carlo(RQMC·GPU), 합성 L2 호가장 재생, 격리 금융보안 연구를 수행합니다."),
+     ("Financial research group designing and verifying core numerical and quantitative engines. Its asset line incorporates C++20 kernels developed and verified in Vericull (riscon-cpp-kernels: Core 21 columnar bit-packing and its Rev 3 frozen sequential-delta header, Core 22 AAD tape differentiation, and Core 24 sparse LDLT proximal Mehrotra IPM QP) alongside portfolio Monte Carlo (RQMC and GPU), synthetic L2 order-book replay, and isolated financial-security research.", "금융·수치 연산 엔진을 직접 설계하고 검증하는 금융연구그룹입니다. Vericull에서 개발·검증해 WSTiger 자산으로 편입한 riscon-cpp-kernels C++20 핵심 커널(Core 21 컬럼형 비트 패킹과 Rev 3 동결 순차 델타 헤더, Core 22 AAD 테이프 미분, Core 24 Sparse LDLT Proximal Mehrotra IPM QP)과 포트폴리오 Monte Carlo(RQMC·GPU), 합성 L2 호가장 재생, 격리 금융보안 연구를 수행합니다."),
      ("Every engine build, benchmark, and research judgment is hash-locked before scoring, reproduces bit-for-bit across runs, and keeps financial security experiments inside an isolated lab.", "엔진 빌드와 벤치마크, 연구 판단은 채점 전에 해시로 잠그고 재실행에서 비트 단위로 일치하며, 보안 실험은 격리된 실험실 밖으로 나가지 않습니다."),
      [("Core 21 (bit-packing) and Core 22 (AAD) sources live in RISCON-Labs/riscon-cpp-kernels-public (alongside core24_sparse LDLT/ADMM); Core 24 v6.8 IPM QP, Portfolio Monte Carlo, Synthetic L2 Replay, and CBMC formal records remain unpublished.", "Core 21(비트 패킹)·Core 22(AAD)와 core24_sparse(LDLT·ADMM) 원본은 RISCON-Labs/riscon-cpp-kernels-public에 공개되어 있으며, Core 24 v6.8 IPM QP·포트폴리오 Monte Carlo·합성 L2 호가장 재생과 CBMC 형식 검증 기록은 미공개로 내부 보관합니다."),
       ("Pre-locked benchmark manifests and research ledgers fix inputs, baselines, and scoring rules before execution and are not edited afterwards.", "벤치마크 매니페스트와 연구 원장은 실행 전에 입력·비교 대상·채점 규칙을 확정해 봉인하고 이후 수정하지 않습니다."),
       ("The engine build evaluated in benchmarks or deployed in production matches the tested artifact hash on file.", "벤치마크와 운영에 쓰는 엔진 빌드는 시험 기록이 남은 산출물 해시와 일치합니다."),
       ("Financial intrusion and cryptographic attack research runs only in an isolated lab on owned targets, with no live exchange orders, account keys, or trading credentials in code or logs.", "금융 침해와 암호 공격 연구는 소유 대상이 있는 격리 실험실에서만 수행하며, 계좌·거래소 키나 실주문 자격은 코드와 로그에 넣지 않습니다."),
-      ("Signatures on long-kept engine benchmarks and records can be renewed when current cryptographic algorithms weaken.", "장기 보관하는 엔진 검증 기록의 서명은 현재 암호 알고리즘이 약화되면 갱신할 수 있습니다.")],
+      ("Signatures on long-kept engine benchmarks and records can be renewed when current cryptographic algorithms weaken.", "장기 보관하는 엔진 검증 기록의 서명은 현재 암호 알고리즘이 약화되면 갱신할 수 있습니다."),
+      ("A8b real exchange replay: NASDAQ ITCH 5.0 messages run at 207.27M and 217.69M events/s (medians of two 25,000-message samples, 31 measured trials each), with the book checksum exact on 13,423/13,423 passes. One Apple Silicon host only; Linux x86_64 is not measured.", "A8b 실제 거래소 재생: NASDAQ ITCH 5.0 메시지를 초당 2억 727만·2억 1,769만 건(207.27M, 217.69M events/s)으로 처리했고(25,000건 표본 2개의 중간값, 표본마다 31회 측정) 호가장 checksum은 13,423/13,423회 모두 일치했습니다. Apple Silicon 장비 1대에서만 측정했고 Linux x86_64는 측정하지 않았습니다."),
+      ("A9 limit kept on record: the 256-level price grid dropped 24.02% of the regular-hours sample (6,005 of 25,000 messages, 93.46% of them ordinary deep quotes). Against an unclipped book the best quote differed in 0.82% of steps and the top 10 levels in 67.42%. Measured only; the engine was not changed.", "A9 한계 기록: 256단계 가격 격자가 정규장 표본의 24.02%(25,000건 중 6,005건, 그중 93.46%는 일반 원거리 호가)를 버렸습니다. 자르지 않은 호가장과 비교하면 최우선 호가는 0.82%, 상위 10단계는 67.42%의 단계에서 차이가 났습니다. 측정만 했고 엔진은 고치지 않았습니다."),
+      ("M1 formal proof of the C11 KKT verifier: 21 Lean 4 theorems in exact rational arithmetic (no sorry, no native_decide). The same proofs found two defects on near-equality rows, a non-optimal point that passes and a KKT point that fails, both reproduced on the unmodified C. IEEE-754 rounding is not part of the model.", "M1 C11 KKT 검증기 형식 증명: 정확한 유리수 연산으로 Lean 4 정리 21개를 닫았습니다(sorry·native_decide 없음). 같은 증명에서 등식에 가까운 행의 결함 2가지(최적이 아닌 점의 통과, KKT 점의 거부)를 찾았고 수정 전 C 코드에서 둘 다 재현했습니다. IEEE-754 반올림은 모델에 넣지 않았습니다.")],
      ("v5 Family Gate (`wstiger`) and Vericull engine verification: pre-outcome timestamp and benchmark-lock check, tested-build hash check, deterministic replay and negative fault-injection controls for riscon-cpp-kernels (Core 21, Core 22, Core 24 QP; CBMC formal records held internally), isolated-lab target allowlist, secret scan, and renewal chain check.", "v5 패밀리 게이트(`wstiger`) 및 Vericull 엔진 검증: 실행 전 시각·벤치마크 잠금 검사, 시험 빌드 해시 대조, riscon-cpp-kernels(Core 21·22·24 QP) 결정론적 재현 및 부정 대조 검증(CBMC 형식 검증 기록은 내부 보관), 격리 실험실 대상 허용 목록, 비밀값 검사, 서명 갱신 확인."), "suite"),
     ("Testied", ("Medical records", "의무기록"), "https://testied.risconlabs.com/", ("data", "software"),
      ("Seals medical records as they are made. The records have to stay provable for as long as they are kept, which is permanently.", "의무기록을 작성하는 즉시 봉인합니다. 의무기록은 영구 보관 대상이므로, 보관 기간 내내 증명 가능한 상태를 유지해야 합니다."),
@@ -161,6 +166,14 @@ CASES = [
       ("No logic is present that the specification does not account for.", "명세로 설명되지 않는 로직이 포함되어 있지 않습니다."),
       ("A customer's workload stays with the customer.", "고객의 워크로드는 외부로 반출되지 않고 고객 환경에만 머뭅니다.")],
      ("Dry-Lab RTL Checks plus v5 Family Gate (`corvel`) signed RTL delivery receipt verifying delivered-vs-verified hash, declared modules, and workload confinement.", "Dry-Lab RTL 검사와 v5 패밀리 게이트(`corvel`) 서명 전달 영수증: 전달·검증 RTL 해시 대조, 미명세 모듈 차단, 고객 워크로드 격리 확인."), "suite"),
+    ("GALENOS", ("Medicine · clinical audit", "의료 · 임상 감사"), "https://galenos.risconlabs.com/", ("data", "software"),
+     ("The medical research group whose calculation and audit assets Vericull develops and checks: 66 registered units (48 assessed), 28 of them at D5/L5, the galenos-c11-kernel reference kernel and 12 core clinical tracks. Vericull also holds the PhysioNet and data-API material on its behalf.", "Vericull이 계산·감사 자산을 개발하고 검증하는 의료 연구 그룹입니다. 등록 단위 66개(평가 48개) 가운데 28개가 D5/L5이며, C11 참조 커널(galenos-c11-kernel)과 핵심 임상 과제 12개가 들어 있습니다. PhysioNet과 자료 API로 받는 자료도 Vericull이 맡아 관리합니다."),
+     ("Every clinical number replays from a public cohort pinned by SHA-256, through an audit that does not import the solver, and no result is presented as cleared for patient care.", "모든 임상 수치는 SHA-256으로 고정한 공개 코호트에서 풀이 코드를 쓰지 않는 감사로 다시 계산되며, 어떤 결과도 진료용으로 승인된 것처럼 제시하지 않습니다."),
+     [("C11 reference kernel, release galenos-1.0.0+6dbdeaa5e3: 3-way bit-identical build, 518/518 ABI v2 vectors identical to 0 ULP across C11, Python, JavaScript and a clean-room build, CBMC 12/12 and Z3 13/13 source-pinned proofs, and an Azure SEV-SNP quote matched 764/764 with 5/5 negative controls rejected.", "C11 참조 커널(릴리스 galenos-1.0.0+6dbdeaa5e3): 3중 비트 동일 빌드, ABI v2 벡터 518/518개가 C11·Python·JavaScript·clean-room 구현에서 0 ULP로 일치, 소스에 고정한 CBMC 12/12·Z3 13/13 증명, Azure SEV-SNP 인용값 764/764 일치와 음성 대조 5/5 거부."),
+      ("Data held under Vericull: the PhysioNet credential was applied for on 2026-11-23 and awaits final review. Models, features, thresholds and HOLD rules were locked by SHA-256 before any full MIMIC-IV access, with a 2,000-sample patient-clustered bootstrap planned. Raw data stays in a git-ignored folder (0 tracked files) and is never copied into a site.", "Vericull이 맡은 자료: PhysioNet 자격은 2026-11-23에 신청해 최종 검토를 기다리고 있습니다. MIMIC-IV 전체 자료를 열기 전에 모델·특징·임계값·HOLD 규칙을 SHA-256으로 잠금 처리했고, 환자 단위 부트스트랩 2,000회를 미리 정했습니다. 원자료는 git에서 제외한 폴더(추적 파일 0개)에만 두고 사이트로 옮기지 않습니다."),
+      ("Status NOT_CLEARED_DRY_LAB_ONLY: 0 prospective IRB trials, 0 external CRO runs, no physician sign-off, and every SOTA column stays not_met. D5 means independent blind checks of specification, replay and cohort, not clinical or commercial clearance.", "상태는 NOT_CLEARED_DRY_LAB_ONLY입니다. 전향적 IRB 임상 0건, 외부 CRO 실행 0건, 의사 서명 없음이며 SOTA 열은 모두 not_met입니다. D5는 명세·재현·코호트를 독립적으로 블라인드 검사했다는 뜻이며 임상·상업 승인이 아닙니다."),
+      ("Unfavourable results kept: omics11_63 (IPF lung transcriptome) stays D4/L5 after 3 blind D5 misses; the C11 kernel keeps a 24-hour blind miss (1,413/1,419, pk 394/400) next to its D5 pass; ecg11_36 kept a first-attempt miss before its second cohort passed; 4 files drifted from the signed release and wait for re-signing.", "불리한 기록도 공개합니다: omics11_63(특발성 간질성 폐 질환 전사체)은 블라인드 D5 시험 3회를 모두 놓쳐 D4/L5에 머뭅니다. C11 커널은 D5 통과와 함께 24시간 블라인드 시험 미달(1,413/1,419, pk 394/400)을 함께 공개합니다. ecg11_36은 1차 시도 미달을 남긴 뒤 두 번째 코호트에서 통과했습니다. 서명 릴리스 이후 달라진 파일 4개는 다시 서명할 때까지 대기합니다.")],
+     ("Vericull audit gates M1-M5 and G1-G4 on the 14 live solvers (solver-free AST isolation, patient isolation, KR/EN MFDS DUR parity, oracle-copy and constant-collapse rejection, output_hash replay), a five-site federated Merkle root, and Sigstore Rekor, FreeTSA, DigiCert RFC 3161 and Sillok anchors.", "운영 중인 풀이 14개에 대한 Vericull 감사 관문 M1–M5·G1–G4(풀이 코드와 분리된 AST 검사, 환자 격리, 한·영 식약처 DUR 일치, 정답 복사·상수 출력 거부, output_hash 재현), 5개 사이트 연합 Merkle 루트, Sigstore Rekor·FreeTSA·DigiCert RFC 3161·실록 고정."), "published"),
     ("APOSTOLUS", ("Health research", "보건의료 연구"), "https://apostolus.risconlabs.com/analyses/", ("data", "software"),
      ("Twelve health research projects whose results have to survive a replay.", "분석 결과를 다시 실행해도 동일하게 재현되어야 하는 보건의료 연구 과제 열두 개를 다룹니다."),
      ("A test set was locked before anyone saw it, and an audit does not depend on the code it audits.", "시험 세트는 누구도 열람하기 전에 잠금 처리했고, 감사는 대상 코드에 의존하지 않습니다."),
@@ -176,6 +189,22 @@ CASES = [
       ("Every site sends the same baseline protections.", "모든 사이트가 동일한 기본 보호 헤더를 전송합니다."),
       ("No site loads code it cannot pin.", "어느 사이트도 고정할 수 없는 코드는 불러오지 않습니다.")],
      ("v5 Family Gate (`riscon-account`): cookie flag/scope check, cross-site security header baseline audit, and external script SRI pinning. Live HEAD audit on 2026-11-26 found 4/8 origins compliant and 4/8 missing HSTS (tracked in Phase 20 report).", "v5 패밀리 게이트(`riscon-account`): 세션 쿠키 속성·범위 검사, 사이트 공통 보안 헤더 기준 감사, 외부 스크립트 SRI 고정 검사. 2026-11-26 실측에서 8개 도메인 중 4개가 기준을 충족했고 4개는 HSTS 헤더가 비어 있어 Phase 20 보고서에 기록했습니다."), "suite"),
+    ("Sillok", ("Cryptographic seal ledger", "암호 봉인 원장"), "https://sillok.risconlabs.com/", ("data", "company"),
+     ("RISCON's append-only commitment ledger. Directives, reports, predictions and their grading are hash-chained before the outcome is known, then anchored outside RISCON.", "리스콘의 추가 전용 약속 원장입니다. 지시·보고·예측과 그 채점을 결과가 나오기 전에 해시 체인으로 묶고, 리스콘 밖의 시각원과 블록체인에 고정합니다."),
+     ("No row can be changed, removed or back-dated without the public chain, the timestamp tokens and the Bitcoin anchors disagreeing with it.", "어떤 행을 바꾸거나 지우거나 시각을 앞으로 옮기면 공개 체인, 시각 토큰, 비트코인 고정값과 맞지 않게 됩니다."),
+     [("Verify run of 2026-12-06: 2,796/2,796 chain rows and vault records consistent; 4,866 RFC 3161 tokens from FreeTSA and DigiCert checked against roots pinned in code up to row 2,796, with 0 unanchored rows.", "2026-12-06 검증 실행: 체인 2,796/2,796행과 보관 기록이 일치했고, FreeTSA·DigiCert의 RFC 3161 토큰 4,866개를 코드에 고정한 루트로 2,796행까지 확인했으며 고정되지 않은 행은 0개입니다."),
+      ("OpenTimestamps confirmed in Bitcoin block 978,945 up to row 2,786, and 13 SLH-DSA-SHAKE-192s post-quantum anchors since 2026-11-23. The Stage 2 crypto kernel checked the 13 signatures again on a 2,797-row replica.", "OpenTimestamps는 비트코인 블록 978,945에서 2,786행까지 확정됐고, 2026-11-23부터 SLH-DSA-SHAKE-192s 양자내성 고정값 13개를 남겼습니다. 2단계 암호 커널이 2,797행 복제본에서 서명 13개를 다시 확인했습니다."),
+      ("Public check: sillok.risconlabs.com publishes only sequence, previous and line SHA-256, kind and time. Its Worker recomputes the chain link and line hash before it accepts a row and refuses a conflicting one. A line_sha256 printed on this page can be looked up in /api/chain.", "공개 확인: sillok.risconlabs.com은 순번, 이전 행·현재 행 SHA-256, 종류, 시각만 공개합니다. 공개 Worker는 행을 받기 전에 체인 연결과 행 해시를 다시 계산하고 맞지 않는 행은 거부합니다. 이 페이지의 line_sha256은 /api/chain에서 찾아 대조할 수 있습니다."),
+      ("Limits: the same verify run reported 1 error, an indexed OpenTimestamps file for row 2,296 that is missing. Actor and author fields are self-reported, not signed by a model identity. A timestamp bounds when a line existed, not when a judgment was made; backfilled rows cannot prove they were sealed before the event.", "한계: 같은 검증 실행에서 오류 1건이 나왔습니다(2,296행의 OpenTimestamps 파일이 색인에는 있으나 없음). 판정자·기록자 필드는 자기 신고이며 모델 신원으로 서명하지 않습니다. 시각은 행이 존재한 상한을 보일 뿐 판단을 내린 순간을 증명하지 않고, 나중에 채운 행은 사건 전에 봉인됐다고 증명하지 못합니다.")],
+     ("Vericull seal verification: chain recompute, RFC 3161 token check against pinned roots, OpenTimestamps and SLH-DSA anchor check, and the public SHA-256 portal at sillok.risconlabs.com.", "Vericull 봉인 검증: 체인 재계산, 고정 루트 대비 RFC 3161 토큰 검사, OpenTimestamps·SLH-DSA 고정값 검사, sillok.risconlabs.com 공개 SHA-256 창구."), "published"),
+    ("SIMUL", ("Synthetic data", "합성 자료"), "https://simul.risconlabs.com/", ("data", "software", "company"),
+     ("Builds synthetic datasets from protected production data. The raw data stays behind an operating-system wall that the coordinating session cannot open.", "보호된 운영 자료로 합성 자료를 만듭니다. 원자료는 조정 세션이 열 수 없는 운영체제 차단 장치 뒤에 보관합니다."),
+     ("A dataset leaves only when it passes every pre-registered gate. When it does not, the factory blocks it and signs nothing.", "사전 등록한 관문을 모두 통과한 자료만 나갑니다. 통과하지 못하면 공정이 차단하고 아무것도 서명하지 않습니다."),
+     [("Seatbelt guard: a macOS kernel profile (SHA-256 3eb63efb…) denies the coordinator every read of the raw volume. 10/10 bypass tests were refused (direct read, stat, open, relative path, symlink, nested process, nested sandbox, write), and live runs of the Claude CLI and of Python got EPERM (errno 1).", "Seatbelt 차단: macOS 커널 프로필(SHA-256 3eb63efb…)이 조정 세션의 원자료 저장소 읽기를 모두 차단합니다. 우회 시험 10/10개(직접 읽기, stat, 열기, 상대 경로, 심볼릭 링크, 하위 프로세스, 샌드박스 재진입, 쓰기)가 거부됐고, Claude CLI와 Python 실제 실행이 EPERM(errno 1)을 받았습니다."),
+      ("Wide-20 under criteria v1.4 (SHA-256 8a61de35…, unchanged before and after the run): 12 of 13 database domains BLOCKED (9 with a minority attribute share under 0.20, 1 under 300 rows, 1 with exact row copies, 1 with re-identification margin and copies). 1 passed internally only, while the release bar needed 6 of 13, so 0 HSM signatures and 0 uploads were issued. 24/24 counterfactual checks passed and two runs gave the same 7 hashes.", "기준 v1.4(SHA-256 8a61de35…, 실행 전후 동일)로 돌린 Wide-20: 데이터베이스 영역 13개 중 12개를 BLOCK했습니다(소수 속성 비율 0.20 미만 9개, 300행 미만 1개, 행 그대로 복사 1개, 재식별 여유·복사 1개). 내부 통과는 1개뿐이고 출고 기준은 13개 중 6개라서 HSM 서명 0건, 업로드 0건입니다. 반사실 검사 24/24개를 통과했고 두 번 실행한 결과 해시 7개가 같았습니다."),
+      ("Companion release prod-v3: Azure Key Vault RSA-HSM PS256 signature over a 32-byte digest only, verified with OpenSSL and stored in a private, versioned Blob container. Its review verdict is CONDITIONAL_ACCEPT, not ACCEPT.", "동반 출고 prod-v3: Azure Key Vault RSA-HSM PS256으로 32바이트 다이제스트만 서명했고 OpenSSL로 검증해 비공개 버전 관리 Blob 저장소에 보관했습니다. 검토 판정은 ACCEPT가 아니라 CONDITIONAL_ACCEPT입니다."),
+      ("Limits: the factory missed its own release bar; the coordinator guard took effect from the audit addendum onward (the main run relied on instructions plus OS network and read denial for the workers); the Blob container separates versions by path and has no storage-level WORM policy yet.", "한계: 공정이 자체 출고 기준에 못 미쳤습니다. 조정 세션 차단은 감사 추가 실행부터 적용됐고, 본 실행은 지시와 작업자의 운영체제 네트워크·읽기 차단에 의존했습니다. Blob 저장소는 경로로 버전을 나눌 뿐 아직 저장소 수준 WORM 정책이 없습니다.")],
+     ("Fail-closed factory gates (minority share, exact copies, nearest-record distance, membership inference, attribute margin), the Seatbelt OS profile, and the digest-only HSM signing receipt.", "Fail-Closed 공정 관문(소수 비율, 행 복사, 최근접 거리, 구성원 추론, 속성 여유), Seatbelt 운영체제 프로필, 다이제스트만 서명하는 HSM 영수증."), "published"),
 ]
 
 
@@ -191,7 +220,9 @@ def render_cases(lang: str, head: str, nav: str, footer: str) -> str:
             href = "/ko" + link
         jump = ""
         if name == "WSTiger":
-            jump = f'\n          <p class="case-lab-jump"><a href="#wstiger-kernel-lab">{L("Run Core 24 v6.8 · Core 21 SIMD128 · Core 22 AAD WebAssembly binaries in this browser →", "이 브라우저에서 Core 24 v6.8 · Core 21 SIMD128 · Core 22 AAD WebAssembly 바로 실행 →")}</a></p>'
+            jump = f'\n          <p class="case-lab-jump"><a href="#wstiger-kernel-lab">{L("Run Core 24 v6.8 · Core 21 SIMD128 · Core 21 Rev 3 · Core 22 AAD WebAssembly binaries in this browser →", "이 브라우저에서 Core 24 v6.8 · Core 21 SIMD128 · Core 21 Rev 3 · Core 22 AAD WebAssembly 바로 실행 →")}</a></p>'
+        if name in RECEIPT_BUSINESSES:
+            jump += receipt_widget(lang, RECEIPT_BUSINESSES[name])
         cards.append(f"""        <article class="case-card" id="case-{name.lower().replace(' ', '-')}">
           <p class="case-chips">{chips}<span class="case-state case-state-{state}">{L(*STATES[state])}</span></p>
           <h2 class="heading"><a href="{href}"{external}>{html.escape(name)}</a></h2>
@@ -210,12 +241,12 @@ def render_cases(lang: str, head: str, nav: str, footer: str) -> str:
       <div class="wrap">
         <p class="eyebrow">WSTIGER · {L("COMPILED C++20/C11 WEBASSEMBLY", "C++20/C11 WEBASSEMBLY 실구동")} · <span class="ember-inline">{L("DEVELOPED IN VERICULL", "VERICULL 개발")}</span></p>
         <h2 class="heading" id="klab-title">{L("Run WSTiger's compiled C++20/C11 kernels directly in this browser", "WSTiger C++20/C11 핵심 커널 WebAssembly 바로 검증")}</h2>
-        <p class="body-sm mt-8">{L("The first three tabs run real .wasm binaries compiled with Emscripten 7.0.3 inside a Web Worker. Each binary is checked against its SHA-256 in SOURCE.json before it runs, and nothing is sent to a server. The fourth tab is not WebAssembly. It is an abbreviated JavaScript demo on synthetic data that ports only some of the leak gate's rules. The three engines are Core 24 v6.8 (Sparse LDLᵀ + Proximal Mehrotra IPM QP + independent C11 KKT verifier), Core 21 (WASM SIMD128 columnar bit-packing + zone map) and Core 22 (reverse-mode AAD tape).", "앞의 세 탭은 Emscripten 7.0.3으로 컴파일한 실제 .wasm 바이너리를 Web Worker에서 실행합니다. 실행 전에 SOURCE.json의 SHA-256과 대조하고, 서버로 보내는 것은 없습니다. 네 번째 탭은 WebAssembly가 아닙니다. 합성 자료로 도는 JavaScript 축약 시연이고, 누설 관문의 일부 규칙만 옮겼습니다. 세 엔진은 Core 24 v6.8(Sparse LDLᵀ + Proximal Mehrotra IPM QP 및 독립 C11 KKT 검증기), Core 21(WASM SIMD128 컬럼 비트 패킹·구역 지도), Core 22(역방향 AAD 테이프)입니다.")}</p>
+        <p class="body-sm mt-8">{L("The first three tabs run real .wasm binaries compiled with Emscripten 7.0.3 inside a Web Worker. Each binary is checked against its SHA-256 in SOURCE.json before it runs, and nothing is sent to a server. The fourth tab is not WebAssembly. It is an abbreviated JavaScript demo on synthetic data that ports only some of the leak gate's rules. The three engines are Core 24 v6.8 (Sparse LDLᵀ + Proximal Mehrotra IPM QP + independent C11 KKT verifier), Core 21 (WASM SIMD128 columnar bit-packing + zone map) and Core 22 (reverse-mode AAD tape). The Core 21 tab also has a Rev 3 mode: core21_rev3.wasm, compiled from the frozen sequential-delta header whose source is not published.", "앞의 세 탭은 Emscripten 7.0.3으로 컴파일한 실제 .wasm 바이너리를 Web Worker에서 실행합니다. 실행 전에 SOURCE.json의 SHA-256과 대조하고, 서버로 보내는 것은 없습니다. 네 번째 탭은 WebAssembly가 아닙니다. 합성 자료로 도는 JavaScript 축약 시연이고, 누설 관문의 일부 규칙만 옮겼습니다. 세 엔진은 Core 24 v6.8(Sparse LDLᵀ + Proximal Mehrotra IPM QP 및 독립 C11 KKT 검증기), Core 21(WASM SIMD128 컬럼 비트 패킹·구역 지도), Core 22(역방향 AAD 테이프)입니다. Core 21 탭에는 Rev 3 모드도 있습니다: 소스를 공개하지 않는 동결 순차 델타 헤더로 컴파일한 core21_rev3.wasm입니다.")}</p>
 
         <div class="klab-shell">
           <div class="klab-tabs" role="tablist" aria-label="{L("WSTiger WebAssembly kernels and PIT demo", "WSTiger WebAssembly 커널 및 누설 관문 시연 선택")}">
             <button type="button" class="klab-tab is-active" role="tab" aria-selected="true" data-lab-tab="c24">{L("Core 24 v6.8 · Sparse IPM QP", "Core 24 v6.8 · Sparse IPM QP")}</button>
-            <button type="button" class="klab-tab" role="tab" aria-selected="false" data-lab-tab="c21">{L("Core 21 · SIMD128 Bit-Pack", "Core 21 · SIMD128 압축")}</button>
+            <button type="button" class="klab-tab" role="tab" aria-selected="false" data-lab-tab="c21">{L("Core 21 · SIMD128 / Rev 3", "Core 21 · SIMD128 / Rev 3")}</button>
             <button type="button" class="klab-tab" role="tab" aria-selected="false" data-lab-tab="c22">{L("Core 22 · Reverse-Mode AAD", "Core 22 · 역방향 AAD")}</button>
             <button type="button" class="klab-tab" role="tab" aria-selected="false" data-lab-tab="pit">{L("PIT Leak Gate · JS Demo", "PIT 누설 관문 · JS 축약 시연")}</button>
           </div>
@@ -253,6 +284,15 @@ def render_cases(lang: str, head: str, nav: str, footer: str) -> str:
           </div>
 
           <div data-lab-panel="c21" hidden>
+            <div class="klab-controls">
+              <label class="klab-field">{L("Core 21 engine", "Core 21 엔진")}
+                <select id="lab-c21-mode">
+                  <option value="simd" selected>{L("Core 21 · SIMD128 bit-pack + zone map (public source)", "Core 21 · SIMD128 비트 패킹 + 구역 지도 (소스 공개)")}</option>
+                  <option value="rev3">{L("Core 21 Rev 3 (SOTA Frozen Header · Compiled WASM)", "Core 21 Rev 3 (SOTA 동결 헤더 · 컴파일 WASM)")}</option>
+                </select>
+              </label>
+            </div>
+            <div data-c21-mode="simd">
             <div class="klab-panel-head">
               <h3 class="klab-panel-title">{L("Core 21: WASM SIMD128 Columnar Bit-Packing, Zone Map, and Tamper Detection", "Core 21: WASM SIMD128 컬럼 비트 패킹, 구역 지도, 변조 탐지")}</h3>
               <p class="klab-panel-desc">{L("Compresses up to 1,048,576 uint32 market ticks (or your own local uint32 CSV) inside core21_codec.wasm (-msimd128), runs fused zone-map range filter and sum against an exact reference, and rejects zone-map tampering or 1-bit payload flips.", "core21_codec.wasm(-msimd128) 안에서 최대 1,048,576개 uint32 데이터(또는 사용자 로컬 uint32 CSV)를 압축·복원하고 구역 지도 범위 조회·합산을 참조값과 대조합니다. 구역 지도 변조 거부(from_raw 예외)와 압축 본문 1비트 반전 탐지도 확인합니다.")}</p>
@@ -277,6 +317,40 @@ def render_cases(lang: str, head: str, nav: str, footer: str) -> str:
               <button type="button" class="klab-btn klab-btn-fault" id="lab-c21-f2">{L("Fault: flip 1 payload bit", "결함: 1비트 반전")}</button>
             </div>
             <pre class="klab-out" id="lab-c21-out" aria-live="polite"></pre>
+            </div>
+            <div data-c21-mode="rev3" hidden>
+            <div class="klab-panel-head">
+              <h3 class="klab-panel-title">{L("Core 21 Rev 3: Frozen A2 Sequential-Delta Header, Compiled WASM (Tier 2)", "Core 21 Rev 3: 동결 A2 순차 델타 헤더 컴파일 WASM (2계층)")}</h3>
+              <p class="klab-panel-desc">{L("Runs core21_rev3.wasm (91,092 B, SHA-256 checked against SOURCE.json before it runs): packs a seeded u32 delta stream of 65,536 or 1,048,576 values at the chosen bit width, decodes it, and compares every value. The frame and decoded bytes are read back from WASM memory, hashed with SHA-256 and compared with the native Apple M2 Max row pinned in SOURCE.json. Two faults: a 1-bit payload flip (rejected by comparison with the input) and a block width set to 33 (rejected by the structural check). The frame carries no authenticated checksum.", "core21_rev3.wasm(91,092 B, 실행 전 SOURCE.json의 SHA-256과 대조)을 실행합니다. 정해진 시드의 u32 델타 열 65,536개 또는 1,048,576개를 고른 비트 너비로 압축·복원하고 모든 값을 비교합니다. 압축 프레임과 복원 바이트를 WASM 메모리에서 읽어 SHA-256을 계산하고 SOURCE.json에 고정한 Apple M2 Max 네이티브 값과 대조합니다. 결함은 2가지입니다: 압축 본문 1비트 반전(입력 대조로 거부)과 블록 너비 33 변조(구조 검사로 거부). 프레임에는 인증용 checksum이 없습니다.")}</p>
+            </div>
+            <div class="klab-controls">
+              <label class="klab-field">{L("Values", "값 개수")}
+                <select id="lab-c21r3-n">
+                  <option value="65536" selected>65,536 (256 KiB)</option>
+                  <option value="1048576">1,048,576 (4 MiB)</option>
+                </select>
+              </label>
+              <label class="klab-field">{L("Delta bit width", "델타 비트 너비")}
+                <select id="lab-c21r3-width">
+                  <option value="4">4</option>
+                  <option value="8" selected>8</option>
+                  <option value="12">12</option>
+                  <option value="16">16</option>
+                  <option value="20">20</option>
+                </select>
+              </label>
+              <label class="klab-field">{L("Or local uint32 CSV", "로컬 uint32 CSV")}
+                <input id="lab-c21r3-csv" class="klab-file" type="file" accept=".csv,.txt,text/csv,text/plain">
+              </label>
+            </div>
+            <div class="klab-actions">
+              <button type="button" class="klab-btn klab-btn-primary" id="lab-c21r3-run">{L("Pack, decode & compare (Rev 3 .wasm)", "Rev 3 WASM 압축·복원·대조")}</button>
+              <button type="button" class="klab-btn klab-btn-fault" id="lab-c21r3-f1">{L("Fault: flip 1 payload bit", "결함: 1비트 반전")}</button>
+              <button type="button" class="klab-btn klab-btn-fault" id="lab-c21r3-f2">{L("Fault: block width 33", "결함: 블록 너비 33")}</button>
+            </div>
+            <pre class="klab-out" id="lab-c21r3-out" aria-live="polite"></pre>
+            <p class="klab-note" id="lab-c21r3-scope">{L("Boundary: this browser run checks function and bit-exactness only (simd_mode wasm-autovec-scalar). The speed result is native and pre-locked: on A2 sequential Delta decode (16M u32, widths 1-20) the 95% lower bound of the speed ratio was above 1.00 in all 12 cells, from 1.347x (AMD Zen 4 AVX-512 vs TurboPFor) to 3.840x (Apple M2 Max vs FastLanes), 20/20 widths won in each. Unfavourable, also native: compression ratio 3.31x against 3.69-3.81x for TurboPFor, simdcomp and FastPFor; on two real constant columns Core 21 ran at 0.91-0.93x of TurboPFor and simdcomp on Zen 4. Native and WASM matched byte for byte in 42/42 cases.", "경계: 이 브라우저 실행은 기능과 비트 일치만 검증합니다(simd_mode wasm-autovec-scalar). 속도 결과는 사전 잠금한 네이티브 실측입니다: A2 순차 Delta 복원(16M u32, 너비 1–20)에서 속도 비의 95% 하한이 12개 조합 모두 1.00을 웃돌았고, 범위는 1.347배(AMD Zen 4 AVX-512 대 TurboPFor)부터 3.840배(Apple M2 Max 대 FastLanes)이며 조합마다 20/20 너비에서 이겼습니다. 불리한 수치도 네이티브 실측입니다: 압축률은 3.31배로 TurboPFor·simdcomp·FastPFor의 3.69–3.81배보다 낮고, 실제 상수 열 2개에서는 Zen 4 기준 TurboPFor·simdcomp의 0.91–0.93배였습니다. 네이티브와 WASM은 42/42건에서 바이트 단위로 일치했습니다.")}</p>
+            </div>
           </div>
 
           <div data-lab-panel="c22" hidden>
@@ -334,7 +408,7 @@ def render_cases(lang: str, head: str, nav: str, footer: str) -> str:
             <button type="button" class="klab-btn" id="lab-receipt-dl" disabled>{L("Download run receipt (.json)", "실행 영수증 내려받기 (.json)")}</button>
           </div>
 
-          <p class="klab-note">{L("Provenance & boundary: these three .wasm binaries are compiled from unmodified C++20/C11 engine sources with Emscripten 7.0.3 (manifest: ", "출처·경계 안내: 위 3종 .wasm 바이너리는 Emscripten 7.0.3으로 C++20/C11 엔진 원본을 수정 없이 컴파일한 산출물이며 매니페스트는 ")}<a href="/cases/engines/SOURCE.json">/cases/engines/SOURCE.json</a>{L("). Core 24 v6.8 ships as compiled .wasm/.mjs only (source unpublished); Portfolio Monte Carlo and Synthetic L2 Replay are also unpublished. Core 21 and Core 22 sources (plus core24_sparse LDLT/ADMM) live in ", "에 있습니다. Core 24 v6.8은 컴파일된 .wasm/.mjs만 포함하며 소스는 미공개이고, 포트폴리오 Monte Carlo와 합성 L2 호가장 재생도 미공개입니다. Core 21·22 원본(및 core24_sparse LDLT·ADMM)은 ")}<a href="https://github.com/RISCON-Labs/riscon-cpp-kernels-public" target="_blank" rel="noopener noreferrer">RISCON-Labs/riscon-cpp-kernels-public</a>{L(". Real-data preset source: ", "에서 공개 확인합니다. 실제 자료 프리셋 출처: ")}<a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener noreferrer">European Central Bank (ECB)</a>{L(" Euro foreign exchange reference rates (492 business days, 2025-01-03 to 2026-12-04; modified to daily log returns and ddof=1 sample covariance in ecb-fx-10-cov.json; no expected returns or signals). Timings reflect this browser device, not native server throughput. Native parity was measured on one Apple M2 Max arm64 build vs Node.js Emscripten 7.0.3: Core 24 and Core 21 matched bit-for-bit, while Core 22 matched price and spot delta bit-for-bit and differed elementwise on volatility/rate sensitivities (252 steps: 132/252 dvol up to 98 ULP / 1.5e-14 rel, 7/252 drate) due to Apple libm vs Emscripten musl sin/cos/exp. For Core 24, QP_VFY_OK certifies a KKT point within the shown tolerances (optimum only when P is PSD; near-equality rows with 0 < u - l <= 1e-12 * scale can shift gap by up to 1e-12 * scale * |y| / 2 per row). Uploaded CSV files stay in your browser memory. The fourth tab (PIT Leak Gate) is an abbreviated JavaScript demo on synthetic data, separate from the three compiled WebAssembly engines. The leak gate it ports from belongs to WSTiger, and the gate itself is unpublished.", " 유로 기준환율(492영업일, 2025-01-03~2026-12-04; 일간 로그수익률과 표본 공분산으로 변형해 ecb-fx-10-cov.json에 수록, 기대수익률과 신호는 넣지 않았습니다). 소요 시간은 현재 브라우저 기기 실측이며 네이티브 서버 처리량이 아닙니다. 네이티브 대조는 Apple M2 Max arm64 단일 장비와 Node.js Emscripten 7.0.3에서 측정했습니다. Core 24와 Core 21은 비트 단위 일치하며, Core 22는 가격과 델타가 비트 일치하고 변동성·금리 민감도는 Apple libm 대 Emscripten musl의 sin·cos·exp 차이로 252단계 기준 dvol 132개 항목(최대 98 ULP, 상대 1.5e-14)·drate 7개 항목에 차이가 발생합니다. Core 24 QP_VFY_OK는 표시된 허용 오차 내 KKT 점이며(최적은 P가 양의 준정부호일 때만 성립, 등식에 가까운 행 0 < u - l <= 1e-12 * scale에서는 행마다 1e-12 * scale * |y| / 2까지 gap 차이 가능), 올린 CSV 파일은 브라우저 밖으로 전송되지 않습니다. 4번째 탭(PIT 누설 관문)은 위 3종 컴파일 WebAssembly 엔진과 구분되는 합성 자료 JavaScript 축약 시연입니다. 이 시연이 규칙을 옮겨 온 WSTiger의 누설 관문 본체는 공개하지 않았습니다.")}</p>
+          <p class="klab-note">{L("Provenance & boundary: these .wasm binaries are compiled from unmodified C++20/C11 engine sources with Emscripten 7.0.3 (manifest: ", "출처·경계 안내: 위 .wasm 바이너리는 Emscripten 7.0.3으로 C++20/C11 엔진 원본을 수정 없이 컴파일한 산출물이며 매니페스트는 ")}<a href="/cases/engines/SOURCE.json">/cases/engines/SOURCE.json</a>{L("). Core 24 v6.8 and Core 21 Rev 3 ship as compiled .wasm/.mjs only (source unpublished; Rev 3 pins its frozen header and wrapper by SHA-256); Portfolio Monte Carlo and Synthetic L2 Replay are also unpublished. Core 21 and Core 22 sources (plus core24_sparse LDLT/ADMM) live in ", "에 있습니다. Core 24 v6.8과 Core 21 Rev 3은 컴파일된 .wasm/.mjs만 포함하며 소스는 미공개이고(Rev 3은 동결 헤더와 래퍼를 SHA-256으로 고정), 포트폴리오 Monte Carlo와 합성 L2 호가장 재생도 미공개입니다. Core 21·22 원본(및 core24_sparse LDLT·ADMM)은 ")}<a href="https://github.com/RISCON-Labs/riscon-cpp-kernels-public" target="_blank" rel="noopener noreferrer">RISCON-Labs/riscon-cpp-kernels-public</a>{L(". Real-data preset source: ", "에서 공개 확인합니다. 실제 자료 프리셋 출처: ")}<a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener noreferrer">European Central Bank (ECB)</a>{L(" Euro foreign exchange reference rates (492 business days, 2025-01-03 to 2026-12-04; modified to daily log returns and ddof=1 sample covariance in ecb-fx-10-cov.json; no expected returns or signals). Timings reflect this browser device, not native server throughput. Native parity was measured on one Apple M2 Max arm64 build vs Node.js Emscripten 7.0.3: Core 24 and Core 21 matched bit-for-bit, while Core 22 matched price and spot delta bit-for-bit and differed elementwise on volatility/rate sensitivities (252 steps: 132/252 dvol up to 98 ULP / 1.5e-14 rel, 7/252 drate) due to Apple libm vs Emscripten musl sin/cos/exp. For Core 24, QP_VFY_OK certifies a KKT point within the shown tolerances (optimum only when P is PSD; near-equality rows with 0 < u - l <= 1e-12 * scale can shift gap by up to 1e-12 * scale * |y| / 2 per row). Uploaded CSV files stay in your browser memory. The fourth tab (PIT Leak Gate) is an abbreviated JavaScript demo on synthetic data, separate from the three compiled WebAssembly engines. The leak gate it ports from belongs to WSTiger, and the gate itself is unpublished.", " 유로 기준환율(492영업일, 2025-01-03~2026-12-04; 일간 로그수익률과 표본 공분산으로 변형해 ecb-fx-10-cov.json에 수록, 기대수익률과 신호는 넣지 않았습니다). 소요 시간은 현재 브라우저 기기 실측이며 네이티브 서버 처리량이 아닙니다. 네이티브 대조는 Apple M2 Max arm64 단일 장비와 Node.js Emscripten 7.0.3에서 측정했습니다. Core 24와 Core 21은 비트 단위 일치하며, Core 22는 가격과 델타가 비트 일치하고 변동성·금리 민감도는 Apple libm 대 Emscripten musl의 sin·cos·exp 차이로 252단계 기준 dvol 132개 항목(최대 98 ULP, 상대 1.5e-14)·drate 7개 항목에 차이가 발생합니다. Core 24 QP_VFY_OK는 표시된 허용 오차 내 KKT 점이며(최적은 P가 양의 준정부호일 때만 성립, 등식에 가까운 행 0 < u - l <= 1e-12 * scale에서는 행마다 1e-12 * scale * |y| / 2까지 gap 차이 가능), 올린 CSV 파일은 브라우저 밖으로 전송되지 않습니다. 4번째 탭(PIT 누설 관문)은 위 3종 컴파일 WebAssembly 엔진과 구분되는 합성 자료 JavaScript 축약 시연입니다. 이 시연이 규칙을 옮겨 온 WSTiger의 누설 관문 본체는 공개하지 않았습니다.")}</p>
         </div>
       </div>
     </section>"""
@@ -347,33 +421,239 @@ def render_cases(lang: str, head: str, nav: str, footer: str) -> str:
         <p class="eyebrow">VERICULL · {L("AI INCIDENT SECURITY", "AI 사고 보안")} · <span class="ember-inline">{L("SOFTWARE, COMPANY AND DATA", "소프트웨어·기업·데이터")}</span></p>
         <h1 class="subpage-title" id="cases-title">{L("Security by business: what each RISCON line has to be able to prove.", "사업별 보안: 리스콘 각 사업이 증명해야 하는 요건")}</h1>
         <p class="serif-lead">{L("Vericull is security for AI incidents. RISCON Labs works where a wrong answer costs most: law, defence and national security, semiconductors and design, medicine, finance, personal data. Each business below rests on a promise that holds only if something can be proved. This page names the promise, what has to be provable, the check that covers it, and how far that check is built.", "Vericull은 AI 사고를 예방하고 사후 검증을 지원하는 보안 체계입니다. 리스콘랩스는 오판 한 번의 피해가 가장 큰 법률, 국방·안보, 반도체 설계, 의료, 금융, 개인정보 분야를 다룹니다. 각 사업은 검증 가능한 근거가 있어야 신뢰를 유지할 수 있으므로, 사업별 핵심 약속과 증명 요건, 담당 검사, 현재 구축 단계를 정리했습니다.")}</p>
+        <p class="body-sm mt-8 case-toc" id="cases-toc">{L("On this page", "이 페이지")}: <a href="#case-tiers">{L("tiered openness", "3계층 공개 정책")}</a> · <a href="#wstiger-kernel-lab">{L("WebAssembly kernels", "WebAssembly 커널")}</a> · <a href="#case-receipts">{L("receipt re-verification", "영수증 재검증")}</a> · <a href="#case-galenos">GALENOS</a> · <a href="#case-sillok">{L("Sillok", "실록")}</a> · <a href="#case-simul">SIMUL</a> · <a href="#external-triage">{L("external triage ledger", "외부 보안 채점 전적")}</a> · <a href="#deep-audit-tracks">{L("deep audit tracks", "심화 감사 영역")}</a></p>
         <p class="body-sm mt-8" id="cases-count">{L(f"{len(CASES)} businesses: {counts['published']} with a published record, {counts['suite']} with a check in the suite, {counts['defined']} defined and not yet built. For those {counts['defined']}, what is listed is what has to be built, not what exists.", f"사업 {len(CASES)}개 가운데 기록을 공개한 사업이 {counts['published']}개, 스위트에 검사가 구현된 사업이 {counts['suite']}개, 요건만 정의하고 아직 구축 전인 사업이 {counts['defined']}개입니다. 구축 전인 {counts['defined']}개 사업 항목은 현재 구현된 기능이 아니라 앞으로 구축해야 할 검증 요건입니다.")}</p>
       </div>
     </section>
 
+{tiers_band(lang)}
+
 {wstiger_lab}
+
+{receipts_band(lang)}
 
     <section class="dom-band" aria-label="{L("Businesses and their security", "사업과 보안")}">
       <div class="wrap case-grid">
 {chr(10).join(cards)}
       </div>
     </section>
+
+{triage_band(lang)}
+
+{stage2_band(lang)}
   </main>
 
 {footer}
   <script type="module" src="/scripts/wstiger-kernel-lab.js"></script>
+  <script type="module" src="/scripts/cases-receipt-verifier.js"></script>
 </body>
 </html>
 """
+
+
+# ------------------------------------------------------------- /cases/ assets: receipts and verifier
+RECEIPT_BUSINESSES = {"PRO SE": "pro-se", "AEGIS": "aegis", "Testied": "testied", "Corvel": "corvel", "APOSTOLUS": "apostolus", "RISCON account": "riscon-account"}
+RECEIPT_EXPECT = {
+    "pass": ("receipt.pass.json", "payload.pass.json", "VERIFIED_VALID", "PASS"),
+    "gate_fail": ("receipt.gate_fail.json", "payload.gate_fail.json", "VERIFIED_VALID", "FAIL"),
+    "tampered": ("receipt.tampered.json", "payload.gate_fail.json", "SIGNATURE_INVALID", None),
+    "tampered_sig": ("receipt.tampered_sig.json", "payload.pass.json", "SIGNATURE_INVALID", None),
+}
+FAMILY_GATES_MIRROR_HEADER = "// Written by tools/render_pages.py from src/family-gates.js; only the import paths differ. Do not edit.\n"
+
+
+def family_gates_mirror() -> str:
+    """public/scripts/family-gates.js: the Worker's src/family-gates.js with its imports pointed at /scripts/."""
+    source = (SITE / "src" / "family-gates.js").read_text(encoding="utf-8")
+    return FAMILY_GATES_MIRROR_HEADER + source.replace('"../public/scripts/', '"./')
+
+
+def _sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def write_cases_assets() -> None:
+    """The browser verifier's module and the manifest that pins every receipt, payload and the key."""
+    (PUB / "scripts" / "family-gates.js").write_text(family_gates_mirror(), encoding="utf-8")
+    base = PUB / "cases" / "receipts"
+    key_path = base / "demo_verifier_pubkey.json"
+    key = json.loads(key_path.read_text(encoding="utf-8"))
+    if key.get("is_production_publisher_key") is not False or key.get("private_key_retained") is not False:
+        raise SystemExit("cases receipts: the verifier key must be the offline demo key (is_production_publisher_key false, no private key)")
+    businesses = {}
+    for business in RECEIPT_BUSINESSES.values():
+        folder = base / business
+        receipts = {kind: {"file": rec, "sha256": _sha(folder / rec), "bytes": (folder / rec).stat().st_size, "payload": pay,
+                           "expect": {"verdict": verdict, "gate_status": gate}}
+                    for kind, (rec, pay, verdict, gate) in RECEIPT_EXPECT.items()}
+        payloads = {name: {"sha256": _sha(folder / name), "bytes": (folder / name).stat().st_size}
+                    for name in sorted({pay for _, pay, _, _ in RECEIPT_EXPECT.values()})}
+        businesses[business] = {"receipts": receipts, "payloads": payloads}
+    manifest = {
+        "schema": "vericull.cases-receipts-manifest.v1",
+        "receipt_schema": "vericull.family-gate-receipt.v5",
+        "verifier_module": "/scripts/family-gates.js (src/family-gates.js, imports pointed at /scripts/)",
+        "verifier_key": {
+            "file": "demo_verifier_pubkey.json", "sha256": _sha(key_path),
+            "demo_public_key_hex": key["demo_public_key_hex"], "is_production_publisher_key": False,
+            "production_publisher_public_key_hex": key["production_publisher_public_key_hex"],
+            "scope": "Offline demonstration verifier key. Its private seed was deleted after signing; it is not the production publisher key.",
+        },
+        "fixtures": "Deterministic Phase 20 reference and negative-control payloads, not live production telemetry.",
+        "businesses": businesses,
+    }
+    (base / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def receipts_manifest_sha() -> str:
+    return _sha(PUB / "cases" / "receipts" / "manifest.json")
+
+
+def receipt_widget(lang: str, business: str) -> str:
+    L = pick(lang)
+    buttons = [
+        ("pass", L("Verify PASS receipt", "PASS 영수증 검증"), "klab-btn klab-btn-primary"),
+        ("gate_fail", L("Verify GATE_FAIL receipt", "GATE_FAIL 영수증 검증"), "klab-btn"),
+        ("tampered", L("Body tamper (FAIL→PASS)", "본문 변조(FAIL→PASS)"), "klab-btn klab-btn-fault"),
+        ("tampered_sig", L("Signature tamper", "서명 변조"), "klab-btn klab-btn-fault"),
+    ]
+    row = "".join(f'<button type="button" class="{cls}" data-receipt-kind="{kind}" disabled>{label}</button>' for kind, label, cls in buttons)
+    return f"""
+          <div class="case-verify" data-receipt-business="{business}">
+            <p class="case-verify-title">{L(f"Re-verify the signed <code>{business}</code> v5 receipt in this browser: WebCrypto Ed25519, JCS, payload hash and gate replay. Offline demo key, not the production publisher key.", f"서명된 <code>{business}</code> v5 영수증을 이 브라우저에서 다시 검증합니다: WebCrypto Ed25519, JCS, payload 해시, 관문 재실행. 운영 발행 키가 아닌 오프라인 시연 키입니다.")}</p>
+            <div class="case-verify-actions">{row}</div>
+            <pre class="klab-out case-verify-out" aria-live="polite"></pre>
+          </div>"""
+
+
+def receipts_band(lang: str) -> str:
+    L = pick(lang)
+    key = json.loads((PUB / "cases" / "receipts" / "demo_verifier_pubkey.json").read_text(encoding="utf-8"))
+    demo, prod = key["demo_public_key_hex"], key["production_publisher_public_key_hex"]
+    return f"""    <section class="dom-band" id="case-receipts" aria-labelledby="case-receipts-title">
+      <div class="wrap">
+        <p class="eyebrow">VERICULL · {L("V5 FAMILY GATE RECEIPTS", "V5 패밀리 게이트 영수증")} · <span class="ember-inline">ED25519 · WEBCRYPTO</span></p>
+        <h2 class="heading" id="case-receipts-title">{L("Six business cards carry a signed receipt you can check here", "사업 카드 6개의 서명 영수증을 여기서 직접 검증합니다")}</h2>
+        <p class="body-sm mt-8">{L("PRO SE, AEGIS, Testied, Corvel, APOSTOLUS and RISCON account each carry four receipts from the real vericull family-gate: a PASS, a signed GATE_FAIL for a rule violation, a body forged from FAIL to PASS, and a signature with one changed nibble. The buttons fetch them from this site, check each file against the SHA-256 manifest, then run three steps in the browser: Ed25519 over the JCS form (the same src/family-gates.js the Worker runs), the payload hash against the signed input_sha256, and the gate run again on the payload. A forged body or signature is rejected as SIGNATURE_INVALID.", "PRO SE, AEGIS, Testied, Corvel, APOSTOLUS, RISCON account 카드마다 실제 vericull family-gate가 낸 영수증 4개가 있습니다: PASS, 규칙 위반을 서명한 GATE_FAIL, FAIL을 PASS로 고친 본문 변조, 서명 1니블 변조입니다. 검증 항목을 클릭하면 이 사이트에서 파일을 받아 SHA-256 매니페스트와 대조한 뒤 브라우저에서 세 단계를 실행합니다: JCS 형식에 대한 Ed25519 검증(Worker와 같은 src/family-gates.js), 서명된 input_sha256과 payload 해시 대조, payload로 관문 다시 실행. 본문이나 서명을 고친 영수증은 SIGNATURE_INVALID로 거부합니다.")}</p>
+        <p class="body-sm mt-8 case-key-boundary" id="case-receipts-manifest" data-sha256="{receipts_manifest_sha()}">{L(f"Key boundary: these receipts are signed with an offline demonstration key, <code>{demo[:16]}…</code> (<code>is_production_publisher_key: false</code>, private seed deleted after signing). It is separate from the production publisher key <code>{prod[:8]}…</code>, which signs releases and never signed these. The payloads are deterministic Phase 20 reference and negative-control fixtures, not live customer data. Manifest: ", f"키 경계: 이 영수증은 오프라인 시연 검증키 <code>{demo[:16]}…</code>(<code>is_production_publisher_key: false</code>, 서명 후 비밀 시드 삭제)로 서명했습니다. 릴리스를 서명하는 운영 발행 키 <code>{prod[:8]}…</code>와 분리되어 있으며 운영 키는 이 영수증에 서명하지 않았습니다. payload는 Phase 20 기준·음성 대조용 결정론적 자료이고 실제 고객 자료가 아닙니다. 매니페스트: ")}<a href="/cases/receipts/manifest.json">/cases/receipts/manifest.json</a> (SHA-256 <code>{receipts_manifest_sha()[:16]}…</code>).</p>
+      </div>
+    </section>"""
+
+
+def tiers_band(lang: str) -> str:
+    L = pick(lang)
+    tiers = [
+        ("tier-1", L("Tier 1 · open source", "1계층 · 소스 공개"),
+         L("Verifiers and sealers, 100% source: the Vericull verifier in three runtimes (C11, Python, JavaScript), the independent Core 24 C11 KKT verifier, the four PQC tools, and the Sillok verification rules. Anyone can rebuild them and check our receipts without us.", "검증기와 봉인기는 소스를 모두 공개합니다: 세 실행 환경(C11·Python·JavaScript)의 Vericull 검증기, 독립 Core 24 C11 KKT 검증기, PQC 도구 4종, 실록 검증 규약. 누구나 다시 빌드해 우리 없이 영수증을 확인할 수 있습니다.")),
+        ("tier-2", L("Tier 2 · compiled, hash first", "2계층 · 컴파일본과 해시 우선 공개"),
+         L("SOTA and core engines ship as compiled .wasm or executables with their SHA-256 published first; the frozen source stays closed: Core 24 v6.8, Core 21 Rev 3, DomainRE v0.6.0, GALENOS C11 kernel. You run the real binary in this browser; we do not publish how it is built inside.", "SOTA·핵심 엔진은 컴파일한 .wasm·실행 파일과 SHA-256을 먼저 공개하고 동결 소스는 비공개로 유지합니다: Core 24 v6.8, Core 21 Rev 3, DomainRE v0.6.0, GALENOS C11 커널. 이 브라우저에서 실제 바이너리를 실행할 수 있지만 내부 구현 소스는 공개하지 않습니다.")),
+        ("tier-3", L("Tier 3 · zero bytes out", "3계층 · 0바이트 비공개"),
+         L("Private source data and strategy never leave: 0 bytes are published. What is shown instead is the wall itself: the OS Seatbelt denial, HSM signing receipts over digests only, and BLOCK records when a gate refuses.", "비공개 원료와 전략은 0바이트도 공개하지 않습니다. 대신 차단 장치 자체를 공개합니다: 운영체제 Seatbelt 차단, 다이제스트만 서명한 HSM 영수증, 관문이 거부한 BLOCK 기록.")),
+    ]
+    cells = "\n".join(f"""          <article class="case-tier" id="{tid}">
+            <h3 class="heading-sm">{title}</h3>
+            <p class="body-sm">{text}</p>
+          </article>""" for tid, title, text in tiers)
+    return f"""    <section class="dom-band" id="case-tiers" aria-labelledby="case-tiers-title">
+      <div class="wrap">
+        <p class="eyebrow">VERICULL · {L("TIERED OPENNESS", "3계층 공개 정책")}</p>
+        <h2 class="heading" id="case-tiers-title">{L("What is open, what ships compiled, and what never leaves", "공개하는 것, 컴파일본만 내는 것, 내보내지 않는 것")}</h2>
+        <div class="case-tier-grid">
+{cells}
+        </div>
+      </div>
+    </section>"""
+
+
+def triage_band(lang: str) -> str:
+    L = pick(lang)
+    ledger = json.loads((PUB / "cases" / "external-triage.json").read_text(encoding="utf-8"))
+    today = ledger["updated_utc"][:10]
+    rows = []
+    for e in ledger["entries"]:
+        due = e["resolve_by"] < today and e["resolution"] == "PENDING_UPSTREAM"
+        state = e["resolution"] + (L(" · past grade-by date, upstream still open", " · 채점 기한 경과, 상류 미결") if due else "")
+        rows.append(f"""            <tr><td data-label="{L('Case', '건')}"><code>{html.escape(e['case_id'])}</code></td><td data-label="{L('Target', '대상')}"><a href="{html.escape(e['issue_url'])}" target="_blank" rel="noopener noreferrer">{html.escape(e['target'])}</a></td><td data-label="{L('Language', '언어')}">{html.escape(e['language'])}</td><td data-label="{L('Pre-sealed verdict', '선봉인 판정')}"><code>{html.escape(e['presealed_verdict'])}</code></td><td data-label="{L('Sealed (UTC)', '봉인 시각(UTC)')}">{html.escape(e['made_at_utc'])}</td><td data-label="{L('Grade by', '채점 기한')}">{html.escape(e['resolve_by'])}</td><td data-label="line_sha256"><code class="triage-hash" title="{e['line_sha256']}">{e['line_sha256'][:16]}…</code></td><td data-label="{L('Status', '상태')}"><code>{html.escape(state)}</code></td></tr>""")
+    full = "\n".join(f"""            <li><code>{html.escape(e['case_id'])}</code> line_sha256 <code>{e['line_sha256']}</code> · commit_sha256 <code>{e['commit_sha256']}</code></li>""" for e in ledger["entries"])
+    head = "".join(f'<th scope="col">{c}</th>' for c in (L("Case", "건"), L("Target", "대상"), L("Language", "언어"), L("Pre-sealed verdict", "선봉인 판정"), L("Sealed (UTC)", "봉인 시각(UTC)"), L("Grade by", "채점 기한"), "line_sha256", L("Status", "상태")))
+    return f"""    <section class="dom-band" id="external-triage" aria-labelledby="external-triage-title">
+      <div class="wrap">
+        <p class="eyebrow">VERICULL · {L("PUBLIC EXTERNAL TRIAGE LEDGER", "외부 보안 채점 전적")}</p>
+        <h2 class="heading" id="external-triage-title">{L("Open-source security triage, sealed before upstream answers", "상류가 답하기 전에 봉인한 오픈소스 보안 판정")}</h2>
+        <p class="body-sm mt-8" id="external-triage-count">{L(f"RESOLVED: {ledger['resolved_count']} · PRE-SEALED OPEN: {ledger['open_presealed_count']}. Each verdict below was written into the Sillok ledger with RFC 3161 timestamps (FreeTSA and DigiCert) and an OpenTimestamps submission before the maintainers ruled. A verdict is graded once, when upstream decides, and a miss stays on this table.", f"RESOLVED: {ledger['resolved_count']} · PRE-SEALED OPEN: {ledger['open_presealed_count']}. 아래 판정은 관리자가 결론을 내기 전에 RFC 3161 시각 토큰(FreeTSA·DigiCert)과 OpenTimestamps 제출을 붙여 실록에 기록했습니다. 판정은 상류가 결정할 때 한 번만 채점하고, 틀린 판정도 이 표에 계속 공개합니다.")}</p>
+        <table class="dom-table triage-table" id="external-triage-table">
+          <thead><tr>{head}</tr></thead>
+          <tbody>
+{chr(10).join(rows)}
+          </tbody>
+        </table>
+        <details class="dom-files mt-8">
+          <summary>{L("Full line_sha256 and commit_sha256 of each entry", "건별 전체 line_sha256과 commit_sha256")}</summary>
+          <ul class="dom-list">
+{full}
+          </ul>
+        </details>
+        <p class="body-sm mt-8">{L("How to check: open https://sillok.risconlabs.com/api/chain and find the line_sha256. The portal shows only the sequence, hashes, kind and time; the text of the verdict stays private until it is graded. Ledger file: ", "확인 방법: https://sillok.risconlabs.com/api/chain에서 line_sha256을 찾습니다. 창구에는 순번·해시·종류·시각만 있고 판정 본문은 채점 때까지 비공개입니다. 전적 파일: ")}<a href="/cases/external-triage.json">/cases/external-triage.json</a>.</p>
+      </div>
+    </section>"""
+
+
+STAGE2_TRACKS = [
+    ("01", ("Cryptography: constant time and PQ seals", "암호: 상수 시간과 양자내성 봉인"),
+     ("C11 timing audit with AppleClang 21, -O2, arm64: 24,000 samples per function, Welch t = 1.556 and -1.827 for the safe compare and select, 2,339.911 for the early-exit compare. Sillok replica: 2,797-row chain and 13 daily SLH-DSA-SHAKE-192s signatures checked; a 1-byte ledger change, a 1-byte signature change and a re-signed external hash were all rejected.", "AppleClang 21·-O2·arm64 C11 타이밍 감사: 함수마다 24,000표본, 안전한 비교·선택의 Welch t는 1.556·-1.827, 조기 종료 비교는 2,339.911입니다. 실록 복제본 체인 2,797행과 일별 SLH-DSA-SHAKE-192s 서명 13개를 확인했고, 원장 1바이트·서명 1바이트 변조와 외부 해시를 다시 계산한 서명 위조를 모두 거부했습니다."),
+     ("A timing PASS holds for this compiler, machine and input distribution only. The signatures cover up to row 2,786; the next 11 rows are checked by chain only, and the trust point is a local public key.", "타이밍 PASS는 이번 컴파일러·장비·입력 분포에서만 성립합니다. 서명은 2,786행까지 덮고 이후 11행은 체인만 확인했으며, 신뢰점은 로컬 공개키입니다."),
+     ("x86 and arm64 re-measurement, 10 minutes per host, up to $2 in total. Not run.", "x86·arm64 재측정, 호스트당 10분, 최대 $2. 미실행.")),
+    ("02", ("Forensics: CVE pipeline", "포렌식: CVE 파이프라인"),
+     ("Juliet test suite, 5 CWEs, 50 real files and 121 functions: TP 28, FP 3, FN 22, TN 68, precision 90.32%, recall 56.00%, F1 69.14%. All 1,814 CISA KEV entries joined to 419,565 EPSS rows.", "Juliet 시험 자료 CWE 5종, 실제 파일 50개·함수 121개: TP 28, FP 3, FN 22, TN 68, 정밀도 90.32%, 재현율 56.00%, F1 69.14%. CISA KEV 1,814건 전부를 EPSS 419,565행과 연결했습니다."),
+     ("22 of 50 vulnerable functions were missed; CWE-121 and CWE-122 caught 1 of 10 each. Mutating 14 guards re-detected only 4 of 11. Running the target programs or checking installed patches is out of scope.", "취약 함수 50개 중 22개를 놓쳤고 CWE-121·122는 각각 10개 중 1개만 찾았습니다. 보호 조건 14개 변조에서 원래 통과한 11개 중 4개만 다시 찾았습니다. 대상 프로그램 실행과 설치 패치 확인은 범위 밖입니다."),
+     ("Full CVEfixes, OSV and NVD on a Seoul GPU, 8 to 24 hours, $34 to $82, cap $100. Awaiting approval; no GPU run.", "Seoul GPU에서 CVEfixes·OSV·NVD 전수, 8~24시간, $34~82, 상한 $100. 승인 대기, GPU 실행 없음.")),
+    ("03", ("Public sector: accounting and procurement", "공공: 회계와 조달"),
+     ("20 years of balance and gross-margin identities with 0 won residual; bid rates of 2 real Seoul openings; 12/12 normal and rigged controls as expected. A 1-won asset change was rejected; injected fake sales moved the Sloan ratio from 0.1210 to 0.8417; split orders of 19.9M won × 3 and a 3-firm, 6-round rotation were caught. Z3 5.3.3 returned the expected SAT and UNSAT on tax and single-source contract rules.", "20년치 대차·매출총이익 항등식 잔차 0원, 실제 Seoul 시 개찰 2건의 투찰률, 정상·조작 대조 12/12개 기대 판정 일치. 자산 1원 변조를 거부했고, 가공 매출 주입으로 Sloan 비율이 0.1210에서 0.8417로 높아졌으며, 1,990만 원×3 분할 발주와 3개 업체 6회 순환 수주를 찾았습니다. Z3 5.3.3은 세금·수의계약 규칙에서 기대한 SAT·UNSAT를 냈습니다."),
+     ("Cash roll-forward and receivable ratios are unverified (opening and closing balances missing). The rotation check ran on a controlled award record, not on real collusion: the real tenders had too little input to judge.", "시작·종료 잔액 자료가 없어 현금 이월과 채권 지표는 검증하지 못했습니다. 순환 수주 검사는 통제된 수주 기록으로 했고, 실제 입찰은 입력이 부족해 판정할 수 없었습니다."),
+     ("Full CourtListener CSV structure check (33 files, 65.1 GB) on a Seoul CPU, 2 to 8 hours, cap $10. Not run.", "Seoul CPU에서 CourtListener CSV 33개(65.1 GB) 구조 전수 검사, 2~8시간, 상한 $10. 미실행.")),
+    ("04", ("Disaster: catastrophe losses and policy wording", "재난: 대형 손실과 약관"),
+     ("GPD fit to 109 of 2,167 Copenhagen Re fire losses (1980-1990) over threshold 10: shape 0.497, scale 6.975, gradients under 5e-11. 100-year VaR 427.61 and TVaR 855.52 (million 1985 DKK). A Student-t copula gave 2.01x the Gaussian joint exceedance. Z3 returned UNSAT for conflict and for gaps in a test policy, and a SAT counterexample for each of 3 injected wording faults.", "Copenhagen Re 화재 손실 2,167건(1980–1990) 중 임계값 10 초과 109건에 GPD 적합: 형상 0.497, scale 6.975, 미분값 5e-11 미만. 100년 VaR 427.61, TVaR 855.52(1985년 백만 DKK). Student-t copula의 동시 초과 확률이 가우시안의 2.01배였습니다. Z3는 시험 약관의 충돌·누락에 UNSAT를 냈고, 주입한 문구 결함 3종에는 각각 SAT 반례를 냈습니다."),
+     ("The return levels extrapolate 11 years of data under a stationary Poisson model. The two regions and the capital are fault-injection settings; no real insolvency rate was measured.", "재현 수준은 11년 자료를 정상 포아송 모형으로 외삽한 값입니다. 두 지역과 자본은 결함 주입용 설정이며 실제 지급불능률은 측정하지 않았습니다."),
+     ("CAT Monte Carlo split job, within the shared 2-hour, $12 cap. Not submitted.", "CAT Monte Carlo 분할 작업, 공동 상한 2시간·$12 안. 제출하지 않음.")),
+    ("05", ("Infrastructure: power dispatch and steel roof", "인프라: 전력 급전과 강재 트러스"),
+     ("Real Core 24 v6.8 C++20 solved IEEE 14-bus DC-OPF (MATPOWER 8.1 costs, PGLib lines): 259.000 MW at 7,642.59 USD/h with KKT gap 7.24e-13, line 1-2 outage at 8,151.87 USD/h; the separate C11 KKT verifier rejected a tampered flow and a dropped limit (code 6). A C11 direct-stiffness truss of 10 members: residuals under 1.5e-12, roller supports caught as a mechanism, a thin flat bar caught with buckling factor 0.115.", "실제 Core 24 v6.8 C++20으로 IEEE 14모선 DC-OPF(MATPOWER 8.1 비용, PGLib 선로)를 풀었습니다: 259.000 MW에서 7,642.59 USD/h, KKT 갭 7.24e-13, 선로 1–2 탈락 시 8,151.87 USD/h. 별도 C11 KKT 검증기가 흐름 변조와 한도 누락을 거부했습니다(코드 6). 부재 10개 C11 직접강성 트러스: 잔차 1.5e-12 미만, 두 지점을 이동 지점으로 교체한 불안정 구조 검출, 단면이 같은 평강으로 교체한 압축 부재의 buckling 안전율 0.115 검출."),
+     ("Lossless DC model with MVA ratings used as MW limits; line limits are benchmark values. The EIA demand scaling uses two hours only and is not an annual peak. Pin-jointed elastic truss with effective length factor 1.", "손실 없는 DC 모형이며 MVA 정격을 MW 한도로 근사했고, 선로 한도는 벤치마크 값입니다. EIA 수요 보정은 두 시간 자료뿐이며 연간 최대 수요가 아닙니다. 트러스 모델은 축력만 전달하는 접합과 K=1을 가정합니다."),
+     ("Sparse truss FEM worker, run locally at small size; cloud run within the shared $12 cap not submitted.", "Sparse 트러스 FEM 작업기, 로컬 소규모 실행. 공동 $12 상한 안의 클라우드 실행은 제출하지 않음.")),
+    ("06", ("Space and robot safety", "우주와 이동체 안전"),
+     ("C11 J2 orbit integration (RK4, 5 s steps, 3 h): relative energy error 1.95e-12 and 1.67e-12; a 300 s step was rejected at 1.55e-3. In a close approach, shrinking the covariance by 0.2 cut the collision probability from 1.827e-3 to 2.993e-5, a 61.05x understatement the audit flags. Real Core 24 v6.8 solved a mobile-robot control-barrier QP at every 0.05 s step; the C11 KKT verifier passed 100/100 steps, minimum barrier +0.043299 m², and rejected a forged command (primal residual 0.6615).", "C11 J2 위성 운동 적분(RK4, 5초 간격, 3시간): 상대 에너지 오차 1.95e-12·1.67e-12, 300초 간격은 1.55e-3으로 거부. 근접 조우에서 공분산을 0.2배로 줄이면 충돌 확률이 1.827e-3에서 2.993e-5로 줄어 61.05배 과소 평가됨을 검출했습니다. 실제 Core 24 v6.8로 이동체 제어 barrier QP를 0.05초마다 풀었고, C11 KKT 검증기가 100/100회를 통과로 판정했으며(최소 barrier 값 +0.043299 m²) 위조 명령은 원시 잔차 0.6615로 거부했습니다."),
+     ("The encounter is a constructed pair, not catalogue data. Robot limits are a 2-D model; no cFS, F Prime or ROS 2 integration and no hardware test. KKT checks are within a floating-point tolerance of 1e-10.", "근접 조우는 직접 구성한 위성 2기 조합이며 실제 카탈로그 자료가 아닙니다. 이동체는 2차원 모델이며 cFS·F Prime·ROS 2 연동과 하드웨어 시험은 없습니다. KKT 검사는 부동소수점 허용 오차 1e-10 안의 검증입니다."),
+     ("Pre-screened satellite-pair JSONL worker, reproduced locally; full catalogue run not submitted.", "사전 선별 위성 조합 JSONL 작업기, 로컬 재현. 전체 카탈로그 실행은 제출하지 않음.")),
+]
+
+
+def stage2_band(lang: str) -> str:
+    L = pick(lang)
+    head = "".join(f'<th scope="col">{c}</th>' for c in (L("Track", "영역"), L("Measured locally", "로컬 실측"), L("Unfavourable and limits", "불리한 수치와 한계"), L("Cloud offload", "클라우드 실행안")))
+    rows = "\n".join(
+        f"""            <tr><td data-label="{L('Track', '영역')}"><strong>{num}</strong> {L(*name)}</td><td data-label="{L('Measured locally', '로컬 실측')}">{L(*good)}</td><td data-label="{L('Unfavourable and limits', '불리한 수치와 한계')}">{L(*bad)}</td><td data-label="{L('Cloud offload', '클라우드 실행안')}">{L(*cloud)}</td></tr>"""
+        for num, name, good, bad, cloud in STAGE2_TRACKS)
+    return f"""    <section class="dom-band" id="deep-audit-tracks" aria-labelledby="deep-audit-title">
+      <div class="wrap">
+        <p class="eyebrow">VERICULL · {L("DEEP ENGINEERING AUDIT TRACKS", "심화 엔지니어링 감사 영역")} · <span class="ember-inline">{L("STAGE 2 LOCAL VERIFICATION + CLOUD OFFLOAD SPEC", "2단계 로컬 검증 + 클라우드 실행안")}</span></p>
+        <h2 class="heading" id="deep-audit-title">{L("Seven audit areas, six kernels, measured on one machine", "7개 감사 영역, 6개 커널, 한 장비 실측")}</h2>
+        <p class="body-sm mt-8">{L("Cryptography, forensics, public sector, disaster, infrastructure, space and robot safety. Each kernel was compiled from source (C11, C++20, Z3) and run on normal and fault-injected input with exit code 0; the numbers below are those runs, the favourable ones next to the unfavourable ones. No cloud job was submitted or billed: the offload column is a specification with input hashes, time and cost caps, waiting for approval.", "암호, 포렌식, 공공, 재난, 인프라, 우주, 이동체 안전. 커널마다 소스(C11·C++20·Z3)에서 컴파일해 정상·결함 주입 입력으로 실행했고 종료 코드는 0이었습니다. 아래 수치는 그 실행 결과이며 유리한 수치와 불리한 수치를 함께 적었습니다. 클라우드 작업은 제출·과금하지 않았습니다. 클라우드 열은 입력 해시·시간·비용 상한을 정한 실행안이며 승인을 기다립니다.")}</p>
+        <table class="dom-table deep-audit-table" id="deep-audit-table">
+          <thead><tr>{head}</tr></thead>
+          <tbody>
+{rows}
+          </tbody>
+        </table>
+      </div>
+    </section>"""
 
 
 # --------------------------------------------------------------------------- Vericull Domain pages
 def domain_pages(lang: str):
     L = pick(lang)
     return [
-        ("domainre", "/domainre/", L("Reader", "분석기"), L("Read a Mach-O arm64 program in this browser. The file does not leave it.", "Mach-O arm64 프로그램을 브라우저 안에서 분석합니다. 파일은 브라우저 밖으로 전송되지 않습니다.")),
+        ("domainre", "/domainre/", L("Reader", "분석기"), L("Read a Mach-O arm64 or stripped ELF64 AArch64 program in this browser. The file does not leave it.", "Mach-O arm64·스트립된 ELF64 AArch64 프로그램을 브라우저 안에서 분석합니다. 파일은 브라우저 밖으로 전송되지 않습니다.")),
         ("domain-how", "/domainre/how/", L("How it reads", "분석 방법"), L("Four readers, the grades they give, the seal, and what runs in your browser.", "분석기 네 가지와 등급 체계, 봉인 방식, 브라우저 실행 환경을 설명합니다.")),
-        ("domain-record", "/domainre/record/", L("Measured record", "실측 기록"), L("How often each grade was right, on programs the engine had never seen.", "엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지 측정한 기록입니다.")),
+        ("domain-record", "/domainre/record/", L("Measured record", "실측 기록"), L("How often each grade was right on programs the engine had never seen, and the ELF v0.6.0 held-out score against five public tools.", "엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지, 그리고 ELF v0.6.0 홀드아웃 점수를 공개 도구 5종과 비교한 기록입니다.")),
         ("domain-limits", "/domainre/limits/", L("Scope and limits", "범위와 한계"), L("What it reads, what it leaves open, and what it does not do.", "분석 범위, 판정 유보 항목, 미지원 범위를 안내합니다.")),
     ]
 
@@ -420,6 +700,61 @@ def _rate(counted):
     return f"{counted['right'] / total:.4f}" if total else "—"
 
 
+ELF_RECORD = PUB / "domainre" / "evidence" / "elf-v06-record.json"
+
+
+def elf_record_sections(lang: str) -> str:
+    """The ELF64 AArch64 (v0.6.0) held-out score against public tools, and the browser decoder against the command line."""
+    L = pick(lang)
+    rec = json.loads(ELF_RECORD.read_text(encoding="utf-8"))
+    hold, bvc = rec["holdout"], rec["browser_vs_command_line"]
+    th = lambda *cells: "".join(f'<th scope="col">{cell}</th>' for cell in cells)
+    f4 = lambda x: "—" if x is None else f"{x:.4f}"
+    ci = lambda b: "—" if b is None else f"+{b['diff']:.4f}<br>[{b['ci95_lo']:+.4f}, {b['ci95_hi']:+.4f}]"
+    def cell(label, value, numeric=True):
+        return f'<td data-label="{html.escape(label)}"{" class=\"num\"" if numeric else ""}>{value}</td>'
+    heads = (L("Tool", "도구"), L("With .eh_frame: start F1", ".eh_frame 있음: 시작 F1"), L("With .eh_frame: exact bound F1", ".eh_frame 있음: 정확 경계 F1"),
+             L("Without: start F1", ".eh_frame 없음: 시작 F1"), L("Without: exact bound F1", ".eh_frame 없음: 정확 경계 F1"), L("Mean seconds per program", "프로그램 1개당 소요 초(두 조건의 중간)"))
+    rows = []
+    for tool, data in hold["tools"].items():
+        w, n = data["with_eh_frame"], data["no_eh_frame"]
+        name = f"<strong>{html.escape(data['label'])}</strong>" if tool == "domainre_v06" else html.escape(data["label"])
+        ok = lambda c: "" if c["ok_bins"] == c["n_bins"] else L(f" ({c['ok_bins']}/{c['n_bins']} ran)", f" ({c['n_bins']}개 중 {c['ok_bins']}개 실행)")
+        rows.append("            <tr>" + cell(heads[0], name, False) + cell(heads[1], f4(w["start"]["f1"]) + ok(w)) + cell(heads[2], f4(w["bound"] and w["bound"]["f1"]))
+                    + cell(heads[3], f4(n["start"]["f1"]) + ok(n)) + cell(heads[4], f4(n["bound"] and n["bound"]["f1"])) + cell(heads[5], f"{(w['mean_seconds'] + n['mean_seconds']) / 2:.2f}") + "</tr>")
+    dheads = (L("Against", "비교 도구"), L("With .eh_frame: start", ".eh_frame 있음: 시작"), L("With .eh_frame: bound", ".eh_frame 있음: 경계"), L("Without: start", ".eh_frame 없음: 시작"), L("Without: bound", ".eh_frame 없음: 경계"))
+    drows = []
+    for tool, data in hold["tools"].items():
+        if tool == "domainre_v06":
+            continue
+        w, n = hold["bootstrap"]["with_eh_frame"][tool], hold["bootstrap"]["no_eh_frame"][tool]
+        drows.append("            <tr>" + cell(dheads[0], html.escape(data["label"]), False) + cell(dheads[1], ci(w["start"])) + cell(dheads[2], ci(w["bound"]))
+                     + cell(dheads[3], ci(n["start"])) + cell(dheads[4], ci(n["bound"])) + "</tr>")
+    lows = [b["ci95_lo"] for cond in hold["bootstrap"].values() for tool, m in cond.items() for b in m.values() if b is not None]
+    mc, ll = bvc["micro"]["capstone"], bvc["micro"]["llvm"]
+    dt, mo, smp = bvc["decoder_text"], bvc["macho_non_regression"], bvc["browser_sample"]
+    vh = hold["tools"]["domainre_v06"]
+    return f"""          <h2 class="heading dom-gap" id="vd-elf-holdout">{L("ELF64 AArch64, v0.6.0: held-out score against five public tools", "ELF64 AArch64 v0.6.0: 공개 도구 5종과 비교한 홀드아웃 점수")}</h2>
+          <p class="body-sm mt-8">{L(f"{hold['binaries']} stripped programs: ", f"개발에 한 번도 쓰지 않은 스트립 프로그램 {hold['binaries']}개: ")}{html.escape(hold['design'])} {L(f"DomainRE v0.6.0 scored start F1 {vh['with_eh_frame']['start']['f1']:.4f} and exact bound F1 {vh['with_eh_frame']['bound']['f1']:.4f} with .eh_frame, and {vh['no_eh_frame']['start']['f1']:.4f} and {vh['no_eh_frame']['bound']['f1']:.4f} without. Measured with {hold['measured_with']}.", f"DomainRE v0.6.0의 시작 F1·정확 경계 F1은 .eh_frame이 있을 때 {vh['with_eh_frame']['start']['f1']:.4f}·{vh['with_eh_frame']['bound']['f1']:.4f}, 없을 때 {vh['no_eh_frame']['start']['f1']:.4f}·{vh['no_eh_frame']['bound']['f1']:.4f}입니다. 모든 도구를 같은 장비에서 다시 실행했고, 명령줄 엔진(LLVM 디코더)으로 측정했습니다.")}</p>
+          <table class="dom-table" id="vd-elf-holdout-table"><thead><tr>{th(*heads)}</tr></thead><tbody>
+{chr(10).join(rows)}
+          </tbody></table>
+          <h3 class="heading-sm dom-gap">{L("DomainRE F1 minus each tool's F1, with 95% interval", "DomainRE F1과 각 도구 F1의 차이, 95% 구간")}</h3>
+          <table class="dom-table" id="vd-elf-holdout-ci"><thead><tr>{th(*dheads)}</tr></thead><tbody>
+{chr(10).join(drows)}
+          </tbody></table>
+          <p class="body-sm mt-8">{L(f"Interval: {hold['interval']}. Every lower bound is above 0 (smallest {min(lows):+.4f}). ", f"구간: 프로젝트 7개를 묶음으로 한 대응 부트스트랩(B=10,000, 시드 20261204)의 95% 구간입니다. 모든 하한이 0을 웃돕니다(가장 작은 값 {min(lows):+.4f}). ")}{L(html.escape(hold['funprobe_note']), "FunProbe는 .eh_frame이 있는 56개 모두에서 멈췄습니다(AArch64 PAC CFI 명령 DW_CFA_AARCH64_negate_ra_state, 0x2d에서 B2R2 NotImplementedException). 그래서 이 조건의 F1은 0이고 그 구간은 정확도의 근거가 되지 않습니다. FunProbe는 시작 위치만 보고하므로 경계 점수가 없습니다.")} {L(html.escape(hold['not_compared']), "IDA Pro와는 비교하지 않았습니다: IDA Free는 AArch64를 지원하지 않고 상용 라이선스는 사거나 실행하지 않았습니다. 문헌에 보고된 값만 있으며 이 홀드아웃과 비교할 수 없습니다.")}</p>
+
+          <h2 class="heading dom-gap" id="vd-elf-browser">{L("The ELF engine in this browser against the command line", "이 브라우저의 ELF 엔진과 명령줄 엔진 대조")}</h2>
+          <table class="dom-table" id="vd-elf-browser-table"><thead><tr>{th(L("What was compared", "대조 항목"), L("This page (Capstone WebAssembly)", "이 페이지(Capstone WebAssembly)"), L("Command line (LLVM)", "명령줄(LLVM)"))}</tr></thead><tbody>
+            <tr>{cell(L("What was compared", "대조 항목"), L(f"Function starts, {bvc['elf_binaries']} DEV ELF programs (TP / FP / FN, F1)", f"함수 시작, DEV ELF 프로그램 {bvc['elf_binaries']}개 (TP / FP / FN, F1)"), False)}{cell(L("This page (Capstone WebAssembly)", "이 페이지(Capstone WebAssembly)"), f"{mc['tp_s']:,} / {mc['fp_s']} / {mc['fn_s']} · {mc['start_f1']:.3f}")}{cell(L("Command line (LLVM)", "명령줄(LLVM)"), f"{ll['tp_s']:,} / {ll['fp_s']} / {ll['fn_s']} · {ll['start_f1']:.3f}")}</tr>
+            <tr>{cell(L("What was compared", "대조 항목"), L("Exact start-and-end pairs, same programs", "정확한 시작·끝 주소 조합, 같은 프로그램"), False)}{cell(L("This page (Capstone WebAssembly)", "이 페이지(Capstone WebAssembly)"), f"{mc['tp_b']:,} / {mc['fp_b']} / {mc['fn_b']} · {mc['exact_bound_f1']:.3f}")}{cell(L("Command line (LLVM)", "명령줄(LLVM)"), f"{ll['tp_b']:,} / {ll['fp_b']} / {ll['fn_b']} · {ll['exact_bound_f1']:.3f}")}</tr>
+            <tr>{cell(L("What was compared", "대조 항목"), L(f"Instruction text, {html.escape(dt['binary'])} ({dt['words']:,} words: mnemonic, operands, direct branch target)", f"명령어 표기, {html.escape(dt['binary'])} ({dt['words']:,}워드: 명령명, 피연산자, 직접 분기 주소)"), False)}{cell(L("This page (Capstone WebAssembly)", "이 페이지(Capstone WebAssembly)"), L(f"{dt['elf_adapter_differences']} differences (the earlier Mach-O adapter had {dt['previous_mach_o_adapter_differences']})", f"차이 {dt['elf_adapter_differences']}개 (이전 Mach-O 어댑터는 {dt['previous_mach_o_adapter_differences']}개)"))}{cell(L("Command line (LLVM)", "명령줄(LLVM)"), L("reference", "기준"))}</tr>
+            <tr>{cell(L("What was compared", "대조 항목"), L(f"Mach-O non-regression, {mo['binaries']} stripped programs: whole report hash, old bundle against new", f"Mach-O 비회귀, 스트립 프로그램 {mo['binaries']}개: 이전·새 번들의 전체 보고서 해시"), False)}{cell(L("This page (Capstone WebAssembly)", "이 페이지(Capstone WebAssembly)"), f"{mo['full_report_hash_equal']}/{mo['binaries']}")}{cell(L("Command line (LLVM)", "명령줄(LLVM)"), "—")}</tr>
+          </tbody></table>
+          <p class="body-sm mt-8">{L(f"Selection: {html.escape(bvc['selection'])}; these DEV programs are not the held-out set. In a real browser the sample on the reader page ({smp['bytes']:,} bytes) matched its {smp['truth_starts']} true starts and {smp['truth_bounds']} exact bounds with 0 false positives; the previous bundle answered <code>{smp['previous_bundle_answer']}</code> for the same file. Evidence file: ", f"선정: bzip2·cJSON·cmark·zlib의 O2 DEV 전체(두 컴파일러, .eh_frame 유무). 이 DEV 프로그램은 홀드아웃이 아닙니다. 실제 브라우저에서 분석기 페이지의 예제({smp['bytes']:,}바이트)는 정답 시작 {smp['truth_starts']}개와 정확 경계 {smp['truth_bounds']}개를 오탐 0으로 모두 찾았고, 이전 번들은 같은 파일에 <code>{smp['previous_bundle_answer']}</code>를 반환했습니다. 근거 파일: ")}<a href="/domainre/evidence/elf-v06-record.json">/domainre/evidence/elf-v06-record.json</a>.</p>"""
+
+
 def render_domain_doc(lang: str, page: str, head: str, nav: str, footer: str) -> str:
     L = pick(lang)
     manifest, calibration = domain_bundle()
@@ -445,6 +780,7 @@ def render_domain_doc(lang: str, page: str, head: str, nav: str, footer: str) ->
 {reader_rows}
           </tbody></table>
           <p class="body-sm mt-8">{L("Ghidra, a fifth reader on the command line, is not part of the browser engine.", "명령줄에서 다섯 번째 분석기로 쓰는 Ghidra는 브라우저 엔진에 포함되지 않습니다.")}</p>
+          <p class="body-sm mt-8">{L("In an ELF file the same four roles are read from .eh_frame (unwind), the symbol tables, and the PLT import stubs; a stripped file has no symbols, and the result says so.", "ELF 파일에서는 같은 네 역할을 .eh_frame(언와인드), 심볼 테이블, PLT 임포트 스텁에서 읽습니다. 스트립된 파일에는 심볼이 없으며 결과에 그 사실이 표시됩니다.")}</p>
 
           <h2 class="heading dom-gap">{L("A grade says how many agree", "등급은 일치한 분석기 수를 나타냅니다")}</h2>
           <table class="dom-table"><thead><tr>{th(L("Grade", "등급"), L("What it means", "뜻"))}</tr></thead><tbody>
@@ -484,6 +820,8 @@ def render_domain_doc(lang: str, page: str, head: str, nav: str, footer: str) ->
           <p class="body-sm mt-8" id="vd-record-path">{L(f"Measured {path['measured']} on development programs only. Of {_n(analysis['programs'])} programs with {_n(analysis['functions'])} functions, {_n(analysis['programs_with_every_statement_identical'])} gave statements identical down to the hash. The other: {html.escape(differ)}.", f"{path['measured']}에 개발용 프로그램만으로 측정했습니다. 함수 {_n(analysis['functions'])}개가 포함된 프로그램 {_n(analysis['programs'])}개 가운데 {_n(analysis['programs_with_every_statement_identical'])}개는 분석 결과가 해시까지 일치했습니다. 나머지: {html.escape(differ)}.")}</p>
           <p class="body-sm mt-8">{L(f"The decoder here is Capstone; the command line uses LLVM. On {len(real['programs'])} real programs, {_n(real['same_mnemonic_operands_and_branch_target'])} of {_n(real['words_read_by_either_decoder'])} instruction words read the same; {_n(real['read_only_by_llvm'])} was read by LLVM only.", f"이 페이지의 디코더는 Capstone이고 명령줄은 LLVM을 씁니다. 실제 프로그램 {len(real['programs'])}개에서 명령어 워드 {_n(real['words_read_by_either_decoder'])}개 중 {_n(real['same_mnemonic_operands_and_branch_target'])}개를 똑같이 읽었고, LLVM만 읽은 것은 {_n(real['read_only_by_llvm'])}개였습니다.")}</p>
 
+{elf_record_sections(lang)}
+
           <h2 class="heading dom-gap">{L("How long it takes", "걸리는 시간")}</h2>
           <table class="dom-table"><thead><tr>{th(L("Program", "프로그램"), L("Size", "크기"), L("Seconds", "초"), L("Same seal as the command line", "명령줄과 같은 봉인"))}</tr></thead><tbody>
 {timing}
@@ -496,12 +834,14 @@ def render_domain_doc(lang: str, page: str, head: str, nav: str, footer: str) ->
         unknown_rows = "\n".join(f"            <tr>{td((L('Kind', '종류'), f'<code>{name}</code>', False), (L('What it is', '설명'), L(*what), False))}</tr>" for name, what in UNKNOWNS)
         does = [
             L(f"Reads Mach-O arm64 files, thin or universal, up to {limit_mb} MB. From a universal file it takes the arm64 part and says so.", f"단일 아키텍처·유니버설 Mach-O arm64 파일을 {limit_mb}MB까지 읽습니다. 유니버설 파일에서는 arm64 슬라이스를 추출해 읽고 그 사실을 표시합니다."),
+            L(f"Reads stripped little-endian ELF64 AArch64 files with a .text section, up to {limit_mb} MB, with flow engine {manifest['engine']['flow_by_format']['elf']}.", f"스트립된 little-endian ELF64 AArch64 파일(.text 구역 필요)을 {limit_mb}MB까지 흐름 엔진 {manifest['engine']['flow_by_format']['elf']}로 읽습니다."),
             L("States function starts, calls between functions, jump tables, and what it could not explain.", "함수 시작 위치, 함수 간 호출, 점프 테이블, 그리고 설명하지 못한 항목을 보고합니다."),
             L(f"Stops after {manifest['limits']['budget_seconds']} seconds and shows what it had confirmed by then.", f"{manifest['limits']['budget_seconds']}초가 지나면 멈추고 그때까지 확인한 내용을 보여 줍니다."),
         ]
         does_not = [
             L("Does not decompile, and does not say what a function is for.", "디컴파일하지 않으며, 함수의 용도를 설명하지 않습니다."),
-            L("Does not read ELF, PE or x86_64 code.", "ELF, PE, x86_64 코드는 읽지 않습니다."),
+            L("Does not read PE files, 32-bit or big-endian ELF, or x86_64 code.", "PE 파일, 32비트·big-endian ELF, x86_64 코드는 읽지 않습니다."),
+            L("Does not give ELF starts a measured grade record: the grade records come from Mach-O, so an ELF result shows “not measured” beside each grade.", "ELF 시작 위치에는 등급별 실측 기록을 붙이지 않습니다. 등급 기록은 Mach-O로 보정했으므로 ELF 결과에는 등급마다 ‘측정 없음’이 표시됩니다."),
             L("Cannot read an app whose code is stored encrypted, as downloaded from the App Store.", "App Store에서 내려받은 상태처럼 코드가 암호화되어 저장된 앱은 읽지 못합니다."),
             L("Does not upload the file, and keeps nothing after the page is closed.", "파일을 업로드하지 않으며, 페이지를 닫으면 아무것도 남기지 않습니다."),
         ]

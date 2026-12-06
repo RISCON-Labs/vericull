@@ -1,9 +1,9 @@
 {
   "name": "Vericull Domain engine",
-  "built": "2026-11-14",
+  "built": "2026-12-06",
   "engine": {
     "flow": "0.5.2",
-    "freeze": "sixth freeze, 2026-11-14",
+    "freeze": "Mach-O sixth freeze 2026-11-14; ELF v0.6.0 2026-12-04",
     "frozen_files": {
       "domainre/adjudicate.py": "82ec3f907307fd90130da3b96c5ba4245ecff64385e67846a2f270694593634f",
       "domainre/calibration.json": "a6c7b8d2085e53654fea232316571caaa01a4c01f9cfcff80af91a0e1a1353ec",
@@ -14,19 +14,38 @@
       "domainre/engines/tables.py": "c6b6e1e02c9949d2fc02c229a3c3d41d3ba65e2238bcfce099f65f64a17ca80b",
       "domainre/engines/words.py": "e3f62a8cc50e24969465f15edb88dc435c18a70882691d3d41c5fd38a242ad8a",
       "domainre/facts.py": "ac135510b9e15a62bbd699ec444e2c58d895fba6d13221966cb3a84629d94957",
-      "domainre/native.py": "0608f2e98651d1c5d4da2f3253f37b9147a347cdd356988722f6a0a5cdbb14d5"
+      "domainre/native.py": "0608f2e98651d1c5d4da2f3253f37b9147a347cdd356988722f6a0a5cdbb14d5",
+      "domainre/elf_v06/__init__.py": "1e69a54f4da523722cf460acbbbcbce7ad17dc64baf0da3c0ef89a20448a0e97",
+      "domainre/elf_v06/native.py": "f1976448f8502308db38f64f8db44a8c1e25a13e99797972d11812fb14694679",
+      "domainre/elf_v06/facts.py": "ac135510b9e15a62bbd699ec444e2c58d895fba6d13221966cb3a84629d94957",
+      "domainre/elf_v06/adjudicate.py": "82ec3f907307fd90130da3b96c5ba4245ecff64385e67846a2f270694593634f",
+      "domainre/elf_v06/engines/__init__.py": "309bd4934135656404595f6365efcd9a02c772422d17ea9be463bf9653b6cca5",
+      "domainre/elf_v06/engines/elf.py": "6894ae0fa2e041aafc3cf1bc397911b56de50d52976d6e64a535ba34d297e80b",
+      "domainre/elf_v06/engines/flow.py": "80d8734e3e8fd16b1daa59a7e450f7472c7cf426b02f0f5e8aa97558c6642d78",
+      "domainre/elf_v06/engines/tables.py": "0e0a6cc616bdfb822fd55e9511300557e7725a48795894bf8cb0d5be27e58f32",
+      "domainre/elf_v06/engines/words.py": "e3f62a8cc50e24969465f15edb88dc435c18a70882691d3d41c5fd38a242ad8a",
+      "domainre/elf_v06/engines/ghidra.py": "39bfe6f430a31ee870de955dbdec8d23677a1c47fbeec1d3fb615db1a1647842",
+      "domainre/elf_v06/engines/objdump.py": "05868aa1e38661f46585723051e18c1b1aedc07244816e066c88559b52090b2c"
     },
     "browser_files": {
-      "domainre/engines/llvm.py": "01645913ab3d52c141026d82cf24ed8036f9f535e32d5776a6a0c6a26fc9bebe",
+      "domainre/engines/llvm.py": "f928a3be51085e36b74119bb18eec747d07fc9076b78514887510dff89203ce6",
       "domainre/engines/macho.py": "32318c9057d27f51c9fe1d6bd4a84c2d62fd222e0b816b29e7f4e4c331e530b1",
-      "domainre/engines/capstone_text.py": "9f64f7479cda40b3adc5039c02acce6ebbc5e578645e1ebb1143512ad7391137",
-      "domainre/web.py": "308fd7b447dd0be6ff54c209e90e60f1710ce3978646a4435ed1bed07f2083d7"
+      "domainre/engines/capstone_text.py": "6be55549a70cb9e90ad45ecdce2137a2b2e79ab089c5fd22247c7244fbfb9298",
+      "domainre/web.py": "269f58532d42781c48a5d88f51121b16bb8b6d6c2e7110b1d2bb8a601cab2abb",
+      "domainre/elf_v06/engines/llvm.py": "6dabbc945240df813bd5960ee08d20e180fbacfb7d7835e2e9edac8f1df30ed7",
+      "domainre/elf_v06/engines/macho.py": "6dc12ba1ff4884d9887cad78082c6dacf4e5a5924e4fe948d8231fa7d695b4f8",
+      "domainre/elf_web.py": "d7ef23b50b49f508a629cf1396665466d49ffc352351e26053b06803d4849931"
+    },
+    "flow_by_format": {
+      "mach-o": "0.5.2",
+      "elf": "0.6.0"
     }
   },
   "calibration": {
     "sha256": "a6c7b8d2085e53654fea232316571caaa01a4c01f9cfcff80af91a0e1a1353ec",
     "development": "development set: 44 built C and C++ targets and 22 installed programs in C, C++, Rust, Go and Swift: 66 targets, 373384 functions, measured 2026-11-14",
-    "held_out": "validation set 3: eleven installed programs in Swift, Rust, Go, C and C++, none of them used in development: 11 targets, 148102 functions, measured 2026-11-14"
+    "held_out": "validation set 3: eleven installed programs in Swift, Rust, Go, C and C++, none of them used in development: 11 targets, 148102 functions, measured 2026-11-14",
+    "applies_to": "Mach-O only"
   },
   "decoder": {
     "name": "capstone",
@@ -41,7 +60,7 @@
   "limits": {
     "max_bytes": 8388608,
     "budget_seconds": 600,
-    "takes": "Mach-O arm64, thin or universal",
+    "takes": "Mach-O arm64 (thin or universal), little-endian ELF64 AArch64 with a .text section",
     "reads": "function starts, calls between functions, jump tables, what it could not explain"
   },
   "browser_path": {
@@ -267,7 +286,8 @@
         3.9,
         5.8
       ]
-    }
+    },
+    "applies_to": "Mach-O only"
   },
   "files": {
     "LICENSES/capstone-js-BSD-3-Clause.txt": {
@@ -299,8 +319,8 @@
       "bytes": 10316
     },
     "engine.zip": {
-      "sha256": "5852603d415b252d2c219eded5c506170c877c32d638b125b138d7562fe5943b",
-      "bytes": 56421
+      "sha256": "01debc38e9f60bcde9deaff1d95911b6dacce3ef3843aae9e0c707d47d292330",
+      "bytes": 103807
     },
     "pyodide/314.0.7/package.json": {
       "sha256": "40ca48e43ce4ddc68412d5b7a7ca9e2477cd4f0e672277ae468ac2245717079b",

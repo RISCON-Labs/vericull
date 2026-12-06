@@ -77,9 +77,9 @@
           <section class="site-menu-section">
             <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL DOMAIN</span> Executable reverse engineering</h2>
             <ul class="site-menu-list">
-              <li><a href="/domainre/"><strong>Reader</strong><span>Read a Mach-O arm64 program in this browser. The file does not leave it.</span></a></li>
+              <li><a href="/domainre/"><strong>Reader</strong><span>Read a Mach-O arm64 or stripped ELF64 AArch64 program in this browser. The file does not leave it.</span></a></li>
               <li><a href="/domainre/how/"><strong>How it reads</strong><span>Four readers, the grades they give, the seal, and what runs in your browser.</span></a></li>
-              <li><a href="/domainre/record/"><strong>Measured record</strong><span>How often each grade was right, on programs the engine had never seen.</span></a></li>
+              <li><a href="/domainre/record/"><strong>Measured record</strong><span>How often each grade was right on programs the engine had never seen, and the ELF v0.6.0 held-out score against five public tools.</span></a></li>
               <li><a href="/domainre/limits/" aria-current="page"><strong>Scope and limits</strong><span>What it reads, what it leaves open, and what it does not do.</span></a></li>
             </ul>
           </section>
@@ -141,13 +141,15 @@
           <h2 class="heading">What it does</h2>
           <ul class="dom-list">
             <li>Reads Mach-O arm64 files, thin or universal, up to 8 MB. From a universal file it takes the arm64 part and says so.</li>
+            <li>Reads stripped little-endian ELF64 AArch64 files with a .text section, up to 8 MB, with flow engine 0.6.0.</li>
             <li>States function starts, calls between functions, jump tables, and what it could not explain.</li>
             <li>Stops after 600 seconds and shows what it had confirmed by then.</li>
           </ul>
           <h2 class="heading dom-gap">What it does not do</h2>
           <ul class="dom-list">
             <li>Does not decompile, and does not say what a function is for.</li>
-            <li>Does not read ELF, PE or x86_64 code.</li>
+            <li>Does not read PE files, 32-bit or big-endian ELF, or x86_64 code.</li>
+            <li>Does not give ELF starts a measured grade record: the grade records come from Mach-O, so an ELF result shows “not measured” beside each grade.</li>
             <li>Cannot read an app whose code is stored encrypted, as downloaded from the App Store.</li>
             <li>Does not upload the file, and keeps nothing after the page is closed.</li>
           </ul>

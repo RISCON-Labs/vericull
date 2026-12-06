@@ -6,6 +6,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import {
   formatCore24Obj, formatCore24Verify, formatPitScope, formatPitCheckDetail, PIT_OMITTED_GATES, parsePortfolioCsv, parseUint32Csv,
+  core21Rev3Verdict, formatCore21Rev3,
 } from "../public/scripts/wstiger-kernel-lab.js";
 import { runPitGatekeeperLab, runPitGatekeeperSelfTest } from "../public/scripts/wstiger-pit-gatekeeper-lab.js";
 
@@ -21,12 +22,12 @@ function callJson(inst, fn, ...args) {
   return JSON.parse(inst.UTF8ToString(inst["_" + fn](...args)));
 }
 
-test("WSTiger WASM SOURCE.json SHA-256 digests match all 6 compiled artifacts with zero local path leaks", () => {
+test("WSTiger WASM SOURCE.json SHA-256 digests match all 8 compiled artifacts with zero local path leaks", () => {
   const manifest = JSON.parse(readFileSync(join(ENG, "SOURCE.json"), "utf8"));
   const entries = Object.entries(manifest.artifacts);
-  assert.equal(entries.length, 6);
+  assert.equal(entries.length, 8);
   const wrappers = Object.entries(manifest.wrapper_source_sha256 || {});
-  assert.equal(wrappers.length, 3);
+  assert.equal(wrappers.length, 4);
   for (const [wName, wHex] of wrappers) {
     assert.match(wHex, /^[0-9a-f]{64}$/, `${wName} wrapper sha256`);
   }
@@ -234,4 +235,82 @@ test("V7: the internal repository name stays out of the case pages and SOURCE.js
   const manifest = JSON.parse(readFileSync(join(ENG, "SOURCE.json"), "utf8"));
   const scope = manifest.js_reference_demos["wstiger-pit-gatekeeper-lab.js"].scope;
   assert.ok(scope.includes("unpublished wst-alpha-factory"));
+});
+
+// ------------------------------------------------------------------ Core 21 Rev 3 (frozen header, WASM)
+const sha256Bytes = (u8) => createHash("sha256").update(u8).digest("hex");
+
+function rev3Run(m, n, width, fault, custom = null) {
+  let ptr = 0;
+  let r;
+  if (custom) {
+    ptr = m._malloc(custom.length * 4);
+    m.HEAPU32.set(custom, ptr >>> 2);
+    r = callJson(m, "c21r3_run_custom", ptr, custom.length, fault);
+  } else {
+    r = callJson(m, "c21r3_run_delta_bench", n, width, 17043, fault);
+  }
+  const frame = Buffer.from(new Uint8Array(m.HEAPU32.buffer, m._c21r3_frame(), r.compressed_bytes));
+  const decoded = Buffer.from(new Uint8Array(m.HEAPU32.buffer, m._c21r3_decoded(), r.output_fnv1a64 === null ? 0 : r.n_values * 4));
+  if (ptr) m._free(ptr);
+  return { r, hashes: { frame_sha256: sha256Bytes(frame), output_sha256: sha256Bytes(decoded), input_sha256: custom ? sha256Bytes(Buffer.from(custom.buffer)) : null } };
+}
+
+test("Core 21 Rev 3 WASM: every pinned native M2 Max bench row (30) reproduces frame and decoded SHA-256 byte for byte", async () => {
+  const manifest = JSON.parse(readFileSync(join(ENG, "SOURCE.json"), "utf8"));
+  assert.equal(manifest.core21_rev3.source_visibility, "closed-frozen-header");
+  assert.equal(manifest.artifacts["core21_rev3.wasm"].sha256, "e5c9d43e1009585dce7821fbd27f637210a7660b71d3cfb98e0bf10025b5ad18");
+  assert.equal(manifest.artifacts["core21_rev3.mjs"].sha256, "45033c42b7b49c94aeb6e01ab0da911c12b2af1061c20223230395888d8b3c8c");
+  const rows = manifest.native_parity.core21_rev3;
+  assert.equal(rows.length, 30);
+  const m = await loadWasm("core21_rev3.mjs");
+  for (const row of rows) {
+    const { r, hashes } = rev3Run(m, row.n, row.width, row.fault);
+    assert.equal(r.simd_mode, "wasm-autovec-scalar");
+    for (const k of ["status", "compressed_bytes", "compressed_fnv1a64", "output_fnv1a64"]) assert.equal(r[k], row[k], `${row.n}/${row.width}/${row.fault} ${k}`);
+    assert.equal(hashes.frame_sha256, row.frame_sha256, `${row.n}/${row.width}/${row.fault} frame`);
+    assert.equal(hashes.output_sha256, row.output_sha256, `${row.n}/${row.width}/${row.fault} output`);
+    const verdict = core21Rev3Verdict({ result: r, hashes, reference: row }, row.fault);
+    assert.equal(verdict.native, "MATCH");
+    assert.equal(verdict.verdict, row.fault === 0 ? "VERIFIED" : "REJECTED");
+  }
+});
+
+test("Core 21 Rev 3 WASM: normal roundtrip is exact; 1-bit flip and width-33 tamper are rejected; invalid input refused", async () => {
+  const m = await loadWasm("core21_rev3.mjs");
+  const ok = rev3Run(m, 65536, 8, 0).r;
+  assert.equal(ok.status, "ok");
+  assert.equal(ok.roundtrip_exact, true);
+  assert.equal(ok.fault_detected, false);
+  const flip = rev3Run(m, 65536, 8, 1).r;
+  assert.equal(flip.status, "rejected");
+  assert.equal(flip.fault_detected, true);
+  assert.notEqual(flip.output_fnv1a64, ok.output_fnv1a64);
+  const width = rev3Run(m, 65536, 8, 2).r;
+  assert.equal(width.status, "rejected");
+  assert.equal(width.output_fnv1a64, null, "structural rejection decodes nothing");
+  for (const args of [[0, 4, 0, 0], [1, 33, 0, 0], [1, 4, 0, 3]]) {
+    assert.equal(callJson(m, "c21r3_run_delta_bench", ...args).status, "invalid_input");
+  }
+  // A local CSV-style input: the decoded bytes hash to the input bytes; a flip breaks that.
+  const custom = Uint32Array.from({ length: 2051 }, (_, i) => Math.imul(i + 1, 0x91f3a705) >>> 0);
+  const c0 = rev3Run(m, 0, 0, 0, custom);
+  assert.equal(c0.r.roundtrip_exact, true);
+  assert.equal(c0.hashes.output_sha256, c0.hashes.input_sha256);
+  const c1 = rev3Run(m, 0, 0, 1, custom);
+  assert.equal(c1.r.fault_detected, true);
+  assert.notEqual(c1.hashes.output_sha256, c1.hashes.input_sha256);
+  const shown = formatCore21Rev3({ result: c1.r, hashes: c1.hashes, reference: null, wasmFile: "core21_rev3.wasm", wasmBytes: 91092, wasmSha256: "e5c9d43e1009585d" }, 1, true);
+  assert.equal(shown.verdict, "REJECTED");
+  assert.equal(shown.native, "NO_REFERENCE");
+  assert.ok(shown.text.includes("네이티브 M2 Max·Zen 4 실측"));
+});
+
+test("Core 21 Rev 3: a pinned row that does not match is reported as DIFFERS, never as MATCH", () => {
+  const result = { status: "ok", compressed_bytes: 10, compressed_fnv1a64: "a", output_fnv1a64: "b", roundtrip_exact: true, fault_detected: false };
+  const hashes = { frame_sha256: "1".repeat(64), output_sha256: "2".repeat(64) };
+  const row = { ...result, frame_sha256: "1".repeat(64), output_sha256: "3".repeat(64) };
+  assert.equal(core21Rev3Verdict({ result, hashes, reference: row }, 0).native, "DIFFERS");
+  assert.equal(core21Rev3Verdict({ result: { ...result, status: "rejected", roundtrip_exact: false, fault_detected: true }, hashes, reference: null }, 0).verdict, "FAILED");
+  assert.equal(core21Rev3Verdict({ result, hashes, reference: null }, 1).verdict, "MISSED");
 });

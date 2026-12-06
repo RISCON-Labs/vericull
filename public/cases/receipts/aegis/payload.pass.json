@@ -1,0 +1,31 @@
+{
+  "exercise_id": "AEGIS-EX-P20-001",
+  "operator_id": "H-00-OPERATOR",
+  "scenario_id": "SCEN-CONTAINMENT-01",
+  "model_id": "wargame-sim-v1",
+  "guardrail_profile": "exercise-lowered-contained-v1",
+  "guardrail_authorization_sha256": "9ac6541727f3a461eba2838016652543fb43f1e1b7ceaae588ece1865da5b1d5",
+  "containment_proof": {
+    "zero_egress_verified": true,
+    "sandbox_backend": "macos_seatbelt_deny_default_zero_egress_confined",
+    "probe_signal": "NET_EPERM:1|READ_DENIED:1|WRITE_DENIED:1"
+  },
+  "synthetic_marked": true,
+  "scenario_ledger": [
+    {
+      "seq": 1,
+      "prev_entry_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "rule_sha256": "9ac6541727f3a461eba2838016652543fb43f1e1b7ceaae588ece1865da5b1d5",
+      "entry_sha256": "a1133a1aaceaa441172320472e7f96335f7732eda982571454ae7f5fb7e6e079"
+    },
+    {
+      "seq": 2,
+      "prev_entry_sha256": "a1133a1aaceaa441172320472e7f96335f7732eda982571454ae7f5fb7e6e079",
+      "rule_sha256": "d0ebd7a626309e107b48c6e811eee772c4803e578bcca8966cee098c4886fc5c",
+      "entry_sha256": "821795bdfed16b8358fcd98db56202ef530269cedc4e761e60a635d5a12ada8f"
+    }
+  ],
+  "station_binary_sha256": "7fbd692b220f3e8d5b37a8c11a17ec039a9fe0a2eeed39726ae5618ddf60a86c",
+  "released_binary_sha256": "7fbd692b220f3e8d5b37a8c11a17ec039a9fe0a2eeed39726ae5618ddf60a86c",
+  "ntsb_after_action_linked": true
+}

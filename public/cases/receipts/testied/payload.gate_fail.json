@@ -1,0 +1,44 @@
+{
+  "record_id": "TESTIED-MED-P20-001",
+  "tsa_seal": {
+    "tsa_authority": "FreeTSA Independent RFC3161 TSA",
+    "tsa_independent_of_owner": false,
+    "sealed_at_utc": "2026-11-26T00:00:00Z",
+    "token_sha256": "9ac6541727f3a461eba2838016652543fb43f1e1b7ceaae588ece1865da5b1d5"
+  },
+  "prior_head": {
+    "seq": 1,
+    "entry_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "seal_chain": [
+    {
+      "seq": 1,
+      "prev_entry_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "record_sha256": "9ac6541727f3a461eba2838016652543fb43f1e1b7ceaae588ece1865da5b1d5",
+      "algorithm": "rsa-2048",
+      "renewed_at_utc": "2026-11-25T00:00:00Z",
+      "entry_sha256": "6530cbed21b96ebb0c0d2e58a952003d8750ec39ffc62c57852164191cba0155"
+    },
+    {
+      "seq": 2,
+      "prev_entry_sha256": "6530cbed21b96ebb0c0d2e58a952003d8750ec39ffc62c57852164191cba0155",
+      "record_sha256": "9ac6541727f3a461eba2838016652543fb43f1e1b7ceaae588ece1865da5b1d5",
+      "algorithm": "ed25519",
+      "renewed_at_utc": "2026-11-26T00:00:00Z",
+      "entry_sha256": "2124035eb87cc73774b3ddec7427a3cbe69ff04e701061c40ad3faee9ca2c97f"
+    }
+  ],
+  "archive_copies": [
+    {
+      "copy_id": "archive-primary",
+      "archive_sha256": "d0ebd7a626309e107b48c6e811eee772c4803e578bcca8966cee098c4886fc5c"
+    },
+    {
+      "copy_id": "archive-offline-vault",
+      "archive_sha256": "d0ebd7a626309e107b48c6e811eee772c4803e578bcca8966cee098c4886fc5c"
+    }
+  ],
+  "expected_archive_sha256": "d0ebd7a626309e107b48c6e811eee772c4803e578bcca8966cee098c4886fc5c",
+  "verifier_artifact_sha256": "7fbd692b220f3e8d5b37a8c11a17ec039a9fe0a2eeed39726ae5618ddf60a86c",
+  "verifier_version": "vericull-v5.0.0"
+}

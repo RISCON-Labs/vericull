@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vericull Domain — 실측 기록</title>
-  <meta name="description" content="엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지 측정한 기록입니다.">
+  <meta name="description" content="엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지, 그리고 ELF v0.6.0 홀드아웃 점수를 공개 도구 5종과 비교한 기록입니다.">
   <link rel="canonical" href="https://vericull.risconlabs.com/ko/domainre/record/">
   <link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/domainre/record/">
   <link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/domainre/record/">
   <link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/domainre/record/">
   <meta property="og:title" content="Vericull Domain — 실측 기록">
-  <meta property="og:description" content="엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지 측정한 기록입니다.">
+  <meta property="og:description" content="엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지, 그리고 ELF v0.6.0 홀드아웃 점수를 공개 도구 5종과 비교한 기록입니다.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vericull.risconlabs.com/ko/domainre/record/">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://vericull.risconlabs.com/ko/domainre/record/","url":"https://vericull.risconlabs.com/ko/domainre/record/","name":"Vericull Domain | 실측 기록","description":"엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지 측정한 기록입니다.","inLanguage":"ko","isPartOf":{"@type":"WebSite","@id":"https://vericull.risconlabs.com/#website","url":"https://vericull.risconlabs.com/","name":"Vericull"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://vericull.risconlabs.com/ko/domainre/record/","url":"https://vericull.risconlabs.com/ko/domainre/record/","name":"Vericull Domain | 실측 기록","description":"엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지, 그리고 ELF v0.6.0 홀드아웃 점수를 공개 도구 5종과 비교한 기록입니다.","inLanguage":"ko","isPartOf":{"@type":"WebSite","@id":"https://vericull.risconlabs.com/#website","url":"https://vericull.risconlabs.com/","name":"Vericull"}}</script>
   <link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/red-hat-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -78,9 +78,9 @@
           <section class="site-menu-section">
             <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL DOMAIN</span> 실행 파일 역설계</h2>
             <ul class="site-menu-list">
-              <li><a href="/ko/domainre/"><strong>분석기</strong><span>Mach-O arm64 프로그램을 브라우저 안에서 분석합니다. 파일은 브라우저 밖으로 전송되지 않습니다.</span></a></li>
+              <li><a href="/ko/domainre/"><strong>분석기</strong><span>Mach-O arm64·스트립된 ELF64 AArch64 프로그램을 브라우저 안에서 분석합니다. 파일은 브라우저 밖으로 전송되지 않습니다.</span></a></li>
               <li><a href="/ko/domainre/how/"><strong>분석 방법</strong><span>분석기 네 가지와 등급 체계, 봉인 방식, 브라우저 실행 환경을 설명합니다.</span></a></li>
-              <li><a href="/ko/domainre/record/" aria-current="page"><strong>실측 기록</strong><span>엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지 측정한 기록입니다.</span></a></li>
+              <li><a href="/ko/domainre/record/" aria-current="page"><strong>실측 기록</strong><span>엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지, 그리고 ELF v0.6.0 홀드아웃 점수를 공개 도구 5종과 비교한 기록입니다.</span></a></li>
               <li><a href="/ko/domainre/limits/"><strong>범위와 한계</strong><span>분석 범위, 판정 유보 항목, 미지원 범위를 안내합니다.</span></a></li>
             </ul>
           </section>
@@ -154,6 +154,35 @@
           <h2 class="heading dom-gap">이 페이지 엔진과 명령줄 엔진 대조</h2>
           <p class="body-sm mt-8" id="vd-record-path">2026-11-14에 개발용 프로그램만으로 측정했습니다. 함수 186,706개가 포함된 프로그램 24개 가운데 23개는 <span class="ko-keep">분석 결과가</span> 해시까지 일치했습니다. 나머지: docker-credential-osxkeychain (flow:unknown).</p>
           <p class="body-sm mt-8">이 페이지의 디코더는 Capstone이고 명령줄은 LLVM을 씁니다. 실제 프로그램 8개에서 명령어 워드 5,386,177개 중 5,386,176개를 똑같이 읽었고, LLVM만 읽은 것은 1개였습니다.</p>
+
+          <h2 class="heading dom-gap" id="vd-elf-holdout">ELF64 AArch64 v0.6.0: 공개 도구 5종과 비교한 홀드아웃 점수</h2>
+          <p class="body-sm mt-8">개발에 <span class="ko-keep">한 번도</span> 쓰지 않은 스트립 프로그램 112개: 7 open-source C/C++ projects never used in development (brotli, expat, jsoncpp, libtommath, libyaml, pcre2, zstd) x 2 compilers (GCC 13.3.0, Clang 18.1.3) x 4 optimisation levels (-O0, -O2, -O3, -Os) x 2 conditions (with and without .eh_frame), all stripped. Ground truth was taken from .symtab and DWARF before stripping; 0 boundary disagreements between the two. DomainRE v0.6.0의 시작 <span class="ko-keep">F1·정확</span> 경계 F1은 .eh_frame이 <span class="ko-keep">있을 때</span> 0.<span class="ko-keep">9963·0.</span>9941, <span class="ko-keep">없을 때</span> 0.<span class="ko-keep">9967·0.</span>9955입니다. 모든 도구를 같은 장비에서 다시 실행했고, 명령줄 엔진(LLVM 디코더)으로 측정했습니다.</p>
+          <table class="dom-table" id="vd-elf-holdout-table"><thead><tr><th scope="col">도구</th><th scope="col">.eh_frame 있음: 시작 F1</th><th scope="col">.eh_frame 있음: 정확 경계 F1</th><th scope="col">.eh_frame 없음: 시작 F1</th><th scope="col">.eh_frame 없음: 정확 경계 F1</th><th scope="col">프로그램 1개당 소요 초(두 조건의 중간)</th></tr></thead><tbody>
+            <tr><td data-label="도구"><strong>DomainRE v0.6.0 (command-line engine, LLVM decoder)</strong></td><td data-label=".eh_frame 있음: 시작 F1" class="num">0.9963</td><td data-label=".eh_frame 있음: 정확 경계 F1" class="num">0.9941</td><td data-label=".eh_frame 없음: 시작 F1" class="num">0.9967</td><td data-label=".eh_frame 없음: 정확 경계 F1" class="num">0.9955</td><td data-label="프로그램 1개당 소요 초(두 조건의 중간)" class="num">1.10</td></tr>
+            <tr><td data-label="도구">Ghidra 12.2</td><td data-label=".eh_frame 있음: 시작 F1" class="num">0.8757</td><td data-label=".eh_frame 있음: 정확 경계 F1" class="num">0.8379</td><td data-label=".eh_frame 없음: 시작 F1" class="num">0.9040</td><td data-label=".eh_frame 없음: 정확 경계 F1" class="num">0.8996</td><td data-label="프로그램 1개당 소요 초(두 조건의 중간)" class="num">21.32</td></tr>
+            <tr><td data-label="도구">FunProbe (ESEC/FSE 2023)</td><td data-label=".eh_frame 있음: 시작 F1" class="num">0.0000 (56개 중 0개 실행)</td><td data-label=".eh_frame 있음: 정확 경계 F1" class="num">—</td><td data-label=".eh_frame 없음: 시작 F1" class="num">0.9658</td><td data-label=".eh_frame 없음: 정확 경계 F1" class="num">—</td><td data-label="프로그램 1개당 소요 초(두 조건의 중간)" class="num">0.61</td></tr>
+            <tr><td data-label="도구">angr 10.0.8 (CFGFast)</td><td data-label=".eh_frame 있음: 시작 F1" class="num">0.8331</td><td data-label=".eh_frame 있음: 정확 경계 F1" class="num">0.7788</td><td data-label=".eh_frame 없음: 시작 F1" class="num">0.8404</td><td data-label=".eh_frame 없음: 정확 경계 F1" class="num">0.8312</td><td data-label="프로그램 1개당 소요 초(두 조건의 중간)" class="num">4.45</td></tr>
+            <tr><td data-label="도구">rizin 0.9.1 (aaa)</td><td data-label=".eh_frame 있음: 시작 F1" class="num">0.8837</td><td data-label=".eh_frame 있음: 정확 경계 F1" class="num">0.8050</td><td data-label=".eh_frame 없음: 시작 F1" class="num">0.8822</td><td data-label=".eh_frame 없음: 정확 경계 F1" class="num">0.8273</td><td data-label="프로그램 1개당 소요 초(두 조건의 중간)" class="num">2.23</td></tr>
+            <tr><td data-label="도구">objdump prologue baseline</td><td data-label=".eh_frame 있음: 시작 F1" class="num">0.4648</td><td data-label=".eh_frame 있음: 정확 경계 F1" class="num">0.2665</td><td data-label=".eh_frame 없음: 시작 F1" class="num">0.4600</td><td data-label=".eh_frame 없음: 정확 경계 F1" class="num">0.2614</td><td data-label="프로그램 1개당 소요 초(두 조건의 중간)" class="num">0.26</td></tr>
+          </tbody></table>
+          <h3 class="heading-sm dom-gap">DomainRE F1과 각 도구 F1의 차이, 95% 구간</h3>
+          <table class="dom-table" id="vd-elf-holdout-ci"><thead><tr><th scope="col">비교 도구</th><th scope="col">.eh_frame 있음: 시작</th><th scope="col">.eh_frame 있음: 경계</th><th scope="col">.eh_frame 없음: 시작</th><th scope="col">.eh_frame 없음: 경계</th></tr></thead><tbody>
+            <tr><td data-label="비교 도구">Ghidra 12.2</td><td data-label=".eh_frame 있음: 시작" class="num">+0.1206<br>[+0.0837, +0.2024]</td><td data-label=".eh_frame 있음: 경계" class="num">+0.1562<br>[+0.0900, +0.2454]</td><td data-label=".eh_frame 없음: 시작" class="num">+0.0928<br>[+0.0668, +0.1454]</td><td data-label=".eh_frame 없음: 경계" class="num">+0.0960<br>[+0.0692, +0.1499]</td></tr>
+            <tr><td data-label="비교 도구">FunProbe (ESEC/FSE 2023)</td><td data-label=".eh_frame 있음: 시작" class="num">+0.9963<br>[+0.9912, +0.9989]</td><td data-label=".eh_frame 있음: 경계" class="num">—</td><td data-label=".eh_frame 없음: 시작" class="num">+0.0310<br>[+0.0155, +0.0676]</td><td data-label=".eh_frame 없음: 경계" class="num">—</td></tr>
+            <tr><td data-label="비교 도구">angr 10.0.8 (CFGFast)</td><td data-label=".eh_frame 있음: 시작" class="num">+0.1632<br>[+0.0441, +0.2867]</td><td data-label=".eh_frame 있음: 경계" class="num">+0.2154<br>[+0.0489, +0.3922]</td><td data-label=".eh_frame 없음: 시작" class="num">+0.1564<br>[+0.0656, +0.3144]</td><td data-label=".eh_frame 없음: 경계" class="num">+0.1644<br>[+0.0700, +0.3328]</td></tr>
+            <tr><td data-label="비교 도구">rizin 0.9.1 (aaa)</td><td data-label=".eh_frame 있음: 시작" class="num">+0.1126<br>[+0.0782, +0.1881]</td><td data-label=".eh_frame 있음: 경계" class="num">+0.1891<br>[+0.1359, +0.2618]</td><td data-label=".eh_frame 없음: 시작" class="num">+0.1145<br>[+0.0794, +0.1897]</td><td data-label=".eh_frame 없음: 경계" class="num">+0.1682<br>[+0.1332, +0.2366]</td></tr>
+            <tr><td data-label="비교 도구">objdump prologue baseline</td><td data-label=".eh_frame 있음: 시작" class="num">+0.5315<br>[+0.4914, +0.5589]</td><td data-label=".eh_frame 있음: 경계" class="num">+0.7276<br>[+0.6929, +0.7442]</td><td data-label=".eh_frame 없음: 시작" class="num">+0.5368<br>[+0.4971, +0.5615]</td><td data-label=".eh_frame 없음: 경계" class="num">+0.7342<br>[+0.6991, +0.7520]</td></tr>
+          </tbody></table>
+          <p class="body-sm mt-8">구간: 프로젝트 7개를 묶음으로 한 대응 부트스트랩(B=10,000, 시드 20261204)의 95% 구간입니다. 모든 하한이 0을 웃돕니다(가장 작은 값 +0.0155). FunProbe는 .eh_frame이 있는 56개 모두에서 멈췄습니다(AArch64 PAC CFI 명령 DW_CFA_AARCH64_negate_ra_state, 0x2d에서 B2R2 NotImplementedException). 그래서 이 조건의 F1은 0이고 그 구간은 정확도의 근거가 되지 않습니다. FunProbe는 시작 위치만 보고하므로 경계 점수가 없습니다. IDA Pro와는 비교하지 않았습니다: IDA Free는 AArch64를 지원하지 않고 상용 라이선스는 사거나 실행하지 않았습니다. 문헌에 보고된 값만 있으며 이 홀드아웃과 <span class="ko-keep">비교할 수 없습니다.</span></p>
+
+          <h2 class="heading dom-gap" id="vd-elf-browser">이 브라우저의 ELF 엔진과 명령줄 엔진 대조</h2>
+          <table class="dom-table" id="vd-elf-browser-table"><thead><tr><th scope="col">대조 항목</th><th scope="col">이 페이지(Capstone WebAssembly)</th><th scope="col">명령줄(LLVM)</th></tr></thead><tbody>
+            <tr><td data-label="대조 항목">함수 시작, DEV ELF 프로그램 16개 (TP / FP / FN, F1)</td><td data-label="이 페이지(Capstone WebAssembly)" class="num">2,014 / 0 / 0 · 1.000</td><td data-label="명령줄(LLVM)" class="num">2,014 / 0 / 0 · 1.000</td></tr>
+            <tr><td data-label="대조 항목">정확한 시작·끝 주소 조합, 같은 프로그램</td><td data-label="이 페이지(Capstone WebAssembly)" class="num">1,950 / 0 / 0 · 1.000</td><td data-label="명령줄(LLVM)" class="num">1,950 / 0 / 0 · 1.000</td></tr>
+            <tr><td data-label="대조 항목">명령어 표기, cjson__clang__O2__no_eh_frame (6,294워드: 명령명, 피연산자, 직접 분기 주소)</td><td data-label="이 페이지(Capstone WebAssembly)" class="num">차이 0개 (이전 Mach-O 어댑터는 172개)</td><td data-label="명령줄(LLVM)" class="num">기준</td></tr>
+            <tr><td data-label="대조 항목">Mach-O 비회귀, 스트립 프로그램 3개: 이전·새 번들의 전체 보고서 해시</td><td data-label="이 페이지(Capstone WebAssembly)" class="num">3/3</td><td data-label="명령줄(LLVM)" class="num">—</td></tr>
+          </tbody></table>
+          <p class="body-sm mt-8">선정: bzip2·cJSON·cmark·zlib의 O2 DEV 전체(두 컴파일러, .eh_frame 유무). 이 DEV 프로그램은 홀드아웃이 아닙니다. 실제 브라우저에서 분석기 페이지의 예제(67,784바이트)는 정답 시작 123개와 정확 경계 119개를 오탐 0으로 모두 찾았고, 이전 번들은 같은 파일에 <code>not-macho</code>를 반환했습니다. <span class="ko-keep">근거 파일:</span> <a href="/domainre/evidence/elf-v06-record.json">/domainre/evidence/elf-v06-record.json</a>.</p>
 
           <h2 class="heading dom-gap">걸리는 시간</h2>
           <table class="dom-table"><thead><tr><th scope="col">프로그램</th><th scope="col">크기</th><th scope="col">초</th><th scope="col">명령줄과 같은 봉인</th></tr></thead><tbody>

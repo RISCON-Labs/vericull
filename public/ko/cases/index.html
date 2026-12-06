@@ -78,9 +78,9 @@
           <section class="site-menu-section">
             <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL DOMAIN</span> 실행 파일 역설계</h2>
             <ul class="site-menu-list">
-              <li><a href="/ko/domainre/"><strong>분석기</strong><span>Mach-O arm64 프로그램을 브라우저 안에서 분석합니다. 파일은 브라우저 밖으로 전송되지 않습니다.</span></a></li>
+              <li><a href="/ko/domainre/"><strong>분석기</strong><span>Mach-O arm64·스트립된 ELF64 AArch64 프로그램을 브라우저 안에서 분석합니다. 파일은 브라우저 밖으로 전송되지 않습니다.</span></a></li>
               <li><a href="/ko/domainre/how/"><strong>분석 방법</strong><span>분석기 네 가지와 등급 체계, 봉인 방식, 브라우저 실행 환경을 설명합니다.</span></a></li>
-              <li><a href="/ko/domainre/record/"><strong>실측 기록</strong><span>엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지 측정한 기록입니다.</span></a></li>
+              <li><a href="/ko/domainre/record/"><strong>실측 기록</strong><span>엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지, 그리고 ELF v0.6.0 홀드아웃 점수를 공개 도구 5종과 비교한 기록입니다.</span></a></li>
               <li><a href="/ko/domainre/limits/"><strong>범위와 한계</strong><span>분석 범위, 판정 유보 항목, 미지원 범위를 안내합니다.</span></a></li>
             </ul>
           </section>
@@ -128,7 +128,29 @@
         <p class="eyebrow">VERICULL · AI 사고 보안 · <span class="ember-inline">소프트웨어·기업·데이터</span></p>
         <h1 class="subpage-title" id="cases-title">사업별 보안: 리스콘 <span class="ko-keep">각 사업이</span> 증명해야 하는 요건</h1>
         <p class="serif-lead">Vericull은 <span class="ko-keep">AI 사고를</span> 예방하고 <span class="ko-keep">사후 검증을</span> 지원하는 <span class="ko-keep">보안 체계</span>입니다. 리스콘랩스는 <span class="ko-keep">오판 한 번의</span> 피해가 가장 큰 법률, <span class="ko-keep">국방·안보,</span> <span class="ko-keep">반도체 설계,</span> 의료, 금융, 개인정보 분야를 다룹니다. <span class="ko-keep">각 사업은</span> <span class="ko-keep">검증 가능한</span> 근거가 있어야 신뢰를 <span class="ko-keep">유지할 수 있으므로,</span> 사업별 <span class="ko-keep">핵심 약속과</span> <span class="ko-keep">증명 요건,</span> <span class="ko-keep">담당 검사,</span> <span class="ko-keep">현재 구축</span> 단계를 정리했습니다.</p>
-        <p class="body-sm mt-8" id="cases-count">사업 9개 가운데 기록을 공개한 사업이 2개, 스위트에 검사가 구현된 사업이 7개, 요건만 정의하고 아직 구축 전인 사업이 0개입니다. 구축 전인 0개 사업 항목은 현재 구현된 기능이 아니라 앞으로 구축해야 할 검증 요건입니다.</p>
+        <p class="body-sm mt-8 case-toc" id="cases-toc">이 페이지: <a href="#case-tiers">3계층 공개 정책</a> · <a href="#wstiger-kernel-lab">WebAssembly 커널</a> · <a href="#case-receipts">영수증 재검증</a> · <a href="#case-galenos">GALENOS</a> · <a href="#case-sillok">실록</a> · <a href="#case-simul">SIMUL</a> · <a href="#external-triage">외부 보안 채점 전적</a> · <a href="#deep-audit-tracks">심화 감사 영역</a></p>
+        <p class="body-sm mt-8" id="cases-count">사업 12개 가운데 기록을 공개한 사업이 5개, 스위트에 검사가 구현된 사업이 7개, 요건만 정의하고 아직 구축 전인 사업이 0개입니다. 구축 전인 0개 사업 항목은 현재 구현된 기능이 아니라 앞으로 구축해야 할 검증 요건입니다.</p>
+      </div>
+    </section>
+
+    <section class="dom-band" id="case-tiers" aria-labelledby="case-tiers-title">
+      <div class="wrap">
+        <p class="eyebrow">VERICULL · 3계층 공개 정책</p>
+        <h2 class="heading" id="case-tiers-title">공개<span class="ko-keep">하는 것,</span> 컴파일본만 내는 것, 내보내지 않는 것</h2>
+        <div class="case-tier-grid">
+          <article class="case-tier" id="tier-1">
+            <h3 class="heading-sm">1계층 · 소스 공개</h3>
+            <p class="body-sm">검증기와 봉인기는 소스를 모두 공개합니다: 세 <span class="ko-keep">실행 환경</span>(C11·Python·JavaScript)의 Vericull 검증기, 독립 Core 24 C11 KKT 검증기, PQC 도구 4종, 실록 검증 규약. 누구나 다시 빌드해 우리 없이 영수증을 <span class="ko-keep">확인할 수 있습니다.</span></p>
+          </article>
+          <article class="case-tier" id="tier-2">
+            <h3 class="heading-sm">2계층 · 컴파일본과 해시 우선 공개</h3>
+            <p class="body-sm"><span class="ko-keep">SOTA·핵심</span> 엔진은 컴파일한 .<span class="ko-keep">wasm·실행</span> 파일과 SHA-256을 먼저 공개하고 동결 소스는 비공개로 유지합니다: Core 24 v6.8, Core 21 Rev 3, DomainRE v0.6.0, GALENOS C11 커널. 이 브라우저에서 실제 바이너리를 <span class="ko-keep">실행할 수 있지만</span> 내부 구현 소스는 공개하지 않습니다.</p>
+          </article>
+          <article class="case-tier" id="tier-3">
+            <h3 class="heading-sm">3계층 · 0바이트 비공개</h3>
+            <p class="body-sm">비공개 원료와 전략은 0바이트도 공개하지 않습니다. 대신 차단 장치 자체를 공개합니다: 운영체제 Seatbelt 차단, 다이제스트만 서명한 HSM 영수증, 관문이 거부한 BLOCK 기록.</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -136,12 +158,12 @@
       <div class="wrap">
         <p class="eyebrow">WSTIGER · C++20/C11 WEBASSEMBLY 실구동 · <span class="ember-inline">VERICULL 개발</span></p>
         <h2 class="heading" id="klab-title">WSTiger C++20/C11 핵심 커널 WebAssembly 바로 검증</h2>
-        <p class="body-sm mt-8">앞의 세 탭은 Emscripten 7.0.3으로 컴파일한 실제 .wasm 바이너리를 Web Worker에서 실행합니다. 실행 전에 SOURCE.json의 SHA-256과 대조하고, 서버로 보내는 것은 없습니다. <span class="ko-keep">네 번</span>째 탭은 WebAssembly가 아닙니다. 합성 자료로 도는 JavaScript 축약 시연이고, 누설 관문의 일부 규칙만 옮겼습니다. 세 엔진은 Core 24 v6.8(Sparse LDLᵀ + Proximal Mehrotra IPM QP 및 독립 C11 KKT 검증기), Core 21(WASM SIMD128 컬럼 비트 <span class="ko-keep">패킹·구역</span> 지도), Core 22(역방향 AAD 테이프)입니다.</p>
+        <p class="body-sm mt-8">앞의 세 탭은 Emscripten 7.0.3으로 컴파일한 실제 .wasm 바이너리를 Web Worker에서 실행합니다. 실행 전에 SOURCE.json의 SHA-256과 대조하고, 서버로 보내는 것은 없습니다. <span class="ko-keep">네 번</span>째 탭은 WebAssembly가 아닙니다. 합성 자료로 도는 JavaScript 축약 시연이고, 누설 관문의 일부 규칙만 옮겼습니다. 세 엔진은 Core 24 v6.8(Sparse LDLᵀ + Proximal Mehrotra IPM QP 및 독립 C11 KKT 검증기), Core 21(WASM SIMD128 컬럼 비트 <span class="ko-keep">패킹·구역</span> 지도), Core 22(역방향 AAD 테이프)입니다. Core 21 탭에는 Rev 3 모드도 있습니다: 소스를 공개하지 않는 동결 순차 델타 헤더로 컴파일한 core21_rev3.wasm입니다.</p>
 
         <div class="klab-shell">
           <div class="klab-tabs" role="tablist" aria-label="WSTiger WebAssembly 커널 및 누설 관문 시연 선택">
             <button type="button" class="klab-tab is-active" role="tab" aria-selected="true" data-lab-tab="c24">Core 24 v6.8 · Sparse IPM QP</button>
-            <button type="button" class="klab-tab" role="tab" aria-selected="false" data-lab-tab="c21">Core 21 · SIMD128 압축</button>
+            <button type="button" class="klab-tab" role="tab" aria-selected="false" data-lab-tab="c21">Core 21 · SIMD128 / Rev 3</button>
             <button type="button" class="klab-tab" role="tab" aria-selected="false" data-lab-tab="c22">Core 22 · 역방향 AAD</button>
             <button type="button" class="klab-tab" role="tab" aria-selected="false" data-lab-tab="pit">PIT 누설 관문 · JS 축약 시연</button>
           </div>
@@ -179,6 +201,15 @@
           </div>
 
           <div data-lab-panel="c21" hidden>
+            <div class="klab-controls">
+              <label class="klab-field">Core 21 엔진
+                <select id="lab-c21-mode">
+                  <option value="simd" selected>Core 21 · SIMD128 비트 패킹 + 구역 지도 (소스 공개)</option>
+                  <option value="rev3">Core 21 Rev 3 (SOTA 동결 헤더 · 컴파일 WASM)</option>
+                </select>
+              </label>
+            </div>
+            <div data-c21-mode="simd">
             <div class="klab-panel-head">
               <h3 class="klab-panel-title">Core 21: WASM SIMD128 컬럼 비트 패킹, 구역 지도, 변조 탐지</h3>
               <p class="klab-panel-desc">core21_codec.wasm(-msimd128) 안에서 최대 1,048,576개 uint32 데이터(또는 사용자 로컬 uint32 CSV)를 <span class="ko-keep">압축·복원하고</span> 구역 지도 범위 <span class="ko-keep">조회·합산을</span> 참조값과 대조합니다. 구역 지도 변조 거부(from_raw 예외)와 압축 본문 1비트 반전 탐지도 확인합니다.</p>
@@ -203,6 +234,40 @@
               <button type="button" class="klab-btn klab-btn-fault" id="lab-c21-f2">결함: 1비트 반전</button>
             </div>
             <pre class="klab-out" id="lab-c21-out" aria-live="polite"></pre>
+            </div>
+            <div data-c21-mode="rev3" hidden>
+            <div class="klab-panel-head">
+              <h3 class="klab-panel-title">Core 21 Rev 3: 동결 A2 순차 델타 헤더 컴파일 WASM (2계층)</h3>
+              <p class="klab-panel-desc">core21_rev3.wasm(91,092 B, 실행 전 SOURCE.json의 SHA-256과 대조)을 실행합니다. 정해진 시드의 u32 델타 열 65,536개 또는 1,048,576개를 고른 비트 너비로 <span class="ko-keep">압축·복원하고</span> 모든 값을 비교합니다. 압축 프레임과 복원 바이트를 WASM 메모리에서 읽어 SHA-256을 계산하고 SOURCE.json에 고정한 Apple M2 Max 네이티브 값과 대조합니다. 결함은 2가지입니다: 압축 본문 1비트 반전(입력 대조로 거부)과 블록 너비 33 변조(구조 검사로 거부). 프레임에는 인증용 checksum이 없습니다.</p>
+            </div>
+            <div class="klab-controls">
+              <label class="klab-field">값 개수
+                <select id="lab-c21r3-n">
+                  <option value="65536" selected>65,536 (256 KiB)</option>
+                  <option value="1048576">1,048,576 (4 MiB)</option>
+                </select>
+              </label>
+              <label class="klab-field">델타 비트 너비
+                <select id="lab-c21r3-width">
+                  <option value="4">4</option>
+                  <option value="8" selected>8</option>
+                  <option value="12">12</option>
+                  <option value="16">16</option>
+                  <option value="20">20</option>
+                </select>
+              </label>
+              <label class="klab-field">로컬 uint32 CSV
+                <input id="lab-c21r3-csv" class="klab-file" type="file" accept=".csv,.txt,text/csv,text/plain">
+              </label>
+            </div>
+            <div class="klab-actions">
+              <button type="button" class="klab-btn klab-btn-primary" id="lab-c21r3-run">Rev 3 WASM 압축·복원·대조</button>
+              <button type="button" class="klab-btn klab-btn-fault" id="lab-c21r3-f1">결함: 1비트 반전</button>
+              <button type="button" class="klab-btn klab-btn-fault" id="lab-c21r3-f2">결함: 블록 너비 33</button>
+            </div>
+            <pre class="klab-out" id="lab-c21r3-out" aria-live="polite"></pre>
+            <p class="klab-note" id="lab-c21r3-scope">경계: 이 브라우저 실행은 기능과 비트 일치만 검증합니다(simd_mode wasm-autovec-scalar). 속도 결과는 사전 잠금한 네이티브 실측입니다: A2 순차 Delta 복원(16M u32, 너비 1–20)에서 속도 비의 95% 하한이 12개 조합 모두 1.00을 웃돌았고, 범위는 1.347배(AMD Zen 4 AVX-512 대 TurboPFor)부터 3.840배(Apple M2 Max 대 FastLanes)이며 조합마다 20/20 너비에서 이겼습니다. <span class="ko-keep">불리한 수</span>치도 네이티브 실측입니다: 압축률은 3.31배로 TurboPFor·simdcomp·FastPFor의 3.69–3.81배보다 낮고, 실제 상수 열 2개에서는 Zen 4 기준 TurboPFor·simdcomp의 0.91–0.93배였습니다. 네이티브와 WASM은 42/42건에서 바이트 단위로 일치했습니다.</p>
+            </div>
           </div>
 
           <div data-lab-panel="c22" hidden>
@@ -260,8 +325,17 @@
             <button type="button" class="klab-btn" id="lab-receipt-dl" disabled>실행 영수증 내려받기 (.json)</button>
           </div>
 
-          <p class="klab-note"><span class="ko-keep">출처·경계</span> 안내: 위 3종 .wasm 바이너리는 Emscripten 7.0.3으로 C++20/C11 엔진 <span class="ko-keep">원본을 수</span>정 없이 컴파일한 산출물이며 매니페스트는 <a href="/cases/engines/SOURCE.json">/cases/engines/SOURCE.json</a>에 있습니다. Core 24 v6.8은 컴파일된 .wasm/.mjs만 포함하며 소스는 미공개이고, 포트폴리오 Monte Carlo와 합성 L2 호가장 재생도 미공개입니다. Core <span class="ko-keep">21·22</span> 원본(및 core24_sparse <span class="ko-keep">LDLT·ADMM</span>)은 <a href="https://github.com/RISCON-Labs/riscon-cpp-kernels-public" target="_blank" rel="noopener noreferrer">RISCON-Labs/riscon-cpp-kernels-public</a>에서 공개 확인합니다. 실제 자료 프리셋 출처: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener noreferrer">European Central Bank (ECB)</a> 유로 기준환율(492영업일, 2025-01-03~2026-12-04; 일간 로그수익률과 표본 공분산으로 변형해 ecb-fx-10-cov.json<span class="ko-keep">에 수</span>록, 기대수익률과 신호는 넣지 않았습니다). 소요 시간은 현재 브라우저 기기 실측이며 네이티브 서버 처리량이 아닙니다. 네이티브 대조는 Apple M2 Max arm64 단일 장비와 Node.js Emscripten 7.0.3에서 측정했습니다. Core 24와 Core 21은 비트 단위 일치하며, Core 22는 가격과 델타가 비트 일치하고 <span class="ko-keep">변동성·금리</span> 민감도는 Apple libm 대 Emscripten musl의 <span class="ko-keep">sin·cos·exp</span> 차이로 252단계 기준 dvol 132개 항목(최대 98 ULP, 상대 1.5e-14)·drate 7개 항목에 차이가 발생합니다. Core 24 QP_VFY_OK는 표시된 허용 오차 내 KKT 점이며(최적은 P가 양의 준<span class="ko-keep">정부호일 때만</span> 성립, 등식에 가까운 행 0 < u - l <= 1e-12 * scale에서는 행마다 1e-12 * scale * |y| / 2까지 gap 차이 가능), 올린 CSV 파일은 브라우저 밖으로 전송되지 않습니다. 4번째 탭(PIT 누설 관문)은 위 3종 컴파일 WebAssembly 엔진과 구분되는 합성 자료 JavaScript 축약 시연입니다. 이 시연이 규칙을 옮겨 온 WSTiger의 누설 관문 본체는 공개하지 않았습니다.</p>
+          <p class="klab-note"><span class="ko-keep">출처·경계</span> 안내: 위 .wasm 바이너리는 Emscripten 7.0.3으로 C++20/C11 엔진 <span class="ko-keep">원본을 수</span>정 없이 컴파일한 산출물이며 매니페스트는 <a href="/cases/engines/SOURCE.json">/cases/engines/SOURCE.json</a>에 있습니다. Core 24 v6.8과 Core 21 Rev 3은 컴파일된 .wasm/.mjs만 포함하며 소스는 미공개이고(Rev 3은 동결 헤더와 래퍼를 SHA-256으로 고정), 포트폴리오 Monte Carlo와 합성 L2 호가장 재생도 미공개입니다. Core <span class="ko-keep">21·22</span> 원본(및 core24_sparse <span class="ko-keep">LDLT·ADMM</span>)은 <a href="https://github.com/RISCON-Labs/riscon-cpp-kernels-public" target="_blank" rel="noopener noreferrer">RISCON-Labs/riscon-cpp-kernels-public</a>에서 공개 확인합니다. 실제 자료 프리셋 출처: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener noreferrer">European Central Bank (ECB)</a> 유로 기준환율(492영업일, 2025-01-03~2026-12-04; 일간 로그수익률과 표본 공분산으로 변형해 ecb-fx-10-cov.json<span class="ko-keep">에 수</span>록, 기대수익률과 신호는 넣지 않았습니다). 소요 시간은 현재 브라우저 기기 실측이며 네이티브 서버 처리량이 아닙니다. 네이티브 대조는 Apple M2 Max arm64 단일 장비와 Node.js Emscripten 7.0.3에서 측정했습니다. Core 24와 Core 21은 비트 단위 일치하며, Core 22는 가격과 델타가 비트 일치하고 <span class="ko-keep">변동성·금리</span> 민감도는 Apple libm 대 Emscripten musl의 <span class="ko-keep">sin·cos·exp</span> 차이로 252단계 기준 dvol 132개 항목(최대 98 ULP, 상대 1.5e-14)·drate 7개 항목에 차이가 발생합니다. Core 24 QP_VFY_OK는 표시된 허용 오차 내 KKT 점이며(최적은 P가 양의 준<span class="ko-keep">정부호일 때만</span> 성립, 등식에 가까운 행 0 < u - l <= 1e-12 * scale에서는 행마다 1e-12 * scale * |y| / 2까지 gap 차이 가능), 올린 CSV 파일은 브라우저 밖으로 전송되지 않습니다. 4번째 탭(PIT 누설 관문)은 위 3종 컴파일 WebAssembly 엔진과 구분되는 합성 자료 JavaScript 축약 시연입니다. 이 시연이 규칙을 옮겨 온 WSTiger의 누설 관문 본체는 공개하지 않았습니다.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="dom-band" id="case-receipts" aria-labelledby="case-receipts-title">
+      <div class="wrap">
+        <p class="eyebrow">VERICULL · V5 패밀리 게이트 영수증 · <span class="ember-inline">ED25519 · WEBCRYPTO</span></p>
+        <h2 class="heading" id="case-receipts-title">사업 카드 6개의 <span class="ko-keep">서명 영수증을</span> 여기서 직접 검증합니다</h2>
+        <p class="body-sm mt-8">PRO SE, AEGIS, Testied, Corvel, APOSTOLUS, RISCON account 카드마다 실제 vericull family-gate가 낸 영수증 4개가 있습니다: PASS, 규칙 위반을 서명한 GATE_FAIL, FAIL을 PASS로 고친 본문 변조, 서명 1니블 변조입니다. 검증 항목을 클릭하면 이 사이트에서 파일을 받아 SHA-256 매니페스트와 <span class="ko-keep">대조한 뒤</span> 브라우저에서 세 단계를 실행합니다: JCS 형식에 대한 Ed25519 검증(Worker와 같은 src/family-gates.js), 서명된 input_sha256과 payload 해시 대조, payload로 관문 다시 실행. 본문이나 서명을 고친 영수증은 SIGNATURE_INVALID로 거부합니다.</p>
+        <p class="body-sm mt-8 case-key-boundary" id="case-receipts-manifest" data-sha256="1cc2f17a60cbdc68f33599115b2806e3deef5306189cfb9a99fa763a919505d6">키 경계: 이 영수증은 오프라인 시연 검증키 <code>b96089ab88481e1d…</code>(<code>is_production_publisher_key: false</code>, 서명 후 비밀 시드 삭제)로 서명했습니다. 릴리스를 서명하는 운영 발행 키 <code>418f3ba9…</code>와 분리되어 있으며 운영 키는 이 영수증에 서명하지 않았습니다. payload는 Phase 20 <span class="ko-keep">기준·음성</span> 대조용 결정론적 자료이고 실제 고객 자료가 아닙니다. 매니페스트: <a href="/cases/receipts/manifest.json">/cases/receipts/manifest.json</a> (SHA-256 <code>1cc2f17a60cbdc68…</code>).</p>
       </div>
     </section>
 
@@ -313,6 +387,11 @@
             </ul></dd>
             <dt><span class="ko-keep">담당 검사</span></dt><dd>v5 패밀리 게이트(`pro-se`): 심리 속기록 해시 체인, 역할별 열람 범위 <span class="ko-keep">격리 검사,</span> 원문 인용 잠금, NTSB 조사 연계.</dd>
           </dl>
+          <div class="case-verify" data-receipt-business="pro-se">
+            <p class="case-verify-title">서명된 <code>pro-se</code> v5 영수증을 이 브라우저에서 다시 검증합니다: WebCrypto Ed25519, JCS, payload 해시, 관문 재실행. 운영 발행 키가 아닌 오프라인 시연 키입니다.</p>
+            <div class="case-verify-actions"><button type="button" class="klab-btn klab-btn-primary" data-receipt-kind="pass" disabled>PASS 영수증 검증</button><button type="button" class="klab-btn" data-receipt-kind="gate_fail" disabled>GATE_FAIL 영수증 검증</button><button type="button" class="klab-btn klab-btn-fault" data-receipt-kind="tampered" disabled>본문 변조(FAIL→PASS)</button><button type="button" class="klab-btn klab-btn-fault" data-receipt-kind="tampered_sig" disabled>서명 변조</button></div>
+            <pre class="klab-out case-verify-out" aria-live="polite"></pre>
+          </div>
         </article>
         <article class="case-card" id="case-aegis">
           <p class="case-chips"><span class="case-field">국방·전략</span><span class="case-chip">소프트웨어</span><span class="case-chip">데이터</span><span class="case-chip">기업</span><span class="case-state case-state-suite">스위트 등록</span></p>
@@ -330,12 +409,17 @@
             </ul></dd>
             <dt><span class="ko-keep">담당 검사</span></dt><dd>v5 패밀리 게이트(`aegis`): 가드레일 설정 <span class="ko-keep">실행 영수증,</span> 기본 거부(deny-default) 무유출 격리 증명, 규칙 원장 체인, 거점 바이너리 해시 대조, NTSB 연계.</dd>
           </dl>
+          <div class="case-verify" data-receipt-business="aegis">
+            <p class="case-verify-title">서명된 <code>aegis</code> v5 영수증을 이 브라우저에서 다시 검증합니다: WebCrypto Ed25519, JCS, payload 해시, 관문 재실행. 운영 발행 키가 아닌 오프라인 시연 키입니다.</p>
+            <div class="case-verify-actions"><button type="button" class="klab-btn klab-btn-primary" data-receipt-kind="pass" disabled>PASS 영수증 검증</button><button type="button" class="klab-btn" data-receipt-kind="gate_fail" disabled>GATE_FAIL 영수증 검증</button><button type="button" class="klab-btn klab-btn-fault" data-receipt-kind="tampered" disabled>본문 변조(FAIL→PASS)</button><button type="button" class="klab-btn klab-btn-fault" data-receipt-kind="tampered_sig" disabled>서명 변조</button></div>
+            <pre class="klab-out case-verify-out" aria-live="polite"></pre>
+          </div>
         </article>
         <article class="case-card" id="case-wstiger">
           <p class="case-chips"><span class="case-field">금융 · 엔진 연구</span><span class="case-chip">데이터</span><span class="case-chip">소프트웨어</span><span class="case-chip">기업</span><span class="case-state case-state-suite">스위트 등록</span></p>
           <h2 class="heading"><a href="https://wstiger.risconlabs.com/" target="_blank" rel="noopener noreferrer">WSTiger</a></h2>
           <dl class="case-facts">
-            <dt>사업</dt><dd><span class="ko-keep">금융·수치</span> 연산 엔진을 직접 설계하고 검증하는 금융연구그룹입니다. Vericull에서 <span class="ko-keep">개발·검증해</span> WSTiger 자산으로 편입한 riscon-cpp-kernels C++20 핵심 커널 3종(Core 21 컬럼형 비트 패킹, Core 22 AAD 테이프 미분, Core 24 Sparse LDLT Proximal Mehrotra IPM QP)과 포트폴리오 Monte Carlo(<span class="ko-keep">RQMC·GPU</span>), 합성 L2 호가장 재생, 격리 금융보안 <span class="ko-keep">연구를 수</span>행합니다.</dd>
+            <dt>사업</dt><dd><span class="ko-keep">금융·수치</span> 연산 엔진을 직접 설계하고 검증하는 금융연구그룹입니다. Vericull에서 <span class="ko-keep">개발·검증해</span> WSTiger 자산으로 편입한 riscon-cpp-kernels C++20 핵심 커널(Core 21 컬럼형 비트 패킹과 Rev 3 동결 순차 델타 헤더, Core 22 AAD 테이프 미분, Core 24 Sparse LDLT Proximal Mehrotra IPM QP)과 포트폴리오 Monte Carlo(<span class="ko-keep">RQMC·GPU</span>), 합성 L2 호가장 재생, 격리 금융보안 <span class="ko-keep">연구를 수</span>행합니다.</dd>
             <dt><span class="ko-keep">핵심 신뢰</span> 약속</dt><dd>엔진 빌드와 벤치마크, 연구 판단은 채점 전에 해시로 잠그고 재실행에서 비트 단위로 일치하며, 보안 실험은 격리된 실험실 밖으로 나가지 않습니다.</dd>
             <dt><span class="ko-keep">증명 요건</span></dt>
             <dd><ul class="dom-list">
@@ -344,10 +428,13 @@
               <li>벤치마크와 운영에 쓰는 엔진 빌드는 시험 기록이 남은 산출물 해시와 일치합니다.</li>
               <li>금융 침해와 암호 공격 연구는 소유 대상이 있는 격리 실험<span class="ko-keep">실에서만 수</span>행하며, <span class="ko-keep">계좌·거래소</span> 키나 실주문 자격은 코드와 로그에 넣지 않습니다.</li>
               <li>장기 보관하는 엔진 검증 기록의 서명은 현재 암호 알고리즘이 약화되면 <span class="ko-keep">갱신할 수 있습니다.</span></li>
+              <li>A8b 실제 거래소 재생: NASDAQ ITCH 5.0 메시지를 초당 2억 <span class="ko-keep">727만·2억</span> 1,769만 건(207.27M, 217.69M events/s)으로 처리했고(25,000건 표본 2개의 중간값, 표본마다 31회 측정) 호가장 checksum은 13,423/13,423회 모두 일치했습니다. Apple Silicon 장비 1대에서만 측정했고 Linux x86_64는 측정하지 않았습니다.</li>
+              <li>A9 한계 기록: 256단계 가격 격자가 정규장 표본의 24.02%(25,000건 중 6,005건, 그중 93.46%는 일반 원거리 호가)를 버렸습니다. 자르지 않은 호가장과 비교하면 최우선 호가는 0.82%, 상위 10단계는 67.42%의 단계에서 차이가 났습니다. 측정만 했고 엔진은 고치지 않았습니다.</li>
+              <li>M1 C11 KKT 검증기 형식 증명: 정확한 유리수 연산으로 Lean 4 정리 21개를 닫았습니다(<span class="ko-keep">sorry·native</span>_decide 없음). 같은 증명에서 등식에 가까운 행의 결함 2가지(최적이 아닌 점의 통과, KKT 점의 거부)를 <span class="ko-keep">찾았고 수</span>정 전 C 코드에서 둘 다 재현했습니다. IEEE-754 반올림은 모델에 넣지 않았습니다.</li>
             </ul></dd>
             <dt><span class="ko-keep">담당 검사</span></dt><dd>v5 패밀리 게이트(`wstiger`) 및 Vericull 엔진 검증: 실행 전 <span class="ko-keep">시각·벤치마크</span> 잠금 검사, 시험 빌드 해시 대조, riscon-cpp-kernels(Core <span class="ko-keep">21·22·24</span> QP) 결정론적 재현 및 부정 대조 검증(CBMC <span class="ko-keep">형식 검증</span> 기록은 내부 보관), 격리 실험실 대상 허용 목록, 비밀값 검사, 서명 갱신 확인.</dd>
           </dl>
-          <p class="case-lab-jump"><a href="#wstiger-kernel-lab">이 브라우저에서 Core 24 v6.8 · Core 21 SIMD128 · Core 22 AAD WebAssembly 바로 실행 →</a></p>
+          <p class="case-lab-jump"><a href="#wstiger-kernel-lab">이 브라우저에서 Core 24 v6.8 · Core 21 SIMD128 · Core 21 Rev 3 · Core 22 AAD WebAssembly 바로 실행 →</a></p>
         </article>
         <article class="case-card" id="case-testied">
           <p class="case-chips"><span class="case-field">의무기록</span><span class="case-chip">데이터</span><span class="case-chip">소프트웨어</span><span class="case-state case-state-suite">스위트 등록</span></p>
@@ -365,6 +452,11 @@
             </ul></dd>
             <dt><span class="ko-keep">담당 검사</span></dt><dd>v5 패밀리 게이트(`testied`): 외부 독립 TSA 검사, 이전 헤드 기준 이력 재작성 탐지, 알고리즘 갱신 체인, 다중 보관본 해시 대조, 과거 검증기 기록.</dd>
           </dl>
+          <div class="case-verify" data-receipt-business="testied">
+            <p class="case-verify-title">서명된 <code>testied</code> v5 영수증을 이 브라우저에서 다시 검증합니다: WebCrypto Ed25519, JCS, payload 해시, 관문 재실행. 운영 발행 키가 아닌 오프라인 시연 키입니다.</p>
+            <div class="case-verify-actions"><button type="button" class="klab-btn klab-btn-primary" data-receipt-kind="pass" disabled>PASS 영수증 검증</button><button type="button" class="klab-btn" data-receipt-kind="gate_fail" disabled>GATE_FAIL 영수증 검증</button><button type="button" class="klab-btn klab-btn-fault" data-receipt-kind="tampered" disabled>본문 변조(FAIL→PASS)</button><button type="button" class="klab-btn klab-btn-fault" data-receipt-kind="tampered_sig" disabled>서명 변조</button></div>
+            <pre class="klab-out case-verify-out" aria-live="polite"></pre>
+          </div>
         </article>
         <article class="case-card" id="case-corvel">
           <p class="case-chips"><span class="case-field">반도체·설계</span><span class="case-chip">소프트웨어</span><span class="case-chip">데이터</span><span class="case-state case-state-suite">스위트 등록</span></p>
@@ -379,6 +471,27 @@
               <li>고객의 워크로드는 외부로 반출되지 않고 <span class="ko-keep">고객 환경에</span>만 머뭅니다.</li>
             </ul></dd>
             <dt><span class="ko-keep">담당 검사</span></dt><dd>Dry-Lab RTL 검사와 v5 패밀리 게이트(`corvel`) 서명 <span class="ko-keep">전달 영수증:</span> <span class="ko-keep">전달·검증</span> RTL 해시 대조, 미명세 모듈 차단, 고객 워크로드 격리 확인.</dd>
+          </dl>
+          <div class="case-verify" data-receipt-business="corvel">
+            <p class="case-verify-title">서명된 <code>corvel</code> v5 영수증을 이 브라우저에서 다시 검증합니다: WebCrypto Ed25519, JCS, payload 해시, 관문 재실행. 운영 발행 키가 아닌 오프라인 시연 키입니다.</p>
+            <div class="case-verify-actions"><button type="button" class="klab-btn klab-btn-primary" data-receipt-kind="pass" disabled>PASS 영수증 검증</button><button type="button" class="klab-btn" data-receipt-kind="gate_fail" disabled>GATE_FAIL 영수증 검증</button><button type="button" class="klab-btn klab-btn-fault" data-receipt-kind="tampered" disabled>본문 변조(FAIL→PASS)</button><button type="button" class="klab-btn klab-btn-fault" data-receipt-kind="tampered_sig" disabled>서명 변조</button></div>
+            <pre class="klab-out case-verify-out" aria-live="polite"></pre>
+          </div>
+        </article>
+        <article class="case-card" id="case-galenos">
+          <p class="case-chips"><span class="case-field">의료 · 임상 감사</span><span class="case-chip">데이터</span><span class="case-chip">소프트웨어</span><span class="case-state case-state-published">기록 공개</span></p>
+          <h2 class="heading"><a href="https://galenos.risconlabs.com/" target="_blank" rel="noopener noreferrer">GALENOS</a></h2>
+          <dl class="case-facts">
+            <dt>사업</dt><dd>Vericull이 <span class="ko-keep">계산·감사</span> 자산을 개발하고 검증하는 의료 연구 그룹입니다. 등록 단위 66개(평가 48개) 가운데 28개가 D5/L5이며, C11 참조 커널(galenos-c11-kernel)과 핵심 임상 과제 12개가 들어 있습니다. PhysioNet과 자료 API로 받는 자료도 Vericull이 맡아 관리합니다.</dd>
+            <dt><span class="ko-keep">핵심 신뢰</span> 약속</dt><dd>모든 <span class="ko-keep">임상 수</span>치는 SHA-256으로 고정한 공개 코호트에서 풀이 코드를 쓰지 않는 감사로 다시 계산되며, 어떤 결과도 진료용으로 승인된 것처럼 제시하지 않습니다.</dd>
+            <dt><span class="ko-keep">증명 요건</span></dt>
+            <dd><ul class="dom-list">
+              <li>C11 참조 커널(릴리스 galenos-1.0.0+6dbdeaa5e3): 3중 비트 동일 빌드, ABI v2 벡터 518/518개가 C11·Python·JavaScript·clean-room 구현에서 0 ULP로 일치, 소스에 고정한 CBMC 12/<span class="ko-keep">12·Z3</span> 13/13 증명, Azure SEV-SNP 인용값 764/764 일치와 음성 대조 5/5 거부.</li>
+              <li>Vericull이 맡은 자료: PhysioNet 자격은 2026-11-23에 신청해 최종 검토를 기다리고 있습니다. MIMIC-IV 전체 자료를 열기 전에 <span class="ko-keep">모델·특징·임계값·HOLD</span> 규칙을 SHA-256으로 잠금 처리했고, 환자 단위 부트스트랩 2,000회를 미리 정했습니다. 원자료는 git에서 제외한 폴더(추적 파일 0개)에만 두고 사이트로 옮기지 않습니다.</li>
+              <li>상태는 NOT_CLEARED_DRY_LAB_ONLY입니다. 전향적 IRB 임상 0건, 외부 CRO 실행 0건, 의사 서명 없음이며 SOTA 열은 모두 not_met입니다. D5는 <span class="ko-keep">명세·재현·코호트를</span> 독립적으로 블라인드 검사했다는 뜻이며 <span class="ko-keep">임상·상업</span> 승인이 아닙니다.</li>
+              <li>불리한 기록도 공개합니다: omics11_63(특발성 간질성 폐 질환 전사체)은 블라인드 D5 시험 3회를 모두 놓쳐 D4/L5에 머뭅니다. C11 커널은 D5 통과와 함께 24시간 블라인드 시험 미달(1,413/1,419, pk 394/400)을 함께 공개합니다. ecg11_36은 1차 시도 미달을 <span class="ko-keep">남긴 뒤</span> <span class="ko-keep">두 번</span>째 코호트에서 통과했습니다. 서명 릴리스 이후 달라진 파일 4개는 다시 <span class="ko-keep">서명할 때까지</span> 대기합니다.</li>
+            </ul></dd>
+            <dt><span class="ko-keep">담당 검사</span></dt><dd>운영 중인 풀이 14개에 대한 Vericull 감사 관문 M1–<span class="ko-keep">M5·G1</span>–G4(풀이 코드와 분리된 AST 검사, 환자 격리, <span class="ko-keep">한·영</span> 식약처 DUR 일치, 정답 <span class="ko-keep">복사·상수</span> 출력 거부, output_hash 재현), 5개 사이트 연합 Merkle 루트, Sigstore Rekor·FreeTSA·DigiCert RFC <span class="ko-keep">3161·실록</span> 고정.</dd>
           </dl>
         </article>
         <article class="case-card" id="case-apostolus">
@@ -396,6 +509,11 @@
             </ul></dd>
             <dt><span class="ko-keep">담당 검사</span></dt><dd>v5 패밀리 게이트(`apostolus`): 열람 전 데이터 잠금 검사, <span class="ko-keep">감사·풀이</span> 코드 AST 분리 검사(2026-11-26 기준 7개 모듈 위반 0건), 출력 해시 재현 대조, 비반출 확인.</dd>
           </dl>
+          <div class="case-verify" data-receipt-business="apostolus">
+            <p class="case-verify-title">서명된 <code>apostolus</code> v5 영수증을 이 브라우저에서 다시 검증합니다: WebCrypto Ed25519, JCS, payload 해시, 관문 재실행. 운영 발행 키가 아닌 오프라인 시연 키입니다.</p>
+            <div class="case-verify-actions"><button type="button" class="klab-btn klab-btn-primary" data-receipt-kind="pass" disabled>PASS 영수증 검증</button><button type="button" class="klab-btn" data-receipt-kind="gate_fail" disabled>GATE_FAIL 영수증 검증</button><button type="button" class="klab-btn klab-btn-fault" data-receipt-kind="tampered" disabled>본문 변조(FAIL→PASS)</button><button type="button" class="klab-btn klab-btn-fault" data-receipt-kind="tampered_sig" disabled>서명 변조</button></div>
+            <pre class="klab-out case-verify-out" aria-live="polite"></pre>
+          </div>
         </article>
         <article class="case-card" id="case-riscon-account">
           <p class="case-chips"><span class="case-field">개인정보</span><span class="case-chip">기업</span><span class="case-chip">데이터</span><span class="case-state case-state-suite">스위트 등록</span></p>
@@ -411,7 +529,90 @@
             </ul></dd>
             <dt><span class="ko-keep">담당 검사</span></dt><dd>v5 패밀리 게이트(`riscon-account`): 세션 쿠키 <span class="ko-keep">속성·범위</span> 검사, 사이트 공통 보안 헤더 <span class="ko-keep">기준 감사,</span> 외부 스크립트 SRI 고정 검사. 2026-11-26 실측에서 8개 도메인 중 4개가 기준을 충족했고 4개는 HSTS 헤더가 비어 있어 Phase 20 보고서에 기록했습니다.</dd>
           </dl>
+          <div class="case-verify" data-receipt-business="riscon-account">
+            <p class="case-verify-title">서명된 <code>riscon-account</code> v5 영수증을 이 브라우저에서 다시 검증합니다: WebCrypto Ed25519, JCS, payload 해시, 관문 재실행. 운영 발행 키가 아닌 오프라인 시연 키입니다.</p>
+            <div class="case-verify-actions"><button type="button" class="klab-btn klab-btn-primary" data-receipt-kind="pass" disabled>PASS 영수증 검증</button><button type="button" class="klab-btn" data-receipt-kind="gate_fail" disabled>GATE_FAIL 영수증 검증</button><button type="button" class="klab-btn klab-btn-fault" data-receipt-kind="tampered" disabled>본문 변조(FAIL→PASS)</button><button type="button" class="klab-btn klab-btn-fault" data-receipt-kind="tampered_sig" disabled>서명 변조</button></div>
+            <pre class="klab-out case-verify-out" aria-live="polite"></pre>
+          </div>
         </article>
+        <article class="case-card" id="case-sillok">
+          <p class="case-chips"><span class="case-field">암호 봉인 원장</span><span class="case-chip">데이터</span><span class="case-chip">기업</span><span class="case-state case-state-published">기록 공개</span></p>
+          <h2 class="heading"><a href="https://sillok.risconlabs.com/" target="_blank" rel="noopener noreferrer">Sillok</a></h2>
+          <dl class="case-facts">
+            <dt>사업</dt><dd>리스콘의 추가 전용 약속 원장입니다. <span class="ko-keep">지시·보고·예측과</span> 그 채점을 결과가 나오기 전에 해시 체인으로 묶고, 리스콘 밖의 시각원과 블록체인에 고정합니다.</dd>
+            <dt><span class="ko-keep">핵심 신뢰</span> 약속</dt><dd>어떤 행을 바꾸거나 지우거나 시각을 앞으로 옮기면 공개 체인, 시각 토큰, 비트코인 고정값과 맞지 않게 됩니다.</dd>
+            <dt><span class="ko-keep">증명 요건</span></dt>
+            <dd><ul class="dom-list">
+              <li>2026-12-06 검증 실행: 체인 2,796/2,796행과 보관 기록이 일치했고, FreeTSA·DigiCert의 RFC 3161 토큰 4,866개를 코드에 고정한 루트로 2,796행까지 확인했으며 고정되지 않은 행은 0개입니다.</li>
+              <li>OpenTimestamps는 비트코인 블록 978,945에서 2,786행까지 확정됐고, 2026-11-23부터 SLH-DSA-SHAKE-192s 양자내성 고정값 13개를 남겼습니다. 2단계 암호 커널이 2,797행 복제본에서 서명 13개를 다시 확인했습니다.</li>
+              <li>공개 확인: sillok.risconlabs.com은 순번, 이전 <span class="ko-keep">행·현재</span> 행 SHA-256, 종류, 시각만 공개합니다. 공개 Worker는 행을 받기 전에 체인 연결과 행 해시를 다시 계산하고 맞지 않는 행은 거부합니다. 이 페이지의 line_sha256은 /api/chain에서 찾아 <span class="ko-keep">대조할 수 있습니다.</span></li>
+              <li>한계: 같은 검증 실행에서 오류 1건이 나왔습니다(2,296행의 OpenTimestamps 파일이 색인에는 있으나 없음). <span class="ko-keep">판정자·기록자</span> 필드는 자기 신고이며 모델 신원으로 서명하지 않습니다. 시각은 행이 존재한 상한을 보일 뿐 판단을 내린 순간을 증명하지 않고, 나중에 채운 행은 사건 전에 봉인됐다고 증명하지 못합니다.</li>
+            </ul></dd>
+            <dt><span class="ko-keep">담당 검사</span></dt><dd>Vericull 봉인 검증: 체인 재계산, 고정 루트 대비 RFC 3161 토큰 검사, OpenTimestamps·SLH-DSA 고정값 검사, sillok.risconlabs.com 공개 SHA-256 창구.</dd>
+          </dl>
+        </article>
+        <article class="case-card" id="case-simul">
+          <p class="case-chips"><span class="case-field">합성 자료</span><span class="case-chip">데이터</span><span class="case-chip">소프트웨어</span><span class="case-chip">기업</span><span class="case-state case-state-published">기록 공개</span></p>
+          <h2 class="heading"><a href="https://simul.risconlabs.com/" target="_blank" rel="noopener noreferrer">SIMUL</a></h2>
+          <dl class="case-facts">
+            <dt>사업</dt><dd>보호된 운영 자료로 합성 자료를 만듭니다. 원자료는 조정 세션이 <span class="ko-keep">열 수 없는</span> 운영체제 차단 <span class="ko-keep">장치 뒤에</span> 보관합니다.</dd>
+            <dt><span class="ko-keep">핵심 신뢰</span> 약속</dt><dd>사전 등록한 관문을 모두 통과한 자료만 나갑니다. 통과하지 못하면 공정이 차단하고 아무것도 서명하지 않습니다.</dd>
+            <dt><span class="ko-keep">증명 요건</span></dt>
+            <dd><ul class="dom-list">
+              <li>Seatbelt 차단: macOS 커널 프로필(SHA-256 3eb63efb…)이 조정 세션의 원자료 저장소 읽기를 모두 차단합니다. 우회 시험 10/10개(직접 읽기, stat, 열기, 상대 경로, 심볼릭 링크, 하위 프로세스, 샌드박스 재진입, 쓰기)가 거부됐고, Claude CLI와 Python 실제 실행이 EPERM(errno 1)을 받았습니다.</li>
+              <li>기준 v1.4(SHA-256 8a61de35…, 실행 전후 동일)로 돌린 Wide-20: 데이터베이스 영역 13개 중 12개를 BLOCK했습니다(소수 속성 비율 0.20 미만 9개, 300행 미만 1개, 행 그대로 복사 1개, 재식별 <span class="ko-keep">여유·복사</span> 1개). 내부 통과는 1개뿐이고 출고 기준은 13개 중 6개라서 HSM 서명 0건, 업로드 0건입니다. 반사실 검사 24/24개를 통과했고 <span class="ko-keep">두 번</span> 실행한 결과 해시 7개가 같았습니다.</li>
+              <li>동반 출고 prod-v3: Azure Key Vault RSA-HSM PS256으로 32바이트 다이제스트만 서명했고 OpenSSL로 검증해 비공개 버전 관리 Blob 저장소에 보관했습니다. 검토 판정은 ACCEPT가 아니라 CONDITIONAL_ACCEPT입니다.</li>
+              <li>한계: 공정이 자체 출고 기준에 못 미쳤습니다. 조정 세션 차단은 감사 추가 실행부터 적용됐고, 본 실행은 지시와 작업자의 운영체제 <span class="ko-keep">네트워크·읽기</span> 차단에 의존했습니다. Blob 저장소는 경로로 버전을 나눌 뿐 아직 <span class="ko-keep">저장소 수</span>준 WORM 정책이 없습니다.</li>
+            </ul></dd>
+            <dt><span class="ko-keep">담당 검사</span></dt><dd>Fail-Closed 공정 관문(소수 비율, 행 복사, 최근접 거리, 구성원 추론, 속성 여유), Seatbelt 운영체제 프로필, 다이제스트만 서명하는 HSM 영수증.</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="dom-band" id="external-triage" aria-labelledby="external-triage-title">
+      <div class="wrap">
+        <p class="eyebrow">VERICULL · 외부 보안 채점 전적</p>
+        <h2 class="heading" id="external-triage-title">상류가 답하기 전에 봉인한 오픈소스 <span class="ko-keep">보안 판정</span></h2>
+        <p class="body-sm mt-8" id="external-triage-count">RESOLVED: 0 · PRE-SEALED OPEN: 4. 아래 판정은 관리자가 결론을 내기 전에 RFC 3161 시각 토큰(<span class="ko-keep">FreeTSA·DigiCert</span>)과 OpenTimestamps 제출을 붙여 실록에 기록했습니다. 판정은 상류가 <span class="ko-keep">결정할 때</span> <span class="ko-keep">한 번만</span> 채점하고, 틀린 판정도 이 표에 계속 공개합니다.</p>
+        <table class="dom-table triage-table" id="external-triage-table">
+          <thead><tr><th scope="col">건</th><th scope="col">대상</th><th scope="col">언어</th><th scope="col">선봉인 판정</th><th scope="col">봉인 시각(UTC)</th><th scope="col">채점 기한</th><th scope="col">line_sha256</th><th scope="col">상태</th></tr></thead>
+          <tbody>
+            <tr><td data-label="건"><code>EXT-TRIAGE-001</code></td><td data-label="대상"><a href="https://github.com/anchore/grype/issues/3941" target="_blank" rel="noopener noreferrer">anchore/grype#3941</a></td><td data-label="언어">Go</td><td data-label="선봉인 판정"><code>CONFIRMED_VULN</code></td><td data-label="봉인 시각(UTC)">2026-11-27T05:37:54Z</td><td data-label="채점 기한">2026-12-04</td><td data-label="line_sha256"><code class="triage-hash" title="c79d75bfebcc2305453c7e9bbc0d2e715020bb97adb6771dab31624cc29fb3c4">c79d75bfebcc2305…</code></td><td data-label="상태"><code>PENDING_UPSTREAM · 채점 기한 경과, 상류 미결</code></td></tr>
+            <tr><td data-label="건"><code>EXT-TRIAGE-002</code></td><td data-label="대상"><a href="https://github.com/rust-lang/cargo/issues/17853" target="_blank" rel="noopener noreferrer">rust-lang/cargo#17853</a></td><td data-label="언어">Rust</td><td data-label="선봉인 판정"><code>CONFIRMED_VULN</code></td><td data-label="봉인 시각(UTC)">2026-12-06T01:13:16Z</td><td data-label="채점 기한">2027-01-05</td><td data-label="line_sha256"><code class="triage-hash" title="55899bd1495887f21438bae6b19e6eb07593bc9511896166119403b3bc1e89e3">55899bd1495887f2…</code></td><td data-label="상태"><code>PENDING_UPSTREAM</code></td></tr>
+            <tr><td data-label="건"><code>EXT-TRIAGE-003</code></td><td data-label="대상"><a href="https://github.com/anchore/grype/issues/3979" target="_blank" rel="noopener noreferrer">anchore/grype#3979</a></td><td data-label="언어">Go</td><td data-label="선봉인 판정"><code>CONFIRMED_VULN</code></td><td data-label="봉인 시각(UTC)">2026-12-06T01:13:38Z</td><td data-label="채점 기한">2027-01-05</td><td data-label="line_sha256"><code class="triage-hash" title="45d10458bdc43fc30d2628e270b54e7af82fb5833694343831c0c17a52bddb13">45d10458bdc43fc3…</code></td><td data-label="상태"><code>PENDING_UPSTREAM</code></td></tr>
+            <tr><td data-label="건"><code>EXT-TRIAGE-004</code></td><td data-label="대상"><a href="https://github.com/valkey-io/valkey/pull/5756" target="_blank" rel="noopener noreferrer">valkey-io/valkey#5756</a></td><td data-label="언어">C</td><td data-label="선봉인 판정"><code>PARTIAL_SCOPE</code></td><td data-label="봉인 시각(UTC)">2026-12-06T01:13:59Z</td><td data-label="채점 기한">2027-01-05</td><td data-label="line_sha256"><code class="triage-hash" title="d2d724c3f82e42a1da67bbea85399f0ee7f47bc7af536c9e95e66e5b10ae195e">d2d724c3f82e42a1…</code></td><td data-label="상태"><code>PENDING_UPSTREAM</code></td></tr>
+          </tbody>
+        </table>
+        <details class="dom-files mt-8">
+          <summary>건별 전체 line_sha256과 commit_sha256</summary>
+          <ul class="dom-list">
+            <li><code>EXT-TRIAGE-001</code> line_sha256 <code>c79d75bfebcc2305453c7e9bbc0d2e715020bb97adb6771dab31624cc29fb3c4</code> · commit_sha256 <code>4ce4db10038feca4eb009ed8140328285a89d3745f9467c1313172abab963612</code></li>
+            <li><code>EXT-TRIAGE-002</code> line_sha256 <code>55899bd1495887f21438bae6b19e6eb07593bc9511896166119403b3bc1e89e3</code> · commit_sha256 <code>d9e54eef741b44810b7fa45e79e114c39d5cabd6b42f342929aecfe5e3934b19</code></li>
+            <li><code>EXT-TRIAGE-003</code> line_sha256 <code>45d10458bdc43fc30d2628e270b54e7af82fb5833694343831c0c17a52bddb13</code> · commit_sha256 <code>acfca4a073870472d4f495639f8839ef4af9b6cd87209a47566a6814855c34d4</code></li>
+            <li><code>EXT-TRIAGE-004</code> line_sha256 <code>d2d724c3f82e42a1da67bbea85399f0ee7f47bc7af536c9e95e66e5b10ae195e</code> · commit_sha256 <code>1ec8fabd69d8959a9d23ed9a8eb75bf327af8a40f9fd94eb069754050fe6b376</code></li>
+          </ul>
+        </details>
+        <p class="body-sm mt-8">확인 방법: https://sillok.risconlabs.com/api/chain에서 line_sha256을 찾습니다. 창구에는 <span class="ko-keep">순번·해시·종류·시각만</span> 있고 판정 본문은 <span class="ko-keep">채점 때까지</span> 비공개입니다. 전적 파일: <a href="/cases/external-triage.json">/cases/external-triage.json</a>.</p>
+      </div>
+    </section>
+
+    <section class="dom-band" id="deep-audit-tracks" aria-labelledby="deep-audit-title">
+      <div class="wrap">
+        <p class="eyebrow">VERICULL · 심화 엔지니어링 감사 영역 · <span class="ember-inline">2단계 로컬 검증 + 클라우드 실행안</span></p>
+        <h2 class="heading" id="deep-audit-title">7개 감사 영역, 6개 커널, 한 장비 실측</h2>
+        <p class="body-sm mt-8">암호, 포렌식, 공공, 재난, 인프라, 우주, 이동체 안전. 커널마다 소스(<span class="ko-keep">C11·C++20·Z3</span>)에서 컴파일해 <span class="ko-keep">정상·결함</span> 주입 입력으로 실행했고 종료 코드는 0이었습니다. <span class="ko-keep">아래 수</span>치는 그 실행 결과이며 <span class="ko-keep">유리한 수</span>치와 <span class="ko-keep">불리한 수</span>치를 함께 적었습니다. 클라우드 작업은 <span class="ko-keep">제출·과금하지</span> 않았습니다. 클라우드 열은 입력 <span class="ko-keep">해시·시간·비용</span> 상한을 정한 실행안이며 승인을 기다립니다.</p>
+        <table class="dom-table deep-audit-table" id="deep-audit-table">
+          <thead><tr><th scope="col">영역</th><th scope="col">로컬 실측</th><th scope="col">불리한 수치와 한계</th><th scope="col">클라우드 실행안</th></tr></thead>
+          <tbody>
+            <tr><td data-label="영역"><strong>01</strong> 암호: 상수 시간과 양자내성 봉인</td><td data-label="로컬 실측">AppleClang 21·-O2·arm64 C11 타이밍 감사: 함수마다 24,000표본, 안전한 비교·선택의 Welch t는 1.556·-1.827, 조기 종료 비교는 2,339.911입니다. 실록 복제본 체인 2,797행과 일별 SLH-DSA-SHAKE-192s 서명 13개를 확인했고, 원장 1바이트·서명 1바이트 변조와 외부 해시를 다시 계산한 서명 위조를 모두 거부했습니다.</td><td data-label="불리한 수치와 한계">타이밍 PASS는 이번 컴파일러·장비·입력 분포에서만 성립합니다. 서명은 2,786행까지 덮고 이후 11행은 체인만 확인했으며, 신뢰점은 로컬 공개키입니다.</td><td data-label="클라우드 실행안">x86·arm64 재측정, 호스트당 10분, 최대 $2. 미실행.</td></tr>
+            <tr><td data-label="영역"><strong>02</strong> 포렌식: CVE 파이프라인</td><td data-label="로컬 실측">Juliet 시험 자료 CWE 5종, 실제 파일 50개·함수 121개: TP 28, FP 3, FN 22, TN 68, 정밀도 90.32%, 재현율 56.00%, F1 69.14%. CISA KEV 1,814건 전부를 EPSS 419,565행과 연결했습니다.</td><td data-label="불리한 수치와 한계">취약 함수 50개 중 22개를 놓쳤고 CWE-121·122는 각각 10개 중 1개만 찾았습니다. 보호 조건 14개 변조에서 원래 통과한 11개 중 4개만 다시 찾았습니다. 대상 프로그램 실행과 설치 패치 확인은 범위 밖입니다.</td><td data-label="클라우드 실행안">Seoul GPU에서 CVEfixes·OSV·NVD 전수, 8~24시간, $34~82, 상한 $100. 승인 대기, GPU 실행 없음.</td></tr>
+            <tr><td data-label="영역"><strong>03</strong> 공공: 회계와 조달</td><td data-label="로컬 실측">20년치 대차·매출총이익 항등식 잔차 0원, 실제 Seoul 시 개찰 2건의 투찰률, 정상·조작 대조 12/12개 기대 판정 일치. 자산 1원 변조를 거부했고, 가공 매출 주입으로 Sloan 비율이 0.1210에서 0.8417로 높아졌으며, 1,990만 원×3 분할 발주와 3개 업체 6회 순환 수주를 찾았습니다. Z3 5.3.3은 세금·수의계약 규칙에서 기대한 SAT·UNSAT를 냈습니다.</td><td data-label="불리한 수치와 한계">시작·종료 잔액 자료가 없어 현금 이월과 채권 지표는 검증하지 못했습니다. 순환 수주 검사는 통제된 수주 기록으로 했고, 실제 입찰은 입력이 부족해 판정할 수 없었습니다.</td><td data-label="클라우드 실행안">Seoul CPU에서 CourtListener CSV 33개(65.1 GB) 구조 전수 검사, 2~8시간, 상한 $10. 미실행.</td></tr>
+            <tr><td data-label="영역"><strong>04</strong> 재난: 대형 손실과 약관</td><td data-label="로컬 실측">Copenhagen Re 화재 손실 2,167건(1980–1990) 중 임계값 10 초과 109건에 GPD 적합: 형상 0.497, scale 6.975, 미분값 5e-11 미만. 100년 VaR 427.61, TVaR 855.52(1985년 백만 DKK). Student-t copula의 동시 초과 확률이 가우시안의 2.01배였습니다. Z3는 시험 약관의 충돌·누락에 UNSAT를 냈고, 주입한 문구 결함 3종에는 각각 SAT 반례를 냈습니다.</td><td data-label="불리한 수치와 한계">재현 수준은 11년 자료를 정상 포아송 모형으로 외삽한 값입니다. 두 지역과 자본은 결함 주입용 설정이며 실제 지급불능률은 측정하지 않았습니다.</td><td data-label="클라우드 실행안">CAT Monte Carlo 분할 작업, 공동 상한 2시간·$12 안. 제출하지 않음.</td></tr>
+            <tr><td data-label="영역"><strong>05</strong> 인프라: 전력 급전과 강재 트러스</td><td data-label="로컬 실측">실제 Core 24 v6.8 C++20으로 IEEE 14모선 DC-OPF(MATPOWER 8.1 비용, PGLib 선로)를 풀었습니다: 259.000 MW에서 7,642.59 USD/h, KKT 갭 7.24e-13, 선로 1–2 탈락 시 8,151.87 USD/h. 별도 C11 KKT 검증기가 흐름 변조와 한도 누락을 거부했습니다(코드 6). 부재 10개 C11 직접강성 트러스: 잔차 1.5e-12 미만, 두 지점을 이동 지점으로 교체한 불안정 구조 검출, 단면이 같은 평강으로 교체한 압축 부재의 buckling 안전율 0.115 검출.</td><td data-label="불리한 수치와 한계">손실 없는 DC 모형이며 MVA 정격을 MW 한도로 근사했고, 선로 한도는 벤치마크 값입니다. EIA 수요 보정은 두 시간 자료뿐이며 연간 최대 수요가 아닙니다. 트러스 모델은 축력만 전달하는 접합과 K=1을 가정합니다.</td><td data-label="클라우드 실행안">Sparse 트러스 FEM 작업기, 로컬 소규모 실행. 공동 $12 상한 안의 클라우드 실행은 제출하지 않음.</td></tr>
+            <tr><td data-label="영역"><strong>06</strong> 우주와 이동체 안전</td><td data-label="로컬 실측">C11 J2 위성 운동 적분(RK4, 5초 간격, 3시간): 상대 에너지 오차 1.95e-12·1.67e-12, 300초 간격은 1.55e-3으로 거부. 근접 조우에서 공분산을 0.2배로 줄이면 충돌 확률이 1.827e-3에서 2.993e-5로 줄어 61.05배 과소 평가됨을 검출했습니다. 실제 Core 24 v6.8로 이동체 제어 barrier QP를 0.05초마다 풀었고, C11 KKT 검증기가 100/100회를 통과로 판정했으며(최소 barrier 값 +0.043299 m²) 위조 명령은 원시 잔차 0.6615로 거부했습니다.</td><td data-label="불리한 수치와 한계">근접 조우는 직접 구성한 위성 2기 조합이며 실제 카탈로그 자료가 아닙니다. 이동체는 2차원 모델이며 cFS·F Prime·ROS 2 연동과 하드웨어 시험은 없습니다. KKT 검사는 부동소수점 허용 오차 1e-10 안의 검증입니다.</td><td data-label="클라우드 실행안">사전 선별 위성 조합 JSONL 작업기, 로컬 재현. 전체 카탈로그 실행은 제출하지 않음.</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
   </main>
@@ -487,5 +688,6 @@
     </div>
   </footer>
   <script type="module" src="/scripts/wstiger-kernel-lab.js"></script>
+  <script type="module" src="/scripts/cases-receipt-verifier.js"></script>
 </body>
 </html>

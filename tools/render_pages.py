@@ -452,7 +452,7 @@ LLMS_PAGES = (
     ("/security/", "Security", "supply-chain evidence review in the browser and the security scope", "보안", "브라우저에서 하는 공급망 근거 검토와 보안 범위"),
     ("/cases/", "Security by business", "what each RISCON Labs business has to prove and the check that covers it", "사업별 보안", "리스콘랩스 사업별 증명 요건과 담당 검사"),
     ("/ntsb/", "Vericull NTSB", "AI incident investigation: log custody and scenario replay", "Vericull NTSB", "AI 사고조사: 로그 원본 보관과 시나리오 재현"),
-    ("/domainre/", "Vericull Domain", "reads a compiled Mach-O arm64 program inside the browser", "Vericull Domain", "컴파일된 Mach-O arm64 프로그램을 브라우저 안에서 분석합니다"),
+    ("/domainre/", "Vericull Domain", "reads a compiled Mach-O arm64 or stripped ELF64 AArch64 program inside the browser", "Vericull Domain", "컴파일된 Mach-O arm64·스트립된 ELF64 AArch64 프로그램을 브라우저 안에서 분석합니다"),
     ("/domainre/how/", "Vericull Domain: how it reads", "the readers, the grades and the seal", "Vericull Domain: 분석 방법", "분석기, 등급, 봉인"),
     ("/domainre/record/", "Vericull Domain: measured record", "how often each grade was right on unseen programs", "Vericull Domain: 실측 기록", "처음 접한 프로그램에서 측정한 등급별 적중 빈도"),
     ("/domainre/limits/", "Vericull Domain: scope and limits", "what it reads and what it does not do", "Vericull Domain: 범위와 한계", "분석 범위와 미지원 범위"),
@@ -2757,10 +2757,11 @@ def render_domain(lang: str, pretendard_href: str) -> str:
         "done": L("Done in {seconds} s.", "{seconds}초 만에 끝났습니다."),
         "stopped": L("Stopped. The engine loads again for the next file.", "멈췄습니다. 다음 파일에서 엔진을 다시 불러옵니다."),
         "errors": {
-            "not-macho": L("This is not a Mach-O file. This page reads Mach-O arm64 only.", "Mach-O 파일이 아닙니다. 이 페이지는 Mach-O arm64만 읽습니다."),
-            "no-arm64": L("This file has no arm64 part. Files with x86_64 code only are not read.", "arm64 부분이 없는 파일입니다. x86_64 코드만 있는 파일은 읽지 않습니다."),
+            "not-macho": L("This is neither a Mach-O nor an ELF file. This page reads Mach-O arm64 and ELF64 AArch64.", "Mach-O·ELF 파일이 아닙니다. 이 페이지는 Mach-O arm64와 ELF64 AArch64를 읽습니다."),
+            "invalid-elf": L("This ELF file is not a complete little-endian ELF64 file.", "완전한 little-endian ELF64 파일이 아닙니다."),
+            "no-arm64": L("This file has no arm64 (AArch64) part. Files with x86_64 code only are not read.", "arm64(AArch64) 부분이 없는 파일입니다. x86_64 코드만 있는 파일은 읽지 않습니다."),
             "too-large": L("The file is {size}; this page takes up to {limit}.", "파일 크기가 {size}입니다. 이 페이지는 {limit}까지 받습니다."),
-            "no-code": L("The file has no code section (__TEXT,__text) to read.", "읽을 코드 구역(__TEXT,__text)이 없는 파일입니다."),
+            "no-code": L("The file has no code section (__TEXT,__text or .text) to read.", "읽을 코드 구역(__TEXT,__text 또는 .text)이 없는 파일입니다."),
             "encrypted": L("The code in this file is stored encrypted (an app as downloaded from the App Store). It cannot be read.",
                            "코드가 암호화된 채 저장된 파일입니다(App Store에서 받은 그대로의 앱). 읽을 수 없습니다."),
             "busy": L("An analysis is still running.", "앞선 분석이 아직 끝나지 않았습니다."),
@@ -2806,15 +2807,21 @@ def render_domain(lang: str, pretendard_href: str) -> str:
     }
     strings_json = json.dumps(strings, ensure_ascii=False, indent=2)
     title = L("Vericull Domain — Executable Reverse Engineering in the Browser", "Vericull Domain — 브라우저에서 수행하는 실행 파일 역설계")
-    desc = L("Read a compiled Mach-O arm64 program in your browser: function starts and calls, graded by how many engines agree. The file does not leave the browser.",
-             "컴파일된 Mach-O arm64 프로그램을 브라우저에서 분석합니다. 함수 시작 위치와 호출 관계에 엔진 일치 수에 따른 등급을 매겨 보여 주며, 파일은 브라우저 밖으로 나가지 않습니다.")
+    desc = L("Read a compiled Mach-O arm64 or stripped ELF64 AArch64 program in your browser: function starts and calls, graded by how many engines agree. The file does not leave the browser.",
+             "컴파일된 Mach-O arm64 또는 스트립된 ELF64 AArch64 프로그램을 브라우저에서 분석합니다. 함수 시작 위치와 호출 관계에 엔진 일치 수에 따른 등급을 매겨 보여 주며, 파일은 브라우저 밖으로 나가지 않습니다.")
+    engine_manifest = json.loads(DOMAIN_ENGINE.read_text(encoding="utf-8"))
+    sample = PUB / "domainre" / "samples" / "cjson-aarch64.elf"
+    sample_bytes, sample_sha = sample.stat().st_size, hashlib.sha256(sample.read_bytes()).hexdigest()
+    elf_flow = engine_manifest["engine"]["flow_by_format"]["elf"]
     th = lambda *cells: "".join(f'<th scope="col">{cell}</th>' for cell in cells)
     scope = [
-        L("Reads Mach-O arm64 files, thin or universal.", "Mach-O arm64 파일을 읽습니다(단일·유니버설)."),
+        L("Reads Mach-O arm64 files, thin or universal, and stripped little-endian ELF64 AArch64 files with a .text section (flow engine " + elf_flow + " for ELF).", "Mach-O arm64 파일(단일·유니버설)과 .text 구역이 있는 스트립된 little-endian ELF64 AArch64 파일을 읽습니다(ELF는 흐름 엔진 " + elf_flow + ")."),
         L("States function starts, calls between functions, jump tables, and what it could not explain.",
           "함수 시작 위치, 함수 간 호출, 점프 테이블, 그리고 설명하지 못한 항목을 보고합니다."),
-        L("Does not decompile, does not say what a function is for, and does not read ELF, PE or x86_64 code.",
-          "디컴파일하지 않고, 함수의 용도를 설명하지 않으며, ELF·PE·x86_64 코드는 읽지 않습니다."),
+        L("Does not decompile, does not say what a function is for, and does not read PE files, 32-bit ELF or x86_64 code.",
+          "디컴파일하지 않고, 함수의 용도를 설명하지 않으며, PE 파일·32비트 ELF·x86_64 코드는 읽지 않습니다."),
+        L("For ELF files the grade table shows “not measured”: the grade records were calibrated on Mach-O. The ELF record is a separate held-out score of function starts and bounds on the Measured record page.",
+          "ELF 파일에서는 등급표 기록이 ‘측정 없음’으로 나옵니다. 등급 기록은 Mach-O로 보정했기 때문입니다. ELF 기록은 실측 기록 페이지에 함수 시작·경계에 대한 별도 홀드아웃 점수로 있습니다."),
         L("Ghidra is not part of the browser engine. Agreement here is among the flow engine and the file's own unwind, symbol and stub tables.",
           "브라우저 엔진에는 Ghidra가 포함되지 않습니다. 여기서 일치란 흐름 엔진과 파일 자체의 언와인드 테이블·심볼 테이블·스텁 테이블 사이의 일치입니다."),
         L("The decoder here is Capstone compiled to WebAssembly; the command-line engine uses LLVM. The measured difference is listed under “This engine”.",
@@ -2840,7 +2847,10 @@ def render_domain(lang: str, pretendard_href: str) -> str:
           <div class="dom-drop" id="vd-drop">
             <input class="visually-hidden" type="file" id="vd-file" disabled>
             <label class="btn btn-primary" for="vd-file">{L("Choose a file", "파일 선택")}</label>
-            <p class="body-sm">{L("Or drop it here. Mach-O arm64, up to", "여기에 끌어다 놓아도 됩니다. Mach-O arm64,")} <span id="vd-limit">…</span>{L(".", "까지.")}</p>
+            <p class="body-sm">{L("Or drop it here. Mach-O arm64 or ELF64 AArch64, up to", "여기에 끌어다 놓아도 됩니다. Mach-O arm64 또는 ELF64 AArch64,")} <span id="vd-limit">…</span>{L(".", "까지.")}</p>
+            <p class="body-sm dom-sample"><button type="button" class="btn btn-secondary btn-compact" id="vd-sample" disabled data-sample="/domainre/samples/cjson-aarch64.elf" data-sha256="{sample_sha}" data-bytes="{sample_bytes}" data-say-fetching="{L("Fetching the sample from this site…", "이 사이트에서 예제 파일을 받는 중…")}" data-say-verified="{L("Sample SHA-256 verified, handing it to the engine:", "예제 SHA-256 확인, 엔진에 전달합니다:")}" data-say-failed="{L("The sample could not be used", "예제 파일을 쓸 수 없습니다")}">{L(f"Analyse the cJSON AArch64 ELF sample ({sample_bytes // 1000} KB)", f"cJSON AArch64 ELF 예제 분석({sample_bytes // 1000} KB)")}</button>
+              <span id="vd-sample-status" role="status" aria-live="polite"></span></p>
+            <p class="body-sm">{L(f"The sample is a stripped cJSON 1.7.18 build for Linux on AArch64 (Clang -O2, MIT licence: ", f"예제는 AArch64 Linux용으로 스트립한 cJSON 1.7.18 빌드입니다(Clang -O2, MIT 라이선스: ")}<a href="/domainre/samples/cJSON-LICENSE.txt">cJSON-LICENSE.txt</a>{L(f"), {sample_bytes:,} bytes, SHA-256 <code>{sample_sha[:16]}…</code>, checked before use. It is read as bytes and never run.", f"), {sample_bytes:,}바이트, SHA-256 <code>{sample_sha[:16]}…</code>을 쓰기 전에 확인합니다. 바이트로 읽기만 하고 실행하지 않습니다.")}</p>
           </div>
           <div class="dom-statusrow">
             <p class="body-sm" id="vd-status" role="status" aria-live="polite"></p>
@@ -2905,6 +2915,7 @@ def render_domain(lang: str, pretendard_href: str) -> str:
 {strings_json}
   </script>
   <script type="module" src="/scripts/domain.js"></script>
+  <script type="module" src="/scripts/domain-sample.js"></script>
 </body>
 </html>
 """
@@ -3229,6 +3240,7 @@ def main() -> None:
 
     write_page("404.html", render_404())
 
+    site_extra.write_cases_assets()   # /scripts/family-gates.js and /cases/receipts/manifest.json, before the page prints the manifest hash
     for lang, prefix in (("en", ""), ("ko", "ko/")):
         about_title = "회사 소개 — Vericull" if lang == "ko" else "About Vericull — RISCON Labs"
         about_desc = ("Vericull은 RISCON Labs의 사이버보안 연구개발 조직입니다. 검증 엔진과 제품, 공개 근거, 검증 범위를 소개합니다." if lang == "ko" else "Vericull is the cybersecurity R&D group within RISCON Labs. Read about our verification engines, products, public evidence and verification scope.")

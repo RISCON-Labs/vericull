@@ -1311,11 +1311,11 @@ for (const [name, entry] of Object.entries(manifest.artifacts)) {
     const wasmManifest = JSON.parse(read("cases/engines/SOURCE.json"));
     const expectedFiles = Object.entries(wasmManifest.artifacts || {});
     check(
-      expectedFiles.length === 6 && expectedFiles.every(([name, meta]) => {
+      expectedFiles.length === 8 && expectedFiles.every(([name, meta]) => {
         const bytes = readFileSync(join(PUB, "cases/engines", name));
         return bytes.length === meta.bytes && sha256(bytes) === meta.sha256;
       }),
-      "WSTiger WASM lab: all 6 compiled .wasm/.mjs artifacts match SOURCE.json SHA-256 digests"
+      "WSTiger WASM lab: all 8 compiled .wasm/.mjs artifacts (Core 24 v6.8, Core 21, Core 21 Rev 3, Core 22) match SOURCE.json SHA-256 digests"
     );
     const expectedDatasets = Object.entries(wasmManifest.public_datasets || {});
     check(
@@ -1328,13 +1328,13 @@ for (const [name, entry] of Object.entries(manifest.artifacts)) {
     const wrappers = Object.entries(wasmManifest.wrapper_source_sha256 || {});
     const jsDemos = Object.entries(wasmManifest.js_reference_demos || {});
     check(
-      wrappers.length === 3 && wrappers.every(([, hex]) => /^[0-9a-f]{64}$/.test(hex))
+      wrappers.length === 4 && wrappers.every(([, hex]) => /^[0-9a-f]{64}$/.test(hex))
         && jsDemos.length === 1 && jsDemos.every(([, meta]) => {
           const rel = meta.path.replace(/^\//, "");
           const bytes = readFileSync(join(PUB, rel));
           return bytes.length === meta.bytes && sha256(bytes) === meta.sha256;
         }),
-      "WSTiger WASM lab: SOURCE.json pins all 3 wrapper source SHA-256 digests and matches JS reference demo digest on disk"
+      "WSTiger WASM lab: SOURCE.json pins all 4 wrapper source SHA-256 digests and matches JS reference demo digest on disk"
     );
   }
   const domainScript = read("scripts/domain.js");
@@ -1370,7 +1370,7 @@ for (const [name, entry] of Object.entries(manifest.artifacts)) {
       "Vericull Domain: every engine file has the size and SHA-256 its manifest lists and fits the asset limit"
     );
     check(Boolean(engineManifest.browser_path), "Vericull Domain: the manifest carries the measured browser-path figures");
-    const errorCodes = ["not-macho", "no-arm64", "too-large", "no-code", "encrypted", "busy", "engine-failed"];
+    const errorCodes = ["not-macho", "invalid-elf", "no-arm64", "too-large", "no-code", "encrypted", "busy", "engine-failed"];
     for (const [lang, page] of [["en", domainPages[0]], ["ko", domainPages[1]]]) {
       const html = read(page);
       const strings = block(html, "vd-strings");
@@ -1441,7 +1441,8 @@ for (const [name, entry] of Object.entries(manifest.artifacts)) {
       `${page}: every business has its promise, what must be provable, its cover and a state, and the counts in the lead match the cards`
     );
     const familyEvidence = JSON.parse(read("audit/phase20-family-gates-report.json")).deterministic_verification.family_gates;
-    const expectedStates = new Map([["vericull", "published"], ["vericull-ntsb", "published"]]);
+    // Vericull's own published records, and the Vericull-developed asset records added in Stage 1.
+    const expectedStates = new Map([["vericull", "published"], ["vericull-ntsb", "published"], ["galenos", "published"], ["sillok", "published"], ["simul", "published"]]);
     for (const [business, evidence] of Object.entries(familyEvidence)) {
       if (evidence.gate_status === "PASS" && evidence.py_js_canonical_match) expectedStates.set(business, "suite");
     }
@@ -2590,6 +2591,179 @@ if (process.argv.includes("--python")) {
   const subset = new Set(readFileSync(join(SITE, "tools/fonts/subset-chars.txt"), "utf8"));
   const labMissing = [...new Set(labJs.match(/[가-힣]/g) || [])].filter((ch) => !subset.has(ch));
   check(labMissing.length === 0, `V7: every Hangul syllable in wstiger-kernel-lab.js is in the Korean font subset${labMissing.length ? ` (missing ${labMissing.join("")})` : ""}`);
+}
+
+// 9. Stage 1 front end: tiered openness, GALENOS before APOSTOLUS, Sillok and SIMUL records, in-card
+//    Ed25519 receipt re-verification, the external triage ledger, Core 21 Rev 3 and DomainRE v0.6.0 ELF.
+{
+  const textOf9 = (html) => html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  const subset9 = new Set(readFileSync(join(SITE, "tools/fonts/subset-chars.txt"), "utf8"));
+  const pinned = (rel, hex, bytes) => {
+    const data = readFileSync(join(PUB, rel));
+    return sha256(data) === hex && (bytes === undefined || data.length === bytes);
+  };
+  // S1-1 Core 21 Rev 3: the two artifacts, SOURCE.json registration and its 30 native parity rows.
+  const src9 = JSON.parse(read("cases/engines/SOURCE.json"));
+  check(
+    pinned("cases/engines/core21_rev3.wasm", "e5c9d43e1009585dce7821fbd27f637210a7660b71d3cfb98e0bf10025b5ad18", 91092)
+      && pinned("cases/engines/core21_rev3.mjs", "45033c42b7b49c94aeb6e01ab0da911c12b2af1061c20223230395888d8b3c8c", 8115)
+      && src9.artifacts["core21_rev3.wasm"]?.sha256 === "e5c9d43e1009585dce7821fbd27f637210a7660b71d3cfb98e0bf10025b5ad18"
+      && src9.core21_rev3?.source_visibility === "closed-frozen-header" && src9.core21_rev3.tier === 2
+      && Object.keys(src9.core21_rev3.frozen_header_sha256 || {}).length === 2 && /^[0-9a-f]{64}$/.test(src9.wrapper_source_sha256["entry/wasm_core21_rev3.cpp"] || "")
+      && (src9.native_parity.core21_rev3 || []).length === 30 && src9.native_parity.core21_rev3.every((row) => row.native_bytes_identical === true && /^[0-9a-f]{64}$/.test(row.frame_sha256)),
+    "S1-1 Core 21 Rev 3: core21_rev3.wasm (e5c9d43e…, 91,092 B) and .mjs (45033c42…) pinned, SOURCE.json marks the frozen header closed (Tier 2) with 30 native parity rows"
+  );
+  {
+    const create = (await import(new URL("../public/cases/engines/core21_rev3.mjs", import.meta.url).href)).default;
+    const m = await create();
+    let same = 0;
+    for (const row of src9.native_parity.core21_rev3) {
+      const r = JSON.parse(m.UTF8ToString(m._c21r3_run_delta_bench(row.n, row.width, row.seed, row.fault)));
+      const frame = new Uint8Array(m.HEAPU32.buffer, m._c21r3_frame(), r.compressed_bytes);
+      const decoded = new Uint8Array(m.HEAPU32.buffer, m._c21r3_decoded(), r.output_fnv1a64 === null ? 0 : r.n_values * 4);
+      if (r.status === row.status && sha256(frame) === row.frame_sha256 && sha256(decoded) === row.output_sha256
+          && (row.fault === 0 ? r.roundtrip_exact === true : r.fault_detected === true)) same += 1;
+    }
+    check(same === 30, `S1-1 Core 21 Rev 3: the shipped .wasm reproduces ${same}/30 pinned native frame and decoded SHA-256 rows (normal exact, 1-bit flip and width-33 tamper rejected)`);
+  }
+  const lab9 = read("scripts/wstiger-kernel-lab.js"), worker9 = read("cases/engines/kernel-worker.mjs");
+  check(worker9.includes('getEngine("c21r3", "core21_rev3.mjs", "core21_rev3.wasm")') && lab9.includes('callWorker("core21_rev3_bench"') && lab9.includes('setReceipt("core21-rev3"')
+      && ["cases/index.html", "ko/cases/index.html"].every((rel) => { const h = read(rel); return h.includes('<option value="rev3">') && h.includes('id="lab-c21r3-run"') && h.includes('id="lab-c21r3-f1"') && h.includes('id="lab-c21r3-f2"'); }),
+    "S1-1 Core 21 Rev 3: the Core 21 tab has the Rev 3 mode wired to the SHA-checked worker, its two faults and the run receipt");
+  for (const [lang, rel] of [["en", "cases/index.html"], ["ko", "ko/cases/index.html"]]) {
+    const text = textOf9(read(rel));
+    check(lang === "en"
+      ? ["1.347x", "3.840x", "3.31x", "0.91-0.93x", "42/42", "function and bit-exactness only"].every((w) => text.includes(w))
+      : ["1.347배", "3.840배", "3.31배", "0.91–0.93배", "42/42건", "기능과 비트 일치만 검증"].every((w) => text.includes(w)),
+      `S1-1 ${rel}: Rev 3 states that the browser run checks function and bit-exactness, and gives the native 1.347–3.840x lower bounds with the 3.31x ratio and 0.91–0.93x constant-column limits`);
+  }
+
+  // S1-2 tiered openness and the order of the business cards.
+  for (const [lang, rel] of [["en", "cases/index.html"], ["ko", "ko/cases/index.html"]]) {
+    const html = read(rel);
+    const pos = (id) => html.indexOf(`id="${id}"`);
+    check(["tier-1", "tier-2", "tier-3"].every((id) => pos(id) > 0) && ["Core 24 v6.8", "Core 21 Rev 3", "DomainRE v0.6.0", "GALENOS C11"].every((w) => html.slice(pos("tier-2"), pos("tier-3")).includes(w)),
+      `S1-2 ${rel}: three openness tiers, with Core 24 v6.8, Core 21 Rev 3, DomainRE v0.6.0 and the GALENOS C11 kernel in Tier 2`);
+    check(pos("case-galenos") > 0 && pos("case-galenos") < pos("case-apostolus") && pos("case-sillok") > 0 && pos("case-simul") > 0,
+      `S1-2 ${rel}: the GALENOS card comes before APOSTOLUS, and Sillok and SIMUL have cards`);
+    const card = (id) => (html.match(new RegExp(`<article class="case-card" id="${id}">([\\s\\S]*?)</article>`)) || ["", ""])[1];
+    const g = textOf9(card("case-galenos")), s = textOf9(card("case-sillok")), u = textOf9(card("case-simul")), w = textOf9(card("case-wstiger"));
+    check(["66", "28", "galenos-c11-kernel", "NOT_CLEARED_DRY_LAB_ONLY", "omics11_63", "PhysioNet", "IRB"].every((x) => g.includes(x)),
+      `S1-2 ${rel}: GALENOS card names the 66 units, 28 at D5/L5, the C11 kernel, PhysioNet stewardship, NOT_CLEARED_DRY_LAB_ONLY, IRB and the omics11_63 misses`);
+    check(["2,796", "4,866", "978,945", "SLH-DSA-SHAKE-192s", "sillok.risconlabs.com", "2,296"].every((x) => s.includes(x)),
+      `S1-2 ${rel}: Sillok card gives the 2,796-row chain, 4,866 RFC 3161 tokens, Bitcoin block 978,945, 13 SLH-DSA anchors, the public portal and the missing OTS file of row 2,296`);
+    check(["10/10", "EPERM", "BLOCK", "PS256", "CONDITIONAL_ACCEPT", "WORM"].every((x) => u.includes(x)) && ["207.27M", "13,423/13,423", "24.02%", "Lean 4"].every((x) => w.includes(x)),
+      `S1-2 ${rel}: SIMUL card has the 10/10 Seatbelt refusals, the BLOCK outcome, the HSM PS256 release and its limits; WSTiger card has A8b, A9 and M1`);
+  }
+
+  // S1-3 in-card receipt re-verification: mirrored module, manifest pins, and all 24 verdicts in WebCrypto.
+  const mirror9 = read("scripts/family-gates.js");
+  check(mirror9 === "// Written by tools/render_pages.py from src/family-gates.js; only the import paths differ. Do not edit.\n"
+      + readFileSync(join(SITE, "src/family-gates.js"), "utf8").replace(/"\.\.\/public\/scripts\//g, '"./'),
+    "S1-3 receipts: /scripts/family-gates.js is src/family-gates.js with only its import paths changed");
+  const rman = JSON.parse(read("cases/receipts/manifest.json"));
+  const rkey = JSON.parse(read("cases/receipts/demo_verifier_pubkey.json"));
+  check(rkey.is_production_publisher_key === false && rkey.private_key_retained === false && rkey.demo_public_key_hex !== rkey.production_publisher_public_key_hex
+      && rkey.production_publisher_public_key_hex.startsWith("418f3ba9") && pinned("cases/receipts/demo_verifier_pubkey.json", rman.verifier_key.sha256),
+    "S1-3 receipts: the verifier key is the offline demo key (is_production_publisher_key false, no private key), separate from the production publisher key 418f3ba9…");
+  {
+    const { reverifyReceipt } = await import(new URL("../public/scripts/cases-receipt-verifier.js", import.meta.url).href);
+    let right = 0, files = 0;
+    for (const [business, entry] of Object.entries(rman.businesses)) {
+      for (const [kind, rec] of Object.entries(entry.receipts)) {
+        if (pinned(`cases/receipts/${business}/${rec.file}`, rec.sha256, rec.bytes) && pinned(`cases/receipts/${business}/${rec.payload}`, entry.payloads[rec.payload].sha256)) files += 1;
+        const out = await reverifyReceipt(JSON.parse(read(`cases/receipts/${business}/${rec.file}`)), JSON.parse(read(`cases/receipts/${business}/${rec.payload}`)), rman.verifier_key.demo_public_key_hex);
+        const expectedKind = { pass: ["VERIFIED_VALID", "PASS"], gate_fail: ["VERIFIED_VALID", "FAIL"], tampered: ["SIGNATURE_INVALID", undefined], tampered_sig: ["SIGNATURE_INVALID", undefined] }[kind];
+        if (out.verdict === expectedKind[0] && out.verdict === rec.expect.verdict && out.gate_status === expectedKind[1]) right += 1;
+      }
+    }
+    check(Object.keys(rman.businesses).length === 6 && files === 24 && right === 24,
+      `S1-3 receipts: 6 businesses × 4 receipts pinned (${files}/24) and re-verified in WebCrypto: PASS and GATE_FAIL VERIFIED_VALID with gate replay, body and signature tampers SIGNATURE_INVALID (${right}/24)`);
+  }
+  for (const [lang, rel] of [["en", "cases/index.html"], ["ko", "ko/cases/index.html"]]) {
+    const html = read(rel);
+    const widgets = [...html.matchAll(/data-receipt-business="([a-z-]+)"/g)].map((x) => x[1]).sort();
+    check(JSON.stringify(widgets) === JSON.stringify(Object.keys(rman.businesses).sort()) && html.includes(`data-sha256="${sha256(readFileSync(join(PUB, "cases/receipts/manifest.json")))}"`)
+        && html.includes("<code>is_production_publisher_key: false</code>") && html.includes("<code>418f3ba9…</code>") && html.includes('<script type="module" src="/scripts/cases-receipt-verifier.js"></script>'),
+      `S1-3 ${rel}: six receipt widgets, the manifest SHA-256, and the offline-demo-key boundary next to the production key 418f3ba9…`);
+  }
+
+  // S1-4 external triage ledger.
+  const triage = JSON.parse(read("cases/external-triage.json"));
+  for (const [lang, rel] of [["en", "cases/index.html"], ["ko", "ko/cases/index.html"]]) {
+    const html = read(rel);
+    const table = (html.match(/<table class="dom-table triage-table" id="external-triage-table">([\s\S]*?)<\/table>/) || ["", ""])[1];
+    const rows = [...table.matchAll(/<tr><td/g)].length;
+    check(triage.resolved_count === 0 && triage.open_presealed_count === 4 && triage.entries.length === 4 && rows === 4
+        && triage.entries.every((e) => table.includes(e.target) && table.includes(`title="${e.line_sha256}">${e.line_sha256.slice(0, 16)}…`) && table.includes(e.presealed_verdict) && table.includes(e.language) && html.includes(e.commit_sha256))
+        && textOf9(html).includes("RESOLVED: 0 · PRE-SEALED OPEN: 4") && html.includes("sillok.risconlabs.com/api/chain"),
+      `S1-4 ${rel}: external triage ledger renders RESOLVED 0 and the 4 pre-sealed entries (grype#3941, cargo#17853, grype#3979, valkey#5756) with verdict, language, line and commit SHA-256`);
+  }
+
+  // S1-5 deep audit tracks.
+  for (const [lang, rel] of [["en", "cases/index.html"], ["ko", "ko/cases/index.html"]]) {
+    const html = read(rel);
+    const table = (html.match(/id="deep-audit-table">([\s\S]*?)<\/table>/) || ["", ""])[1];
+    check([...table.matchAll(/<tr><td/g)].length === 6 && ["FN 22", "69.14%", "61.05", "100/100", "7,642.59", "2,167"].every((w) => table.includes(w)),
+      `S1-5 ${rel}: six Stage 2 kernels with favourable and unfavourable numbers (Juliet FN 22, F1 69.14%, 61.05x covariance understatement, 100/100 KKT, IEEE 14-bus, Copenhagen Re 2,167)`);
+  }
+
+  // S1-6 DomainRE v0.6.0: engine, sample, reader page and record page.
+  const dm = JSON.parse(read("domainre/engine/manifest.json"));
+  check(pinned("domainre/engine/engine.zip", "01debc38e9f60bcde9deaff1d95911b6dacce3ef3843aae9e0c707d47d292330", 103807)
+      && pinned("domainre/engine/manifest.json", "7e5d788d2b4972e1d4ee1dfafd847d478afdb5eef910c203354eb8c9f0a76299")
+      && dm.files["engine.zip"].sha256 === "01debc38e9f60bcde9deaff1d95911b6dacce3ef3843aae9e0c707d47d292330" && dm.engine.flow_by_format?.elf === "0.6.0" && dm.limits.takes.includes("ELF64 AArch64"),
+    "S1-6 DomainRE v0.6.0: engine.zip (01debc38…) and manifest.json (7e5d788d…) pinned; the manifest takes ELF64 AArch64 with flow engine 0.6.0");
+  check(pinned("domainre/samples/cjson-aarch64.elf", "e479613f6783b7593589d4b85ac06d44ddbed17120ef0a754546811ddc36060d", 67784)
+      && pinned("domainre/samples/cJSON-LICENSE.txt", "a36dda207c36db5818729c54e7ad4e8b0c6fba847491ba64f372c1a2037b6d5c")
+      && readFileSync(join(PUB, "domainre/samples/cjson-aarch64.elf")).subarray(0, 4).equals(Buffer.from([0x7f, 0x45, 0x4c, 0x46])),
+    "S1-6 DomainRE: the MIT cJSON AArch64 ELF sample (67,784 B, e479613f…) and its licence are pinned");
+  const sampleJs = read("scripts/domain-sample.js");
+  check([...sampleJs.matchAll(/\bfetch\(/g)].length === 1 && !/innerHTML|insertAdjacentHTML|document\.write|eval\(|new Function|XMLHttpRequest|sendBeacon|WebSocket|https?:\/\//.test(sampleJs)
+      && sampleJs.includes('input.dispatchEvent(new Event("change"') && sampleJs.includes("observed !== expected"),
+    "S1-6 domain-sample.js: one same-site fetch, SHA-256 checked before the file is handed to the page's own file input, writes text only");
+  for (const [lang, rel] of [["en", "domainre/index.html"], ["ko", "ko/domainre/index.html"]]) {
+    const html = read(rel);
+    const strings = block(html, "vd-strings");
+    check(html.includes('id="vd-sample"') && html.includes('data-sample="/domainre/samples/cjson-aarch64.elf"') && html.includes('data-sha256="e479613f6783b7593589d4b85ac06d44ddbed17120ef0a754546811ddc36060d"')
+        && html.includes('data-bytes="67784"') && html.includes('<script type="module" src="/scripts/domain-sample.js"></script>') && html.includes("ELF64 AArch64")
+        && typeof strings?.errors?.["invalid-elf"] === "string" && strings.errors["not-macho"].includes("ELF") && html.includes('href="/domainre/samples/cJSON-LICENSE.txt"'),
+      `S1-6 ${rel}: reads Mach-O arm64 and ELF64 AArch64, has the one-click cJSON sample button pinned to its SHA-256 and the invalid-elf message`);
+  }
+  for (const [lang, rel] of [["en", "domainre/record/index.html"], ["ko", "ko/domainre/record/index.html"]]) {
+    const html = read(rel);
+    const t9 = textOf9(html);
+    check(["0.9963", "0.9941", "0.9967", "0.9955", "Ghidra 12.2", "FunProbe", "angr 10.0.8", "rizin 0.9.1", "objdump", "IDA"].every((w) => t9.includes(w))
+        && ["2,014 / 0 / 0 · 1.000", "1,950 / 0 / 0 · 1.000", "6,294", "3/3"].every((w) => t9.includes(w))
+        && html.includes('id="vd-elf-holdout-table"') && html.includes('id="vd-elf-holdout-ci"') && html.includes('id="vd-elf-browser-table"'),
+      `S1-6 ${rel}: ELF v0.6.0 held-out table (start/bound F1 0.9963/0.9941 and 0.9967/0.9955 against five public tools, IDA Pro not compared) and the Capstone-vs-LLVM table (2,014/2,014, 1,950/1,950, 0 of 6,294 words, Mach-O 3/3)`);
+  }
+  {
+    const rec = JSON.parse(read("domainre/evidence/elf-v06-record.json"));
+    const lows = Object.values(rec.holdout.bootstrap).flatMap((cond) => Object.values(cond).flatMap((m) => Object.values(m).filter(Boolean).map((b) => b.ci95_lo)));
+    check(rec.holdout.binaries === 112 && lows.length === 18 && lows.every((lo) => lo > 0) && rec.holdout.tools.funprobe.with_eh_frame.ok_bins === 0
+        && rec.engine.bundle_zip_sha256 === dm.files["engine.zip"].sha256 && rec.browser_vs_command_line.decoder_text.elf_adapter_differences === 0,
+      "S1-6 DomainRE: the evidence file holds 112 held-out programs, 18 intervals all above 0, the FunProbe with_eh_frame crash (0/56 ran) and the engine.zip it measured");
+  }
+
+  // S1-7 leaks: no internal Sillok receipt numbers, local paths or handoff paths on any page or new public file.
+  {
+    const files = [];
+    const walk9 = (dir) => { for (const name of readdirSync(dir)) { const full = join(dir, name); if (statSync(full).isDirectory()) walk9(full); else files.push(full); } };
+    walk9(PUB);
+    const textual = files.filter((f) => /\.(html|json|js|mjs|txt|xml|md)$/.test(f) && !f.includes("/domainre/engine/pyodide/") && !f.includes("/domainre/engine/capstone/"));
+    const scope = textual.filter((f) => f.endsWith(".html") || /\/public\/(cases|domainre\/evidence|domainre\/samples|scripts)\//.test(f) || f.endsWith("/domainre/engine/manifest.json"));
+    const hits = scope.filter((f) => /S-20\d{6}-\d+|\/Users\/|\/Volumes\/|handoff\//.test(readFileSync(f, "utf8")));
+    check(scope.length > 60 && hits.length === 0, `S1-7 leaks: 0 Sillok receipt numbers (S-…), /Users/, /Volumes/ or handoff/ paths across ${scope.length} pages and /cases/, /domainre/ and /scripts/ files${hits.length ? ` (found in ${hits.map((f) => f.slice(PUB.length + 1)).join(", ")})` : ""}`);
+  }
+
+  // S1-8 Korean font subset: the new scripts that print Korean.
+  for (const rel of ["scripts/cases-receipt-verifier.js", "scripts/domain-sample.js"]) {
+    const missing = [...new Set(read(rel).match(/[가-힣]/g) || [])].filter((ch) => !subset9.has(ch));
+    check(missing.length === 0, `S1-8 ${rel}: every Hangul syllable is in the Korean font subset${missing.length ? ` (missing ${missing.join("")})` : ""}`);
+  }
+  check(sha256(readFileSync(join(PUB, "scripts/wstiger-pit-gatekeeper-lab.js"))) === "91d14bbcff1aa9a63f83af9eff929c23cbe9f4fc310075569de8364fec3f420c",
+    "S1-8 wstiger-pit-gatekeeper-lab.js is byte-for-byte unchanged (91d14bbc…)");
 }
 
 

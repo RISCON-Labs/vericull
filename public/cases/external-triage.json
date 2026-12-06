@@ -1,0 +1,72 @@
+{
+  "schema": "vericull.external-triage-ledger.v1",
+  "updated_utc": "2026-12-06T01:14Z",
+  "resolved_count": 0,
+  "open_presealed_count": 4,
+  "entries": [
+    {
+      "case_id": "EXT-TRIAGE-001",
+      "target": "anchore/grype#3941",
+      "issue_url": "https://github.com/anchore/grype/issues/3941",
+      "pr_url": "https://github.com/anchore/grype/pull/3943",
+      "language": "Go",
+      "presealed_verdict": "CONFIRMED_VULN",
+      "sealed_date": "2026-11-27",
+      "resolve_by": "2026-12-04",
+      "upstream_status": "OPEN (0 comments, REVIEW_REQUIRED as of 2026-12-06)",
+      "resolution": "PENDING_UPSTREAM",
+      "line_sha256": "c79d75bfebcc2305453c7e9bbc0d2e715020bb97adb6771dab31624cc29fb3c4",
+      "commit_sha256": "4ce4db10038feca4eb009ed8140328285a89d3745f9467c1313172abab963612",
+      "made_at_utc": "2026-11-27T05:37:54Z",
+      "timestamp_proof": "RFC3161 FreeTSA + DigiCert VERIFIED; OpenTimestamps submitted; public hash at sillok.risconlabs.com"
+    },
+    {
+      "case_id": "EXT-TRIAGE-002",
+      "target": "rust-lang/cargo#17853",
+      "issue_url": "https://github.com/rust-lang/cargo/issues/17853",
+      "pr_url": null,
+      "language": "Rust",
+      "presealed_verdict": "CONFIRMED_VULN",
+      "sealed_date": "2026-12-06",
+      "resolve_by": "2027-01-05",
+      "upstream_status": "OPEN (0 comments as of 2026-12-06)",
+      "resolution": "PENDING_UPSTREAM",
+      "line_sha256": "55899bd1495887f21438bae6b19e6eb07593bc9511896166119403b3bc1e89e3",
+      "commit_sha256": "d9e54eef741b44810b7fa45e79e114c39d5cabd6b42f342929aecfe5e3934b19",
+      "made_at_utc": "2026-12-06T01:13:16Z",
+      "timestamp_proof": "RFC3161 FreeTSA + DigiCert VERIFIED; OpenTimestamps submitted; public hash at sillok.risconlabs.com"
+    },
+    {
+      "case_id": "EXT-TRIAGE-003",
+      "target": "anchore/grype#3979",
+      "issue_url": "https://github.com/anchore/grype/issues/3979",
+      "pr_url": "https://github.com/anchore/grype/pull/3980",
+      "language": "Go",
+      "presealed_verdict": "CONFIRMED_VULN",
+      "sealed_date": "2026-12-06",
+      "resolve_by": "2027-01-05",
+      "upstream_status": "OPEN (0 maintainer reviews as of 2026-12-06)",
+      "resolution": "PENDING_UPSTREAM",
+      "line_sha256": "45d10458bdc43fc30d2628e270b54e7af82fb5833694343831c0c17a52bddb13",
+      "commit_sha256": "acfca4a073870472d4f495639f8839ef4af9b6cd87209a47566a6814855c34d4",
+      "made_at_utc": "2026-12-06T01:13:38Z",
+      "timestamp_proof": "RFC3161 FreeTSA + DigiCert VERIFIED; OpenTimestamps submitted; public hash at sillok.risconlabs.com"
+    },
+    {
+      "case_id": "EXT-TRIAGE-004",
+      "target": "valkey-io/valkey#5756",
+      "issue_url": "https://github.com/valkey-io/valkey/pull/5756",
+      "pr_url": "https://github.com/valkey-io/valkey/pull/5756",
+      "language": "C",
+      "presealed_verdict": "PARTIAL_SCOPE",
+      "sealed_date": "2026-12-06",
+      "resolve_by": "2027-01-05",
+      "upstream_status": "OPEN (0 human reviews as of 2026-12-06)",
+      "resolution": "PENDING_UPSTREAM",
+      "line_sha256": "d2d724c3f82e42a1da67bbea85399f0ee7f47bc7af536c9e95e66e5b10ae195e",
+      "commit_sha256": "1ec8fabd69d8959a9d23ed9a8eb75bf327af8a40f9fd94eb069754050fe6b376",
+      "made_at_utc": "2026-12-06T01:13:59Z",
+      "timestamp_proof": "RFC3161 FreeTSA + DigiCert VERIFIED; OpenTimestamps submitted; public hash at sillok.risconlabs.com"
+    }
+  ]
+}

@@ -77,9 +77,9 @@
           <section class="site-menu-section">
             <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL DOMAIN</span> Executable reverse engineering</h2>
             <ul class="site-menu-list">
-              <li><a href="/domainre/"><strong>Reader</strong><span>Read a Mach-O arm64 program in this browser. The file does not leave it.</span></a></li>
+              <li><a href="/domainre/"><strong>Reader</strong><span>Read a Mach-O arm64 or stripped ELF64 AArch64 program in this browser. The file does not leave it.</span></a></li>
               <li><a href="/domainre/how/" aria-current="page"><strong>How it reads</strong><span>Four readers, the grades they give, the seal, and what runs in your browser.</span></a></li>
-              <li><a href="/domainre/record/"><strong>Measured record</strong><span>How often each grade was right, on programs the engine had never seen.</span></a></li>
+              <li><a href="/domainre/record/"><strong>Measured record</strong><span>How often each grade was right on programs the engine had never seen, and the ELF v0.6.0 held-out score against five public tools.</span></a></li>
               <li><a href="/domainre/limits/"><strong>Scope and limits</strong><span>What it reads, what it leaves open, and what it does not do.</span></a></li>
             </ul>
           </section>
@@ -146,6 +146,7 @@
             <tr><td data-label="Reader">Stub table</td><td data-label="What it reads">The small entries through which the program calls functions that live in other libraries.</td></tr>
           </tbody></table>
           <p class="body-sm mt-8">Ghidra, a fifth reader on the command line, is not part of the browser engine.</p>
+          <p class="body-sm mt-8">In an ELF file the same four roles are read from .eh_frame (unwind), the symbol tables, and the PLT import stubs; a stripped file has no symbols, and the result says so.</p>
 
           <h2 class="heading dom-gap">A grade says how many agree</h2>
           <table class="dom-table"><thead><tr><th scope="col">Grade</th><th scope="col">What it means</th></tr></thead><tbody>
