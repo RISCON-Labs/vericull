@@ -124,7 +124,7 @@
   <main id="main-content">
     <section class="subpage-hero" aria-labelledby="docs-title">
       <div class="wrap">
-        <p class="eyebrow">OPEN-SOURCE SPECIFICATION · <span class="ember-inline">ENGINE PARITY v4.0.0 (MIT OR APACHE-2.0)</span></p>
+        <p class="eyebrow">OPEN-SOURCE SPECIFICATION · <span class="ember-inline">VERICULL v5.0 · ENGINE PARITY ON THE v4.0.0 FROZEN CORE (MIT OR APACHE-2.0)</span></p>
         <h1 class="subpage-title" id="docs-title">7-mode lexical wire formats, VCSF-36 64-tree classifier, and C11 native ABI.</h1>
         <p class="serif-lead">
           The C11/C++17, Python and JavaScript engines share the claim, model and verdict specifications. The CLI and WebCrypto implementations verify Ed25519 receipts.
@@ -178,7 +178,7 @@
             <p class="eyebrow">02 · VCSF-36 64-TREE GBDT &amp; VCPC 4-SCOPE CATALOG</p>
             <h2 class="heading-lg" id="h-router">36 features (18 from the submitted source and claims, 18 from submitter-reported evidence), fixture-grouped 5-fold CV, and fail-closed float32 math.</h2>
             <p class="serif-prose">
-              VCSF-36 uses four nine-feature groups covering lexical boundaries, claim spans, guards and catalog matches, and reported sanitizer outcomes. The grouped five-fold evaluation on 480 synthetic records from 48 fixture families yielded OOF AUROC 0.9946 and F1 0.9500.
+              VCSF-36 has 36 features in four blocks of nine: A (0–8) source and lexical geometry, B (9–17) claim anchoring and guard dominance, C (18–26) sanitizer, fault and witness signals, D (27–35) trial reproducibility, scanner calibration and cross-proofs. The grouped five-fold evaluation on 480 synthetic records from 48 fixture families yielded OOF AUROC 0.9946 and F1 0.9500.
             </p>
           </article>
 
@@ -214,7 +214,7 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td>GET /api/v1/health</td><td>Public</td><td>Reports v4.0.0 engine, 64-tree hash, 5 suite services &amp; KV status</td></tr>
+                  <tr><td>GET /api/v1/health</td><td>Public</td><td>Reports <code>version</code> 4.0.0 (the v4-compatible core), <code>release_version</code> 5.0.1, 64-tree router facts, pinned bundle digest, 5 suite services &amp; KV status</td></tr>
                   <tr><td>POST /api/v1/tokens/issue</td><td>Public</td><td>Issues free 500-call <code>vc_oss_...</code> key (<code>ci-gate</code>, <code>kernel-lab</code>, <code>suite-api</code>)</td></tr>
                   <tr><td>GET /api/v1/tokens/inspect</td><td>Bearer</td><td>Verifies <code>VERICULL-TOKEN-V4</code> &amp; live <code>quota_remaining</code></td></tr>
                   <tr><td>POST /api/v1/adjudicate</td><td>Optional Bearer</td><td>Adjudicates &amp; signs 1 dossier under <code>VERICULL-VCVD-V4</code></td></tr>
@@ -278,6 +278,7 @@ int32_t vericull_adjudicate(
 );</pre>
               </div>
             </div>
+            <p class="body-sm mt-12"><code>vericull_abi_version()</code> returns 402 (<code>VERICULL_ABI_VERSION_402</code>). <code>VERICULL_ABI_VERSION</code> = 401 names the legacy-replay entry points, whose signatures have not changed since ABI 401. The v5 SDK adds <code>include/vericull_core_v5.h</code> with <code>VERICULL_ABI_VERSION_500</code> = 500; the ABI 500 on the Downloads page refers to that header.</p>
           </article>
         </div>
       </div>

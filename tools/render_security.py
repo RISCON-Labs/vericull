@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 
+import hashlib
 from html import escape
+from pathlib import Path
 
 from build_security_package import package_release
 from render_pages import find_pretendard_woff2, footer_block, head_block, nav_block, write_page, write_site_files
@@ -103,8 +105,19 @@ def external_link(url, label):
     return f'<a href="{escape(url)}" target="_blank" rel="noopener noreferrer">{escape(label)}</a>'
 
 
+def package_sha256(package_name):
+    """The SHA-256 printed on the page: read from the published .sha256 file and checked against the archive."""
+    downloads = Path(__file__).resolve().parent.parent / "public" / "downloads"
+    recorded, _, filename = (downloads / f"{package_name}.sha256").read_text(encoding="utf-8").strip().partition("  ")
+    actual = hashlib.sha256((downloads / f"{package_name}.tar.gz").read_bytes()).hexdigest()
+    if filename != f"{package_name}.tar.gz" or recorded != actual:
+        raise ValueError(f"{package_name}.sha256 does not match the archive")
+    return actual
+
+
 def render_security(lang, pretendard_href):
     package_version, package_name = package_release()
+    package_hash = package_sha256(package_name)
     t = COPY[lang]
     prefix = "/ko" if lang == "ko" else ""
     counterpart = EN_PATH if lang == "ko" else KO_PATH
@@ -196,7 +209,7 @@ def render_security(lang, pretendard_href):
       <div class="wrap">
         <h2 class="heading-lg" id="security-integrations-heading">{t["integrations"]}</h2>
         <dl class="security-tools">
-          <div><dt><a href="/downloads/{package_name}.tar.gz" download>{t["package"].format(version=package_version)}</a> · <a href="/downloads/{package_name}.sha256">SHA-256</a></dt><dd>{t["package_body"]}</dd></div>
+          <div><dt><a href="/downloads/{package_name}.tar.gz" download>{t["package"].format(version=package_version)}</a> · <a href="/downloads/{package_name}.sha256">SHA-256</a></dt><dd>{t["package_body"]}<br>SHA-256 <code class="package-sha256">{package_hash}</code></dd></div>
 {tool_rows}
           <div><dt><a href="/skills/simul-security-evidence/SKILL.md" download>{t["skill"]}</a></dt><dd>{t["skill_body"]}</dd></div>
         </dl>

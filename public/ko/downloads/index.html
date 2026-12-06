@@ -125,7 +125,7 @@
   <main id="main-content">
     <section class="subpage-hero" aria-labelledby="dl-title">
       <div class="wrap">
-        <p class="eyebrow">오픈소스 릴리스 허브 · <span class="ember-inline">버전 4.0.0 · MIT OR APACHE-2.0</span></p>
+        <p class="eyebrow">오픈소스 릴리스 허브 · <span class="ember-inline">버전 5.0.0 · MIT OR APACHE-2.0</span></p>
         <h1 class="subpage-title" id="dl-title">표준 라이브러리 11-명령 CLI, C11/C++17 SDK v5 및 서명된 기준 번들.</h1>
         <p class="serif-lead">
           Vericull 소스에는
@@ -161,7 +161,7 @@
               <p class="eyebrow">C11 / C++17 / PYTHON 소스 SDK</p>
               <h2 class="heading" id="t-sdk"><code>vericull-oss-sdk-v5.tar.gz</code> — 전체 오픈소스 &amp; 엔클레이브 SDK v5</h2>
               <p class="body-sm mt-8">
-                ABI 500 C11 엔진, Python·JavaScript 검증기, Worker 소스, 라이선스와 SHA256SUMS.txt가 들어 있습니다.
+                ABI 500 C11 엔진(<code>include/vericull_core_v5.h</code>, <code>include/vericull_core.h</code>는 ABI 401/402 유지), Python·JavaScript 검증기, Worker 소스, 라이선스와 SHA256SUMS.txt가 들어 있습니다.
               </p>
               <p class="release-meta">886,901 bytes · SHA-256: a026d9e6e300b53c5ce0c97690df386e8e51cb5b6440af38e145fdbb5a5abd55</p>
               <p class="body-sm mt-8">보관된 v4 SDK는 과거 검증 자료입니다. 당시 Worker에는 기본 서비스 주소가 들어 있습니다.</p>
@@ -193,7 +193,7 @@
             <div>
               <p class="eyebrow">네이티브 엔진 · 바이너리 분석 결과</p>
               <h2 class="heading" id="t-binary-facts"><code>libvericull_core.dylib</code> — 컴파일된 파일의 <span class="ko-keep">분석 결과</span> (<code>sha256: 681e20a4d51e4a1a…</code>)</h2>
-              <p class="body-sm mt-8">위 소스로 빌드한 파일입니다. 새로 2번 빌드해도 같은 파일이 나왔습니다. 함수 시작 57개 가운데 37개는 둘 이상의 엔진이, 20개는 한 엔진이 확인했습니다(그중 19개는 아직 측정한 적 없는 근거인 외부 호출 스텁). 직접 호출 57건, 외부 심볼 19개로 가는 호출 147건이며, 임포트 심볼 32개는 <span class="ko-keep">메모리·C++</span> <span class="ko-keep">런타임·수학</span> 함수뿐입니다. 미확인 항목 6건.</p>
+              <p class="body-sm mt-8">위 소스로 빌드한 파일입니다. 새로 2번 빌드해도 같은 파일이 나왔습니다. 함수 시작 57개 가운데 37개는 둘 이상의 엔진이, 20개는 한 엔진이 확인했습니다(그중 19개는 아직 측정한 적 없는 근거인 외부 호출 스텁). 직접 호출은 57건이고, 외부 호출 147건은 임포트 심볼 32개 가운데 19개로 갑니다. 나머지 13개(C++ 타입 <span class="ko-keep">정보·vtable,</span> 예외 클래스 destructor, 예외 처리용 personality 함수, 스택 보호 값)는 읽은 코드에서 직접 호출되지 않습니다. 임포트 심볼 32개는 <span class="ko-keep">메모리·C++</span> <span class="ko-keep">런타임·수학</span> 함수뿐입니다. 미확인 항목 6건.</p>
               <p class="body-sm mt-8">AI-NTSB <span class="ko-keep">포렌식 코어:</span> 리눅스 x86-64 파일(<code>d1d35fe4e1602b62…</code>)은 익스포트 함수 4개, 임포트 심볼 2개(<code>expf, logf</code>)입니다. ELF 형식이라 함수 단위 사실은 읽지 못했습니다. macOS arm64 빌드(<code>6df25d40e5fa7482…</code>)는 함수 시작 7개(둘 이상 4, 한 엔진 3)입니다.</p>
               <p class="body-sm mt-8">확인 14건, 반박 0건. 봉인 <code>25f5887a6456d4f6…</code>. Vericull 영수증 키로 서명한 기록이 아니며, 역설계 코어를 다시 돌려 확인합니다.</p>
             </div>
@@ -220,7 +220,7 @@
             <div>
               <p class="eyebrow">H-00 단일 인간 감사 · 참조 오라클 · 형식 검증 · 256건 적대적 벤치마크 · 서명 매니페스트</p>
               <h2 class="heading" id="t-h00-assurance">H-00 보증 및 참조 오라클 검증 기록 (<code>NOT_ACCREDITED_DRY_LAB_ONLY</code>)</h2>
-              <p class="body-sm mt-8">하나의 ASI를 하나의 인간이 감사한다. 앞서는 것은 능력이 아니라 존재다. 7개 검증 축은 단일 점수로 합산하지 않으며(<code>composite_score: none</code>), 자동 게이트 판정은 <code>REQUIRES_HUMAN_AUDIT</code>, 인간 감사자 결정은 <code>null</code>로 유지합니다. 전체 37개 보증 산출물은 게시자 <span class="ko-keep">Ed25519 서명</span> 매니페스트(<code>SIGNED_RELEASE_KEY</code>)로 묶여 있습니다.</p>
+              <p class="body-sm mt-8">하나의 ASI를 하나의 인간이 감사한다. 앞서는 것은 능력이 아니라 존재다. 7개 검증 축은 단일 점수로 합산하지 않으며(<code>composite_score: none</code>), 자동 게이트 판정은 <code>REQUIRES_HUMAN_AUDIT</code>, 인간 감사자 결정은 <code>null</code>로 유지합니다. 전체 37개 보증 산출물은 게시자 <span class="ko-keep">Ed25519 서명</span> 매니페스트(<code>SIGNED_RELEASE_KEY</code>)로 묶여 있습니다. 그 37개 가운데 25개는 이 줄의 내려받기 단추에 있고, 5개는 이 사이트의 다른 위치에서 <span class="ko-keep">받을 수 있으며</span>(binary-facts.json, running-worker.json, forensic-dossiers.json, manifest.json, vericull-oss-sdk-v4.tar.gz), 7개는 사이트에 올리지 않은 소스 트리 파일입니다(corpus/adversarial-redteam-512.v1.json, corpus/spub-cwe-owasp-juliet-cve.v1.json, data/standards/external-security-oracles.v1.json, docs/audit/ASSURANCE-DOSSIER.md, docs/audit/VERICULL-AUDIT-PROTOCOL-v1.md, docs/audit/VVA-REPORT.md, docs/audit/integration-contract.json). 이 줄의 나머지 단추 9개는 그 매니페스트의 항목이 아닙니다(v5-assurance-manifest.json, merkle-dossier-v5.json, attestation-chain-v5.json, audit-defect-ledger-v5.json, assurance-manifest.json, vericull-witness-kit-v4-dist.tar.gz, vericull-witness-kit-v4-dist.tar.gz.sha256, vericull-refutation-kit-20261123-20674f12-dist.tar.gz, vericull-refutation-kit-20261123-20674f12-dist.tar.gz.sha256).</p>
               <p class="body-sm mt-8">사전 고정(<code>accf01c85c</code>) 외부 참조와 내부 계약을 포함한 6/6개 오라클 묶음(57/57건 검증, 런타임 불일치 0건; O2는 공개 Wilson 공식과 Vericull 내부 정족수 정책을 함께 검증, O4 <span class="ko-keep">임계값·O6</span> 정수 규칙은 내부 계약 명시)과 음성 대조 시험 9/9건(3런타임 동시 5건 + 2런타임 동시 3건 + C++17 단독 1건, 6x6 대각 일치: <code>true</code>)을 통과했습니다. <span class="ko-keep">형식 검증은</span> <code>CBMC 6.11.0</code> 159개 속성(0건 실패), <code>Z3 5.3.3</code> 7개 보편 정리(유리수 Wilson 모델과 binary32 ABI 경계 차이 110건 별도 측정), 수정하지 않은 <code>native/vericull_core.cpp</code> 대상 ASan+UBSan 2,048건 벡터(21,232개 단언)와 결함 주입 대조 시험 13/13건을 실행했습니다. 사전 고정(<code>545f9e62f6</code>) 256건 적대적 벤치마크는 핵심 212건(3개 런타임)과 스위트 44건(2개 런타임)에서 불일치 0건, 비사각지대 224/224건(오탐 0건)이며, 설계상 사각지대 32/32건은 모두 기대 결과와 불일치(FN 16건, FP 16건)로 그대로 공개합니다.</p>
               <p class="body-sm mt-8">공개 결함 원장에는 종결 결함 8건과 공개 한계 12건(2026-11-16 소스 전용 CVE 블라인드 평가 0/21 TP 포함)을 기록했습니다. 표준 매핑(NIST SSDF SP 800-218 v1.1, SLSA v1.0 호스팅 빌더 미주장, OASIS SARIF 2.1.0, 현장 익스플로잇 실행 0건)과 실제 클라우드 리눅스 8단계 재현 2건 일치(<code>MATCH</code>) 기록 및 재현 키트를 함께 <span class="ko-keep">내려받을 수 있습니다.</span></p>
               <p class="release-meta">assurance-manifest.json · SHA-256: 2f62e080924dfdf7276fe5bb4392a9e4cff39a4b3e90fd982b54b66614359ded · h00-audit-report.json · SHA-256: a2a7b26d3a2defecb1714d34a6a22d44c65b6f757a377038080d3f8c88996913</p>
@@ -307,9 +307,10 @@
                 64-트리 <code>VCSF-36</code> 모델(<code>5117d69f85a88871…</code>), <code>VCPC</code> 카탈로그, 사건 기록 5건, RTL 프리셋 3개, 스위트 영수증 5건.
               </p>
               <p class="release-meta">
-                forensic-dossiers.json: 142,330 bytes · SHA-256: ba7a934322897c40ea441fb17c9c1592d64c0dd9a9eaa53322739c5416298c3e · 번들 다이제스트: 95794f66e1f469b48a4d5b981581f77369c9f58835c29e344743ab9bdf4b7b71<br>
+                forensic-dossiers.json: 142,330 bytes · SHA-256: ba7a934322897c40ea441fb17c9c1592d64c0dd9a9eaa53322739c5416298c3e · 번들 다이제스트 (--bundle-hash): 95794f66e1f469b48a4d5b981581f77369c9f58835c29e344743ab9bdf4b7b71<br>
                 vericull_verify.py: 288,586 bytes · SHA-256: 32dff00af45e340c1743d043578f747d24d4a72e3d8620e260830e18c1158600
               </p>
+              <p class="release-meta" id="bundle-digest-note">번들 다이제스트(<code>95794f66e1f469b4…</code>)는 파일이 아니라 서명 대상 번들 메시지의 SHA-256입니다. <code>VERICULL-BUNDLE-V4.1</code> 줄, 모델 트리·패턴 카탈로그 다이제스트, 정규화한 사건 기록 5건 각각의 SHA-256을 차례로 한 줄에 하나 이어 붙인 값이며 <code>--bundle-hash</code>가 고정하는 값입니다. forensic-dossiers.json 파일 자체의 SHA-256은 <code>ba7a934322897c40ea441fb17c9c1592d64c0dd9a9eaa53322739c5416298c3e</code>입니다. 파일 SHA-256은 공백 하나만 바뀌어도 달라지지만 번들 다이제스트는 기록·모델·카탈로그가 같으면 그대로입니다.</p>
             </div>
             <div class="release-actions">
               <a class="btn btn-secondary btn-compact" href="/data/forensic-dossiers.json" download="forensic-dossiers.json">forensic-dossiers.json</a>

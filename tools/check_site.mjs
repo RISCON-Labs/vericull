@@ -20,6 +20,8 @@ import {
   BUNDLE_MANIFEST_V4_1,
   RELEASE_MODEL_TREES_SHA256,
   RELEASE_PATTERN_CATALOG_SHA256,
+  buildBundleMessage,
+  buildCanonicalRecordString,
   canonicalJsonValue,
   modelTreesSha256,
   patternCatalogSha256,
@@ -727,9 +729,9 @@ for (const [name, entry] of Object.entries(manifest.artifacts)) {
   const linux = byId["ntsb-forensics-linux"], macos = byId["ntsb-forensics-macos"];
   const printed = {
     en: [`Of ${starts.total} function starts, ${starts.grades.agreed.count} are stated by two or more engines and ${starts.grades.single.count} by one`,
-      `${core.core.calls.direct} direct calls and ${core.core.calls.to_imports} calls`, `has ${macos.core.function_starts.total} function starts`],
+      `${core.core.calls.direct} direct calls; ${core.core.calls.to_imports} calls go to ${Object.keys(core.core.calls.to_imports_by_symbol).length} of its ${core.imports.length} imported symbols`, `has ${macos.core.function_starts.total} function starts`],
     ko: [`함수 시작 ${starts.total}개 가운데 ${starts.grades.agreed.count}개는 둘 이상의 엔진이, ${starts.grades.single.count}개는 한 엔진이`,
-      `직접 호출 ${core.core.calls.direct}건`, `함수 시작 ${macos.core.function_starts.total}개`],
+      `직접 호출은 ${core.core.calls.direct}건이고, 외부 호출 ${core.core.calls.to_imports}건은 임포트 심볼 ${core.imports.length}개 가운데 ${Object.keys(core.core.calls.to_imports_by_symbol).length}개로 갑니다`, `함수 시작 ${macos.core.function_starts.total}개`],
   };
   for (const [lang, html] of Object.entries(dlPages)) {
     const row = (html.match(/<article class="release-row" id="pkg-binary-facts"[\s\S]*?<\/article>/) || [""])[0];
@@ -2414,6 +2416,182 @@ if (process.argv.includes("--python")) {
     }
   }
 }
+
+// 8. Weakness 4 (site-wide edition, ABI, service-name and package wording) and V7 (cases lab) regression gates.
+//    Every expected value is read from the file it describes, never typed in here.
+{
+  // Inline tags (code, span, a, strong, em) join their text to the neighbours; other tags break words.
+  const textOf = (html) => html.replace(/<script\b[\s\S]*?<\/script>/g, " ")
+    .replace(/<\/?(?:code|span|a|strong|em|b|i)\b[^>]*>/g, "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
+  const sitePages = pagePairs.flatMap((pair) => [pair.en, pair.ko]).filter((rel) => !rel.includes("domainre/") && !rel.startsWith("ntsb") && !rel.startsWith("ko/ntsb"));
+  const v5man = JSON.parse(read("audit/v5-assurance-manifest.json"));
+  const relManifest = JSON.parse(read("releases/manifest.json"));
+  const [major, minor] = v5man.version.split(".");
+  const line = `${major}.${minor}`;
+  const coreVersion = (readFileSync(join(PUB, "scripts/verifier-core.js"), "utf8").match(/^export const VERICULL_VERSION = "([0-9.]+)";$/m) || [])[1];
+  const workerRelease = (readFileSync(join(SITE, "src/worker.js"), "utf8").match(/^const VERICULL_RELEASE_VERSION = "([0-9.]+)";$/m) || [])[1];
+
+  // W4-1 edition numbers: no bare v4.0 label; every v4.0.0 on a page is marked as the frozen baseline/core.
+  for (const rel of sitePages) {
+    const text = textOf(read(rel));
+    const bare = text.match(/\bv4\.0(?!\.\d)/g) || [];
+    const unmarked = [...text.matchAll(/v4\.0\.0(?! (?:FROZEN|고정))/g)];
+    check(bare.length === 0 && unmarked.length === 0, `${rel}: no bare "v4.0" label, and every v4.0.0 is marked as the frozen baseline (W4-1)${bare.length + unmarked.length ? ` (found ${bare.length + unmarked.length})` : ""}`);
+  }
+  for (const [lang, rel] of [["en", "index.html"], ["ko", "ko/index.html"]]) {
+    const html = read(rel);
+    check(html.includes(`>vericull-ide v${line} — `) && html.includes(`v${relManifest.version} ${lang === "ko" ? "고정 기준판" : "FROZEN BASELINE"}`) && html.includes(relManifest.released_on),
+      `${rel}: window title says v${line} and the pinned-digest heading names v${relManifest.version} as the frozen baseline (W4-1)`);
+  }
+  for (const rel of ["downloads/index.html", "ko/downloads/index.html"]) {
+    check(textOf(read(rel)).includes(`${rel.startsWith("ko") ? "버전" : "VERSION"} ${v5man.version} · MIT OR APACHE-2.0`), `${rel}: release hub heading carries the v5 manifest version ${v5man.version} (W4-1)`);
+  }
+  for (const rel of ["suite/index.html", "ko/suite/index.html"]) {
+    check(read(rel).includes(`<span>v${line} · core ${coreVersion}</span>`), `${rel}: suite badge says v${line} and the browser core version ${coreVersion} (W4-1)`);
+  }
+  for (const rel of ["docs/index.html", "ko/docs/index.html"]) {
+    const text = textOf(read(rel));
+    check(text.includes(`version ${coreVersion}`) && text.includes(`release_version ${workerRelease}`),
+      `${rel}: /api/v1/health row names version ${coreVersion} and release_version ${workerRelease} as src/worker.js returns them (W4-1)`);
+  }
+
+  // W4-2 ABI numbers, read from both published headers.
+  const coreH = readFileSync(join(SITE, "include/vericull_core.h"), "utf8");
+  const v5H = readFileSync(join(SITE, "include/vericull_core_v5.h"), "utf8");
+  const macro = (src, name) => (src.match(new RegExp(`^#define ${name}\\s+([0-9]+)u\\b`, "m")) || [])[1];
+  const abi = macro(coreH, "VERICULL_ABI_VERSION"), abi402 = macro(coreH, "VERICULL_ABI_VERSION_402"), abi500 = macro(v5H, "VERICULL_ABI_VERSION_500");
+  check(read("releases/vericull_core.h") === coreH && abi === "401" && abi402 === "402" && String(v5man.abi_version) === abi500,
+    `public/releases/vericull_core.h is include/vericull_core.h (ABI ${abi}, ${abi402}); include/vericull_core_v5.h ABI ${abi500} matches v5-assurance-manifest.json (W4-2)`);
+  for (const rel of ["docs/index.html", "ko/docs/index.html"]) {
+    const text = textOf(read(rel));
+    const stated = [...text.matchAll(/VERICULL_ABI_VERSION = (\d+)/g)].map((m) => m[1]);
+    check(stated.length >= 2 && stated.every((n) => n === abi) && text.includes(`VERICULL_ABI_VERSION_500 = ${abi500}`) && text.includes(`#define VERICULL_ABI_VERSION_402 ${abi402}u`) && new RegExp(`${abi402} ?\\(VERICULL_ABI_VERSION_402\\)`).test(text),
+      `${rel}: ABI ${abi} / ${abi402} / ${abi500} as defined in the headers, and says which header ABI ${abi500} belongs to (W4-2)`);
+  }
+  for (const rel of ["downloads/index.html", "ko/downloads/index.html"]) {
+    const text = textOf(read(rel));
+    const abis = [...text.matchAll(/\bABI (\d{3})\b/g)].map((m) => m[1]);
+    check(abis.length > 0 && abis.every((n) => [abi, abi402, abi500].includes(n)) && text.includes("include/vericull_core_v5.h") && text.includes(`ABI ${abi}/${abi402}`),
+      `${rel}: every ABI number is one the headers define, and ABI ${abi500} is tied to include/vericull_core_v5.h (W4-2)`);
+  }
+
+  // W4-3 one name for the RTL service; W4-4 one Arena description (vericull/suite.py reports wilson_ci95).
+  const suitePy = readFileSync(join(SITE, "vericull/suite.py"), "utf8");
+  const arena = {
+    en: "Checks required guard markers in submitted approval traces and reports a Wilson 95% interval across the supplied trials.",
+    ko: "제출된 승인 로그의 필수 가드 표지를 검사하고, 제공된 시행 결과의 Wilson 95% 신뢰구간을 표시합니다.",
+  };
+  check(/"wilson_ci95": wilson_ci95/.test(suitePy) && /required_guard/.test(suitePy), "vericull/suite.py arena result carries wilson_ci95 and the required guard marker the Arena line describes (W4-4)");
+  for (const rel of sitePages) {
+    const text = textOf(read(rel));
+    check(!/Dry-Lab RTL (?:& )?(?:Firmware )?Prover|드라이랩/.test(text), `${rel}: the RTL service is called "Dry-Lab RTL Checks" / "Dry-Lab RTL 검사" only (W4-3)`);
+  }
+  for (const lang of ["en", "ko"]) {
+    const pre = lang === "ko" ? "ko/" : "";
+    for (const page of ["index.html", "about/index.html", "suite/index.html"]) {
+      const html = read(pre + page);
+      check(html.includes(arena[lang]) && html.includes(lang === "ko" ? "Dry-Lab RTL 검사" : "Dry-Lab RTL Checks"),
+        `${pre}${page}: same Arena description and RTL service name as the suite page (W4-3, W4-4)`);
+    }
+  }
+
+  // W4-5 standard library for verify/adjudicate; keygen and sign need `cryptography` (as vericull_cli.py enforces).
+  const cliSrc = read("releases/vericull_cli.py");
+  check(cliSrc.includes("class SigningProviderError") && cliSrc.includes("install the `cryptography` package") && /^dependencies = \[\]$/m.test(readFileSync(join(SITE, "pyproject.toml"), "utf8")),
+    "vericull_cli.py refuses keygen/sign without the cryptography package and pyproject.toml declares no dependencies (W4-5 basis)");
+  for (const rel of sitePages) {
+    const text = textOf(read(rel));
+    check(!/zero external packages|외부 패키지 없이 pip install|CLI \(외부 패키지 없음\)|CLI \(zero third-party packages\)/.test(text), `${rel}: no unqualified "zero external packages" claim for the CLI (W4-5)`);
+  }
+  for (const rel of ["index.html", "ko/index.html", "integrations/index.html", "ko/integrations/index.html", "downloads/index.html", "ko/downloads/index.html"]) {
+    const text = textOf(read(rel));
+    check(text.includes("cryptography") && /keygen/.test(text) && (text.includes("standard library") || text.includes("표준 라이브러리")),
+      `${rel}: says verification runs on the standard library and keygen/sign need cryptography (W4-5)`);
+  }
+
+  // W4-6 bundle digest vs file SHA-256, recomputed here with the JavaScript verifier core.
+  const fileSha = createHash("sha256").update(readFileSync(join(PUB, "data/forensic-dossiers.json"))).digest("hex");
+  const recHashes = doc.dossiers.map((rec) => createHash("sha256").update(buildCanonicalRecordString(rec), "utf8").digest("hex"));
+  const bundleMsg = buildBundleMessage(recHashes, doc.signing.bundle_manifest, doc.signing.model_trees_sha256, doc.signing.pattern_catalog_sha256);
+  const bundleDigest = createHash("sha256").update(bundleMsg).digest("hex");
+  check(bundleDigest === relManifest.canonical_bundle_sha256 && bundleDigest !== fileSha && fileSha === relManifest.artifacts["forensic-dossiers.json"].sha256,
+    `bundle digest ${bundleDigest.slice(0, 16)}… recomputed in JS from ${recHashes.length} canonical records differs from the file SHA-256 ${fileSha.slice(0, 16)}… (W4-6)`);
+  for (const rel of ["index.html", "ko/index.html", "downloads/index.html", "ko/downloads/index.html"]) {
+    const html = read(rel);
+    const note = (html.match(/id="bundle-digest-note">([\s\S]*?)<\/p>/) || [])[1] || "";
+    check(note.includes(bundleDigest.slice(0, 16)) && note.includes(fileSha) && note.includes("--bundle-hash") && note.includes("VERICULL-BUNDLE-V4.1"),
+      `${rel}: explains the bundle digest (canonical bundle message) and prints the file SHA-256 next to it (W4-6)`);
+  }
+
+  // W4-7 binary facts, H-00 split, VCSF-36 blocks, timing claim, SDK command, security package hash.
+  const bfacts = JSON.parse(read("audit/binary-facts.json")).targets.find((t) => t.id === "vericull-core");
+  const nImports = bfacts.imports.length, nCalled = Object.keys(bfacts.core.calls.to_imports_by_symbol).length;
+  check(textOf(read("downloads/index.html")).includes(`go to ${nCalled} of its ${nImports} imported symbols. The other ${nImports - nCalled}`) && textOf(read("ko/downloads/index.html")).includes(`임포트 심볼 ${nImports}개 가운데 ${nCalled}개로 갑니다. 나머지 ${nImports - nCalled}개`),
+    `downloads: dylib calls go to ${nCalled} of ${nImports} imported symbols, the other ${nImports - nCalled} named (W4-7)`);
+  const aman = JSON.parse(read("audit/assurance-manifest.json"));
+  for (const rel of ["downloads/index.html", "ko/downloads/index.html"]) {
+    const html = read(rel);
+    const start = html.indexOf('id="pkg-h00-assurance"');
+    const row = html.slice(start, html.indexOf("</article>", start));
+    const rowPaths = [...row.matchAll(/href="(\/[^"]+)" download=/g)].map((m) => "public" + m[1]);
+    const sealed = Object.keys(aman.artifacts);
+    const inRow = sealed.filter((p) => rowPaths.includes(p)).length;
+    const outside = rowPaths.filter((p) => !sealed.includes(p)).length;
+    const text = textOf(row);
+    const want = rel.startsWith("ko") ? [`그 ${sealed.length}개 가운데 ${inRow}개는 이 줄`, `나머지 단추 ${outside}개`] : [`Of those ${sealed.length}, ${inRow} are downloads in this row`, `The other ${outside} downloads in this row`];
+    check(want.every((w) => text.includes(w)), `${rel}: H-00 row says how its ${rowPaths.length} downloads relate to the ${sealed.length} sealed artifacts (${inRow} in row, ${outside} outside) (W4-7)`);
+  }
+  const corePy = readFileSync(join(SITE, "vericull/core.py"), "utf8");
+  const featureList = corePy.slice(corePy.indexOf("FEATURE_NAMES_36 = ["), corePy.indexOf("]", corePy.indexOf("FEATURE_NAMES_36 = [")));
+  const blocks = [...featureList.matchAll(/# Block ([A-D]) \((\d+)\.\.(\d+)\):/g)].map((m) => `${m[1]}|${m[2]}–${m[3]}`);
+  for (const rel of ["docs/index.html", "ko/docs/index.html"]) {
+    const text = textOf(read(rel));
+    check(blocks.length === 4 && blocks.every((b) => { const [k, r] = b.split("|"); return text.includes(`${k} (${r})`) || text.includes(`${k}(${r})`); }) && !text.includes("four nine-feature groups"),
+      `${rel}: VCSF-36 blocks match the four nine-feature blocks commented in vericull/core.py (W4-7)`);
+  }
+  for (const rel of ["index.html", "ko/index.html"]) {
+    const text = textOf(read(rel));
+    check(!/sub-millisecond|1밀리초 미만/.test(text) && text.includes("make test") && !/verified with make corpus train test|make corpus train test로 검증/.test(text),
+      `${rel}: no unmeasured timing claim; SDK check command is make test as on Downloads (W4-7)`);
+  }
+  for (const rel of ["downloads/index.html", "ko/downloads/index.html"]) check(read(rel).includes("cd vericull-oss-sdk-v5 &amp;&amp; make test"), `${rel}: SDK check command is make test (W4-7)`);
+  for (const rel of ["security/index.html", "ko/security/index.html"]) {
+    const html = read(rel);
+    const pkg = (html.match(/href="\/downloads\/(vericull-security-v[0-9.]+)\.tar\.gz"/) || [])[1];
+    const sha = pkg ? createHash("sha256").update(readFileSync(join(PUB, "downloads", `${pkg}.tar.gz`))).digest("hex") : "";
+    check(Boolean(pkg) && html.includes(`<code class="package-sha256">${sha}</code>`) && read(`downloads/${pkg}.sha256`).startsWith(sha + "  "),
+      `${rel}: prints the security package SHA-256 ${sha.slice(0, 16)}… that matches the archive and its .sha256 file (W4-7)`);
+  }
+
+  // V7 cases lab: internal repository name, display-layer fixes, pinned demo module.
+  const labJs = readFileSync(join(PUB, "scripts/wstiger-kernel-lab.js"), "utf8");
+  const srcJson = JSON.parse(read("cases/engines/SOURCE.json"));
+  const pitMeta = srcJson.js_reference_demos["wstiger-pit-gatekeeper-lab.js"];
+  const pitBuf = readFileSync(join(PUB, "scripts/wstiger-pit-gatekeeper-lab.js"));
+  check(createHash("sha256").update(pitBuf).digest("hex") === pitMeta.sha256 && pitMeta.scope.includes("unpublished wst-alpha-factory"),
+    "V7: PIT demo module bytes match SOURCE.json and its scope marks wst-alpha-factory unpublished");
+  for (const [lang, rel] of [["en", "cases/index.html"], ["ko", "ko/cases/index.html"]]) {
+    const html = read(rel);
+    const text = textOf(html);
+    check(!html.includes("wst-alpha-factory") && text.includes(lang === "ko" ? "WSTiger의 미공개 누설 관문" : "WSTiger's unpublished leak gate")
+      && (lang === "ko" ? text.includes("네 번째 탭은 WebAssembly가 아닙니다.") : text.includes("The fourth tab is not WebAssembly.")),
+      `V7 ${rel}: no internal repository name, gate described as unpublished, first paragraph split`);
+  }
+  const lab = await import(new URL("../public/scripts/wstiger-kernel-lab.js", import.meta.url).href);
+  const rejected = { status: 3, verify_code: -1, verify_name: "NOT_RUN_SOLVER_REJECTED", verify_primal_res: 0, verify_dual_res: 0, verify_dual_sign_viol: 0, verify_gap: 0 };
+  const koLine = lab.formatCore24Verify(rejected, true, "1e-6"), enLine = lab.formatCore24Verify(rejected, false, "1e-6");
+  const g3 = { gate_id: "G3", detail: "ge_count=0/16, p_perm=0.0588" };
+  check((koLine.match(/=미실행/g) || []).length === 4 && (enLine.match(/=not run/g) || []).length === 4 && !koLine.includes("0.00e+0") && !enLine.includes("0.00e+0"),
+    "V7: Core 24 faults rejected before solve print the verifier residuals as 미실행 / not run");
+  check(lab.formatPitScope(true).includes("G4–G6·PIT2·PIT5") && !/Leak|omitted/.test(lab.formatPitScope(true)) && lab.formatPitScope(false).includes("G4–G6, PIT2, PIT5")
+      && lab.formatPitCheckDetail(g3, { g3NullShifts: 16, g3PermPVal: 0.0588 }, true).includes("p ≤ 0.10, 이동 16회, 가장 작은 값 1/17")
+      && lab.formatPitCheckDetail(g3, { g3NullShifts: 16, g3PermPVal: 0.0588 }, false).includes("pass if p ≤ 0.10; 16 shifts, smallest possible p = 1/17"),
+    "V7: Tab 4 scope line is Korean on /ko/, lists G4–G6·PIT2·PIT5, and the G3 line states p ≤ 0.10 with 16 shifts (1/17)");
+  const subset = new Set(readFileSync(join(SITE, "tools/fonts/subset-chars.txt"), "utf8"));
+  const labMissing = [...new Set(labJs.match(/[가-힣]/g) || [])].filter((ch) => !subset.has(ch));
+  check(labMissing.length === 0, `V7: every Hangul syllable in wstiger-kernel-lab.js is in the Korean font subset${labMissing.length ? ` (missing ${labMissing.join("")})` : ""}`);
+}
+
 
 for (const line of ok) console.log("ok   ", line);
 for (const line of problems) console.log("FAIL ", line);

@@ -152,7 +152,7 @@
           <div class="macos-window" role="region" aria-labelledby="wb-window-title">
             <div class="macos-titlebar">
               <div class="macos-dots" role="group" aria-label="창 제어" data-reopen-label="창 다시 열기"><button type="button" class="macos-dot macos-dot--close" data-macos-action="close" aria-label="창 닫기"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.6 3.6l4.8 4.8M8.4 3.6L3.6 8.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--minimize" data-macos-action="minimize" aria-expanded="true" aria-label="창 접기" data-label-minimize="창 접기" data-label-expand="창 열기"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.1 6h5.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--zoom" data-macos-action="zoom" aria-pressed="false" aria-label="창 확대" data-label-zoom="창 확대" data-label-unzoom="원래 크기로"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph macos-dot-glyph--enter" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.2 7.1V3.2h3.9zM8.8 4.9v3.9H4.9z" fill="currentColor"/></svg><svg class="macos-dot-glyph macos-dot-glyph--exit" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.6 5.4h2.8V2.6zM9.4 6.6H6.6v2.8z" fill="currentColor"/></svg></span></button></div>
-              <div class="macos-title" id="wb-window-title" lang="en">vericull-ide v4.0 — 7-Mode VCND · VCSF-36 64t · Tab 06 RTL · Ed25519</div>
+              <div class="macos-title" id="wb-window-title" lang="en">vericull-ide v5.0 — 7-Mode VCND · VCSF-36 64t · Tab 06 RTL · Ed25519</div>
               <div class="macos-status" id="wb-bundle-status" role="status">기준 사건 기록 5건 검증 중…</div>
             </div>
 
@@ -303,7 +303,7 @@
                     <div class="mono text-ash">풀 리퀘스트 병합 게이트</div>
                     <div class="verdict-state-line" id="wb-sarif-status" role="status">‘실시간 SARIF 2.1.0 게이트 실행’을 눌러 결과 3건을 Edge에서 판정하세요.</div>
                     <p class="verdict-explain">
-                      주석 안에만 있는 HPACK 싱크 1건과 조작된 심볼 1건은 1밀리초 미만의 VCND 스윕에서 기각되고, pkg/raft/lease_renew.go에서 TryLock() 가드를 주석 처리한 합성 예제 1건만 병합을 차단하며 Ed25519로 서명됩니다.
+                      주석 안에만 있는 HPACK 싱크 1건과 조작된 심볼 1건은 VCND 스윕에서 기각되고, pkg/raft/lease_renew.go에서 TryLock() 가드를 주석 처리한 합성 예제 1건만 병합을 차단하며 Ed25519로 서명됩니다.
                     </p>
                   </div>
                   <div class="stage-trace" id="wb-sarif-results"></div>
@@ -353,7 +353,7 @@
             <div>
               <p class="eyebrow">02 · 레드팀 아레나</p>
               <h3 class="heading-sm">Vericull 1인 ASI 레드팀 아레나</h3>
-              <p class="body-sm mt-8">제출된 승인 로그에서 필수 승인 표지를 확인합니다.</p>
+              <p class="body-sm mt-8">제출된 승인 로그의 필수 가드 표지를 검사하고, 제공된 시행 결과의 Wilson 95% 신뢰구간을 표시합니다.</p>
             </div>
             <a class="btn btn-secondary btn-compact" href="/ko/suite/#arena">레드팀 아레나 열기 →</a>
           </article>
@@ -389,7 +389,7 @@
             <div>
               <p class="eyebrow">11-서브커맨드 CLI · PIP INSTALL .</p>
               <h3 class="heading-sm">통합 Python & C11 오픈소스 SDK</h3>
-              <p class="body-sm mt-8">외부 패키지 없이 pip install . 또는 python3 -I vericull_cli.py 단일 파일로 11개 명령을 실행합니다.</p>
+              <p class="body-sm mt-8">pip install . 로 설치하거나 단일 파일 vericull_cli.py를 python3 -I로 실행해 11개 명령을 씁니다. 검증과 판정은 표준 라이브러리만 쓰고, keygen과 sign에는 cryptography 패키지가 필요합니다.</p>
             </div>
             <a class="btn btn-primary btn-compact" href="/ko/downloads/">OSS SDK v5 다운로드 →</a>
           </article>
@@ -618,7 +618,7 @@
               </div>
             </div>
             <ul class="rate-deliverables">
-              <li>+ <code>pip install .</code> &rarr; <code>vericull</code> CLI (외부 패키지 없음)</li>
+              <li>+ <code>pip install .</code> &rarr; <code>vericull</code> CLI (<span class="ko-keep">검증·판정은</span> 표준 라이브러리만, <code>keygen</code>·<code>sign</code>은 <code>cryptography</code> 필요)</li>
               <li>+ 최대 32개 <span class="ko-keep">바이트 구간</span> 클레임을 7-모드 렉서 <code>VCND</code>로 검사</li>
               <li>+ 오프라인 <code>keygen</code>, <code>sign</code>, <code>verify</code> RFC 8032 Ed25519 명령</li>
             </ul>
@@ -646,7 +646,7 @@
               <p class="eyebrow">MACOS .DYLIB · LINUX .SO · 재현 가능한 코퍼스</p>
               <h3 class="heading" id="dist-sdk">네이티브 C11/C++17 & 코퍼스 SDK v5</h3>
               <p class="rate-price mt-12">MIT / Apache-2.0 <span class="body-sm">· 소스 아카이브</span></p>
-              <p class="rate-price-sub">압축 해제 후 make corpus train test로 검증한 소스 아카이브</p>
+              <p class="rate-price-sub">압축 해제 후 내려받기와 같은 make test로 확인합니다. make corpus train test는 코퍼스와 64-트리 모델을 다시 <span class="ko-keep">만든 뒤</span> 같은 시험을 돌립니다</p>
               <div class="cta-row">
                 <a class="btn btn-secondary btn-compact" href="/ko/downloads/">OSS SDK v5 다운로드 →</a>
               </div>
@@ -681,13 +681,13 @@
           </div>
 
           <div>
-            <p class="eyebrow">고정한 산출물·소스 다이제스트 (2026-11-11 · v4.0.0)</p>
+            <p class="eyebrow">고정한 산출물·소스 다이제스트 (2026-11-11 · v4.0.0 고정 기준판)</p>
             <dl class="digest-dl">
               <dt>Ed25519 공개키</dt>
               <dd>418f3ba915d9efa93729d6db323f307b65ffdf476c7228247320542a2b17e03e</dd>
               <dt>키 지문</dt>
               <dd>01805aa7bbb121f13be7eb03b5a541b9ce474a46c4ed73e88a38f9474c976c09</dd>
-              <dt>번들 SHA-256</dt>
+              <dt>번들 다이제스트</dt>
               <dd>95794f66e1f469b48a4d5b981581f77369c9f58835c29e344743ab9bdf4b7b71</dd>
               <dt>vericull_verify.py</dt>
               <dd>32dff00af45e340c1743d043578f747d24d4a72e3d8620e260830e18c1158600</dd>
@@ -698,6 +698,7 @@
               <dt>벤치마크 v4</dt>
               <dd>f595b4ccc764e5fec8f61bf99d63a89dc2fb9fb9f54d99836a1fb9a6099e54f7</dd>
             </dl>
+            <p class="legal-micro" id="bundle-digest-note">번들 다이제스트(<code>95794f66e1f469b4…</code>)는 파일이 아니라 서명 대상 번들 메시지의 SHA-256입니다. <code>VERICULL-BUNDLE-V4.1</code> 줄, 모델 <span class="ko-keep">트리·패턴</span> 카탈로그 다이제스트, 정규화한 사건 기록 5건 각각의 SHA-256을 차례로 <span class="ko-keep">한 줄에</span> 하나 이어 붙인 값이며 <code>--bundle-hash</code>가 고정하는 값입니다. forensic-dossiers.json 파일 자체의 SHA-256은 <code>ba7a934322897c40ea441fb17c9c1592d64c0dd9a9eaa53322739c5416298c3e</code>입니다. 파일 SHA-256은 공백 하나만 바뀌어도 달라지지만 번들 다이제스트는 <span class="ko-keep">기록·모델·카탈로그가</span> 같으면 그대로입니다.</p>
           </div>
         </div>
       </div>

@@ -156,6 +156,7 @@ function getReferencePayloadsViaPython() {
     "python3",
     [
       "-I",
+      "-B",
       "-c",
       `import json, sys; sys.path.insert(0, ${JSON.stringify(ROOT)}); ` +
         `import tools.run_phase20_family_gates as R; c, f = R.build_reference_payloads(); print(json.dumps({"calc": c, "family": f}))`,

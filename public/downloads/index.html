@@ -124,7 +124,7 @@
   <main id="main-content">
     <section class="subpage-hero" aria-labelledby="dl-title">
       <div class="wrap">
-        <p class="eyebrow">OPEN-SOURCE RELEASE HUB · <span class="ember-inline">VERSION 4.0.0 · MIT OR APACHE-2.0</span></p>
+        <p class="eyebrow">OPEN-SOURCE RELEASE HUB · <span class="ember-inline">VERSION 5.0.0 · MIT OR APACHE-2.0</span></p>
         <h1 class="subpage-title" id="dl-title">Pure-stdlib 11-command CLI, C11/C++17 SDK v5, and signed reference bundles.</h1>
         <p class="serif-lead">
           Vericull source uses
@@ -160,7 +160,7 @@
               <p class="eyebrow">C11 / C++17 / PYTHON SOURCE SDK</p>
               <h2 class="heading" id="t-sdk"><code>vericull-oss-sdk-v5.tar.gz</code> — Full Open-Source &amp; Enclave SDK v5</h2>
               <p class="body-sm mt-8">
-                Includes the ABI 500 C11 engine, Python and JavaScript verifiers, Worker source, licenses and SHA256SUMS.txt.
+                Includes the ABI 500 C11 engine (<code>include/vericull_core_v5.h</code>; <code>include/vericull_core.h</code> stays at ABI 401/402), Python and JavaScript verifiers, Worker source, licenses and SHA256SUMS.txt.
               </p>
               <p class="release-meta">886,901 bytes · SHA-256: a026d9e6e300b53c5ce0c97690df386e8e51cb5b6440af38e145fdbb5a5abd55</p>
               <p class="body-sm mt-8">The archived v4 SDK remains available for historical verification. Its Worker includes a legacy default origin.</p>
@@ -192,7 +192,7 @@
             <div>
               <p class="eyebrow">NATIVE ENGINE · BINARY FACTS</p>
               <h2 class="heading" id="t-binary-facts"><code>libvericull_core.dylib</code> — Facts read from the compiled file (<code>sha256: 681e20a4d51e4a1a…</code>)</h2>
-              <p class="body-sm mt-8">Built from the source above; 2 fresh builds gave the same file. Of 57 function starts, 37 are stated by two or more engines and 20 by one (19 of those on import stubs, a reason not measured yet). 57 direct calls and 147 calls to 19 imported symbols; the 32 symbols it imports are memory, C++ runtime and math only. Unknown: 6.</p>
+              <p class="body-sm mt-8">Built from the source above; 2 fresh builds gave the same file. Of 57 function starts, 37 are stated by two or more engines and 20 by one (19 of those on import stubs, a reason not measured yet). 57 direct calls; 147 calls go to 19 of its 32 imported symbols. The other 13 (C++ type info and vtables, exception destructors, the unwinding personality routine and the stack guard) have no direct call in the code that was read. All 32 imported symbols are memory, C++ runtime and math only. Unknown: 6.</p>
               <p class="body-sm mt-8">AI-NTSB forensics core: the Linux x86-64 file (<code>d1d35fe4e1602b62…</code>) exports 4 functions and imports 2 symbols (<code>expf, logf</code>). It is ELF, so function-level facts were not read. The macOS arm64 build (<code>6df25d40e5fa7482…</code>) has 7 function starts (4 by two or more engines, 3 by one).</p>
               <p class="body-sm mt-8">14 checks confirmed, 0 refuted. Seal <code>25f5887a6456d4f6…</code>. Not signed with the Vericull receipt key; it is checked by running the reverse-engineering core again.</p>
             </div>
@@ -219,7 +219,7 @@
             <div>
               <p class="eyebrow">H-00 HUMAN AUDIT · REFERENCE ORACLES · FORMAL VERIFICATION · SIGNED MANIFEST</p>
               <h2 class="heading" id="t-h00-assurance">H-00 Assurance, Reference Oracles and Signed Records (<code>NOT_ACCREDITED_DRY_LAB_ONLY</code>)</h2>
-              <p class="body-sm mt-8">One human audits one ASI. What leads is existence, not capability. All 7 verification pillars remain non-aggregated (<code>composite_score: none</code>), with machine gate verdict <code>REQUIRES_HUMAN_AUDIT</code> and <code>human_auditor_decision: null</code>. All 37 assurance artifacts are cryptographically sealed by the publisher Ed25519 manifest (<code>SIGNED_RELEASE_KEY</code>).</p>
+              <p class="body-sm mt-8">One human audits one ASI. What leads is existence, not capability. All 7 verification pillars remain non-aggregated (<code>composite_score: none</code>), with machine gate verdict <code>REQUIRES_HUMAN_AUDIT</code> and <code>human_auditor_decision: null</code>. All 37 assurance artifacts are cryptographically sealed by the publisher Ed25519 manifest (<code>SIGNED_RELEASE_KEY</code>). Of those 37, 25 are downloads in this row, 5 are other files this site serves (binary-facts.json, running-worker.json, forensic-dossiers.json, manifest.json, vericull-oss-sdk-v4.tar.gz), and 7 are source-tree files the site does not serve (corpus/adversarial-redteam-512.v1.json, corpus/spub-cwe-owasp-juliet-cve.v1.json, data/standards/external-security-oracles.v1.json, docs/audit/ASSURANCE-DOSSIER.md, docs/audit/VERICULL-AUDIT-PROTOCOL-v1.md, docs/audit/VVA-REPORT.md, docs/audit/integration-contract.json). The other 9 downloads in this row are not entries of that manifest (v5-assurance-manifest.json, merkle-dossier-v5.json, attestation-chain-v5.json, audit-defect-ledger-v5.json, assurance-manifest.json, vericull-witness-kit-v4-dist.tar.gz, vericull-witness-kit-v4-dist.tar.gz.sha256, vericull-refutation-kit-20261123-20674f12-dist.tar.gz, vericull-refutation-kit-20261123-20674f12-dist.tar.gz.sha256).</p>
               <p class="body-sm mt-8">Pre-committed (<code>accf01c85c</code>) reference oracle suites combining external published vectors and internal specification contracts pass 6/6 (57/57 checks, 0 runtime divergences; O2 pairs the published Wilson formula with Vericull's internal quorum policy, while O4 thresholds and O6 micro-dollar rules are explicitly tagged as internal contracts), backed by 9/9 constant-mutation negative controls (5 three-runtime full-reseal + 3 two-runtime full-reseal + 1 C++17-only, strict 6x6 diagonal matrix: <code>true</code>). Formal verification runs <code>CBMC 6.11.0</code> (159 properties, 0 failed), <code>Z3 5.3.3</code> (7 universal theorems; exact rational Wilson separated from binary32 ABI with 110 measured boundary disagreements), and ASan+UBSan on unmodified <code>native/vericull_core.cpp</code> (2,048 seeded vectors, 21,232 assertions) with 13/13 fault-injection negative controls caught. The pre-committed (<code>545f9e62f6</code>) 256-case adversarial benchmark runs 212 core cases across 3 runtimes and 44 suite cases across 2 runtimes (0 runtime divergences, 224/224 non-blind-spot cases, 0 FP) and discloses all 32/32 by-design blind-spot misses (16 FN, 16 FP).</p>
               <p class="body-sm mt-8">The Git-versioned defect ledger records 8 closed defects and 12 open limitations (including the 2026-11-16 0/21 TP source-only CVE blind negative result), alongside NIST SSDF SP 800-218 v1.1, SLSA v1.0 (no hosted builder claimed), OASIS SARIF 2.1.0 mapping (field exploit execution: 0), 2 verified 8-stage Linux cloud witness runs (<code>MATCH</code>), and the deterministic Phase 4 witness kit.</p>
               <p class="release-meta">assurance-manifest.json · SHA-256: 2f62e080924dfdf7276fe5bb4392a9e4cff39a4b3e90fd982b54b66614359ded · h00-audit-report.json · SHA-256: a2a7b26d3a2defecb1714d34a6a22d44c65b6f757a377038080d3f8c88996913</p>
@@ -306,9 +306,10 @@
                 64-tree <code>VCSF-36</code> model (<code>5117d69f85a88871…</code>), <code>VCPC</code> catalog, 5 dossiers, 3 RTL presets, and 5 Suite receipts.
               </p>
               <p class="release-meta">
-                forensic-dossiers.json: 142,330 bytes · SHA-256: ba7a934322897c40ea441fb17c9c1592d64c0dd9a9eaa53322739c5416298c3e · Bundle Digest: 95794f66e1f469b48a4d5b981581f77369c9f58835c29e344743ab9bdf4b7b71<br>
+                forensic-dossiers.json: 142,330 bytes · SHA-256: ba7a934322897c40ea441fb17c9c1592d64c0dd9a9eaa53322739c5416298c3e · Bundle digest (--bundle-hash): 95794f66e1f469b48a4d5b981581f77369c9f58835c29e344743ab9bdf4b7b71<br>
                 vericull_verify.py: 288,586 bytes · SHA-256: 32dff00af45e340c1743d043578f747d24d4a72e3d8620e260830e18c1158600
               </p>
+              <p class="release-meta" id="bundle-digest-note">The bundle digest (<code>95794f66e1f469b4…</code>) is the SHA-256 of the signed bundle message, not of the file: the line <code>VERICULL-BUNDLE-V4.1</code>, the model-tree and pattern-catalog digests, then the SHA-256 of each of the 5 canonical dossier records, one per line. It is the value <code>--bundle-hash</code> pins. The SHA-256 of the forensic-dossiers.json file itself is <code>ba7a934322897c40ea441fb17c9c1592d64c0dd9a9eaa53322739c5416298c3e</code>. The file SHA-256 changes with any byte of the file, including whitespace; the bundle digest changes only when the records, the model or the catalog do.</p>
             </div>
             <div class="release-actions">
               <a class="btn btn-secondary btn-compact" href="/data/forensic-dossiers.json" download="forensic-dossiers.json">forensic-dossiers.json</a>

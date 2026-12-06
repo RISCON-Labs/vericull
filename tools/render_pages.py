@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 # Copyright (c) 2026 RISCON Co., Ltd. and Vericull Contributors
 """
-render_pages.py — Deterministic Bilingual (EN + KO) Static HTML Builder for Vericull v4.0.0.
+render_pages.py — Deterministic Bilingual (EN + KO) Static HTML Builder for Vericull v5.0
+(the signed reference bundle it prints is the v4.0.0 frozen baseline).
 
 Reads exact SHA-256 digests, byte sizes, VCVD 64-bit seals, and CV metrics from:
   - public/releases/manifest.json
@@ -35,7 +36,7 @@ DOMAIN_ENGINE = PUB / "domainre" / "engine" / "manifest.json"
 NAV_GLASS = False
 
 sys.path.insert(0, str(SITE))
-from vericull.core import build_canonical_record_string
+from vericull.core import build_bundle_message, build_canonical_record_string
 import site_extra
 import site_about
 import ko_typography
@@ -47,6 +48,17 @@ SUITE_SERVICE_LABELS = {
     "route-budget": {"en": "Cost-Aware Triage Router", "ko": "비용 인지형 트리아지 라우터"},
     "memory-promote": {"en": "Post-Mortem Memory Promoter", "ko": "사후강평 기억 승격기"},
 }
+site_about.SERVICE_LABELS = SUITE_SERVICE_LABELS
+
+# One description per service where pages describe the same thing (home card, /suite/, /about/).
+# The Arena line follows vericull/suite.py run_redteam_arena: guard-marker checks plus wilson_ci95.
+SUITE_SERVICE_SUMMARIES = {
+    "arena": {
+        "en": "Checks required guard markers in submitted approval traces and reports a Wilson 95% interval across the supplied trials.",
+        "ko": "제출된 승인 로그의 필수 가드 표지를 검사하고, 제공된 시행 결과의 Wilson 95% 신뢰구간을 표시합니다.",
+    },
+}
+site_about.SERVICE_SUMMARIES = SUITE_SERVICE_SUMMARIES
 
 
 # Names for the copy buttons and scrollable code blocks, so that every "Copy" button says what it copies.
@@ -181,6 +193,103 @@ def v5_manifest() -> dict:
 
 def release_version() -> str:
     return v5_manifest()["version"]
+
+
+def release_line() -> str:
+    """Major.minor of the signed v5 manifest version ("5.0.0" -> "5.0"), the label the pages use."""
+    major, minor = release_version().split(".")[:2]
+    return f"{major}.{minor}"
+
+
+@functools.lru_cache(maxsize=1)
+def core_version() -> str:
+    """VERICULL_VERSION of the v4-compatible browser core, which /api/v1/health reports as `version`."""
+    m = re.search(r'^export const VERICULL_VERSION = "([0-9.]+)";$', (PUB / "scripts/verifier-core.js").read_text(encoding="utf-8"), re.M)
+    if not m:
+        raise ValueError("VERICULL_VERSION not found in public/scripts/verifier-core.js")
+    return m.group(1)
+
+
+@functools.lru_cache(maxsize=1)
+def worker_release_version() -> str:
+    """VERICULL_RELEASE_VERSION of src/worker.js, which /api/v1/health reports as `release_version`."""
+    m = re.search(r'^const VERICULL_RELEASE_VERSION = "([0-9.]+)";$', (SITE / "src/worker.js").read_text(encoding="utf-8"), re.M)
+    if not m:
+        raise ValueError("VERICULL_RELEASE_VERSION not found in src/worker.js")
+    return m.group(1)
+
+
+@functools.lru_cache(maxsize=1)
+def abi_facts() -> dict:
+    """The three ABI numbers, read from the two published headers. The header served at
+    /releases/vericull_core.h must be byte-identical to include/vericull_core.h."""
+    core_h = (SITE / "include/vericull_core.h").read_text(encoding="utf-8")
+    if (PUB / "releases/vericull_core.h").read_text(encoding="utf-8") != core_h:
+        raise ValueError("public/releases/vericull_core.h differs from include/vericull_core.h")
+    v5_h = (SITE / "include/vericull_core_v5.h").read_text(encoding="utf-8")
+
+    def macro(text: str, name: str) -> str:
+        m = re.search(rf"^#define {name}\s+([0-9]+)u\b", text, re.M)
+        if not m:
+            raise ValueError(f"{name} not found")
+        return m.group(1)
+
+    facts = {"abi": macro(core_h, "VERICULL_ABI_VERSION"), "abi402": macro(core_h, "VERICULL_ABI_VERSION_402"),
+             "abi500": macro(v5_h, "VERICULL_ABI_VERSION_500")}
+    if str(v5_manifest()["abi_version"]) != facts["abi500"]:
+        raise ValueError("v5 assurance manifest abi_version differs from include/vericull_core_v5.h")
+    return facts
+
+
+VCSF_BLOCK_NAMES = {
+    "A": ("source and lexical geometry", "소스·렉서 구조"),
+    "B": ("claim anchoring and guard dominance", "클레임 고정·가드 지배"),
+    "C": ("sanitizer, fault and witness signals", "새니타이저·결함·증인 신호"),
+    "D": ("trial reproducibility, scanner calibration and cross-proofs", "시행 재현성·스캐너 보정·교차 증명"),
+}
+
+
+@functools.lru_cache(maxsize=1)
+def vcsf_block_ranges() -> list:
+    """The four VCSF-36 blocks as written in vericull/core.py (`# Block A (0..8): ...`)."""
+    text = (SITE / "vericull/core.py").read_text(encoding="utf-8")
+    body = text[text.index("FEATURE_NAMES_36 = ["):]
+    body = body[: body.index("]")]
+    blocks = [(m.group(1), int(m.group(2)), int(m.group(3))) for m in re.finditer(r"# Block ([A-D]) \((\d+)\.\.(\d+)\):", body)]
+    if [b[0] for b in blocks] != list(VCSF_BLOCK_NAMES) or [(b[1], b[2]) for b in blocks] != [(0, 8), (9, 17), (18, 26), (27, 35)]:
+        raise ValueError(f"VCSF-36 block comments changed: {blocks}")
+    return blocks
+
+
+def vcsf_blocks(lang: str) -> str:
+    i = 1 if lang == "ko" else 0
+    sep = ", "
+    return sep.join(f"{k} ({lo}–{hi}) {VCSF_BLOCK_NAMES[k][i]}" if lang != "ko" else f"{k}({lo}–{hi}) {VCSF_BLOCK_NAMES[k][i]}" for k, lo, hi in vcsf_block_ranges())
+
+
+def bundle_digest_note(lang: str, manifest: dict, dossiers_doc: dict) -> str:
+    """Explains why the bundle digest differs from the SHA-256 of forensic-dossiers.json. The digest is
+    recomputed here from the records with the same function the verifiers use and must match the manifest."""
+    signing = dossiers_doc["signing"]
+    rec_hashes = [hashlib.sha256(build_canonical_record_string(rec).encode("utf-8")).hexdigest() for rec in dossiers_doc["dossiers"]]
+    message = build_bundle_message(rec_hashes, signing["bundle_manifest"], signing.get("model_trees_sha256", ""), signing.get("pattern_catalog_sha256", ""))
+    digest = hashlib.sha256(message).hexdigest()
+    if digest != manifest["canonical_bundle_sha256"] or digest != dossiers_doc["bundle_sha256"]:
+        raise ValueError("recomputed bundle digest differs from manifest canonical_bundle_sha256")
+    file_sha = hashlib.sha256((PUB / "data/forensic-dossiers.json").read_bytes()).hexdigest()
+    if file_sha != manifest["artifacts"]["forensic-dossiers.json"]["sha256"]:
+        raise ValueError("forensic-dossiers.json bytes differ from the release manifest")
+    head = message.split(b"\n", 1)[0].decode("ascii")
+    n = len(rec_hashes)
+    if lang == "ko":
+        return (f"번들 다이제스트(<code>{digest[:16]}…</code>)는 파일이 아니라 서명 대상 번들 메시지의 SHA-256입니다. "
+                f"<code>{head}</code> 줄, 모델 트리·패턴 카탈로그 다이제스트, 정규화한 사건 기록 {n}건 각각의 SHA-256을 차례로 한 줄에 하나 이어 붙인 값이며 "
+                f"<code>--bundle-hash</code>가 고정하는 값입니다. forensic-dossiers.json 파일 자체의 SHA-256은 <code>{file_sha}</code>입니다. "
+                "파일 SHA-256은 공백 하나만 바뀌어도 달라지지만 번들 다이제스트는 기록·모델·카탈로그가 같으면 그대로입니다.")
+    return (f"The bundle digest (<code>{digest[:16]}…</code>) is the SHA-256 of the signed bundle message, not of the file: "
+            f"the line <code>{head}</code>, the model-tree and pattern-catalog digests, then the SHA-256 of each of the {n} canonical dossier records, one per line. "
+            f"It is the value <code>--bundle-hash</code> pins. The SHA-256 of the forensic-dossiers.json file itself is <code>{file_sha}</code>. "
+            "The file SHA-256 changes with any byte of the file, including whitespace; the bundle digest changes only when the records, the model or the catalog do.")
 
 
 @functools.lru_cache(maxsize=1)
@@ -991,7 +1100,7 @@ def render_home(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
           <div class="macos-window" role="region" aria-labelledby="wb-window-title">
             <div class="macos-titlebar">
               {macos_dots(lang)}
-              <div class="macos-title" id="wb-window-title"{' lang="en"' if is_ko else ""}>vericull-ide v4.0 — 7-Mode VCND · VCSF-36 64t · Tab 06 RTL · Ed25519</div>
+              <div class="macos-title" id="wb-window-title"{' lang="en"' if is_ko else ""}>vericull-ide v{release_line()} — 7-Mode VCND · VCSF-36 64t · Tab 06 RTL · Ed25519</div>
               <div class="macos-status" id="wb-bundle-status" role="status">{"Verifying 5 reference dossiers…" if not is_ko else "기준 사건 기록 5건 검증 중…"}</div>
             </div>
 
@@ -1142,7 +1251,7 @@ def render_home(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
                     <div class="mono text-ash">{"PULL-REQUEST MERGE GATE" if not is_ko else "풀 리퀘스트 병합 게이트"}</div>
                     <div class="verdict-state-line" id="wb-sarif-status" role="status">{"Click “Execute Live SARIF 2.1.0 Gate” to evaluate 3 findings on Edge." if not is_ko else "‘실시간 SARIF 2.1.0 게이트 실행’을 눌러 결과 3건을 Edge에서 판정하세요."}</div>
                     <p class="verdict-explain">
-                      {"One comment-shadowed HPACK sink and one fabricated symbol are culled in sub-millisecond VCND sweeps; one synthetic example with the TryLock() guard commented out in pkg/raft/lease_renew.go blocks merge with an Ed25519 signature." if not is_ko else "주석 안에만 있는 HPACK 싱크 1건과 조작된 심볼 1건은 1밀리초 미만의 VCND 스윕에서 기각되고, pkg/raft/lease_renew.go에서 TryLock() 가드를 주석 처리한 합성 예제 1건만 병합을 차단하며 Ed25519로 서명됩니다."}
+                      {"One comment-shadowed HPACK sink and one fabricated symbol are culled by the VCND sweep; one synthetic example with the TryLock() guard commented out in pkg/raft/lease_renew.go blocks merge with an Ed25519 signature." if not is_ko else "주석 안에만 있는 HPACK 싱크 1건과 조작된 심볼 1건은 VCND 스윕에서 기각되고, pkg/raft/lease_renew.go에서 TryLock() 가드를 주석 처리한 합성 예제 1건만 병합을 차단하며 Ed25519로 서명됩니다."}
                     </p>
                   </div>
                   <div class="stage-trace" id="wb-sarif-results"></div>
@@ -1192,7 +1301,7 @@ def render_home(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
             <div>
               <p class="eyebrow">{"02 · RED-TEAM ARENA" if not is_ko else "02 · 레드팀 아레나"}</p>
               <h3 class="heading-sm">{"Vericull 1-Person ASI Red-Team Arena" if not is_ko else "Vericull 1인 ASI 레드팀 아레나"}</h3>
-              <p class="body-sm mt-8">{"Checks submitted approval traces for required guard markers." if not is_ko else "제출된 승인 로그에서 필수 승인 표지를 확인합니다."}</p>
+              <p class="body-sm mt-8">{SUITE_SERVICE_SUMMARIES["arena"][lang]}</p>
             </div>
             <a class="btn btn-secondary btn-compact" href="{p}/suite/#arena">{"Open Red-Team Arena →" if not is_ko else "레드팀 아레나 열기 →"}</a>
           </article>
@@ -1228,7 +1337,7 @@ def render_home(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
             <div>
               <p class="eyebrow">{"11-SUBCOMMAND CLI · PIP INSTALL ." if not is_ko else "11-서브커맨드 CLI · PIP INSTALL ."}</p>
               <h3 class="heading-sm">{"Unified Python & C11 Open-Source SDK" if not is_ko else "통합 Python & C11 오픈소스 SDK"}</h3>
-              <p class="body-sm mt-8">{"Install via pip install . or run vericull_cli.py under python3 -I with zero external packages." if not is_ko else "외부 패키지 없이 pip install . 또는 python3 -I vericull_cli.py 단일 파일로 11개 명령을 실행합니다."}</p>
+              <p class="body-sm mt-8">{"Install via pip install . or run the single-file vericull_cli.py under python3 -I. Verification and adjudication use the standard library only; keygen and sign need the cryptography package." if not is_ko else "pip install . 로 설치하거나 단일 파일 vericull_cli.py를 python3 -I로 실행해 11개 명령을 씁니다. 검증과 판정은 표준 라이브러리만 쓰고, keygen과 sign에는 cryptography 패키지가 필요합니다."}</p>
             </div>
             <a class="btn btn-primary btn-compact" href="{p}/downloads/">{"Download OSS SDK v5 →" if not is_ko else "OSS SDK v5 다운로드 →"}</a>
           </article>
@@ -1423,7 +1532,7 @@ def render_home(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
               </div>
             </div>
             <ul class="rate-deliverables">
-              <li>{L('+ <code>pip install .</code> &rarr; <code>vericull</code> CLI (zero third-party packages)', '+ <code>pip install .</code> &rarr; <code>vericull</code> CLI (외부 패키지 없음)')}</li>
+              <li>{L('+ <code>pip install .</code> &rarr; <code>vericull</code> CLI (verify and adjudicate on the standard library; <code>keygen</code> and <code>sign</code> need <code>cryptography</code>)', '+ <code>pip install .</code> &rarr; <code>vericull</code> CLI (검증·판정은 표준 라이브러리만, <code>keygen</code>·<code>sign</code>은 <code>cryptography</code> 필요)')}</li>
               <li>{L('+ 7-mode lexical <code>VCND</code> sweeps across up to 32 byte-span claims', '+ 최대 32개 바이트 구간 클레임을 7-모드 렉서 <code>VCND</code>로 검사')}</li>
               <li>{L('+ Offline <code>keygen</code>, <code>sign</code>, and <code>verify</code> RFC 8032 Ed25519 commands', '+ 오프라인 <code>keygen</code>, <code>sign</code>, <code>verify</code> RFC 8032 Ed25519 명령')}</li>
             </ul>
@@ -1451,7 +1560,7 @@ def render_home(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
               <p class="eyebrow">{"MACOS .DYLIB · LINUX .SO · REPRODUCIBLE CORPUS" if not is_ko else "MACOS .DYLIB · LINUX .SO · 재현 가능한 코퍼스"}</p>
               <h3 class="heading" id="dist-sdk">{"Native C11/C++17 & Corpus SDK v5" if not is_ko else "네이티브 C11/C++17 & 코퍼스 SDK v5"}</h3>
               <p class="rate-price mt-12">MIT / Apache-2.0 <span class="body-sm">{"· Source Tarball" if not is_ko else "· 소스 아카이브"}</span></p>
-              <p class="rate-price-sub">{"Source archive verified with make corpus train test after extraction" if not is_ko else "압축 해제 후 make corpus train test로 검증한 소스 아카이브"}</p>
+              <p class="rate-price-sub">{"Checked after extraction with make test, the command on Downloads; make corpus train test also rebuilds the corpus and the 64-tree model before the same test" if not is_ko else "압축 해제 후 내려받기와 같은 make test로 확인합니다. make corpus train test는 코퍼스와 64-트리 모델을 다시 만든 뒤 같은 시험을 돌립니다"}</p>
               <div class="cta-row">
                 <a class="btn btn-secondary btn-compact" href="{p}/downloads/">{"Download OSS SDK v5 →" if not is_ko else "OSS SDK v5 다운로드 →"}</a>
               </div>
@@ -1486,13 +1595,13 @@ def render_home(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
           </div>
 
           <div>
-            <p class="eyebrow">{"PINNED ARTIFACT &amp; SOURCE DIGESTS (2026-11-11 · v4.0.0)" if not is_ko else "고정한 산출물·소스 다이제스트 (2026-11-11 · v4.0.0)"}</p>
+            <p class="eyebrow">{f"PINNED ARTIFACT &amp; SOURCE DIGESTS ({manifest['released_on']} · v{manifest['version']} FROZEN BASELINE)" if not is_ko else f"고정한 산출물·소스 다이제스트 ({manifest['released_on']} · v{manifest['version']} 고정 기준판)"}</p>
             <dl class="digest-dl">
               <dt>{"Ed25519 pubkey" if not is_ko else "Ed25519 공개키"}</dt>
               <dd>{pubkey}</dd>
               <dt>{"Key fingerprint" if not is_ko else "키 지문"}</dt>
               <dd>{fp}</dd>
-              <dt>{"Bundle SHA-256" if not is_ko else "번들 SHA-256"}</dt>
+              <dt>{"Bundle digest" if not is_ko else "번들 다이제스트"}</dt>
               <dd>{bundle_sha}</dd>
               <dt>vericull_verify.py</dt>
               <dd>{verify_sha}</dd>
@@ -1503,6 +1612,7 @@ def render_home(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
               <dt>{"Benchmark v4" if not is_ko else "벤치마크 v4"}</dt>
               <dd>{corpus_sha}</dd>
             </dl>
+            <p class="legal-micro" id="bundle-digest-note">{bundle_digest_note(lang, manifest, dossiers_doc)}</p>
           </div>
         </div>
       </div>
@@ -1639,11 +1749,7 @@ def render_suite(lang: str, manifest: dict, pretendard_href: str) -> str:
                 "badge": "승인 로그" if is_ko else "APPROVAL TRACES",
                 "navLabel": SUITE_SERVICE_LABELS["arena"][lang],
                 "title": "Vericull 1인 ASI 레드팀 아레나" if is_ko else "Vericull 1-Person ASI Red-Team Arena",
-                "description": (
-                    "제출된 승인 로그의 필수 가드 표지를 검사하고, 제공된 시행 결과의 Wilson 95% 신뢰구간을 표시합니다."
-                    if is_ko
-                    else "Checks required guard markers in submitted approval traces and reports a Wilson 95% interval across the supplied trials."
-                ),
+                "description": SUITE_SERVICE_SUMMARIES["arena"][lang],
             },
             "rtl-prove": {
                 "shortTag": "RTL" if is_ko else "RTL",
@@ -1687,9 +1793,9 @@ def render_suite(lang: str, manifest: dict, pretendard_href: str) -> str:
         else "Vericull 5-Service Verification Suite Workbench — Audit, Arena, RTL, Router & Memory"
     )
     desc = (
-        "Vericull v4.0의 브라우저 ES 모듈과 실시간 Edge Ed25519 서명(/api/v1/suite/*)으로 동작하는 대화형 5대 서비스 결정론 워크벤치."
+        f"Vericull v{release_line()}(브라우저 코어 {core_version()})의 브라우저 ES 모듈과 실시간 Edge Ed25519 서명(/api/v1/suite/*)으로 동작하는 대화형 5대 서비스 결정론 워크벤치."
         if is_ko
-        else "Interactive 5-service deterministic workbench powered by Vericull v4.0 in-browser ES modules and live Edge Ed25519 signing (/api/v1/suite/*)."
+        else f"Interactive 5-service deterministic workbench powered by Vericull v{release_line()} (browser core {core_version()}) in-browser ES modules and live Edge Ed25519 signing (/api/v1/suite/*)."
     )
 
     return f"""{head_block(lang, title, desc, "/suite/", "/ko/suite/", pretendard_href)}
@@ -1720,7 +1826,7 @@ def render_suite(lang: str, manifest: dict, pretendard_href: str) -> str:
                 <div>
                   <div class="ide-sidebar-head">
                     <span>{"5 VERIFICATION SERVICES" if not is_ko else "5대 검증 서비스"}</span>
-                    <span>v4.0</span>
+                    <span>v{release_line()} · core {core_version()}</span>
                   </div>
                   <div class="queue-list" id="suite-tab-list" role="tablist" aria-orientation="vertical" aria-label="{"Vericull 5 services" if not is_ko else "Vericull 5대 서비스"}"></div>
                 </div>
@@ -1803,6 +1909,9 @@ def render_docs(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
     macros = header[header.index("#define VERICULL_ABI_VERSION"):].split("\n\n", 1)[0]
     signature = header[header.index("int32_t vericull_adjudicate("):].split("\n);", 1)[0] + "\n);"
     abi_version = macros.splitlines()[0].split()[-1].removesuffix("u")
+    abis = abi_facts()
+    if abis["abi"] != abi_version:
+        raise ValueError("docs ABI excerpt and abi_facts() disagree")
     abi_excerpt = html.escape(macros + "\n\n" + signature)
     title = (
         "기술 사양, VCSF-36 분류기, 5대 스위트 API 및 C11 ABI — Vericull v5.0"
@@ -1820,7 +1929,7 @@ def render_docs(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
   <main id="main-content">
     <section class="subpage-hero" aria-labelledby="docs-title">
       <div class="wrap">
-        <p class="eyebrow">{"OPEN-SOURCE SPECIFICATION · " if not is_ko else "오픈소스 사양 · "}<span class="ember-inline">{"ENGINE PARITY v4.0.0 (MIT OR APACHE-2.0)" if not is_ko else "엔진 간 일치 v4.0.0 (MIT OR APACHE-2.0)"}</span></p>
+        <p class="eyebrow">{"OPEN-SOURCE SPECIFICATION · " if not is_ko else "오픈소스 사양 · "}<span class="ember-inline">{f"VERICULL v{release_line()} · ENGINE PARITY ON THE v{core_version()} FROZEN CORE (MIT OR APACHE-2.0)" if not is_ko else f"Vericull v{release_line()} · v{core_version()} 고정 코어 엔진 간 일치 (MIT OR APACHE-2.0)"}</span></p>
         <h1 class="subpage-title" id="docs-title">{"7-mode lexical wire formats, VCSF-36 64-tree classifier, and C11 native ABI." if not is_ko else "7-모드 렉서 와이어 포맷, VCSF-36 64-트리 분류기 및 C11 네이티브 ABI."}</h1>
         <p class="serif-lead">
           {"The C11/C++17, Python and JavaScript engines share the claim, model and verdict specifications. The CLI and WebCrypto implementations verify Ed25519 receipts." if not is_ko else "C11/C++17, Python, JavaScript 엔진은 클레임과 모델, 판정 규격을 공유합니다. CLI와 WebCrypto는 Ed25519 영수증을 검증합니다."}
@@ -1874,7 +1983,7 @@ def render_docs(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
             <p class="eyebrow">{"02 · VCSF-36 64-TREE GBDT &amp; VCPC 4-SCOPE CATALOG" if not is_ko else "02 · VCSF-36 64-트리 GBDT &amp; VCPC 4-스코프 카탈로그"}</p>
             <h2 class="heading-lg" id="h-router">{"36 features (18 from the submitted source and claims, 18 from submitter-reported evidence), fixture-grouped 5-fold CV, and fail-closed float32 math." if not is_ko else "피처 36종(제출된 소스·클레임에서 18종, 제출자가 보고한 증거에서 18종), 픽스처 분리 5-폴드 교차검증 및 Fail-Closed float32 연산."}</h2>
             <p class="serif-prose">
-              {"VCSF-36 uses four nine-feature groups covering lexical boundaries, claim spans, guards and catalog matches, and reported sanitizer outcomes. The grouped five-fold evaluation on 480 synthetic records from 48 fixture families yielded OOF AUROC " + f"{cv['auroc']:.4f}" + " and F1 " + f"{cv['f1']:.4f}" + "." if not is_ko else "VCSF-36은 렉서 경계, 클레임 구간, 가드·카탈로그 일치, 제출된 새니타이저 결과의 네 묶음으로 피처를 구성합니다. 48개 픽스처 계열의 합성 레코드 480건을 묶음 단위로 나눈 5-폴드 평가 결과는 AUROC " + f"{cv['auroc']:.4f}" + ", F1 " + f"{cv['f1']:.4f}" + "입니다."}
+              {"VCSF-36 has 36 features in four blocks of nine: " + vcsf_blocks("en") + ". The grouped five-fold evaluation on 480 synthetic records from 48 fixture families yielded OOF AUROC " + f"{cv['auroc']:.4f}" + " and F1 " + f"{cv['f1']:.4f}" + "." if not is_ko else "VCSF-36의 피처 36개는 네 블록(블록당 9개)으로 구성됩니다: " + vcsf_blocks("ko") + ". 48개 픽스처 계열의 합성 레코드 480건을 묶음 단위로 나눈 5-폴드 평가 결과는 AUROC " + f"{cv['auroc']:.4f}" + ", F1 " + f"{cv['f1']:.4f}" + "입니다."}
             </p>
           </article>
 
@@ -1909,7 +2018,7 @@ def render_docs(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td>GET /api/v1/health</td><td>{L('Public', '공개')}</td><td>{L('Reports v4.0.0 engine, 64-tree hash, 5 suite services &amp; KV status', 'v4.0.0 엔진, 64-트리 해시, 5대 스위트 서비스와 KV 상태를 보고합니다')}</td></tr>
+                  <tr><td>GET /api/v1/health</td><td>{L('Public', '공개')}</td><td>{L(f'Reports <code>version</code> {core_version()} (the v4-compatible core), <code>release_version</code> {worker_release_version()}, 64-tree router facts, pinned bundle digest, 5 suite services &amp; KV status', f'<code>version</code> {core_version()}(v4 호환 코어), <code>release_version</code> {worker_release_version()}, 64-트리 라우터 정보, 고정 번들 다이제스트, 5대 스위트 서비스와 KV 상태를 보고합니다')}</td></tr>
                   <tr><td>POST /api/v1/tokens/issue</td><td>{L('Public', '공개')}</td><td>{L('Issues free 500-call <code>vc_oss_...</code> key (<code>ci-gate</code>, <code>kernel-lab</code>, <code>suite-api</code>)', '500회 무료 <code>vc_oss_...</code> 키를 발급합니다 (<code>ci-gate</code>, <code>kernel-lab</code>, <code>suite-api</code>)')}</td></tr>
                   <tr><td>GET /api/v1/tokens/inspect</td><td>Bearer</td><td>{L('Verifies <code>VERICULL-TOKEN-V4</code> &amp; live <code>quota_remaining</code>', '<code>VERICULL-TOKEN-V4</code>를 검증하고 실시간 <code>quota_remaining</code>을 조회합니다')}</td></tr>
                   <tr><td>POST /api/v1/adjudicate</td><td>{L('Optional Bearer', 'Bearer(선택)')}</td><td>{L('Adjudicates &amp; signs 1 dossier under <code>VERICULL-VCVD-V4</code>', '사건 기록 1건을 판정하고 <code>VERICULL-VCVD-V4</code>로 서명합니다')}</td></tr>
@@ -1941,6 +2050,7 @@ def render_docs(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
                 <pre class="pre-code" {code_region("code-abi", lang)}>{abi_excerpt}</pre>
               </div>
             </div>
+            <p class="body-sm mt-12">{L(f"<code>vericull_abi_version()</code> returns {abis['abi402']} (<code>VERICULL_ABI_VERSION_402</code>). <code>VERICULL_ABI_VERSION</code> = {abis['abi']} names the legacy-replay entry points, whose signatures have not changed since ABI {abis['abi']}. The v5 SDK adds <code>include/vericull_core_v5.h</code> with <code>VERICULL_ABI_VERSION_500</code> = {abis['abi500']}; the ABI {abis['abi500']} on the Downloads page refers to that header.", f"<code>vericull_abi_version()</code>은 {abis['abi402']}(<code>VERICULL_ABI_VERSION_402</code>)를 돌려줍니다. <code>VERICULL_ABI_VERSION</code> = {abis['abi']}은 ABI {abis['abi']} 이후 시그니처가 바뀌지 않은 과거 재생용 진입점의 번호입니다. v5 SDK는 <code>include/vericull_core_v5.h</code>를 더하며 그 안의 <code>VERICULL_ABI_VERSION_500</code> = {abis['abi500']}입니다. 내려받기 쪽의 ABI {abis['abi500']}은 이 헤더를 가리킵니다.")}</p>
           </article>
         </div>
       </div>
@@ -1979,7 +2089,7 @@ def render_integrations(lang: str, manifest: dict, pretendard_href: str) -> str:
         <p class="eyebrow">{"OPEN-SOURCE PIPELINE ADAPTERS · " if not is_ko else "오픈소스 파이프라인 어댑터 · "}<span class="ember-inline">PIP INSTALL . · PYTHON3 -I · EXIT 0 / EXIT 2</span></p>
         <h1 class="subpage-title" id="int-title">{"Wire Vericull v5.0 into CI runners, RTL regressions, and sanitizer labs." if not is_ko else "CI 러너, RTL 회귀 테스트, 새니타이저 랩에 Vericull v5.0을 연결하세요."}</h1>
         <p class="serif-lead">
-          {"Install via pip install . or vendor the single-file vericull_cli.py under python3 -I with zero external packages." if not is_ko else "외부 패키지 없이 pip install . 로 설치하거나 단일 파일 vericull_cli.py를 python3 -I 격리 모드로 실행할 수 있습니다."}
+          {"Install via pip install . or vendor the single-file vericull_cli.py under python3 -I. Offline verification and adjudication use the standard library only; keygen and sign need the cryptography package (see Downloads)." if not is_ko else "pip install . 로 설치하거나 단일 파일 vericull_cli.py를 python3 -I 격리 모드로 실행할 수 있습니다. 오프라인 검증과 판정은 표준 라이브러리만 쓰고, keygen과 sign에는 cryptography 패키지가 필요합니다(내려받기 참고)."}
         </p>
       </div>
     </section>
@@ -2157,12 +2267,21 @@ def binary_facts_row(lang: str) -> str:
     outcomes = [check["outcome"] for target in record["targets"] for check in target["checks"]]
     confirmed, refuted = outcomes.count("confirmed"), outcomes.count("refuted")
     builds = len(core["build"]["rebuilt_here"])
+    n_imports, called = len(core["imports"]), set(read["calls"]["to_imports_by_symbol"])
+    n_called = len(called)
+    not_called = sorted(set(core["imports"]) - called)
+    if not called <= set(core["imports"]) or not all(
+        s.startswith(("_ZTI", "_ZTV")) or s.endswith(("D1Ev", "D0Ev", "D2Ev")) or s in ("__gxx_personality_v0", "__stack_chk_guard")
+        for s in not_called
+    ):
+        raise ValueError(f"binary-facts imports no longer match the stated split: {not_called}")
     if is_ko:
         first = (f"위 소스로 빌드한 파일입니다. 새로 {builds}번 빌드해도 같은 파일이 나왔습니다. "
                  f"함수 시작 {starts['total']}개 가운데 {grades.get('agreed', 0)}개는 둘 이상의 엔진이, {grades.get('single', 0)}개는 한 엔진이 확인했습니다"
                  f"(그중 {unmeasured}개는 아직 측정한 적 없는 근거인 외부 호출 스텁). "
-                 f"직접 호출 {read['calls']['direct']}건, 외부 심볼 {len(read['calls']['to_imports_by_symbol'])}개로 가는 호출 {read['calls']['to_imports']}건이며, "
-                 f"임포트 심볼 {len(core['imports'])}개는 메모리·C++ 런타임·수학 함수뿐입니다. 미확인 항목 {unknown}건.")
+                 f"직접 호출은 {read['calls']['direct']}건이고, 외부 호출 {read['calls']['to_imports']}건은 임포트 심볼 {n_imports}개 가운데 {n_called}개로 갑니다. "
+                 f"나머지 {n_imports - n_called}개(C++ 타입 정보·vtable, 예외 클래스 destructor, 예외 처리용 personality 함수, 스택 보호 값)는 읽은 코드에서 직접 호출되지 않습니다. "
+                 f"임포트 심볼 {n_imports}개는 메모리·C++ 런타임·수학 함수뿐입니다. 미확인 항목 {unknown}건.")
         second = (f"AI-NTSB 포렌식 코어: 리눅스 x86-64 파일(<code>{linux['binary']['sha256'][:16]}…</code>)은 익스포트 함수 {len(linux['exports'])}개, "
                   f"임포트 심볼 {len(linux['imports'])}개(<code>{', '.join(linux['imports'])}</code>)입니다. ELF 형식이라 함수 단위 사실은 읽지 못했습니다. "
                   f"macOS arm64 빌드(<code>{macos['binary']['sha256'][:16]}…</code>)는 함수 시작 {macos['core']['function_starts']['total']}개"
@@ -2174,8 +2293,9 @@ def binary_facts_row(lang: str) -> str:
         first = (f"Built from the source above; {builds} fresh builds gave the same file. "
                  f"Of {starts['total']} function starts, {grades.get('agreed', 0)} are stated by two or more engines and {grades.get('single', 0)} by one "
                  f"({unmeasured} of those on import stubs, a reason not measured yet). "
-                 f"{read['calls']['direct']} direct calls and {read['calls']['to_imports']} calls to {len(read['calls']['to_imports_by_symbol'])} imported symbols; "
-                 f"the {len(core['imports'])} symbols it imports are memory, C++ runtime and math only. Unknown: {unknown}.")
+                 f"{read['calls']['direct']} direct calls; {read['calls']['to_imports']} calls go to {n_called} of its {n_imports} imported symbols. "
+                 f"The other {n_imports - n_called} (C++ type info and vtables, exception destructors, the unwinding personality routine and the stack guard) have no direct call in the code that was read. "
+                 f"All {n_imports} imported symbols are memory, C++ runtime and math only. Unknown: {unknown}.")
         second = (f"AI-NTSB forensics core: the Linux x86-64 file (<code>{linux['binary']['sha256'][:16]}…</code>) exports {len(linux['exports'])} functions "
                   f"and imports {len(linux['imports'])} symbols (<code>{', '.join(linux['imports'])}</code>). It is ELF, so function-level facts were not read. "
                   f"The macOS arm64 build (<code>{macos['binary']['sha256'][:16]}…</code>) has {macos['core']['function_starts']['total']} function starts "
@@ -2244,7 +2364,7 @@ def h00_assurance_row(lang: str) -> str:
             f"{pillar_cnt}개 검증 축은 단일 점수로 합산하지 않으며(<code>composite_score: {h00['composite_score']}</code>), "
             f"자동 게이트 판정은 <code>{h00['machine_gate_verdict']}</code>, "
             f"인간 감사자 결정은 <code>null</code>로 유지합니다. "
-            f"전체 {bound_cnt}개 보증 산출물은 게시자 Ed25519 서명 매니페스트(<code>{sig_tier}</code>)로 묶여 있습니다."
+            f"전체 {bound_cnt}개 보증 산출물은 게시자 Ed25519 서명 매니페스트(<code>{sig_tier}</code>)로 묶여 있습니다. @@H00_SPLIT@@"
         )
         second = (
             f"사전 고정(<code>{oracle_precommit_short}</code>) 외부 참조와 내부 계약을 포함한 {ext['oracles_passed']}/{ext['oracles_total']}개 오라클 묶음"
@@ -2279,7 +2399,7 @@ def h00_assurance_row(lang: str) -> str:
             f"All {pillar_cnt} verification pillars remain non-aggregated (<code>composite_score: {h00['composite_score']}</code>), "
             f"with machine gate verdict <code>{h00['machine_gate_verdict']}</code> and "
             f"<code>human_auditor_decision: null</code>. "
-            f"All {bound_cnt} assurance artifacts are cryptographically sealed by the publisher Ed25519 manifest (<code>{sig_tier}</code>)."
+            f"All {bound_cnt} assurance artifacts are cryptographically sealed by the publisher Ed25519 manifest (<code>{sig_tier}</code>). @@H00_SPLIT@@"
         )
         second = (
             f"Pre-committed (<code>{oracle_precommit_short}</code>) reference oracle suites combining external published vectors and internal specification contracts pass {ext['oracles_passed']}/{ext['oracles_total']} "
@@ -2323,7 +2443,7 @@ def h00_assurance_row(lang: str) -> str:
     bundle_note = ("서명 키트, 라이선스 및 NOTICE를 포함한 단독 배포 번들" if lang == "ko"
                    else "Standalone kit distribution bundles with the signed kit, licenses and NOTICE")
     bundle_links = "\n              ".join(bundle_actions)
-    return f"""<article class="release-row" id="pkg-h00-assurance" aria-labelledby="t-h00-assurance">
+    row = f"""<article class="release-row" id="pkg-h00-assurance" aria-labelledby="t-h00-assurance">
             <div>
               <p class="eyebrow">{eyebrow}</p>
               <h2 class="heading" id="t-h00-assurance">{title}</h2>
@@ -2368,6 +2488,31 @@ def h00_assurance_row(lang: str) -> str:
               <a class="btn btn-secondary btn-compact" href="/releases/vericull-refutation-kit-20261123-20674f12.tar.gz" download="vericull-refutation-kit-20261123-20674f12.tar.gz">vericull-refutation-kit-20261123-20674f12.tar.gz</a>
             </div>
           </article>"""
+    # The manifest seals bound_cnt artifacts; this row links a different set of files. Say which is which,
+    # with every count taken from the manifest and from the links rendered above.
+    row_paths = ["public" + href for href in re.findall(r'href="(/[^"]+)" download=', row)]
+    sealed = list(aman["artifacts"])
+    in_row = [path for path in sealed if path in row_paths]
+    served = [path for path in sealed if path not in row_paths and path.startswith("public/") and (SITE / path).is_file()]
+    source_only = [path for path in sealed if path not in row_paths and not path.startswith("public/")]
+    outside = [path for path in row_paths if path not in sealed]
+    if len(in_row) + len(served) + len(source_only) != bound_cnt or any(not (SITE / path).is_file() for path in source_only):
+        raise ValueError("H-00 row: sealed artifacts could not be split into row / served / source-tree files")
+
+    # Plain text on purpose: build_kit_bundles.py and its negative controls bind the release-meta record to
+    # the first <code>{bundle}</code> on the page, so this sentence must not repeat that markup.
+    def names(paths: list) -> str:
+        return ", ".join(path.rsplit('/', 1)[-1] for path in paths)
+
+    if lang == "ko":
+        split = (f"그 {bound_cnt}개 가운데 {len(in_row)}개는 이 줄의 내려받기 단추에 있고, {len(served)}개는 이 사이트의 다른 위치에서 받을 수 있으며({names(served)}), "
+                 f"{len(source_only)}개는 사이트에 올리지 않은 소스 트리 파일입니다({', '.join(source_only)}). "
+                 f"이 줄의 나머지 단추 {len(outside)}개는 그 매니페스트의 항목이 아닙니다({names(outside)}).")
+    else:
+        split = (f"Of those {bound_cnt}, {len(in_row)} are downloads in this row, {len(served)} are other files this site serves ({names(served)}), "
+                 f"and {len(source_only)} are source-tree files the site does not serve ({', '.join(source_only)}). "
+                 f"The other {len(outside)} downloads in this row are not entries of that manifest ({names(outside)}).")
+    return row.replace("@@H00_SPLIT@@", split)
 
 
 def render_downloads(lang: str, manifest: dict, pretendard_href: str) -> str:
@@ -2381,6 +2526,8 @@ def render_downloads(lang: str, manifest: dict, pretendard_href: str) -> str:
     bundle_sha = manifest["canonical_bundle_sha256"]
     native_sha = manifest["native_source_sha256"]
     gbdt_sha = manifest["gbdt_model_sha256"]
+
+    abis = abi_facts()
 
     def meta_line(name: str) -> str:
         a = arts[name]
@@ -2413,7 +2560,7 @@ def render_downloads(lang: str, manifest: dict, pretendard_href: str) -> str:
   <main id="main-content">
     <section class="subpage-hero" aria-labelledby="dl-title">
       <div class="wrap">
-        <p class="eyebrow">{"OPEN-SOURCE RELEASE HUB · " if not is_ko else "오픈소스 릴리스 허브 · "}<span class="ember-inline">{"VERSION 4.0.0 · MIT OR APACHE-2.0" if not is_ko else "버전 4.0.0 · MIT OR APACHE-2.0"}</span></p>
+        <p class="eyebrow">{"OPEN-SOURCE RELEASE HUB · " if not is_ko else "오픈소스 릴리스 허브 · "}<span class="ember-inline">{f"VERSION {release_version()} · MIT OR APACHE-2.0" if not is_ko else f"버전 {release_version()} · MIT OR APACHE-2.0"}</span></p>
         <h1 class="subpage-title" id="dl-title">{"Pure-stdlib 11-command CLI, C11/C++17 SDK v5, and signed reference bundles." if not is_ko else "표준 라이브러리 11-명령 CLI, C11/C++17 SDK v5 및 서명된 기준 번들."}</h1>
         <p class="serif-lead">
           {"Vericull source uses" if not is_ko else "Vericull 소스에는"}
@@ -2449,14 +2596,14 @@ def render_downloads(lang: str, manifest: dict, pretendard_href: str) -> str:
               <p class="eyebrow">{"C11 / C++17 / PYTHON SOURCE SDK" if not is_ko else "C11 / C++17 / PYTHON 소스 SDK"}</p>
               <h2 class="heading" id="t-sdk"><code>vericull-oss-sdk-v5.tar.gz</code> {"— Full Open-Source &amp; Enclave SDK v5" if not is_ko else "— 전체 오픈소스 &amp; 엔클레이브 SDK v5"}</h2>
               <p class="body-sm mt-8">
-                {"Includes the ABI 500 C11 engine, Python and JavaScript verifiers, Worker source, licenses and SHA256SUMS.txt." if not is_ko else "ABI 500 C11 엔진, Python·JavaScript 검증기, Worker 소스, 라이선스와 SHA256SUMS.txt가 들어 있습니다."}
+                {L(f"Includes the ABI {abis['abi500']} C11 engine (<code>include/vericull_core_v5.h</code>; <code>include/vericull_core.h</code> stays at ABI {abis['abi']}/{abis['abi402']}), Python and JavaScript verifiers, Worker source, licenses and SHA256SUMS.txt.", f"ABI {abis['abi500']} C11 엔진(<code>include/vericull_core_v5.h</code>, <code>include/vericull_core.h</code>는 ABI {abis['abi']}/{abis['abi402']} 유지), Python·JavaScript 검증기, Worker 소스, 라이선스와 SHA256SUMS.txt가 들어 있습니다.")}
               </p>
               <p class="release-meta">{sdk["bytes"]:,} bytes · SHA-256: {sdk_sha}</p>
               <p class="body-sm mt-8">{L("The archived v4 SDK remains available for historical verification. Its Worker includes a legacy default origin.", "보관된 v4 SDK는 과거 검증 자료입니다. 당시 Worker에는 기본 서비스 주소가 들어 있습니다.")}</p>
             </div>
             <div class="release-actions">
               <a class="btn btn-primary btn-compact" href="/releases/vericull-oss-sdk-v5.tar.gz" download="vericull-oss-sdk-v5.tar.gz">{"Download OSS SDK v5 (.tar.gz)" if not is_ko else "OSS SDK v5 (.tar.gz) 다운로드"}</a>
-              <span class="mono text-ash">ABI 500</span>
+              <span class="mono text-ash">ABI {abis['abi500']}</span>
             </div>
           </article>
 
@@ -2525,9 +2672,10 @@ def render_downloads(lang: str, manifest: dict, pretendard_href: str) -> str:
                 {L("64-tree <code>VCSF-36</code> model (<code>" + gbdt_sha[:16] + "…</code>), <code>VCPC</code> catalog, 5 dossiers, 3 RTL presets, and 5 Suite receipts.", "64-트리 <code>VCSF-36</code> 모델(<code>" + gbdt_sha[:16] + "…</code>), <code>VCPC</code> 카탈로그, 사건 기록 5건, RTL 프리셋 3개, 스위트 영수증 5건.")}
               </p>
               <p class="release-meta">
-                forensic-dossiers.json: {meta_line("forensic-dossiers.json")} · {"Bundle Digest" if not is_ko else "번들 다이제스트"}: {bundle_sha}<br>
+                forensic-dossiers.json: {meta_line("forensic-dossiers.json")} · {"Bundle digest (--bundle-hash)" if not is_ko else "번들 다이제스트 (--bundle-hash)"}: {bundle_sha}<br>
                 vericull_verify.py: {meta_line("vericull_verify.py")}
               </p>
+              <p class="release-meta" id="bundle-digest-note">{bundle_digest_note(lang, manifest, json.loads((PUB / "data" / "forensic-dossiers.json").read_text(encoding="utf-8")))}</p>
             </div>
             <div class="release-actions">
               <a class="btn btn-secondary btn-compact" href="/data/forensic-dossiers.json" download="forensic-dossiers.json">forensic-dossiers.json</a>

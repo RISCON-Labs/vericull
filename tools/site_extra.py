@@ -160,7 +160,7 @@ CASES = [
      [("The delivered RTL has the hash of the verified RTL.", "전달된 RTL의 해시가 검증된 RTL의 해시와 일치합니다."),
       ("No logic is present that the specification does not account for.", "명세로 설명되지 않는 로직이 포함되어 있지 않습니다."),
       ("A customer's workload stays with the customer.", "고객의 워크로드는 외부로 반출되지 않고 고객 환경에만 머뭅니다.")],
-     ("Dry-Lab RTL Prover plus v5 Family Gate (`corvel`) signed RTL delivery receipt verifying delivered-vs-verified hash, declared modules, and workload confinement.", "Dry-Lab RTL 검사와 v5 패밀리 게이트(`corvel`) 서명 전달 영수증: 전달·검증 RTL 해시 대조, 미명세 모듈 차단, 고객 워크로드 격리 확인."), "suite"),
+     ("Dry-Lab RTL Checks plus v5 Family Gate (`corvel`) signed RTL delivery receipt verifying delivered-vs-verified hash, declared modules, and workload confinement.", "Dry-Lab RTL 검사와 v5 패밀리 게이트(`corvel`) 서명 전달 영수증: 전달·검증 RTL 해시 대조, 미명세 모듈 차단, 고객 워크로드 격리 확인."), "suite"),
     ("APOSTOLUS", ("Health research", "보건의료 연구"), "https://apostolus.risconlabs.com/analyses/", ("data", "software"),
      ("Twelve health research projects whose results have to survive a replay.", "분석 결과를 다시 실행해도 동일하게 재현되어야 하는 보건의료 연구 과제 열두 개를 다룹니다."),
      ("A test set was locked before anyone saw it, and an audit does not depend on the code it audits.", "시험 세트는 누구도 열람하기 전에 잠금 처리했고, 감사는 대상 코드에 의존하지 않습니다."),

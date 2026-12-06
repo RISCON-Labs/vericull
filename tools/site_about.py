@@ -4,6 +4,11 @@ from __future__ import annotations
 
 import html
 
+# Set by render_pages.py from SUITE_SERVICE_LABELS / SUITE_SERVICE_SUMMARIES so /about/ names the five
+# services exactly as the suite, the home page and the navigation do.
+SERVICE_LABELS: dict = {}
+SERVICE_SUMMARIES: dict = {}
+
 
 def render_about(lang: str, head: str, nav: str, footer: str) -> str:
     """Render the profile; head opens the document and nav opens its body."""
@@ -16,27 +21,26 @@ def render_about(lang: str, head: str, nav: str, footer: str) -> str:
 
     services = [
         (
-            L("Audit gate", "감사 게이트"),
+            SERVICE_LABELS["audit"][lang],
             L("Checks source anchors and specified amount limits in submitted decision records.",
               "제출된 의사결정 기록에서 소스 인용 위치와 명시된 금액 한도를 검사합니다."),
         ),
         (
-            L("1-Person ASI Red-Team Arena", "1인 ASI 레드팀 아레나"),
-            L("Checks expected approval markers in submitted traces and calculates a Wilson interval from the supplied trials.",
-              "제출된 실행 기록에서 필수 승인 표지를 검사하고, 보고된 시행 횟수로 Wilson 구간을 계산합니다."),
+            SERVICE_LABELS["arena"][lang],
+            SERVICE_SUMMARIES["arena"][lang],
         ),
         (
-            L("Dry-Lab RTL & Firmware Prover", "드라이랩 RTL·펌웨어 검사기"),
+            SERVICE_LABELS["rtl-prove"][lang],
             L("Checks active Verilog/SystemVerilog source spans, selected structural hazards, and whether reported regression counts meet the quorum.",
               "Verilog/SystemVerilog의 활성 소스 구간과 지정된 구조적 위험을 검사하고, 보고된 회귀시험 횟수가 정족 기준을 충족하는지 평가합니다."),
         ),
         (
-            L("Cost-Aware Triage Router", "비용 인지형 트리아지 라우터"),
+            SERVICE_LABELS["route-budget"][lang],
             L("Scores candidates and estimates panel review costs from supplied token budgets and model rates.",
               "후보에 점수를 매기고, 입력한 토큰 예산과 모델 단가로 패널 검토 비용을 추정합니다."),
         ),
         (
-            L("Post-Mortem Memory Promoter", "사후강평 기억 승격기"),
+            SERVICE_LABELS["memory-promote"][lang],
             L("Groups supported incidents, excludes holdouts from promotion, and hashes the resulting rules.",
               "근거가 있는 사고 기록을 묶고, 별도로 남겨 둔 평가 자료는 승격에서 제외하며, 생성된 규칙의 해시를 계산합니다."),
         ),

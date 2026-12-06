@@ -151,7 +151,7 @@
           <div class="macos-window" role="region" aria-labelledby="wb-window-title">
             <div class="macos-titlebar">
               <div class="macos-dots" role="group" aria-label="Window controls" data-reopen-label="Reopen window"><button type="button" class="macos-dot macos-dot--close" data-macos-action="close" aria-label="Close window"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.6 3.6l4.8 4.8M8.4 3.6L3.6 8.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--minimize" data-macos-action="minimize" aria-expanded="true" aria-label="Minimize window" data-label-minimize="Minimize window" data-label-expand="Expand window"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.1 6h5.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></button><button type="button" class="macos-dot macos-dot--zoom" data-macos-action="zoom" aria-pressed="false" aria-label="Zoom window" data-label-zoom="Zoom window" data-label-unzoom="Restore window size"><span class="macos-dot-disc" aria-hidden="true"><svg class="macos-dot-glyph macos-dot-glyph--enter" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.2 7.1V3.2h3.9zM8.8 4.9v3.9H4.9z" fill="currentColor"/></svg><svg class="macos-dot-glyph macos-dot-glyph--exit" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.6 5.4h2.8V2.6zM9.4 6.6H6.6v2.8z" fill="currentColor"/></svg></span></button></div>
-              <div class="macos-title" id="wb-window-title">vericull-ide v4.0 — 7-Mode VCND · VCSF-36 64t · Tab 06 RTL · Ed25519</div>
+              <div class="macos-title" id="wb-window-title">vericull-ide v5.0 — 7-Mode VCND · VCSF-36 64t · Tab 06 RTL · Ed25519</div>
               <div class="macos-status" id="wb-bundle-status" role="status">Verifying 5 reference dossiers…</div>
             </div>
 
@@ -302,7 +302,7 @@
                     <div class="mono text-ash">PULL-REQUEST MERGE GATE</div>
                     <div class="verdict-state-line" id="wb-sarif-status" role="status">Click “Execute Live SARIF 2.1.0 Gate” to evaluate 3 findings on Edge.</div>
                     <p class="verdict-explain">
-                      One comment-shadowed HPACK sink and one fabricated symbol are culled in sub-millisecond VCND sweeps; one synthetic example with the TryLock() guard commented out in pkg/raft/lease_renew.go blocks merge with an Ed25519 signature.
+                      One comment-shadowed HPACK sink and one fabricated symbol are culled by the VCND sweep; one synthetic example with the TryLock() guard commented out in pkg/raft/lease_renew.go blocks merge with an Ed25519 signature.
                     </p>
                   </div>
                   <div class="stage-trace" id="wb-sarif-results"></div>
@@ -352,7 +352,7 @@
             <div>
               <p class="eyebrow">02 · RED-TEAM ARENA</p>
               <h3 class="heading-sm">Vericull 1-Person ASI Red-Team Arena</h3>
-              <p class="body-sm mt-8">Checks submitted approval traces for required guard markers.</p>
+              <p class="body-sm mt-8">Checks required guard markers in submitted approval traces and reports a Wilson 95% interval across the supplied trials.</p>
             </div>
             <a class="btn btn-secondary btn-compact" href="/suite/#arena">Open Red-Team Arena →</a>
           </article>
@@ -388,7 +388,7 @@
             <div>
               <p class="eyebrow">11-SUBCOMMAND CLI · PIP INSTALL .</p>
               <h3 class="heading-sm">Unified Python & C11 Open-Source SDK</h3>
-              <p class="body-sm mt-8">Install via pip install . or run vericull_cli.py under python3 -I with zero external packages.</p>
+              <p class="body-sm mt-8">Install via pip install . or run the single-file vericull_cli.py under python3 -I. Verification and adjudication use the standard library only; keygen and sign need the cryptography package.</p>
             </div>
             <a class="btn btn-primary btn-compact" href="/downloads/">Download OSS SDK v5 →</a>
           </article>
@@ -617,7 +617,7 @@
               </div>
             </div>
             <ul class="rate-deliverables">
-              <li>+ <code>pip install .</code> &rarr; <code>vericull</code> CLI (zero third-party packages)</li>
+              <li>+ <code>pip install .</code> &rarr; <code>vericull</code> CLI (verify and adjudicate on the standard library; <code>keygen</code> and <code>sign</code> need <code>cryptography</code>)</li>
               <li>+ 7-mode lexical <code>VCND</code> sweeps across up to 32 byte-span claims</li>
               <li>+ Offline <code>keygen</code>, <code>sign</code>, and <code>verify</code> RFC 8032 Ed25519 commands</li>
             </ul>
@@ -645,7 +645,7 @@
               <p class="eyebrow">MACOS .DYLIB · LINUX .SO · REPRODUCIBLE CORPUS</p>
               <h3 class="heading" id="dist-sdk">Native C11/C++17 & Corpus SDK v5</h3>
               <p class="rate-price mt-12">MIT / Apache-2.0 <span class="body-sm">· Source Tarball</span></p>
-              <p class="rate-price-sub">Source archive verified with make corpus train test after extraction</p>
+              <p class="rate-price-sub">Checked after extraction with make test, the command on Downloads; make corpus train test also rebuilds the corpus and the 64-tree model before the same test</p>
               <div class="cta-row">
                 <a class="btn btn-secondary btn-compact" href="/downloads/">Download OSS SDK v5 →</a>
               </div>
@@ -680,13 +680,13 @@
           </div>
 
           <div>
-            <p class="eyebrow">PINNED ARTIFACT &amp; SOURCE DIGESTS (2026-11-11 · v4.0.0)</p>
+            <p class="eyebrow">PINNED ARTIFACT &amp; SOURCE DIGESTS (2026-11-11 · v4.0.0 FROZEN BASELINE)</p>
             <dl class="digest-dl">
               <dt>Ed25519 pubkey</dt>
               <dd>418f3ba915d9efa93729d6db323f307b65ffdf476c7228247320542a2b17e03e</dd>
               <dt>Key fingerprint</dt>
               <dd>01805aa7bbb121f13be7eb03b5a541b9ce474a46c4ed73e88a38f9474c976c09</dd>
-              <dt>Bundle SHA-256</dt>
+              <dt>Bundle digest</dt>
               <dd>95794f66e1f469b48a4d5b981581f77369c9f58835c29e344743ab9bdf4b7b71</dd>
               <dt>vericull_verify.py</dt>
               <dd>32dff00af45e340c1743d043578f747d24d4a72e3d8620e260830e18c1158600</dd>
@@ -697,6 +697,7 @@
               <dt>Benchmark v4</dt>
               <dd>f595b4ccc764e5fec8f61bf99d63a89dc2fb9fb9f54d99836a1fb9a6099e54f7</dd>
             </dl>
+            <p class="legal-micro" id="bundle-digest-note">The bundle digest (<code>95794f66e1f469b4…</code>) is the SHA-256 of the signed bundle message, not of the file: the line <code>VERICULL-BUNDLE-V4.1</code>, the model-tree and pattern-catalog digests, then the SHA-256 of each of the 5 canonical dossier records, one per line. It is the value <code>--bundle-hash</code> pins. The SHA-256 of the forensic-dossiers.json file itself is <code>ba7a934322897c40ea441fb17c9c1592d64c0dd9a9eaa53322739c5416298c3e</code>. The file SHA-256 changes with any byte of the file, including whitespace; the bundle digest changes only when the records, the model or the catalog do.</p>
           </div>
         </div>
       </div>

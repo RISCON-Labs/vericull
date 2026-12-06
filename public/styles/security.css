@@ -180,6 +180,10 @@
   margin: 0;
 }
 
+.security-tools .package-sha256 {
+  overflow-wrap: anywhere;
+}
+
 .security-inline-links {
   margin-top: 8px;
 }

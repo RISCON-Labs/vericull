@@ -125,7 +125,7 @@
   <main id="main-content">
     <section class="subpage-hero" aria-labelledby="docs-title">
       <div class="wrap">
-        <p class="eyebrow">오픈소스 사양 · <span class="ember-inline">엔진 간 일치 v4.0.0 (MIT OR APACHE-2.0)</span></p>
+        <p class="eyebrow">오픈소스 사양 · <span class="ember-inline">Vericull v5.0 · v4.0.0 고정 코어 엔진 간 일치 (MIT OR APACHE-2.0)</span></p>
         <h1 class="subpage-title" id="docs-title">7-모드 렉서 와이어 포맷, VCSF-36 <span class="ko-keep">64-트리 분류기</span> 및 C11 네이티브 ABI.</h1>
         <p class="serif-lead">
           C11/C++17, Python, JavaScript 엔진은 클레임과 모델, 판정 규격을 공유합니다. CLI와 WebCrypto는 <span class="ko-keep">Ed25519 영수증을</span> 검증합니다.
@@ -179,7 +179,7 @@
             <p class="eyebrow">02 · VCSF-36 64-트리 GBDT &amp; VCPC 4-스코프 카탈로그</p>
             <h2 class="heading-lg" id="h-router">피처 36종(제출된 <span class="ko-keep">소스·클레임에서</span> 18종, 제출자가 보고한 증거에서 18종), 픽스처 분리 5-폴드 교차검증 및 Fail-Closed float32 연산.</h2>
             <p class="serif-prose">
-              VCSF-36은 렉서 경계, 클레임 구간, <span class="ko-keep">가드·카탈로그</span> 일치, 제출된 새니타이저 결과의 네 묶음으로 피처를 구성합니다. 48개 픽스처 계열의 합성 레코드 480건을 묶음 단위로 나눈 5-폴드 평가 결과는 AUROC 0.9946, F1 0.9500입니다.
+              VCSF-36의 피처 36개는 네 블록(블록당 9개)으로 구성됩니다: A(0–8) <span class="ko-keep">소스·렉서</span> 구조, B(9–17) 클레임 <span class="ko-keep">고정·가드</span> 지배, C(18–26) <span class="ko-keep">새니타이저·결함·증인</span> 신호, D(27–35) 시행 <span class="ko-keep">재현성·스캐너</span> <span class="ko-keep">보정·교차</span> 증명. 48개 픽스처 계열의 합성 레코드 480건을 묶음 단위로 나눈 5-폴드 평가 결과는 AUROC 0.9946, F1 0.9500입니다.
             </p>
           </article>
 
@@ -215,7 +215,7 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td>GET /api/v1/health</td><td>공개</td><td>v4.0.0 엔진, 64-트리 해시, 5대 스위트 서비스와 KV 상태를 보고합니다</td></tr>
+                  <tr><td>GET /api/v1/health</td><td>공개</td><td><code>version</code> 4.0.0(v4 호환 코어), <code>release_version</code> 5.0.1, 64-트리 라우터 정보, 고정 번들 다이제스트, 5대 스위트 서비스와 KV 상태를 보고합니다</td></tr>
                   <tr><td>POST /api/v1/tokens/issue</td><td>공개</td><td>500회 무료 <code>vc_oss_...</code> 키를 발급합니다 (<code>ci-gate</code>, <code>kernel-lab</code>, <code>suite-api</code>)</td></tr>
                   <tr><td>GET /api/v1/tokens/inspect</td><td>Bearer</td><td><code>VERICULL-TOKEN-V4</code>를 검증하고 실시간 <code>quota_remaining</code>을 조회합니다</td></tr>
                   <tr><td>POST /api/v1/adjudicate</td><td>Bearer(선택)</td><td>사건 기록 1건을 판정하고 <code>VERICULL-VCVD-V4</code>로 서명합니다</td></tr>
@@ -279,6 +279,7 @@ int32_t vericull_adjudicate(
 );</pre>
               </div>
             </div>
+            <p class="body-sm mt-12"><code>vericull_abi_version()</code>은 402(<code>VERICULL_ABI_VERSION_402</code>)를 돌려줍니다. <code>VERICULL_ABI_VERSION</code> = 401은 ABI 401 이후 시그니처가 바뀌지 않은 과거 재생용 진입점의 번호입니다. v5 SDK는 <code>include/vericull_core_v5.h</code>를 더하며 그 안의 <code>VERICULL_ABI_VERSION_500</code> = 500입니다. 내려받기 쪽의 ABI 500은 이 헤더를 가리킵니다.</p>
           </article>
         </div>
       </div>
