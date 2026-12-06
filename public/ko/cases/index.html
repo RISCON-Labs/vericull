@@ -144,7 +144,7 @@
           </article>
           <article class="case-tier" id="tier-2">
             <h3 class="heading-sm">2계층 · 해시 우선 공개, <span class="ko-keep">세 가지</span> 형태</h3>
-            <p class="body-sm">SHA-256을 먼저 공개하며 형태는 <span class="ko-keep">세 가지</span>입니다. (가) 컴파일본, 동결 소스 비공개: Core 24 v6.8과 Core 21 Rev 3은 .wasm으로 내보내고, 이 브라우저는 방금 해시를 확인한 바로 그 바이트만 실행합니다. C++20 엔진 소스는 공개하지 않습니다. (나) 브라우저 실행 묶음, 소스 공개: DomainRE v0.6.0은 순수 Python 엔진과 Capstone WASM 명령어 디코더를 담은 engine.zip으로 내보내고 이 브라우저에서 Pyodide로 실행합니다. 안의 Python 파일은 그대로 <span class="ko-keep">읽을 수 있고</span> 동결 해시와 일치하므로 이 소스는 비공개가 아닙니다. (다) 기록과 외부 링크만: GALENOS C11 커널은 검증 기록과 링크로 보여 주며 이 브라우저에서 실행하지 않습니다.</p>
+            <p class="body-sm">SHA-256을 먼저 공개하며 형태는 <span class="ko-keep">세 가지</span>입니다. (가) 컴파일본, 동결 소스 비공개: Core 24 v6.8과 Core 21 Rev 3은 .wasm으로 내보내고, 이 브라우저는 방금 해시를 확인한 바로 그 바이트만 실행합니다. C++20 엔진 소스는 공개하지 않습니다. (나) 브라우저 실행 묶음, 소스 공개: DomainRE v0.6.0은 순수 Python 엔진을 담은 engine.zip과 별도로 내려받는 Capstone WASM 명령어 디코더를 이 브라우저에서 Pyodide로 함께 실행합니다. 안의 Python 파일은 그대로 <span class="ko-keep">읽을 수 있고</span> 동결 해시와 일치하므로 이 소스는 비공개가 아닙니다. (다) 기록과 외부 링크만: GALENOS C11 커널은 검증 기록과 링크로 보여 주며 이 브라우저에서 실행하지 않습니다.</p>
           </article>
           <article class="case-tier" id="tier-3">
             <h3 class="heading-sm">3계층 · 0바이트 비공개</h3>

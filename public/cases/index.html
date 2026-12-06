@@ -143,7 +143,7 @@
           </article>
           <article class="case-tier" id="tier-2">
             <h3 class="heading-sm">Tier 2 · hash first, three forms</h3>
-            <p class="body-sm">SHA-256 is published first, in three different forms. (a) Compiled binaries, frozen source closed: Core 24 v6.8 and Core 21 Rev 3 ship as .wasm, and this browser runs only the bytes whose hash it has just checked; their C++20 engine source is not published. (b) A browser-run bundle, source readable: DomainRE v0.6.0 ships as engine.zip, a pure-Python engine with the Capstone WASM disassembler, run here through Pyodide; the Python files inside are readable and match the frozen hashes, so this source is not closed. (c) Records and external links only: the GALENOS C11 kernel is shown through its verification records and links; it does not run in this browser.</p>
+            <p class="body-sm">SHA-256 is published first, in three different forms. (a) Compiled binaries, frozen source closed: Core 24 v6.8 and Core 21 Rev 3 ship as .wasm, and this browser runs only the bytes whose hash it has just checked; their C++20 engine source is not published. (b) A browser-run bundle, source readable: DomainRE v0.6.0 ships its readable pure-Python engine in engine.zip alongside the separately loaded Capstone WASM disassembler, run here through Pyodide; the Python files inside engine.zip match the frozen hashes, so this source is not closed. (c) Records and external links only: the GALENOS C11 kernel is shown through its verification records and links; it does not run in this browser.</p>
           </article>
           <article class="case-tier" id="tier-3">
             <h3 class="heading-sm">Tier 3 · zero bytes out</h3>

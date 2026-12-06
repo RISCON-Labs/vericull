@@ -2737,9 +2737,9 @@ if (process.argv.includes("--python")) {
       const tier2 = textOf9(html.slice(html.indexOf('id="tier-2"'), html.indexOf('id="tier-3"')));
       const deep = textOf9(html.slice(html.indexOf('id="deep-audit-tracks"'), html.indexOf("</table>", html.indexOf('id="deep-audit-table"'))));
       check(lang === "en"
-        ? ["frozen source closed: Core 24 v6.8 and Core 21 Rev 3", "pure-Python engine with the Capstone WASM disassembler", "this source is not closed", "it does not run in this browser"].every((w) => tier2.includes(w)) && !tier2.includes("the frozen source stays closed: Core 24 v6.8, Core 21 Rev 3, DomainRE")
-        : ["동결 소스 비공개: Core 24 v6.8과 Core 21 Rev 3", "순수 Python 엔진과 Capstone WASM 명령어 디코더", "이 소스는 비공개가 아닙니다", "이 브라우저에서 실행하지 않습니다"].every((w) => tier2.includes(w)),
-        `F2 ${rel}: Tier 2 separates closed compiled .wasm (Core 24 v6.8, Core 21 Rev 3), the readable pure-Python + Capstone WASM bundle (DomainRE v0.6.0) and records-only GALENOS`);
+        ? ["frozen source closed: Core 24 v6.8 and Core 21 Rev 3", "pure-Python engine in engine.zip alongside the separately loaded Capstone WASM disassembler", "this source is not closed", "it does not run in this browser"].every((w) => tier2.includes(w)) && !tier2.includes("the frozen source stays closed: Core 24 v6.8, Core 21 Rev 3, DomainRE")
+        : ["동결 소스 비공개: Core 24 v6.8과 Core 21 Rev 3", "순수 Python 엔진을 담은 engine.zip과 별도로 내려받는 Capstone WASM 명령어 디코더", "이 소스는 비공개가 아닙니다", "이 브라우저에서 실행하지 않습니다"].every((w) => tier2.includes(w)) && !tier2.includes("명령어 디코더를 담은 engine.zip"),
+        `F2 ${rel}: Tier 2 separates closed compiled .wasm (Core 24 v6.8, Core 21 Rev 3), the readable pure-Python engine.zip alongside separately loaded Capstone WASM (DomainRE v0.6.0) and records-only GALENOS`);
       check((lang === "en"
           ? ["(C11, C++20, Python and Z3)", "13/13 normal and rigged controls", "identity check on all 20 years", `${pq.rows}-row chain`, `the next ${pq.tail} rows`, pq.at, "0e75fb74"]
           : ["(C11, C++20, Python과 Z3)", "정상·조작 대조 13/13개", "20년 전체 항등식 검사", `체인 ${pq.rows}행`, `이후 ${pq.tail}행`, pq.at, "0e75fb74"]).every((w) => deep.includes(w))
