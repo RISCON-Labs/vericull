@@ -7,7 +7,8 @@ anchor_transparency.py — Triple Public Transparency Anchor Issuer (Phase 19 ·
 Anchors a strictly digest-only canonical JSON attestation root (ZERO secrets, ZERO PII) to:
   1. Sigstore Rekor public transparency log (`dsse` v0.0.1 signed with Vericull publisher Ed25519 key)
   2. Dual RFC 3161 Time-Stamping Authorities (FreeTSA + DigiCert)
-  3. RISCON Seal Log (receipt ID bound to the exact payload SHA-256)
+  3. RISCON 실록 public chain reference (seq + line_sha256 [+ chain_url], bound to the exact payload SHA-256).
+     Sealed v5.0.0 bundles keep their legacy receipt_id reference; new bundles never write receipt_id.
 
 Immediately runs `verify_transparency_anchors.py` offline + tamper negative controls before exiting 0.
 """
@@ -20,6 +21,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -89,6 +91,19 @@ def validate_digest_only_payload(obj: object) -> dict[str, object]:
         if not isinstance(v, str) or not VTA._HEX64.fullmatch(v):
             raise AnchorSchemaError(f"digest field {k!r} must be 64 lowercase hex chars, got {v!r}")
     return obj
+
+
+def validate_silrok_args(seq_raw: object, line_sha256: object, chain_url: object) -> tuple[int, str, str]:
+    """Validate the public 실록 reference BEFORE reading any payload, signing key or making ANY network call."""
+    if not isinstance(seq_raw, str) or not re.fullmatch(r"[1-9][0-9]*", seq_raw):
+        raise AnchorSchemaError(f"--silrok-seq must be a positive integer, got {seq_raw!r}")
+    seq = int(seq_raw)
+    if not isinstance(line_sha256, str) or not VTA._HEX64.fullmatch(line_sha256):
+        raise AnchorSchemaError(f"--silrok-line-sha256 must be 64 lowercase hex chars, got {line_sha256!r}")
+    url_problem = VTA.silrok_chain_url_problem(chain_url)
+    if url_problem is not None:
+        raise AnchorSchemaError(f"--silrok-chain-url {url_problem}, got {chain_url!r}")
+    return seq, line_sha256, chain_url
 
 
 def _load_signing_key(key_path: Path) -> tuple[bytes, bytes, str]:
@@ -215,8 +230,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--payload-json", required=True, help="Path to digest-only canonical JSON payload file")
     ap.add_argument("--out", required=True, help="Output path for transparency-anchors.json")
     ap.add_argument("--signing-key", default=os.path.expanduser("~/.riscon/vericull/signing_key.json"))
-    ap.add_argument("--silrok-receipt", required=True, help="RISCON 실록 receipt ID (S-YYYYMMDD-NNNN) anchoring payload_sha256")
+    ap.add_argument("--silrok-seq", required=True, help="RISCON 실록 public chain sequence number (positive integer) anchoring payload_sha256")
+    ap.add_argument("--silrok-line-sha256", required=True, help="SHA-256 (64 lowercase hex) of that 실록 chain line")
+    ap.add_argument("--silrok-chain-url", default=VTA.SILROK_DEFAULT_CHAIN_URL, help="Public 실록 chain URL (https://)")
     args = ap.parse_args(argv)
+
+    try:
+        silrok_seq, silrok_line_sha, silrok_chain_url = validate_silrok_args(args.silrok_seq, args.silrok_line_sha256, args.silrok_chain_url)
+    except AnchorSchemaError as exc:
+        sys.stderr.write(f"FAIL-CLOSED: ANCHOR_E_SILROK: {exc}\n")
+        return 2
 
     payload_obj = validate_digest_only_payload(VTA._strict_json_loads(Path(args.payload_json).read_bytes()))
     payload_canon = json.dumps(payload_obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False) + "\n"
@@ -245,7 +268,9 @@ def main(argv: list[str] | None = None) -> int:
             },
         },
         "riscon_silrok": {
-            "receipt_id": args.silrok_receipt,
+            "seq": silrok_seq,
+            "line_sha256": silrok_line_sha,
+            "chain_url": silrok_chain_url,
             "anchored_payload_sha256": payload_sha,
         },
     }

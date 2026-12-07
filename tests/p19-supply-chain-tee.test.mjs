@@ -594,3 +594,90 @@ sys.exit(0)
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test("P19-10: S1-7 public 실록 reference {seq, line_sha256, chain_url} accepted, legacy v5.0.0 receipt_id grandfathered, malformed/mixed refused before key/network", () => {
+  const pyCode = `
+import copy, io, json, pathlib, sys, contextlib
+root = pathlib.Path(${JSON.stringify(ROOT)})
+sys.path.insert(0, str(root / "tools"))
+import anchor_transparency as AT
+import verify_transparency_anchors as VTA
+
+anc = json.loads((root / "public/audit/phase19/transparency-anchors.json").read_text())
+sha = anc["payload_sha256"]
+line = "ab" * 32
+
+# Public format accepted, still an unverified external reference
+pub = copy.deepcopy(anc)
+pub["riscon_silrok"] = {"seq": 3123, "line_sha256": line, "chain_url": "https://sillok.risconlabs.com/api/chain", "anchored_payload_sha256": sha}
+r = VTA.verify_anchor_bundle(pub)["riscon_silrok"]
+assert r["verified"] is False and r["status"] == "unverified_external_reference", r
+assert r["seq"] == 3123 and r["line_sha256"] == line and r["chain_url"].startswith("https://") and r["declared_payload_sha256"] == sha
+assert "receipt_id" not in r
+nourl = copy.deepcopy(pub); del nourl["riscon_silrok"]["chain_url"]
+assert VTA.verify_anchor_bundle(nourl)["riscon_silrok"]["chain_url"] == "https://sillok.risconlabs.com/api/chain"
+
+# Legacy sealed v5.0.0 receipt_id format unchanged
+leg = VTA.verify_anchor_bundle(anc)["riscon_silrok"]
+assert leg["receipt_id"] == anc["riscon_silrok"]["receipt_id"] and "seq" not in leg and leg["verified"] is False
+
+# Refusals: invalid seq, invalid line_sha256, bad chain_url, mixed formats, payload mismatch
+bad = []
+for s in (0, -1, "1", True, False, 1.0, None):
+    bad.append(("seq=" + repr(s), {"seq": s, "line_sha256": line, "anchored_payload_sha256": sha}))
+for l in ("AB" * 32, "ab" * 31, "ab" * 32 + "\\n", 123, None):
+    bad.append(("line=" + repr(l), {"seq": 1, "line_sha256": l, "anchored_payload_sha256": sha}))
+BAD_URLS = ("https://", "https:///api/chain", "http://sillok.risconlabs.com/api/chain", "https://sillok.risconlabs.com/api/chain ",
+            " https://sillok.risconlabs.com/api/chain", "https://sillok.risconlabs.com/api /chain", "https://sillok.risconlabs.com/api/chain\\n",
+            "https://sillok.risconlabs.com\\t/api/chain", "https://:443/api/chain", "https://sillok.risconlabs.com:99999/api/chain", "", 7, None)
+for u in BAD_URLS:
+    bad.append(("chain_url=" + repr(u), {"seq": 1, "line_sha256": line, "chain_url": u, "anchored_payload_sha256": sha}))
+bad.append(("public extra key", {"seq": 1, "line_sha256": line, "anchored_payload_sha256": sha, "extra": "x"}))
+bad.append(("public extra key + url", {"seq": 1, "line_sha256": line, "chain_url": "https://sillok.risconlabs.com/api/chain", "anchored_payload_sha256": sha, "note": "x"}))
+bad.append(("legacy chain_url", {"receipt_id": "S-20261126-0567", "chain_url": "https://sillok.risconlabs.com/api/chain", "anchored_payload_sha256": sha}))
+bad.append(("legacy extra key", {"receipt_id": "S-20261126-0567", "extra": "x", "anchored_payload_sha256": sha}))
+bad.append(("legacy missing payload sha", {"receipt_id": "S-20261126-0567"}))
+bad.append(("mixed", {"seq": 1, "line_sha256": line, "receipt_id": "S-20261126-0567", "anchored_payload_sha256": sha}))
+bad.append(("mixed line only", {"line_sha256": line, "receipt_id": "S-20261126-0567", "anchored_payload_sha256": sha}))
+bad.append(("seq only", {"seq": 1, "anchored_payload_sha256": sha}))
+bad.append(("empty", {"anchored_payload_sha256": sha}))
+bad.append(("payload mismatch", {"seq": 1, "line_sha256": line, "anchored_payload_sha256": "0" * 64}))
+for label, ref in bad:
+    # helper AND the full bundle verifier (Rekor + both TSAs verify, so the refusal must come from the 실록 reference)
+    try:
+        VTA.verify_silrok_reference(copy.deepcopy(ref), sha)
+        raise AssertionError("helper accepted " + label)
+    except VTA.AnchorVerifyError as exc:
+        assert exc.code == "ANCHOR_E_SILROK", (label, exc.code)
+    m = copy.deepcopy(anc); m["riscon_silrok"] = copy.deepcopy(ref)
+    try:
+        VTA.verify_anchor_bundle(m)
+        raise AssertionError("verify_anchor_bundle accepted " + label)
+    except VTA.AnchorVerifyError as exc:
+        assert exc.code == "ANCHOR_E_SILROK", (label, exc.code, str(exc))
+assert len(bad) >= 35, len(bad)
+
+# anchor_transparency.py refuses bad --silrok-seq / --silrok-line-sha256 before payload, key or network access
+def _boom(*a, **k):
+    raise AssertionError("key/network touched before silrok validation")
+AT._load_signing_key = AT.submit_rekor_dsse = AT.fetch_rfc3161_tsr = _boom
+AT.VTA._strict_json_loads = _boom
+for seq_arg, line_arg in (("0", line), ("-1", line), ("abc", line), ("01", line), ("1", "AB" * 32), ("1", "ab" * 31)):
+    err = io.StringIO()
+    with contextlib.redirect_stderr(err):
+        rc = AT.main(["--payload-json", "/nonexistent/payload.json", "--out", "/nonexistent/out.json", "--signing-key", "/nonexistent/key.json",
+                      "--silrok-seq", seq_arg, "--silrok-line-sha256", line_arg])
+    assert rc == 2 and "ANCHOR_E_SILROK" in err.getvalue(), (seq_arg, line_arg, rc, err.getvalue())
+for url_arg in ("https://", "https:///api/chain", "http://sillok.risconlabs.com/api/chain", "https://sillok.risconlabs.com/api/chain ",
+                " https://sillok.risconlabs.com/api/chain", "https://sillok.risconlabs.com/api /chain", ""):
+    err = io.StringIO()
+    with contextlib.redirect_stderr(err):
+        rc = AT.main(["--payload-json", "/nonexistent/payload.json", "--out", "/nonexistent/out.json", "--signing-key", "/nonexistent/key.json",
+                      "--silrok-seq", "1", "--silrok-line-sha256", line, "--silrok-chain-url", url_arg])
+    assert rc == 2 and "ANCHOR_E_SILROK" in err.getvalue(), (url_arg, rc, err.getvalue())
+assert AT.validate_silrok_args("3123", line, "https://sillok.risconlabs.com/api/chain") == (3123, line, "https://sillok.risconlabs.com/api/chain")
+print("P19-10 OK")
+`;
+  const out = runPy(["-c", pyCode]);
+  assert.match(out, /P19-10 OK/);
+});

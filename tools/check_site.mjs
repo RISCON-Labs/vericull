@@ -3165,15 +3165,58 @@ if (process.argv.includes("--python")) {
       "S1-6 DomainRE: the evidence file holds 112 held-out programs, 18 intervals all above 0, the FunProbe with_eh_frame crash (0/56 ran) and the engine.zip it measured");
   }
 
-  // S1-7 leaks: no internal Sillok receipt numbers, local paths or handoff paths on any page or new public file.
+  // S1-7 leaks: no internal Sillok receipt numbers, local paths or handoff paths in ANY textual file under public/.
+  // The only exceptions are the two sealed v5.0.0 Phase 19 files, which are grandfathered bit-for-bit by SHA-256
+  // (they are covered by the v5 assurance manifest and must not be rewritten). Future bundles use the public
+  // Sillok reference format {seq, line_sha256, chain_url} instead of a receipt number.
   {
+    const S17_GRANDFATHER = {
+      "audit/phase19/transparency-anchors.json": "cdfa808f8b7f030959c3174a713d4c9557821b0ab204b3c78c4985e034ff04ca",
+      "audit/phase19-supply-chain-tee-report.json": "561b9be6c119afd8970cc3291a4b1a567b365b1e8a2f430655e6420b83c84879",
+    };
+    const S17_V5_MANIFEST = ["audit/v5-assurance-manifest.json", "aa5fd38a320dcd314dbfd133c4c15d3b772b155a06d33ad2d37b0a4814068717"];
+    const S17_LEAK = /S-\d{8}-\d{4,}|\/Users\/|\/Volumes\/|handoff\//;
+    // Binary files are skipped by extension OR by a NUL byte; every other file under public/ is scanned as UTF-8.
+    const S17_BINARY_EXT = /\.(woff2|woff|ttf|otf|eot|png|jpe?g|gif|ico|webp|avif|wasm|zip|gz|tgz|tar|bz2|xz|zst|br|dylib|so|dll|exe|pdf|bin|elf|o|a)$/i;
     const files = [];
     const walk9 = (dir) => { for (const name of readdirSync(dir)) { const full = join(dir, name); if (statSync(full).isDirectory()) walk9(full); else files.push(full); } };
     walk9(PUB);
-    const textual = files.filter((f) => /\.(html|json|js|mjs|txt|xml|md)$/.test(f) && !f.includes("/domainre/engine/pyodide/") && !f.includes("/domainre/engine/capstone/"));
-    const scope = textual.filter((f) => f.endsWith(".html") || /\/public\/(cases|domainre\/evidence|domainre\/samples|scripts)\//.test(f) || f.endsWith("/domainre/engine/manifest.json"));
-    const hits = scope.filter((f) => /S-20\d{6}-\d+|\/Users\/|\/Volumes\/|handoff\//.test(readFileSync(f, "utf8")));
-    check(scope.length > 60 && hits.length === 0, `S1-7 leaks: 0 Sillok receipt numbers (S-…), /Users/, /Volumes/ or handoff/ paths across ${scope.length} pages and /cases/, /domainre/ and /scripts/ files${hits.length ? ` (found in ${hits.map((f) => f.slice(PUB.length + 1)).join(", ")})` : ""}`);
+    const relOf = (f) => f.slice(PUB.length + 1).split("\\").join("/");
+    // Only the two vendored runtime trees are excluded, by anchored relative prefix (a rename elsewhere cannot hide a file).
+    const vendored = (rel) => rel.startsWith("domainre/engine/pyodide/") || rel.startsWith("domainre/engine/capstone/");
+    const textual = [];
+    let binarySkipped = 0;
+    for (const f of files) {
+      const rel = relOf(f);
+      if (vendored(rel)) continue;
+      if (S17_BINARY_EXT.test(rel)) { binarySkipped += 1; continue; }
+      const buf = readFileSync(f);
+      if (buf.includes(0)) { binarySkipped += 1; continue; }
+      textual.push({ f, rel, text: buf.toString("utf8") });
+    }
+    const scope = textual.filter((t) => !Object.hasOwn(S17_GRANDFATHER, t.rel));
+    const hits = scope.filter((t) => S17_LEAK.test(t.text)).map((t) => t.rel);
+    const S17_COVERS = ["html", "cases/", "domainre/", "scripts/", "data/", "audit/", "verify/", "styles/", "_headers"];
+    const missing = S17_COVERS.filter((p) => !scope.some((t) => (p === "html" ? t.rel.endsWith(".html") : p === "_headers" ? t.rel === "_headers" : t.rel.startsWith(p))));
+    check(scope.length >= 190 && scope.length === textual.length - Object.keys(S17_GRANDFATHER).length && missing.length === 0 && hits.length === 0,
+      `S1-7 leaks (full public/): 0 Sillok receipt numbers (S-YYYYMMDD-NNNN), /Users/, /Volumes/ or handoff/ paths across all ${scope.length} non-binary UTF-8 files in public/ (any extension, incl. every page, /cases/, /domainre/, /scripts/, /data/, /audit/, /verify/, /styles/ and _headers), ${binarySkipped} binary files skipped, only domainre/engine/pyodide/ and domainre/engine/capstone/ excluded, ${Object.keys(S17_GRANDFATHER).length} sealed v5.0.0 files grandfathered${missing.length ? ` (coverage missing: ${missing.join(", ")})` : ""}${hits.length ? ` (found in ${hits.join(", ")})` : ""}`);
+    const pinProblems = [];
+    for (const [rel, want] of Object.entries(S17_GRANDFATHER)) {
+      const full = join(PUB, rel);
+      if (!existsSync(full)) { pinProblems.push(`${rel} missing`); continue; }
+      const buf = readFileSync(full);
+      const text = buf.toString("utf8");
+      if (sha256(buf) !== want) pinProblems.push(`${rel} sha256 drift`);
+      if (/\/Users\/|\/Volumes\/|handoff\//.test(text)) pinProblems.push(`${rel} has a local or handoff path`);
+      const receipts = text.match(/S-\d{8}-\d{4,}/g) || [];
+      if (!(receipts.length === 1 && receipts[0] === "S-20261126-0567")) pinProblems.push(`${rel} receipt matches ${JSON.stringify(receipts)}`);
+    }
+    {
+      const full = join(PUB, S17_V5_MANIFEST[0]);
+      if (!existsSync(full) || sha256(readFileSync(full)) !== S17_V5_MANIFEST[1]) pinProblems.push(`${S17_V5_MANIFEST[0]} sha256 drift`);
+    }
+    check(pinProblems.length === 0,
+      `S1-7 sealed v5.0.0 grandfather pin: exactly 2 Phase 19 files (transparency-anchors.json cdfa808f…, phase19-supply-chain-tee-report.json 561b9be6…) are byte-identical, hold 0 local/handoff paths and exactly one legacy receipt ["S-20261126-0567"]; v5-assurance-manifest.json is aa5fd38a…${pinProblems.length ? ` (${pinProblems.join("; ")})` : ""}`);
   }
 
   // S1-8 Korean font subset: the new scripts that print Korean.

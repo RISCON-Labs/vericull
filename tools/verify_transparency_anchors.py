@@ -23,6 +23,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import urllib.parse
 
 HERE = Path(__file__).resolve().parent
 TRUST_DIR = HERE / "trust"
@@ -394,6 +395,112 @@ def verify_tsa_anchor(
         }
 
 
+SILROK_DEFAULT_CHAIN_URL = "https://sillok.risconlabs.com/api/chain"
+_SILROK_LEGACY_RECEIPT = re.compile(r"^S-\d{8}-\d{4,}$")
+_SILROK_PUBLIC_NOTE = (
+    "Public Sillok chain reference (seq + line_sha256) only; no embedded cryptographic inclusion proof is present in the "
+    "public bundle. Public offline cryptographic verification covers Rekor, FreeTSA, and DigiCert."
+)
+_SILROK_LEGACY_NOTE = (
+    "Local operator seal log reference only; no embedded cryptographic inclusion proof is present in the public bundle. "
+    "Public offline cryptographic verification covers Rekor, FreeTSA, and DigiCert."
+)
+
+
+_SILROK_PUBLIC_KEYS_REQUIRED = frozenset({"seq", "line_sha256", "anchored_payload_sha256"})
+_SILROK_PUBLIC_KEYS_ALLOWED = _SILROK_PUBLIC_KEYS_REQUIRED | {"chain_url"}
+_SILROK_LEGACY_KEYS = frozenset({"receipt_id", "anchored_payload_sha256"})
+
+
+def silrok_chain_url_problem(chain_url: object) -> str | None:
+    """Return why chain_url is not a strict https URL with a real host, or None if it is acceptable.
+
+    Shared by verify_transparency_anchors.py and anchor_transparency.py so both refuse the same URLs
+    (bare "https://", "https:///path", "http://...", whitespace / control characters, unparseable ports).
+    """
+    if not isinstance(chain_url, str) or not chain_url:
+        return "must be a non-empty string"
+    if any(c.isspace() or ord(c) < 0x20 or ord(c) == 0x7F for c in chain_url):
+        return "must not contain whitespace or control characters"
+    try:
+        parts = urllib.parse.urlsplit(chain_url)
+        _ = parts.port  # raises ValueError on a malformed port
+    except ValueError as exc:
+        return f"is not a parseable URL ({exc})"
+    if parts.scheme != "https":
+        return "scheme must be https"
+    if not parts.netloc or not parts.hostname:
+        return "must have a non-empty host"
+    if parts.username is not None or parts.password is not None:
+        return "must not carry userinfo"
+    return None
+
+
+def verify_silrok_reference(silrok: object, payload_sha: str) -> dict[str, object]:
+    """Validate the RISCON 실록 reference in an anchor bundle.
+
+    Two formats are accepted and they may not be mixed:
+      * public (preferred for new bundles): exactly {seq, line_sha256, anchored_payload_sha256} plus optional chain_url;
+      * legacy (grandfathered sealed v5.0.0 bundles): exactly {receipt_id, anchored_payload_sha256}.
+    Any other key (including chain_url on the legacy format) is refused. Either way the reference stays an
+    unverified external reference.
+    """
+    if not isinstance(silrok, dict):
+        raise AnchorVerifyError("ANCHOR_E_SILROK", "missing RISCON 실록 reference object")
+    has_public = "seq" in silrok or "line_sha256" in silrok
+    has_legacy = "receipt_id" in silrok
+    if has_public and has_legacy:
+        raise AnchorVerifyError("ANCHOR_E_SILROK", "mixed RISCON 실록 formats: seq/line_sha256 together with receipt_id")
+    if not has_public and not has_legacy:
+        raise AnchorVerifyError("ANCHOR_E_SILROK", "RISCON 실록 reference has neither seq/line_sha256 nor receipt_id")
+    keys = set(silrok.keys())
+    if has_public:
+        if not (_SILROK_PUBLIC_KEYS_REQUIRED <= keys <= _SILROK_PUBLIC_KEYS_ALLOWED):
+            raise AnchorVerifyError(
+                "ANCHOR_E_SILROK",
+                f"RISCON 실록 public reference keys {sorted(map(str, keys))!r} must be {sorted(_SILROK_PUBLIC_KEYS_REQUIRED)!r} plus optional 'chain_url'",
+            )
+    elif keys != _SILROK_LEGACY_KEYS:
+        raise AnchorVerifyError(
+            "ANCHOR_E_SILROK",
+            f"RISCON 실록 legacy reference keys {sorted(map(str, keys))!r} must be exactly {sorted(_SILROK_LEGACY_KEYS)!r}",
+        )
+    if silrok.get("anchored_payload_sha256") != payload_sha:
+        raise AnchorVerifyError("ANCHOR_E_SILROK", "RISCON 실록 anchored_payload_sha256 mismatch")
+
+    if has_public:
+        seq = silrok.get("seq")
+        if not (type(seq) is int and seq > 0):
+            raise AnchorVerifyError("ANCHOR_E_SILROK", f"invalid RISCON 실록 seq {seq!r} (must be a positive integer)")
+        line_sha = silrok.get("line_sha256")
+        if not (isinstance(line_sha, str) and _HEX64.fullmatch(line_sha)):
+            raise AnchorVerifyError("ANCHOR_E_SILROK", f"invalid RISCON 실록 line_sha256 {line_sha!r} (must be 64 lowercase hex)")
+        chain_url = silrok.get("chain_url", SILROK_DEFAULT_CHAIN_URL)
+        url_problem = silrok_chain_url_problem(chain_url)
+        if url_problem is not None:
+            raise AnchorVerifyError("ANCHOR_E_SILROK", f"invalid RISCON 실록 chain_url {chain_url!r} ({url_problem})")
+        return {
+            "verified": False,
+            "status": "unverified_external_reference",
+            "seq": seq,
+            "line_sha256": line_sha,
+            "chain_url": chain_url,
+            "declared_payload_sha256": payload_sha,
+            "note": _SILROK_PUBLIC_NOTE,
+        }
+
+    receipt_id = silrok.get("receipt_id")
+    if not (isinstance(receipt_id, str) and _SILROK_LEGACY_RECEIPT.fullmatch(receipt_id)):
+        raise AnchorVerifyError("ANCHOR_E_SILROK", f"invalid RISCON 실록 receipt_id {receipt_id!r}")
+    return {
+        "verified": False,
+        "status": "unverified_external_reference",
+        "receipt_id": receipt_id,
+        "declared_payload_sha256": payload_sha,
+        "note": _SILROK_LEGACY_NOTE,
+    }
+
+
 def verify_anchor_bundle(
     bundle: dict[str, object],
     *,
@@ -436,12 +543,7 @@ def verify_anchor_bundle(
         trust_paths["digicert_trusted_root_g4.pem"],
     )
 
-    silrok = bundle.get("riscon_silrok") if isinstance(bundle.get("riscon_silrok"), dict) else {}
-    receipt_id = str(silrok.get("receipt_id") or "")
-    if not re.fullmatch(r"S-\d{8}-\d{4,}", receipt_id):
-        raise AnchorVerifyError("ANCHOR_E_SILROK", f"invalid RISCON 실록 receipt_id {receipt_id!r}")
-    if silrok.get("anchored_payload_sha256") != payload_sha:
-        raise AnchorVerifyError("ANCHOR_E_SILROK", "RISCON 실록 anchored_payload_sha256 mismatch")
+    silrok_res = verify_silrok_reference(bundle.get("riscon_silrok"), payload_sha)
 
     return {
         "verified": True,
@@ -453,13 +555,7 @@ def verify_anchor_bundle(
         "payload_sha256": payload_sha,
         "rekor": rekor_res,
         "rfc3161_tsa": {"freetsa": freetsa_res, "digicert": digicert_res},
-        "riscon_silrok": {
-            "verified": False,
-            "status": "unverified_external_reference",
-            "receipt_id": receipt_id,
-            "declared_payload_sha256": payload_sha,
-            "note": "Local operator seal log reference only; no embedded cryptographic inclusion proof is present in the public bundle. Public offline cryptographic verification covers Rekor, FreeTSA, and DigiCert.",
-        },
+        "riscon_silrok": silrok_res,
     }
 
 
