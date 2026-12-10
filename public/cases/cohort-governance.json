@@ -1,0 +1,149 @@
+{
+  "schema": "vericull.cohort-governance.v1",
+  "updated_utc": "2026-12-10T14:15Z",
+  "scope_notice": "Data-handling governance, pre-read holdout sealing, and aggregate-only audit trail for approved external neurodegeneration cohorts under GALENOS. Data access approval is permission to access data, not endorsement, certification, or evaluation of results. Zero participant-level records, zero subject IDs, zero cells with n < 10, and zero model weights are published.",
+  "wallet_gate_boundary": {
+    "bio_dna_vein_used": false,
+    "neural_bci_used": false,
+    "reason": "OASIS-3 and ADNI tabular releases contain neither EEG nor vascular-vein scans, and both Data Use Agreements prohibit redistribution and re-identification. Neither cohort is used as input, demonstration data, or test vectors for Sillok wallet biometric or neural gates."
+  },
+  "governance_ledger": {
+    "schema_version": "riscon-galenos-dua-governance-v1.0",
+    "file_name": "DATASET_GOVERNANCE.json",
+    "file_sha256": "c559990be75ceb204dcd3a06dcc416dcb49da7d8dbde01020b544ab6a8e3a174",
+    "redistribution_prohibited": true,
+    "public_ai_input_prohibited": true,
+    "commercial_use_allowed": false,
+    "commercial_model_weights_allowed": false,
+    "reidentification_and_facial_reconstruction_prohibited": true,
+    "raw_multi_tb_imaging_bulk_downloaded": false,
+    "avid_30day_pre_pub_review_if_av45_av1451_pet_used": true
+  },
+  "cohorts": [
+    {
+      "cohort_id": "oasis3",
+      "name": "OASIS-3",
+      "access_basis": "Used under the OASIS Data Use Agreement Terms July 2025",
+      "acquired_date_kst": "2026-12-08",
+      "files_verified": 40,
+      "files_total": 40,
+      "total_bytes": 69722117,
+      "cataloged_subjects": 1378,
+      "holdout_v2_sealed_subjects": 273,
+      "holdout_v2_dev_subjects": 1105,
+      "raw_imaging_bulk_downloaded": false,
+      "evaluation": {
+        "date_kst": "2026-12-08",
+        "task": "External cross-sectional CDR classification (frozen OASIS-2 model, zero retraining)",
+        "subjects_n": 1236,
+        "visits_n": 2305,
+        "uses_pet_av45_av1451": false,
+        "auroc": 0.7228,
+        "auroc_ci95": [0.6929, 0.7537],
+        "ece": 0.4678,
+        "brier": 0.3779,
+        "integrity_gate": "11/11",
+        "raw_id_leaks": 0,
+        "verdict": "HOLD",
+        "verdict_note": "Rank transfer observed, but probability calibration degraded (ECE 0.4678, Brier 0.3779); clinical use held."
+      },
+      "attribution": {
+        "acknowledgment_verbatim": "Data were provided in part by OASIS: OASIS-3: Longitudinal Multimodal Neuroimaging: Principal Investigators: T. Benzinger, D. Marcus, J. Morris; NIH P30 AG066444, P50 AG00561, P30 NS09857781, P01 AG026276, P01 AG003991, R01 AG043434, UL1 TR000448, R01 EB009352. AV-45 doses were provided by Avid Radiopharmaceuticals, a wholly owned subsidiary of Eli Lilly.",
+        "citation_doi": "https://doi.org/10.1101/2019.12.13.19014902",
+        "pet_note": "Neither AV45 nor AV1451 PET data was used in the 2026-12-08 evaluation."
+      }
+    },
+    {
+      "cohort_id": "adni",
+      "name": "ADNI",
+      "access_basis": "Access approved on 2026-12-09 (USC LONI IDA; full unrestricted academic access confirmed 2026-12-10)",
+      "approved_date_kst": "2026-12-09",
+      "download_date_kst": "2026-12-09",
+      "files_verified": 75,
+      "files_total": 75,
+      "file_breakdown": {
+        "tabular_csv": 57,
+        "data_dictionaries": 3,
+        "methods_pdfs": 15
+      },
+      "total_bytes": 712748509,
+      "sha256_manifest_digest": "64d15a776ae868a5ccb103fe4dee91c8d4f64b456d097084e921f306703938c6",
+      "cataloged_subjects": 5207,
+      "holdout_v2_non_cdr_sealed_subjects": 1573,
+      "holdout_v2_non_cdr_dev_subjects": 3634,
+      "raw_imaging_bulk_downloaded": false,
+      "evaluation": {
+        "date_kst": "2026-12-09",
+        "attempt": 1,
+        "task": "External conversion survival model v3.4 (one-shot independent non-author grade)",
+        "subjects_n": 2250,
+        "events_n": 812,
+        "uses_pet_csf": false,
+        "raw_ids_exported": false,
+        "harrell_c": 0.754174,
+        "baseline_cox_l2_c": 0.761361,
+        "delta_c": -0.007187,
+        "delta_c_ci95": [-0.015416, 0.000994],
+        "ibs": 0.120191,
+        "ibs_threshold": 0.121031,
+        "ece_36m": 0.048598,
+        "ece_36m_threshold": 0.05,
+        "outperformed_baselines": "5/6 (CatBoost, RSF, DeepSurv, XGBoost, LightGBM)",
+        "verdict": "MISS",
+        "sample_consumed": true,
+        "verdict_note": "Calibration criteria met (IBS 0.120191 <= 0.121031, 36m ECE 0.048598 <= 0.05) and 5 of 6 baselines exceeded, but primary C1 criterion missed Cox L2 by -0.007187. Sample marked consumed; miss kept on record."
+      },
+      "attribution": {
+        "acknowledgment_verbatim": "Data used in preparation of this summary were obtained from the Alzheimer's Disease Neuroimaging Initiative (ADNI) database (adni.loni.usc.edu, download date: 2026-12-09). As such, the investigators within the ADNI contributed to the design and implementation of ADNI and/or provided data but did not participate in the analysis or writing of this report.",
+        "funding_verbatim": "Data collection and sharing for the Alzheimer's Disease Neuroimaging Initiative (ADNI) is funded by the National Institute on Aging (National Institutes of Health Grant U19AG024904). The grantee organization is the Northern California Institute for Research and Education.",
+        "manuscript_note": "Full-length academic manuscripts require prior review by the ADNI Data and Publications Committee (DPC) and the full ADNI DUA funding acknowledgment."
+      }
+    }
+  ],
+  "sillok_anchors": [
+    {
+      "role": "sample_ledger_v1_preread_lock",
+      "seq": 3878,
+      "ts_utc": "2026-12-10T12:38:45Z",
+      "kind": "SNAPSHOT",
+      "line_sha256": "4b966d339f70cb7dcfe8baeacbc8edf5c6894cdd44e2a04a38fd46826b1806fb",
+      "artifact_name": "sample_ledger_v1.json",
+      "artifact_sha256": "5c7ae1e354293f48dfca3803abb15261ce780310d6433c802804681277adee62",
+      "artifact_bytes": 10700648,
+      "chain_url": "https://sillok.risconlabs.com/api/chain"
+    },
+    {
+      "role": "sample_ledger_v2_preread_lock",
+      "seq": 3881,
+      "ts_utc": "2026-12-10T12:43:31Z",
+      "kind": "SNAPSHOT",
+      "line_sha256": "54cd8c2f56a7de470e205d6858c461044b9fe2ae61ba7a3d9120fbfc04bf0ce7",
+      "artifact_name": "sample_ledger_v2.json",
+      "artifact_sha256": "6e1cbe316df6463ea659ee12032b64f1f5d5ccbb7b31e893c9b269527d901582",
+      "artifact_bytes": 12261761,
+      "chain_url": "https://sillok.risconlabs.com/api/chain"
+    },
+    {
+      "role": "publication_conditions_checklist",
+      "seq": 3884,
+      "ts_utc": "2026-12-10T12:49:13Z",
+      "kind": "REPORT",
+      "line_sha256": "9b04656e052aba7e532529b131e6483e5f5dda555775de306c78820d0ed80fbb",
+      "artifact_name": "PUBLISH-CONDITIONS.md",
+      "artifact_sha256": "21b1123d10832c1166b4dd9f44f053551939a899b65687d10b5a389418dcab9e",
+      "artifact_bytes": 5785,
+      "chain_url": "https://sillok.risconlabs.com/api/chain"
+    },
+    {
+      "role": "adni_attempt1_miss_grade",
+      "seq": 3697,
+      "ts_utc": "2026-12-09T04:29:59Z",
+      "kind": "RESOLUTION",
+      "line_sha256": "93632214976dcd69aab314877d740a7484505ce19625d1000323eca32d2a4a82",
+      "artifact_name": "fable52_standalone_r3_grade.txt",
+      "artifact_sha256": "e81b838670f33ca0179088e6df2a9380bbc51a22046eff7b867b161429aa110a",
+      "artifact_bytes": 2159,
+      "chain_url": "https://sillok.risconlabs.com/api/chain"
+    }
+  ]
+}

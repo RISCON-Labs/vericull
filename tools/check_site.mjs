@@ -3226,6 +3226,45 @@ if (process.argv.includes("--python")) {
   }
   check(sha256(readFileSync(join(PUB, "scripts/wstiger-pit-gatekeeper-lab.js"))) === "91d14bbcff1aa9a63f83af9eff929c23cbe9f4fc310075569de8364fec3f420c",
     "S1-8 wstiger-pit-gatekeeper-lab.js is byte-for-byte unchanged (91d14bbc…)");
+
+  // S1-9 approved external cohort governance (OASIS-3 & ADNI): public Sillok anchors, verbatim DUA attributions,
+  // wallet non-use boundary, kept HOLD/MISS verdicts, and zero forbidden endorsement wording.
+  {
+    const cg = JSON.parse(read("cases/cohort-governance.json"));
+    const seqs = (cg.sillok_anchors || []).map((a) => a.seq);
+    const has4Anchors = JSON.stringify(seqs) === JSON.stringify([3878, 3881, 3884, 3697])
+      && cg.sillok_anchors.every((a) => /^[0-9a-f]{64}$/.test(a.line_sha256) && /^[0-9a-f]{64}$/.test(a.artifact_sha256) && a.chain_url === "https://sillok.risconlabs.com/api/chain");
+    const gov = cg.governance_ledger || {};
+    const wb = cg.wallet_gate_boundary || {};
+    check(
+      cg.schema === "vericull.cohort-governance.v1" && has4Anchors
+        && gov.redistribution_prohibited === true && gov.public_ai_input_prohibited === true
+        && gov.commercial_model_weights_allowed === false && gov.raw_multi_tb_imaging_bulk_downloaded === false
+        && wb.bio_dna_vein_used === false && wb.neural_bci_used === false,
+      "S1-9 cohort-governance.json: schema v1, 4 public Sillok seq+line_sha256 anchors (3878/3881/3884/3697), DUA flags pinned, and bio_dna_vein/neural_bci non-use recorded"
+    );
+    const FORBIDDEN_COHORT = /인증|제휴|파트너|공식\s*협력|ADNI가\s*검증|ADNI[·,\s]+OASIS-3로\s*검증|의료\s*등급|생체\s*인증/i;
+    for (const [lang, rel] of [["en", "cases/index.html"], ["ko", "ko/cases/index.html"]]) {
+      const html = read(rel);
+      const band = (html.match(/<section class="dom-band" id="cohort-governance"[\s\S]*?<\/section>/) || ["", ""])[0];
+      const gal = (html.match(/<article class="case-card" id="case-galenos">([\s\S]*?)<\/article>/) || ["", ""])[1];
+      const bandText = textOf9(band);
+      const galText = textOf9(gal);
+      const requiredTokens = [
+        "40/40", "69,722,117", "1,378", "273", "1,105", "0.7228", "0.4678", "HOLD",
+        "75/75", "712,748,509", "5,207", "1,573", "3,634", "0.754174", "0.761361", "MISS",
+        "bio_dna_vein", "neural_bci", "/cases/cohort-governance.json", "sillok.risconlabs.com/api/chain",
+        "P30 AG066444", "https://doi.org/10.1101/2019.12.13.19014902",
+        "U19AG024904", "download date: 2026-12-09", "did not participate in the analysis or writing",
+        ...cg.sillok_anchors.map((a) => a.line_sha256),
+      ];
+      check(
+        band.length > 0 && requiredTokens.every((tok) => band.includes(tok))
+          && !FORBIDDEN_COHORT.test(bandText) && !FORBIDDEN_COHORT.test(galText),
+        `S1-9 ${rel}: approved cohort governance band renders OASIS-3/ADNI metrics, HOLD/MISS verdicts, 4 public Sillok line_sha256 hashes, verbatim DUA attributions, wallet gate non-use, and 0 forbidden endorsement terms`
+      );
+    }
+  }
 }
 
 

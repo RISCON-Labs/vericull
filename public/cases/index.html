@@ -127,7 +127,7 @@
         <p class="eyebrow">VERICULL · AI INCIDENT SECURITY · <span class="ember-inline">SOFTWARE, COMPANY AND DATA</span></p>
         <h1 class="subpage-title" id="cases-title">Security by business: what each RISCON line has to be able to prove.</h1>
         <p class="serif-lead">Vericull is security for AI incidents. RISCON Labs works where a wrong answer costs most: law, defence and national security, semiconductors and design, medicine, finance, personal data. Each business below rests on a promise that holds only if something can be proved. This page names the promise, what has to be provable, the check that covers it, and how far that check is built.</p>
-        <p class="body-sm mt-8 case-toc" id="cases-toc">On this page: <a href="#case-tiers">tiered openness</a> · <a href="#wstiger-kernel-lab">WebAssembly kernels</a> · <a href="#case-receipts">receipt re-verification</a> · <a href="#case-galenos">GALENOS</a> · <a href="#case-sillok">Sillok</a> · <a href="#case-simul">SIMUL</a> · <a href="#external-triage">external triage ledger</a> · <a href="#deep-audit-tracks">deep audit tracks</a></p>
+        <p class="body-sm mt-8 case-toc" id="cases-toc">On this page: <a href="#case-tiers">tiered openness</a> · <a href="#wstiger-kernel-lab">WebAssembly kernels</a> · <a href="#case-receipts">receipt re-verification</a> · <a href="#case-galenos">GALENOS</a> · <a href="#cohort-governance">approved cohort governance</a> · <a href="#case-sillok">Sillok</a> · <a href="#case-simul">SIMUL</a> · <a href="#external-triage">external triage ledger</a> · <a href="#deep-audit-tracks">deep audit tracks</a></p>
         <p class="body-sm mt-8" id="cases-count">12 businesses: 5 with a published record, 7 with a check in the suite, 0 defined and not yet built. For those 0, what is listed is what has to be built, not what exists.</p>
       </div>
     </section>
@@ -489,9 +489,11 @@
               <li>Data held under Vericull: the PhysioNet credential was applied for on 2026-11-23 and awaits final review. Models, features, thresholds and HOLD rules were locked by SHA-256 before any full MIMIC-IV access, with a 2,000-sample patient-clustered bootstrap planned. Raw data stays in a git-ignored folder (0 tracked files) and is never copied into a site.</li>
               <li>Status NOT_CLEARED_DRY_LAB_ONLY: 0 prospective IRB trials, 0 external CRO runs, no physician sign-off, and every SOTA column stays not_met. D5 means independent blind checks of specification, replay and cohort, not clinical or commercial clearance.</li>
               <li>Unfavourable results kept: omics11_63 (IPF lung transcriptome) stays D4/L5 after 3 blind D5 misses; the C11 kernel keeps a 24-hour blind miss (1,413/1,419, pk 394/400) next to its D5 pass; ecg11_36 kept a first-attempt miss before its second cohort passed; 4 files drifted from the signed release and wait for re-signing.</li>
+              <li>Approved external cohort handling: tabular files used under the OASIS-3 Data Use Agreement (2026-12-08, 40/40 files SHA-256 matched) and ADNI access approved on 2026-12-09 (75/75 files SHA-256 matched) carry machine-readable DUA tags, pre-read per-subject holdout locks, aggregate-only exports (0 raw IDs), and kept HOLD/MISS verdicts (OASIS-3 AUROC 0.7228, ECE 0.4678; ADNI Attempt #1 Harrell C 0.754174 vs Cox L2 0.761361). Neither cohort is used in Sillok wallet bio_dna_vein or neural_bci gates.</li>
             </ul></dd>
             <dt>Covered by</dt><dd>Vericull audit gates M1-M5 and G1-G4 on the 14 live solvers (solver-free AST isolation, patient isolation, KR/EN MFDS DUR parity, oracle-copy and constant-collapse rejection, output_hash replay), a five-site federated Merkle root, and Sigstore Rekor, FreeTSA, DigiCert RFC 3161 and Sillok anchors.</dd>
           </dl>
+          <p class="case-lab-jump"><a href="#cohort-governance">Read the OASIS-3 & ADNI approved cohort handling record, Sillok hashes, and DUA attributions →</a></p>
         </article>
         <article class="case-card" id="case-apostolus">
           <p class="case-chips"><span class="case-field">Health research</span><span class="case-chip">Data</span><span class="case-chip">Software</span><span class="case-state case-state-suite">In the suite</span></p>
@@ -566,6 +568,45 @@
             <dt>Covered by</dt><dd>Fail-closed factory gates (minority share, exact copies, nearest-record distance, membership inference, attribute margin), the Seatbelt OS profile, and the digest-only HSM signing receipt.</dd>
           </dl>
         </article>
+      </div>
+    </section>
+
+    <section class="dom-band" id="cohort-governance" aria-labelledby="cohort-governance-title">
+      <div class="wrap">
+        <p class="eyebrow">GALENOS · VERICULL · APPROVED EXTERNAL COHORT GOVERNANCE · <span class="ember-inline">PRE-READ LOCK · AGGREGATE ONLY · HOLD/MISS KEPT</span></p>
+        <h2 class="heading" id="cohort-governance-title">Approved external cohort handling, pre-read holdout sealing, and kept HOLD/MISS verdicts (OASIS-3 & ADNI)</h2>
+        <p class="body-sm mt-8" id="cohort-governance-intro">This record documents data-handling governance and audit provenance for tabular files used under the OASIS-3 Data Use Agreement (2026-12-08) and ADNI access approved on 2026-12-09. Data access approval states permission to use data, not endorsement or evaluation of results. Zero participant-level rows, zero subject IDs, zero cells with n &lt; 10, zero raw imaging, and zero model weights are published. Both Data Use Agreements are pinned as machine-readable constraints (<code>redistribution_prohibited</code>, <code>public_ai_input_prohibited</code>, <code>commercial_model_weights_allowed: false</code>, OASIS-3 re-identification and facial-reconstruction ban, and 30-day prior Avid review if AV45/AV1451 PET is used) in <code>DATASET_GOVERNANCE.json</code> (SHA-256 <code>c559990b…</code>). Neither OASIS-3 nor ADNI contains EEG or vascular-vein scans, and both prohibit redistribution and re-identification, so neither is used as input, demonstration data, or test vectors in Sillok wallet <code>bio_dna_vein</code> or <code>neural_bci</code> gates.</p>
+        <table class="dom-table" id="cohort-governance-table">
+          <thead><tr><th scope="col">Cohort & DUA</th><th scope="col">Files & SHA-256</th><th scope="col">Pre-read sealed holdout</th><th scope="col">Aggregate output & verdict</th></tr></thead>
+          <tbody>
+            <tr>
+              <td data-label="Cohort & DUA"><strong>OASIS-3</strong><br>Used under the OASIS Data Use Agreement Terms July 2025 (2026-12-08). Tabular-first policy: no bulk raw MRI/PET download.</td>
+              <td data-label="Files & SHA-256">40/40 tabular files (69,722,117 B) SHA-256 matched; 1,378 subjects cataloged.</td>
+              <td data-label="Pre-read sealed holdout">Locked unread (0 B read) in v1 (seq 3878), then v2 (seq 3881): 273 sealed (20%) / 1,105 dev (80%).</td>
+              <td data-label="Aggregate output & verdict">2026-12-08 external cross-sectional CDR check (n = 1,236, 2,305 visits, PET unused, frozen OASIS-2 model with zero retraining): AUROC 0.7228 (95% CI 0.6929–0.7537), ECE 0.4678, Brier 0.3779, integrity gate 11/11, raw ID leaks 0. Verdict: <code>HOLD</code> (rank transfer observed; calibration degraded, clinical use held).</td>
+            </tr>
+            <tr>
+              <td data-label="Cohort & DUA"><strong>ADNI</strong><br>Access approved on 2026-12-09 (USC LONI IDA; full unrestricted academic access confirmed 2026-12-10; download date: 2026-12-09). No bulk raw MRI/PET download.</td>
+              <td data-label="Files & SHA-256">75/75 official Study Files (712,748,509 B / 679.73 MiB: 57 tabular, 3 dictionaries, 15 methods PDFs) SHA-256 matched (manifest <code>64d15a77…</code>).</td>
+              <td data-label="Pre-read sealed holdout">Locked unread in v1 (seq 3878, 5,207 subjects), then v2 (seq 3881, v1 unmodified): 1,573 non-CDR stratified sealed (30%) / 3,634 dev (70%).</td>
+              <td data-label="Aggregate output & verdict">2026-12-09 Attempt #1 one-shot external conversion survival grade (n = 2,250, 812 events, PET/CSF unused, raw IDs 0, seq 3697): exceeded 5/6 baselines (CatBoost, RSF, DeepSurv, XGBoost, LightGBM) and met calibration bars (IBS 0.120191 ≤ 0.121031, 36m ECE 0.048598 ≤ 0.05), but missed primary C1 bar against Cox L2 (0.761361) at Harrell C 0.754174 (delta -0.007187, 95% CI -0.015416 to +0.000994). Verdict: <code>MISS</code> (sample consumed; unaltered miss kept).</td>
+            </tr>
+          </tbody>
+        </table>
+        <details class="dom-files mt-8" id="cohort-sillok-anchors">
+          <summary>Public Sillok anchors (seq · line_sha256) and 8-item pre-publication checklist</summary>
+          <ul class="dom-list">
+            <li><code>seq 3878</code> (SNAPSHOT, 2026-12-10T12:38:45Z) · <code>sample_ledger_v1_preread_lock</code> · line_sha256 <code>4b966d339f70cb7dcfe8baeacbc8edf5c6894cdd44e2a04a38fd46826b1806fb</code> · sample_ledger_v1.json (10,700,648 B, sha256 <code>5c7ae1e354293f48dfca3803abb15261ce780310d6433c802804681277adee62</code>)</li>
+            <li><code>seq 3881</code> (SNAPSHOT, 2026-12-10T12:43:31Z) · <code>sample_ledger_v2_preread_lock</code> · line_sha256 <code>54cd8c2f56a7de470e205d6858c461044b9fe2ae61ba7a3d9120fbfc04bf0ce7</code> · sample_ledger_v2.json (12,261,761 B, sha256 <code>6e1cbe316df6463ea659ee12032b64f1f5d5ccbb7b31e893c9b269527d901582</code>)</li>
+            <li><code>seq 3884</code> (REPORT, 2026-12-10T12:49:13Z) · <code>publication_conditions_checklist</code> · line_sha256 <code>9b04656e052aba7e532529b131e6483e5f5dda555775de306c78820d0ed80fbb</code> · PUBLISH-CONDITIONS.md (5,785 B, sha256 <code>21b1123d10832c1166b4dd9f44f053551939a899b65687d10b5a389418dcab9e</code>)</li>
+            <li><code>seq 3697</code> (RESOLUTION, 2026-12-09T04:29:59Z) · <code>adni_attempt1_miss_grade</code> · line_sha256 <code>93632214976dcd69aab314877d740a7484505ce19625d1000323eca32d2a4a82</code> · fable52_standalone_r3_grade.txt (2,159 B, sha256 <code>e81b838670f33ca0179088e6df2a9380bbc51a22046eff7b867b161429aa110a</code>)</li>
+          </ul>
+          <p class="body-sm mt-8">An 8-item pre-publication checklist verified against both Data Use Agreements (0 participant-level records, cells &lt; 10 suppressed, verbatim attribution/citation, download date recorded, 30-day AV45/AV1451 review check, separation from pricing/commercial solicitation, and weights withheld) is sealed at Sillok seq 3884. How to check: open https://sillok.risconlabs.com/api/chain and compare <code>lineSha256</code> at each seq with the hashes above. Governance ledger: <a href="/cases/cohort-governance.json">/cases/cohort-governance.json</a>.</p>
+        </details>
+        <div id="cohort-attributions">
+          <p class="body-sm mt-8" id="cohort-attribution-oasis3"><strong>OASIS-3 Acknowledgment &amp; Citation (DUA Terms July 2025, Clause 7; AV45/AV1451 PET unused in 2026-12-08 evaluation):</strong> Data were provided in part by OASIS: OASIS-3: Longitudinal Multimodal Neuroimaging: Principal Investigators: T. Benzinger, D. Marcus, J. Morris; NIH P30 AG066444, P50 AG00561, P30 NS09857781, P01 AG026276, P01 AG003991, R01 AG043434, UL1 TR000448, R01 EB009352. AV-45 doses were provided by Avid Radiopharmaceuticals, a wholly owned subsidiary of Eli Lilly. Citation: <a href="https://doi.org/10.1101/2019.12.13.19014902" target="_blank" rel="noopener noreferrer">https://doi.org/10.1101/2019.12.13.19014902</a>.</p>
+          <p class="body-sm mt-8" id="cohort-attribution-adni"><strong>ADNI Acknowledgment &amp; Funding (DUA Short-Form; full manuscripts require prior ADNI DPC review and complete DUA funding text):</strong> Data used in preparation of this summary were obtained from the Alzheimer&#x27;s Disease Neuroimaging Initiative (ADNI) database (adni.loni.usc.edu, download date: 2026-12-09). As such, the investigators within the ADNI contributed to the design and implementation of ADNI and/or provided data but did not participate in the analysis or writing of this report. Data collection and sharing for the Alzheimer&#x27;s Disease Neuroimaging Initiative (ADNI) is funded by the National Institute on Aging (National Institutes of Health Grant U19AG024904). The grantee organization is the Northern California Institute for Research and Education.</p>
+        </div>
       </div>
     </section>
 
