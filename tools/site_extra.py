@@ -170,10 +170,10 @@ CASES = [
      ("The medical research group whose calculation and audit assets Vericull develops and checks: 66 registered units (48 assessed), 28 of them at D5/L5, the galenos-c11-kernel reference kernel and 12 core clinical tracks. Vericull also holds the PhysioNet and data-API material on its behalf.", "Vericull이 계산·감사 자산을 개발하고 검증하는 의료 연구 그룹입니다. 등록 단위 66개(평가 48개) 가운데 28개가 D5/L5이며, C11 참조 커널(galenos-c11-kernel)과 핵심 임상 과제 12개가 들어 있습니다. PhysioNet과 자료 API로 받는 자료도 Vericull이 맡아 관리합니다."),
      ("Every clinical number replays from a public cohort pinned by SHA-256, through an audit that does not import the solver, and no result is presented as cleared for patient care.", "모든 임상 수치는 SHA-256으로 고정한 공개 코호트에서 풀이 코드를 쓰지 않는 감사로 다시 계산되며, 어떤 결과도 진료용으로 승인된 것처럼 제시하지 않습니다."),
      [("C11 reference kernel, release galenos-1.0.0+6dbdeaa5e3: 3-way bit-identical build, 518/518 ABI v2 vectors identical to 0 ULP across C11, Python, JavaScript and a clean-room build, CBMC 12/12 and Z3 13/13 source-pinned proofs, and an Azure SEV-SNP quote matched 764/764 with 5/5 negative controls rejected.", "C11 참조 커널(릴리스 galenos-1.0.0+6dbdeaa5e3): 3중 비트 동일 빌드, ABI v2 벡터 518/518개가 C11·Python·JavaScript·clean-room 구현에서 0 ULP로 일치, 소스에 고정한 CBMC 12/12·Z3 13/13 증명, Azure SEV-SNP 인용값 764/764 일치와 음성 대조 5/5 거부."),
-      ("Data held under Vericull: the PhysioNet credential was applied for on 2026-11-23 and awaits final review. Models, features, thresholds and HOLD rules were locked by SHA-256 before any full MIMIC-IV access, with a 2,000-sample patient-clustered bootstrap planned. Raw data stays in a git-ignored folder (0 tracked files) and is never copied into a site.", "Vericull이 맡은 자료: PhysioNet 자격은 2026-11-23에 신청해 최종 검토를 기다리고 있습니다. MIMIC-IV 전체 자료를 열기 전에 모델·특징·임계값·HOLD 규칙을 SHA-256으로 잠금 처리했고, 환자 단위 부트스트랩 2,000회를 미리 정했습니다. 원자료는 git에서 제외한 폴더(추적 파일 0개)에만 두고 사이트로 옮기지 않습니다."),
-      ("Status NOT_CLEARED_DRY_LAB_ONLY: 0 prospective IRB trials, 0 external CRO runs, no physician sign-off, and every SOTA column stays not_met. D5 means independent blind checks of specification, replay and cohort, not clinical or commercial clearance.", "상태는 NOT_CLEARED_DRY_LAB_ONLY입니다. 전향적 IRB 임상 0건, 외부 CRO 실행 0건, 의사 서명 없음이며 SOTA 열은 모두 not_met입니다. D5는 명세·재현·코호트를 독립적으로 블라인드 검사했다는 뜻이며 임상·상업 승인이 아닙니다."),
+      ("Data held under Vericull: PhysioNet credentialed access (applied 2026-11-23) was approved on 2026-12-13 with 129/129 Tier-1 files SHA-256 verified across 8 credentialed and 2 open releases. Models, features, thresholds and HOLD rules were locked by SHA-256 before any full MIMIC-IV access, with a 2,000-sample patient-clustered bootstrap planned. Raw data stays in a git-ignored folder (0 tracked files), follows the PhysioNet LLM Responsible Use Policy (0 patient rows to hosted LLMs), and is never copied into a site.", "Vericull이 맡은 자료: 2026-11-23 신청한 PhysioNet 자격은 2026-12-13 승인됐고 자격 8종과 개방 2종의 1계층 129/129개 파일 SHA-256을 대조했습니다. MIMIC-IV 전체 자료를 열기 전에 모델·특징·임계값·HOLD 규칙을 SHA-256으로 잠금 처리했고, 환자 단위 부트스트랩 2,000회를 미리 정했습니다. 원자료는 git에서 제외한 폴더(추적 파일 0개)에만 두고 PhysioNet LLM 책임 이용 지침(호스팅 LLM 입력 0바이트)을 지키며 사이트로 옮기지 않습니다."),
+      ("Status NOT_CLEARED_DRY_LAB_ONLY: 0 prospective IRB trials, 0 external CRO runs, no physician sign-off, and no clinical or commercial clearance. D5 means independent blind checks of specification, replay and cohort, not clinical approval.", "상태는 NOT_CLEARED_DRY_LAB_ONLY입니다. 전향적 IRB 임상 0건, 외부 CRO 실행 0건, 의사 서명 없음이며 임상·상업 승인이 아닙니다. D5는 명세·재현·코호트를 독립적으로 블라인드 검사했다는 뜻이며 진료 허가가 아닙니다."),
       ("Unfavourable results kept: omics11_63 (IPF lung transcriptome) stays D4/L5 after 3 blind D5 misses; the C11 kernel keeps a 24-hour blind miss (1,413/1,419, pk 394/400) next to its D5 pass; ecg11_36 kept a first-attempt miss before its second cohort passed; 4 files drifted from the signed release and wait for re-signing.", "불리한 기록도 공개합니다: omics11_63(특발성 간질성 폐 질환 전사체)은 블라인드 D5 시험 3회를 모두 놓쳐 D4/L5에 머뭅니다. C11 커널은 D5 통과와 함께 24시간 블라인드 시험 미달(1,413/1,419, pk 394/400)을 함께 공개합니다. ecg11_36은 1차 시도 미달을 남긴 뒤 두 번째 코호트에서 통과했습니다. 서명 릴리스 이후 달라진 파일 4개는 다시 서명할 때까지 대기합니다."),
-      ("Approved external cohort handling: tabular files used under the OASIS-3 Data Use Agreement (2026-12-08, 40/40 files SHA-256 matched) and ADNI access approved on 2026-12-09 (75/75 files SHA-256 matched) carry machine-readable DUA tags, pre-read per-subject holdout locks, aggregate-only exports (0 raw IDs), and kept HOLD/MISS verdicts (OASIS-3 AUROC 0.7228, ECE 0.4678; ADNI Attempt #1 Harrell C 0.754174 vs Cox L2 0.761361). Neither cohort is used in Sillok wallet bio_dna_vein or neural_bci gates.", "승인 외부 코호트 취급: OASIS-3 자료 이용 약관 아래 확보(2026-12-08, 40/40 파일 SHA-256 일치)와 ADNI 자료 이용 승인(2026-12-09, 75/75 파일 SHA-256 일치) 표 자료에 기계 판독 약관 표시, 열람 전 피험자 단위 잠금, 집계 전용 반출(원시 ID 유출 0건)을 적용했고, OASIS-3 보정 보류(AUROC 0.7228, ECE 0.4678)와 ADNI 1차 채점 미달(Harrell C 0.754174 대 Cox L2 0.761361)도 그대로 공개합니다. 두 코호트는 실록 지갑의 생체·신경 관문(bio_dna_vein, neural_bci)에 쓰지 않습니다.")],
+      ("Approved external cohort handling: six controlled cohorts are approved (OASIS-3 40/40, ADNI 75/75, PhysioNet Tier-1 129/129, TUH EEG rsync access verified, EPAD LCS v.IMI granted, NACC #20949 + ADSP-PHC 7/7) and CPAD V2, Vivli (#00018544/#00018551) and NSRR (#31728) remain under review. Machine-readable DUA tags, pre-read holdout locks, aggregate-only exports (0 raw IDs), and kept HOLD/MISS verdicts (OASIS-3 AUROC 0.7228, ECE 0.4678; ADNI Attempt #1 Harrell C 0.754174 vs Cox L2 0.761361) apply across cohorts; none is used in Sillok wallet bio_dna_vein or neural_bci gates.", "승인 외부 코호트 취급: 6개 외부 코호트(OASIS-3 40/40, ADNI 75/75, PhysioNet 1계층 129/129, TUH EEG 접속 확인, EPAD LCS v.IMI 승인, NACC #20949·ADSP-PHC 7/7)가 승인됐고 CPAD V2·Vivli(#00018544·#00018551)·NSRR(#31728)은 심사 중입니다. 기계 판독 약관 표시, 열람 전 피험자 단위 잠금, 집계 전용 반출(원시 ID 유출 0건), OASIS-3 보정 보류(AUROC 0.7228, ECE 0.4678)와 ADNI 1차 채점 미달(Harrell C 0.754174 대 Cox L2 0.761361) 보존을 적용하며 실록 지갑의 생체·신경 관문(bio_dna_vein, neural_bci)에는 쓰지 않습니다.")],
      ("Vericull audit gates M1-M5 and G1-G4 on the 14 live solvers (solver-free AST isolation, patient isolation, KR/EN MFDS DUR parity, oracle-copy and constant-collapse rejection, output_hash replay), a five-site federated Merkle root, and Sigstore Rekor, FreeTSA, DigiCert RFC 3161 and Sillok anchors.", "운영 중인 풀이 14개에 대한 Vericull 감사 관문 M1–M5·G1–G4(풀이 코드와 분리된 AST 검사, 환자 격리, 한·영 식약처 DUR 일치, 정답 복사·상수 출력 거부, output_hash 재현), 5개 사이트 연합 Merkle 루트, Sigstore Rekor·FreeTSA·DigiCert RFC 3161·실록 고정."), "published"),
     ("APOSTOLUS", ("Health research", "보건의료 연구"), "https://apostolus.risconlabs.com/analyses/", ("data", "software"),
      ("Twelve health research projects whose results have to survive a replay.", "분석 결과를 다시 실행해도 동일하게 재현되어야 하는 보건의료 연구 과제 열두 개를 다룹니다."),
@@ -223,12 +223,15 @@ def render_cases(lang: str, head: str, nav: str, footer: str) -> str:
         if name == "WSTiger":
             jump = f'\n          <p class="case-lab-jump"><a href="#wstiger-kernel-lab">{L("Run Core 24 v6.8 · Core 21 SIMD128 · Core 21 Rev 3 · Core 22 AAD WebAssembly binaries in this browser →", "이 브라우저에서 Core 24 v6.8 · Core 21 SIMD128 · Core 21 Rev 3 · Core 22 AAD WebAssembly 바로 실행 →")}</a></p>'
         if name == "GALENOS":
-            jump = f'\n          <p class="case-lab-jump"><a href="#cohort-governance">{L("Read the OASIS-3 & ADNI approved cohort handling record, Sillok hashes, and DUA attributions →", "OASIS-3 · ADNI 승인 코호트 취급 기록, 실록 해시, 약관 출처 표기 보기 →")}</a></p>'
+            jump = f'\n          <p class="case-lab-jump"><a href="#cohort-governance">{L("Read the 6 approved cohort handling records (OASIS-3, ADNI, PhysioNet, TUH EEG, EPAD, NACC), pending reviews, and DUA attributions", "승인 외부 코호트 6개(OASIS-3·ADNI·PhysioNet·TUH EEG·EPAD·NACC) 취급 기록과 심사 현황 보기")}</a></p>'
+        if name == "Sillok":
+            jump = f'\n          <p class="case-lab-jump"><a href="#pqc-vaults">{L("Read the Tier 1 Post-Quantum Vault and Tier 2 Beyond-PQC Vault specifications and audit metrics", "양자내성암호화금고(1계층) · 탈양자내성암호화금고(2계층) 구조와 실측 보기")}</a></p>'
         if name in RECEIPT_BUSINESSES:
             jump += receipt_widget(lang, RECEIPT_BUSINESSES[name])
+        display_name = {"Vericull NTSB": "Vericull NTSB(사고 조사)", "RISCON account": "RISCON 계정"}.get(name, name) if lang == "ko" else name
         cards.append(f"""        <article class="case-card" id="case-{name.lower().replace(' ', '-')}">
           <p class="case-chips">{chips}<span class="case-state case-state-{state}">{L(*STATES[state])}</span></p>
-          <h2 class="heading"><a href="{href}"{external}>{html.escape(name)}</a></h2>
+          <h2 class="heading"><a href="{href}"{external}>{html.escape(display_name)}</a></h2>
           <dl class="case-facts">
             <dt>{L("The business", "사업")}</dt><dd>{html.escape(L(*business))}</dd>
             <dt>{L("The promise it rests on", "핵심 신뢰 약속")}</dt><dd>{html.escape(L(*promise))}</dd>
@@ -422,9 +425,9 @@ def render_cases(lang: str, head: str, nav: str, footer: str) -> str:
     <section class="subpage-hero" aria-labelledby="cases-title">
       <div class="wrap">
         <p class="eyebrow">VERICULL · {L("AI INCIDENT SECURITY", "AI 사고 보안")} · <span class="ember-inline">{L("SOFTWARE, COMPANY AND DATA", "소프트웨어·기업·데이터")}</span></p>
-        <h1 class="subpage-title" id="cases-title">{L("Security by business: what each RISCON line has to be able to prove.", "사업별 보안: 리스콘 각 사업이 증명해야 하는 요건")}</h1>
+        <h1 class="subpage-title" id="cases-title">{L("Security by business:<br>what each RISCON line has to be able to prove.", "사업별 보안:<br>리스콘 각 사업이 증명해야 하는 요건")}</h1>
         <p class="serif-lead">{L("Vericull is security for AI incidents. RISCON Labs works where a wrong answer costs most: law, defence and national security, semiconductors and design, medicine, finance, personal data. Each business below rests on a promise that holds only if something can be proved. This page names the promise, what has to be provable, the check that covers it, and how far that check is built.", "Vericull은 AI 사고를 예방하고 사후 검증을 지원하는 보안 체계입니다. 리스콘랩스는 오판 한 번의 피해가 가장 큰 법률, 국방·안보, 반도체 설계, 의료, 금융, 개인정보 분야를 다룹니다. 각 사업은 검증 가능한 근거가 있어야 신뢰를 유지할 수 있으므로, 사업별 핵심 약속과 증명 요건, 담당 검사, 현재 구축 단계를 정리했습니다.")}</p>
-        <p class="body-sm mt-8 case-toc" id="cases-toc">{L("On this page", "이 페이지")}: <a href="#case-tiers">{L("tiered openness", "3계층 공개 정책")}</a> · <a href="#wstiger-kernel-lab">{L("WebAssembly kernels", "WebAssembly 커널")}</a> · <a href="#case-receipts">{L("receipt re-verification", "영수증 재검증")}</a> · <a href="#case-galenos">GALENOS</a> · <a href="#cohort-governance">{L("approved cohort governance", "승인 코호트 취급 기록")}</a> · <a href="#case-sillok">{L("Sillok", "실록")}</a> · <a href="#case-simul">SIMUL</a> · <a href="#external-triage">{L("external triage ledger", "외부 보안 채점 전적")}</a> · <a href="#deep-audit-tracks">{L("deep audit tracks", "심화 감사 영역")}</a></p>
+        <p class="body-sm mt-8 case-toc" id="cases-toc">{L("On this page", "이 페이지")}: <a href="#case-tiers">{L("tiered openness", "3계층 공개 정책")}</a> · <a href="#wstiger-kernel-lab">{L("WebAssembly kernels", "WebAssembly 커널")}</a> · <a href="#case-receipts">{L("receipt re-verification", "영수증 재검증")}</a> · <a href="#case-galenos">GALENOS</a> · <a href="#cohort-governance">{L("approved cohort governance", "승인 코호트 취급 기록")}</a> · <a href="#pqc-vaults">{L("PQC & Beyond-PQC vaults", "양자·탈양자 암호화금고")}</a> · <a href="#vericull-sota-record">{L("Vericull SOTA record", "Vericull SOTA·근접 성과")}</a> · <a href="#cve-advisories">{L("published CVEs", "CVE 공식 발행 안내")}</a> · <a href="#external-triage">{L("external triage ledger", "외부 보안 채점 전적")}</a> · <a href="#deep-audit-tracks">{L("deep audit tracks", "심화 감사 영역")}</a></p>
         <p class="body-sm mt-8" id="cases-count">{L(f"{len(CASES)} businesses: {counts['published']} with a published record, {counts['suite']} with a check in the suite, {counts['defined']} defined and not yet built. For those {counts['defined']}, what is listed is what has to be built, not what exists.", f"사업 {len(CASES)}개 가운데 기록을 공개한 사업이 {counts['published']}개, 스위트에 검사가 구현된 사업이 {counts['suite']}개, 요건만 정의하고 아직 구축 전인 사업이 {counts['defined']}개입니다. 구축 전인 {counts['defined']}개 사업 항목은 현재 구현된 기능이 아니라 앞으로 구축해야 할 검증 요건입니다.")}</p>
       </div>
     </section>
@@ -442,6 +445,12 @@ def render_cases(lang: str, head: str, nav: str, footer: str) -> str:
     </section>
 
 {cohort_governance_band(lang)}
+
+{pqc_vaults_band(lang)}
+
+{sota_record_band(lang)}
+
+{cve_advisories_band(lang)}
 
 {triage_band(lang)}
 
@@ -575,14 +584,21 @@ def cohort_governance_band(lang: str) -> str:
     L = pick(lang)
     doc = json.loads((PUB / "cases" / "cohort-governance.json").read_text(encoding="utf-8"))
     cohorts = {c["cohort_id"]: c for c in doc["cohorts"]}
-    o3, ad = cohorts["oasis3"], cohorts["adni"]
+    o3, ad, pn, tuh, epad, nacc = (
+        cohorts["oasis3"],
+        cohorts["adni"],
+        cohorts["physionet"],
+        cohorts["tuh_eeg"],
+        cohorts["epad"],
+        cohorts["nacc"],
+    )
     gov = doc["governance_ledger"]
     head = "".join(
         f'<th scope="col">{c}</th>'
         for c in (
             L("Cohort & DUA", "코호트·약관"),
             L("Files & SHA-256", "파일·SHA-256"),
-            L("Pre-read sealed holdout", "열람 전 잠금 구간"),
+            L("Access & lock boundary", "접근·잠금 경계"),
             L("Aggregate output & verdict", "집계 결과와 판정"),
         )
     )
@@ -590,41 +606,237 @@ def cohort_governance_band(lang: str) -> str:
     rows = f"""            <tr>
               <td data-label="{L('Cohort & DUA', '코호트·약관')}"><strong>OASIS-3</strong><br>{L('Used under the OASIS Data Use Agreement Terms July 2025 (2026-12-08). Tabular-first policy: no bulk raw MRI/PET download.', 'OASIS-3 자료 이용 약관(2025년 7월판) 아래 확보(2026-12-08). 표 자료 우선 정책으로 원시 MRI·PET 일괄 수집 없음.')}</td>
               <td data-label="{L('Files & SHA-256', '파일·SHA-256')}">{L(f"{o3['files_verified']}/{o3['files_total']} tabular files ({o3['total_bytes']:,} B) SHA-256 matched; {o3['cataloged_subjects']:,} subjects cataloged.", f"표 자료 {o3['files_verified']}/{o3['files_total']}개 파일({o3['total_bytes']:,} B) SHA-256 {o3['files_verified']}/{o3['files_total']} 일치. 목록 정리 대상 {o3['cataloged_subjects']:,}명.")}</td>
-              <td data-label="{L('Pre-read sealed holdout', '열람 전 잠금 구간')}">{L(f"Locked unread (0 B read) in v1 (seq 3878), then v2 (seq 3881): {o3['holdout_v2_sealed_subjects']:,} sealed (20%) / {o3['holdout_v2_dev_subjects']:,} dev (80%).", f"열람 전(0바이트 미열람) 1판(seq 3878) 구조 잠금 뒤 2판(seq 3881)에서 {o3['holdout_v2_sealed_subjects']:,}명(20%) 봉인, {o3['holdout_v2_dev_subjects']:,}명(80%) 개발 구간 분리.")}</td>
+              <td data-label="{L('Access & lock boundary', '접근·잠금 경계')}">{L(f"Locked unread (0 B read) in v1 (seq 3878), then v2 (seq 3881): {o3['holdout_v2_sealed_subjects']:,} sealed (20%) / {o3['holdout_v2_dev_subjects']:,} dev (80%).", f"열람 전(0바이트 미열람) 1판(seq 3878) 구조 잠금 뒤 2판(seq 3881)에서 {o3['holdout_v2_sealed_subjects']:,}명(20%) 봉인, {o3['holdout_v2_dev_subjects']:,}명(80%) 개발 구간 분리.")}</td>
               <td data-label="{L('Aggregate output & verdict', '집계 결과와 판정')}">{L(f"2026-12-08 external cross-sectional CDR check (n = {o3_ev['subjects_n']:,}, {o3_ev['visits_n']:,} visits, PET unused, frozen OASIS-2 model with zero retraining): AUROC {o3_ev['auroc']:.4f} (95% CI {o3_ev['auroc_ci95'][0]:.4f}–{o3_ev['auroc_ci95'][1]:.4f}), ECE {o3_ev['ece']:.4f}, Brier {o3_ev['brier']:.4f}, integrity gate {o3_ev['integrity_gate']}, raw ID leaks {o3_ev['raw_id_leaks']}. Verdict: <code>{o3_ev['verdict']}</code> (rank transfer observed; calibration degraded, clinical use held).", f"2026-12-08 외부 동시점 CDR 평가(n = {o3_ev['subjects_n']:,}명, {o3_ev['visits_n']:,}방문, PET 미사용, OASIS-2 동결 모델 재학습 없음): AUROC {o3_ev['auroc']:.4f}(95% CI {o3_ev['auroc_ci95'][0]:.4f}~{o3_ev['auroc_ci95'][1]:.4f}), ECE {o3_ev['ece']:.4f}, Brier {o3_ev['brier']:.4f}, 무결성 관문 {o3_ev['integrity_gate']}, 원시 ID 유출 {o3_ev['raw_id_leaks']}건. 판정: <code>{o3_ev['verdict']}</code>(순위 전이는 확인됐으나 보정이 무너져 임상 적용 보류).")}</td>
             </tr>
             <tr>
               <td data-label="{L('Cohort & DUA', '코호트·약관')}"><strong>ADNI</strong><br>{L(f"Access approved on {ad['approved_date_kst']} (USC LONI IDA; full unrestricted academic access confirmed 2026-12-10; download date: {ad['download_date_kst']}). No bulk raw MRI/PET download.", f"ADNI 자료 이용 승인({ad['approved_date_kst']}, USC LONI IDA, 2026-12-10 전면 학술 접근 확인, 내려받은 일자 {ad['download_date_kst']}). 원시 MRI·PET 일괄 수집 없음.")}</td>
               <td data-label="{L('Files & SHA-256', '파일·SHA-256')}">{L(f"{ad['files_verified']}/{ad['files_total']} official Study Files ({ad['total_bytes']:,} B / 679.73 MiB: {ad['file_breakdown']['tabular_csv']} tabular, {ad['file_breakdown']['data_dictionaries']} dictionaries, {ad['file_breakdown']['methods_pdfs']} methods PDFs) SHA-256 matched (manifest <code>{ad['sha256_manifest_digest'][:8]}…</code>).", f"공식 Study Files {ad['files_verified']}/{ad['files_total']}개 파일({ad['total_bytes']:,} B / 679.73 MiB: 표 {ad['file_breakdown']['tabular_csv']}개, 자료 사전 {ad['file_breakdown']['data_dictionaries']}개, 방법 문서 {ad['file_breakdown']['methods_pdfs']}개) SHA-256 {ad['files_verified']}/{ad['files_total']} 일치(매니페스트 SHA-256 <code>{ad['sha256_manifest_digest'][:8]}…</code>).")}</td>
-              <td data-label="{L('Pre-read sealed holdout', '열람 전 잠금 구간')}">{L(f"Locked unread in v1 (seq 3878, {ad['cataloged_subjects']:,} subjects), then v2 (seq 3881, v1 unmodified): {ad['holdout_v2_non_cdr_sealed_subjects']:,} non-CDR stratified sealed (30%) / {ad['holdout_v2_non_cdr_dev_subjects']:,} dev (70%).", f"열람 전 1판(seq 3878, {ad['cataloged_subjects']:,}명) 잠금 뒤 2판(seq 3881, 1판 불변 보존)에서 비-CDR 라벨 묶음 {ad['holdout_v2_non_cdr_sealed_subjects']:,}명(30%) 층화 봉인, {ad['holdout_v2_non_cdr_dev_subjects']:,}명(70%) 개발 구간 분리.")}</td>
+              <td data-label="{L('Access & lock boundary', '접근·잠금 경계')}">{L(f"Locked unread in v1 (seq 3878, {ad['cataloged_subjects']:,} subjects), then v2 (seq 3881, v1 unmodified): {ad['holdout_v2_non_cdr_sealed_subjects']:,} non-CDR stratified sealed (30%) / {ad['holdout_v2_non_cdr_dev_subjects']:,} dev (70%).", f"열람 전 1판(seq 3878, {ad['cataloged_subjects']:,}명) 잠금 뒤 2판(seq 3881, 1판 불변 보존)에서 비-CDR 라벨 묶음 {ad['holdout_v2_non_cdr_sealed_subjects']:,}명(30%) 층화 봉인, {ad['holdout_v2_non_cdr_dev_subjects']:,}명(70%) 개발 구간 분리.")}</td>
               <td data-label="{L('Aggregate output & verdict', '집계 결과와 판정')}">{L(f"2026-12-09 Attempt #1 one-shot external conversion survival grade (n = {ad_ev['subjects_n']:,}, {ad_ev['events_n']:,} events, PET/CSF unused, raw IDs 0, seq 3697): exceeded 5/6 baselines (CatBoost, RSF, DeepSurv, XGBoost, LightGBM) and met calibration bars (IBS {ad_ev['ibs']:.6f} ≤ {ad_ev['ibs_threshold']:.6f}, 36m ECE {ad_ev['ece_36m']:.6f} ≤ {ad_ev['ece_36m_threshold']:.2f}), but missed primary C1 bar against Cox L2 ({ad_ev['baseline_cox_l2_c']:.6f}) at Harrell C {ad_ev['harrell_c']:.6f} (delta {ad_ev['delta_c']:+.6f}, 95% CI {ad_ev['delta_c_ci95'][0]:+.6f} to {ad_ev['delta_c_ci95'][1]:+.6f}). Verdict: <code>{ad_ev['verdict']}</code> (sample consumed; unaltered miss kept).", f"2026-12-09 1회차 단판 외부 전환 예측 채점(n = {ad_ev['subjects_n']:,}명, 사건 {ad_ev['events_n']:,}건, PET·CSF 미사용, 원시 ID 0건, seq 3697): 비교 모델 6개 중 5개(CatBoost·RSF·DeepSurv·XGBoost·LightGBM)를 앞서고 보정 기준(IBS {ad_ev['ibs']:.6f} ≤ {ad_ev['ibs_threshold']:.6f}, 36개월 ECE {ad_ev['ece_36m']:.6f} ≤ {ad_ev['ece_36m_threshold']:.2f})을 충족했으나 Cox L2({ad_ev['baseline_cox_l2_c']:.6f}) 대비 Harrell C {ad_ev['harrell_c']:.6f}(차 {ad_ev['delta_c']:+.6f}, 95% CI {ad_ev['delta_c_ci95'][0]:+.6f}~{ad_ev['delta_c_ci95'][1]:+.6f})로 주 기준 미달. 판정: <code>{ad_ev['verdict']}</code>(표본 소모 처리, 원형 보존).")}</td>
+            </tr>
+            <tr>
+              <td data-label="{L('Cohort & DUA', '코호트·약관')}"><strong>PhysioNet (MIT LCP)</strong><br>{L(f"Credentialed access approved on {pn['approved_date_kst']} (DUA 1.5.0 signed on 8 credentialed releases: MIMIC-IV 3.1, MIMIC-IV-ED 2.2, MIMIC-IV-Note 2.2, eICU-CRD 2.0, MIMIC-III 1.4, BRSET 1.0.0, MIMIC-CXR-JPG 2.1.0, MIMIC-CXR 2.1.0; plus 2 open ODbL 1.0 waveform releases).", f"자격 접근 승인({pn['approved_date_kst']}, DUA 1.5.0 서명 8종: MIMIC-IV 3.1·MIMIC-IV-ED 2.2·MIMIC-IV-Note 2.2·eICU-CRD 2.0·MIMIC-III 1.4·BRSET 1.0.0·MIMIC-CXR-JPG 2.1.0·MIMIC-CXR 2.1.0 및 개방 ODbL 파형 2종).")}</td>
+              <td data-label="{L('Files & SHA-256', '파일·SHA-256')}">{L(f"Tier-1 tabular/notes/reports/metadata {pn['tier1_files_verified']}/{pn['tier1_files_total']} SHA-256 matched (credentialed 121/121, open 8/8). Tier-2 verified as of {pn['tier2_verified_as_of_kst']}: MIMIC4WDB 14,613/14,613 (13.73 GB), BRSET 16,268/16,268 (16.71 GB), MIMIC-IV-ECG 1,601,076/1,601,076 (97.07 GB); MIMIC-CXR-JPG (612.39 GB) SHA-256 check in progress.", f"1계층 표·노트·판독문·메타 {pn['tier1_files_verified']}/{pn['tier1_files_total']}개 SHA-256 일치(자격 121/121, 개방 8/8). 2계층({pn['tier2_verified_as_of_kst']} 기준): MIMIC4WDB 14,613/14,613(13.73 GB), BRSET 16,268/16,268(16.71 GB), MIMIC-IV-ECG 1,601,076/1,601,076(97.07 GB) 검증 완료. MIMIC-CXR-JPG(612.39 GB) SHA-256 대조 진행 중.")}</td>
+              <td data-label="{L('Access & lock boundary', '접근·잠금 경계')}">{L("Authorized applicant only; redistribution and re-identification prohibited; PhysioNet LLM Responsible Use Policy enforced (0 patient rows, notes, or images transmitted to hosted LLMs; domestic isolated processing). Recorded at seq 4494 and seq 4509.", "승인 본인 한정 접근, 재배포·재식별 금지, PhysioNet LLM 책임 이용 지침 준수(호스팅 LLM에 환자 행·노트·영상 0바이트 입력, 국내 격리 환경 처리). 실록 seq 4494·seq 4509 기록.")}</td>
+              <td data-label="{L('Aggregate output & verdict', '집계 결과와 판정')}">{L("<code>LOCKED_PENDING_GRADE</code>: models, features, thresholds, and HOLD rules were SHA-256 locked before full MIMIC-IV access. No credentialed MIMIC/eICU evaluation metric published yet.", "<code>LOCKED_PENDING_GRADE</code>: MIMIC-IV 전체 열람 전 모델·특징·임계값·HOLD 규칙을 SHA-256 잠금 완료. 자격 MIMIC·eICU 외부 채점 수치는 아직 공개 전입니다.")}</td>
+            </tr>
+            <tr>
+              <td data-label="{L('Cohort & DUA', '코호트·약관')}"><strong>TUH EEG Corpus</strong><br>{L(f"Approved by Temple University NEDC on {tuh['approved_date_kst']} (Access Form v6.0; non-commercial research and technology development only; delete on completion).", f"Temple University NEDC 접근 승인({tuh['approved_date_kst']}, Access Form v6.0, 비상업 연구·기술개발 한정, 종료 후 삭제 의무).")}</td>
+              <td data-label="{L('Files & SHA-256', '파일·SHA-256')}">{L(f"ED25519 rsync connectivity check passed on {tuh['access_test_date_kst']} (<code>TEST</code> {tuh['test_file_bytes']} B, SHA-256 <code>{tuh['test_file_sha256'][:8]}…</code>). Bulk EEG corpus (TUEG/TUAB/TUSZ) not downloaded yet.", f"{tuh['access_test_date_kst']} ED25519 키 rsync 접속 시험 통과(<code>TEST</code> {tuh['test_file_bytes']} B, SHA-256 <code>{tuh['test_file_sha256'][:8]}…</code>). 본 EEG 자료집(TUEG·TUAB·TUSZ)은 일괄 수령 전입니다.")}</td>
+              <td data-label="{L('Access & lock boundary', '접근·잠금 경계')}">{L("No third-party sharing, no credential sharing, no re-identification; older releases deleted on upgrade; controlled corpus excluded from Sillok wallet neural_bci test vectors. Recorded at seq 4375.", "제3자 제공·접속 정보 공유·재식별 금지, 이전 판 삭제 의무. 통제 자료집은 실록 지갑 neural_bci 시험 벡터에서 제외합니다. 실록 seq 4375 기록.")}</td>
+              <td data-label="{L('Aggregate output & verdict', '집계 결과와 판정')}">{L("<code>ACCESS_VERIFIED</code>: selective benchmark subset (TUAB/TUSZ/TUEV) staging awaits pre-registered evaluation lock. No TUH EEG score published yet.", "<code>ACCESS_VERIFIED</code>: 선별 벤치마크 부분집합(TUAB·TUSZ·TUEV) 수령은 사전 잠금 규칙 확정 뒤 진행합니다. TUH EEG 점수는 아직 공개 전입니다.")}</td>
+            </tr>
+            <tr>
+              <td data-label="{L('Cohort & DUA', '코호트·약관')}"><strong>EPAD LCS v.IMI</strong><br>{L(f"Data access request granted on {epad['approved_date_kst']} via AD Workbench / ADDI (tabular EPAD LCS V.IMI release; non-commercial).", f"AD Workbench / ADDI 요청 승인({epad['approved_date_kst']}, EPAD LCS V.IMI 표 자료, 비상업 연구 한정).")}</td>
+              <td data-label="{L('Files & SHA-256', '파일·SHA-256')}">{L("Zero local download. Analysis runs inside an isolated 16-week AD Workbench remote Linux workspace once provisioned.", "로컬 내려받기 0바이트. 분석은 16주 AD Workbench 원격 Linux 격리 작업 공간 안에서만 실행합니다.")}</td>
+              <td data-label="{L('Access & lock boundary', '접근·잠금 경계')}">{L("Workspace creation held until analysis code, splits, and scoring gates are sealed (seq 4066). No participant-level rows or trained weights leave the workspace; cells &lt; 10 suppressed; no pooling with other cohorts.", "분석 코드·분할·채점 규칙 고정 전까지 작업 공간 개설 보류(seq 4066). 참가자 행·학습 가중치 반출 0건, 10명 미만 항목 제외, 타 코호트 병합 금지.")}</td>
+              <td data-label="{L('Aggregate output & verdict', '집계 결과와 판정')}">{L("<code>GRANTED_WORKSPACE_HELD</code>: awaiting pre-registered European preclinical/prodromal calibration analysis inside AD Workbench. No EPAD metric published yet.", "<code>GRANTED_WORKSPACE_HELD</code>: AD Workbench 내부 사전 등록 보정 분석 대기 중입니다. EPAD 수치는 아직 공개 전입니다.")}</td>
+            </tr>
+            <tr>
+              <td data-label="{L('Cohort & DUA', '코호트·약관')}"><strong>NACC (#20949) &amp; ADSP-PHC</strong><br>{L(f"Approved and received on {nacc['approved_date_kst']} (NACC September 2026 freeze commercial-consent subset + ADSP-PHC February 2026 harmonized release ng00067.v20).", f"승인 및 수령 완료({nacc['approved_date_kst']}, NACC 2026년 9월 동결판 상업 공유 동의 묶음 및 ADSP-PHC 2026년 2월 통합판 ng00067.v20).")}</td>
+              <td data-label="{L('Files & SHA-256', '파일·SHA-256')}">{L(f"{nacc['files_verified']}/{nacc['files_total']} files ({nacc['total_bytes']:,} B) verified against server sizes and SHA-256 locked: {nacc['qaf_files']} Quick-Access files ({nacc['qaf_bytes']:,} B, incl. UDS {nacc['uds_rows']:,} rows × {nacc['uds_columns']:,} cols) + {nacc['adsp_phc_files']} ADSP-PHC archive ({nacc['adsp_phc_bytes']:,} B).", f"{nacc['files_verified']}/{nacc['files_total']}개 파일({nacc['total_bytes']:,} B) 서버 크기 일치 및 SHA-256 고정: Quick-Access {nacc['qaf_files']}개({nacc['qaf_bytes']:,} B, UDS {nacc['uds_rows']:,}행 × {nacc['uds_columns']:,}열 포함) + ADSP-PHC {nacc['adsp_phc_files']}개({nacc['adsp_phc_bytes']:,} B).")}</td>
+              <td data-label="{L('Access & lock boundary', '접근·잠금 경계')}">{L("Stored read-only with row values unread pending pre-read holdout sealing (seq 4261). Abstracts and manuscripts submit through Publish with NACC Data with required NACC and ADSP-PHC grant citations.", "읽기 전용 보관 중이며 행 값은 열람 전 잠금 분할 완료 전까지 미열람 상태입니다(seq 4261). 초록·학술 원고 제출 시 Publish with NACC Data 등록과 NACC·ADSP-PHC 과제 사사를 따릅니다.")}</td>
+              <td data-label="{L('Aggregate output & verdict', '집계 결과와 판정')}">{L("<code>RECEIVED_UNREAD</code>: awaiting pre-read per-subject holdout seal before external evaluation. No NACC metric published yet.", "<code>RECEIVED_UNREAD</code>: 피험자 단위 열람 전 잠금 분할을 마친 뒤 외부 평가를 진행합니다. NACC 수치는 아직 공개 전입니다.")}</td>
             </tr>"""
+    pending_items = "\n".join(
+        f"""            <li><strong>{html.escape(p['name'])}</strong> ({html.escape(p['status'])}, {html.escape(p['submitted_date_kst'])}) · {html.escape(p['note'])}</li>"""
+        for p in doc["pending_review_cohorts"]
+    )
     anchors = "\n".join(
         f"""            <li><code>seq {a['seq']}</code> ({html.escape(a['kind'])}, {html.escape(a['ts_utc'])}) · <code>{html.escape(a['role'])}</code> · line_sha256 <code>{a['line_sha256']}</code> · {html.escape(a['artifact_name'])} ({a['artifact_bytes']:,} B, sha256 <code>{a['artifact_sha256']}</code>)</li>"""
         for a in doc["sillok_anchors"]
     )
+    extra_anchors = "\n".join(
+        f"""            <li><code>seq {a['seq']}</code> ({html.escape(a['kind'])}, {html.escape(a['ts_utc'])}) · <code>{html.escape(a['role'])}</code> · line_sha256 <code>{a['line_sha256']}</code></li>"""
+        for a in doc["additional_cohort_anchors"]
+    )
     return f"""    <section class="dom-band" id="cohort-governance" aria-labelledby="cohort-governance-title">
       <div class="wrap">
-        <p class="eyebrow">GALENOS · VERICULL · {L("APPROVED EXTERNAL COHORT GOVERNANCE", "승인 외부 코호트 취급 기록")} · <span class="ember-inline">{L("PRE-READ LOCK · AGGREGATE ONLY · HOLD/MISS KEPT", "사전 잠금 · 집계 전용 · 보류·미달 보존")}</span></p>
-        <h2 class="heading" id="cohort-governance-title">{L("Approved external cohort handling, pre-read holdout sealing, and kept HOLD/MISS verdicts (OASIS-3 & ADNI)", "승인 외부 코호트(OASIS-3 · ADNI) 취급 기록, 사전 잠금, 보류·미달 판정 보존")}</h2>
-        <p class="body-sm mt-8" id="cohort-governance-intro">{L(f"This record documents data-handling governance and audit provenance for tabular files used under the OASIS-3 Data Use Agreement (2026-12-08) and ADNI access approved on 2026-12-09. Data access approval states permission to use data, not endorsement or evaluation of results. Zero participant-level rows, zero subject IDs, zero cells with n &lt; 10, zero raw imaging, and zero model weights are published. Both Data Use Agreements are pinned as machine-readable constraints (<code>redistribution_prohibited</code>, <code>public_ai_input_prohibited</code>, <code>commercial_model_weights_allowed: false</code>, OASIS-3 re-identification and facial-reconstruction ban, and 30-day prior Avid review if AV45/AV1451 PET is used) in <code>{gov['file_name']}</code> (SHA-256 <code>{gov['file_sha256'][:8]}…</code>). Neither OASIS-3 nor ADNI contains EEG or vascular-vein scans, and both prohibit redistribution and re-identification, so neither is used as input, demonstration data, or test vectors in Sillok wallet <code>bio_dna_vein</code> or <code>neural_bci</code> gates.", f"이 절은 GALENOS 연구에서 OASIS-3 자료 이용 약관 아래 확보(2026-12-08) 및 ADNI 자료 이용 승인(2026-12-09) 절차로 받은 표 자료의 취급 관리와 감사 기록만 공개합니다. 자료 이용 승인은 접근 권한에 대한 사실이며 연구 결과에 대한 평가나 보증이 아닙니다. 참가자 단위 행, 피험자 ID, 10명 미만 항목, 원시 영상, 모델 가중치는 0바이트로 포함하지 않습니다. 두 코호트의 약관 조건(재배포 금지, 공개 AI 입력 금지, 상업용 모델 가중치 비허용, OASIS-3 재식별·안면 복원 금지, AV45·AV1451 PET 사용 시 30일 전 검토 조건)을 실행 환경이 읽는 거버넌스 원장(<code>{gov['file_name']}</code>, SHA-256 <code>{gov['file_sha256'][:8]}…</code>)에 고정했고 원시 다중-TB MRI·PET 영상은 일괄 내려받지 않았습니다. 두 코호트에는 EEG·정맥 생체 영상이 없고 약관상 재배포·재식별이 금지되므로 실록 지갑의 <code>bio_dna_vein</code>·<code>neural_bci</code> 관문 입력·시연·시험 벡터로 쓰지 않습니다.")}</p>
+        <p class="eyebrow">GALENOS · VERICULL · {L("APPROVED EXTERNAL COHORT GOVERNANCE", "승인 외부 코호트 취급 기록")} · <span class="ember-inline">{L("6 APPROVED · 2 ACTIVE CLINICAL REVIEWS · PRE-READ LOCK", "6개 승인 · CPAD·Vivli 심사 중 · 사전 잠금")}</span></p>
+        <h2 class="heading" id="cohort-governance-title">{L("Approved external cohort handling (OASIS-3, ADNI, PhysioNet, TUH EEG, EPAD, NACC) and pending reviews", "승인 외부 코호트 6개(OASIS-3 · ADNI · PhysioNet · TUH EEG · EPAD · NACC) 취급 기록과 심사 현황")}</h2>
+        <p class="body-sm mt-8" id="cohort-governance-intro">{L(f"This record documents data-handling governance and audit provenance for six approved controlled cohorts under GALENOS (OASIS-3, ADNI, PhysioNet, TUH EEG, EPAD LCS v.IMI, and NACC #20949 + ADSP-PHC). Data access approval states permission to use data, not endorsement or evaluation of results. Zero participant-level rows, zero subject IDs, zero cells with n &lt; 10, zero raw clinical imagery, and zero model weights are published. Data Use Agreement constraints (<code>redistribution_prohibited</code>, <code>public_ai_input_prohibited</code>, <code>commercial_model_weights_allowed: false</code>, OASIS-3 re-identification and facial-reconstruction ban, 30-day prior Avid review if AV45/AV1451 PET is used, and PhysioNet LLM Responsible Use Policy) are pinned in <code>{gov['file_name']}</code> (SHA-256 <code>{gov['file_sha256'][:8]}…</code>). None of these controlled cohorts is used as input, demonstration data, or test vectors in Sillok wallet <code>bio_dna_vein</code> or <code>neural_bci</code> gates.", f"이 절은 GALENOS 연구에서 접근 승인을 받은 외부 통제 코호트 6개(OASIS-3·ADNI·PhysioNet·TUH EEG·EPAD LCS v.IMI·NACC #20949 및 ADSP-PHC)의 취급 관리와 감사 기록만 공개합니다. 자료 이용 승인은 접근 권한에 대한 사실이며 연구 결과에 대한 평가나 보증이 아닙니다. 참가자 단위 행, 피험자 ID, 10명 미만 항목, 원시 임상 영상, 모델 가중치는 0바이트로 포함하지 않습니다. 각 약관 조건(재배포 금지, 공개 AI 입력 금지, 상업용 모델 가중치 비허용, OASIS-3 재식별·안면 복원 금지, AV45·AV1451 PET 사용 시 30일 전 검토 조건, PhysioNet LLM 책임 이용 지침)을 거버넌스 원장(<code>{gov['file_name']}</code>, SHA-256 <code>{gov['file_sha256'][:8]}…</code>)에 고정했습니다. 이 통제 코호트들은 실록 지갑의 <code>bio_dna_vein</code>·<code>neural_bci</code> 관문 입력·시연·시험 벡터로 쓰지 않습니다.")}</p>
         <table class="dom-table" id="cohort-governance-table">
           <thead><tr>{head}</tr></thead>
           <tbody>
 {rows}
           </tbody>
         </table>
+        <div class="mt-8" id="cohort-pending-reviews">
+          <p class="body-sm"><strong>{L("Applications currently under committee review (0 files acquired):", "현재 기관 심사 중인 추가 신청(수령 파일 0건):")}</strong> {L("CPAD V2 (C-Path CODR, submitted 2026-12-11, seq 4071), Vivli (#00018544 · #00018551, submitted 2026-12-12, supplement 2026-12-13, seq 4491), and NSRR (#31728, resubmitted 2026-12-08).", "CPAD V2(C-Path CODR, 2026-12-11 제출, seq 4071), Vivli(#00018544·#00018551, 2026-12-12 제출·2026-12-13 보충, seq 4491), NSRR(#31728, 2026-12-08 재제출)은 심사 결과를 기다리고 있습니다.")}</p>
+          <details class="dom-files mt-8">
+            <summary>{L("Pending review ledger details (CPAD · Vivli · NSRR)", "심사 중 코호트 상세 목록 (CPAD · Vivli · NSRR)")}</summary>
+            <ul class="dom-list" lang="en">
+{pending_items}
+            </ul>
+          </details>
+        </div>
         <details class="dom-files mt-8" id="cohort-sillok-anchors">
           <summary>{L("Public Sillok anchors (seq · line_sha256) and 8-item pre-publication checklist", "공개 실록 고정값(seq · line_sha256)과 8항목 게재 전 점검표")}</summary>
           <ul class="dom-list">
 {anchors}
+{extra_anchors}
           </ul>
-          <p class="body-sm mt-8">{L("An 8-item pre-publication checklist verified against both Data Use Agreements (0 participant-level records, cells &lt; 10 suppressed, verbatim attribution/citation, download date recorded, 30-day AV45/AV1451 review check, separation from pricing/commercial solicitation, and weights withheld) is sealed at Sillok seq 3884. How to check: open https://sillok.risconlabs.com/api/chain and compare <code>lineSha256</code> at each seq with the hashes above. Governance ledger: ", "두 약관 원문을 대조한 8항목 게재 전 점검표(참가자 수준 자료 0건, 10명 미만 항목 제외, 출처·감사·인용 원문 표기, 내려받은 일자 기록, AV45·AV1451 30일 전 검토 조건, 가격·판매·문의 분리, 가중치 비공개)를 실록 seq 3884에 고정했습니다. 확인 방법: https://sillok.risconlabs.com/api/chain에서 각 seq의 API 필드 <code>lineSha256</code>과 대조합니다. 기록 파일: ")}<a href="/cases/cohort-governance.json">/cases/cohort-governance.json</a>.</p>
+          <p class="body-sm mt-8">{L("An 8-item pre-publication checklist verified against Data Use Agreements (0 participant-level records, cells &lt; 10 suppressed, verbatim attribution/citation, download date recorded, 30-day AV45/AV1451 review check, separation from pricing/commercial solicitation, and weights withheld) is sealed at Sillok seq 3884. How to check: open https://sillok.risconlabs.com/api/chain and compare <code>lineSha256</code> at each seq with the hashes above. Governance ledger: ", "약관 원문을 대조한 8항목 게재 전 점검표(참가자 수준 자료 0건, 10명 미만 항목 제외, 출처·감사·인용 원문 표기, 내려받은 일자 기록, AV45·AV1451 30일 전 검토 조건, 가격·판매·문의 분리, 가중치 비공개)를 실록 seq 3884에 고정했습니다. 확인 방법: https://sillok.risconlabs.com/api/chain에서 각 seq의 API 필드 <code>lineSha256</code>과 대조합니다. 기록 파일: ")}<a href="/cases/cohort-governance.json">/cases/cohort-governance.json</a>.</p>
         </details>
         <div id="cohort-attributions">
-          <p class="body-sm mt-8" id="cohort-attribution-oasis3"><strong>{L("OASIS-3 Acknowledgment &amp; Citation (DUA Terms July 2025, Clause 7; AV45/AV1451 PET unused in 2026-12-08 evaluation):", "OASIS-3 약관 7항 감사·인용 원문(2026-12-08 평가에 AV45·AV1451 PET 미사용):")}</strong> {html.escape(o3['attribution']['acknowledgment_verbatim'])} Citation: <a href="{html.escape(o3['attribution']['citation_doi'])}" target="_blank" rel="noopener noreferrer">{html.escape(o3['attribution']['citation_doi'])}</a>.</p>
-          <p class="body-sm mt-8" id="cohort-attribution-adni"><strong>{L("ADNI Acknowledgment &amp; Funding (DUA Short-Form; full manuscripts require prior ADNI DPC review and complete DUA funding text):", "ADNI 약관 출처·재원 원문(긴 학술 원고 제출 시 ADNI DPC 사전 검토 및 전체 재원 문구 적용):")}</strong> {html.escape(ad['attribution']['acknowledgment_verbatim'])} {html.escape(ad['attribution']['funding_verbatim'])}</p>
+          <p class="body-sm mt-8" id="cohort-attribution-oasis3"><strong>{L("OASIS-3 Acknowledgment &amp; Citation (DUA Terms July 2025, Clause 7; AV45/AV1451 PET unused in 2026-12-08 evaluation):", "OASIS-3 약관 7항 감사·인용 원문(2026-12-08 평가에 AV45·AV1451 PET 미사용):")}</strong> <span lang="en">{html.escape(o3['attribution']['acknowledgment_verbatim'])} Citation: <a href="{html.escape(o3['attribution']['citation_doi'])}" target="_blank" rel="noopener noreferrer">{html.escape(o3['attribution']['citation_doi'])}</a>.</span></p>
+          <p class="body-sm mt-8" id="cohort-attribution-adni"><strong>{L("ADNI Acknowledgment &amp; Funding (DUA Short-Form; full manuscripts require prior ADNI DPC review and complete DUA funding text):", "ADNI 약관 출처·재원 원문(긴 학술 원고 제출 시 ADNI DPC 사전 검토 및 전체 재원 문구 적용):")}</strong> <span lang="en">{html.escape(ad['attribution']['acknowledgment_verbatim'])} {html.escape(ad['attribution']['funding_verbatim'])}</span></p>
+          <p class="body-sm mt-8" id="cohort-attribution-nacc"><strong>{L("NACC &amp; ADSP-PHC Acknowledgment:", "NACC · ADSP-PHC 약관 출처·재원 원문:")}</strong> <span lang="en">{html.escape(nacc['attribution']['adsp_phc_verbatim'])} {html.escape(nacc['attribution']['nacc_note'])}</span></p>
+          <p class="body-sm mt-8" id="cohort-attribution-epad-tuh"><strong>{L("EPAD LCS v.IMI &amp; TUH EEG Mandatory Citations:", "EPAD LCS v.IMI · TUH EEG 필수 인용 원문:")}</strong> <span lang="en">EPAD LCS ({html.escape(epad['attribution']['clinicaltrials_id'])}, <a href="{html.escape(epad['attribution']['dataset_doi'])}" target="_blank" rel="noopener noreferrer">{html.escape(epad['attribution']['dataset_doi'])}</a>; {html.escape(epad['attribution']['funding_note'])}) · TUH EEG: {html.escape(tuh['mandatory_citation'])}. PhysioNet LLM policy: <a href="{html.escape(pn['llm_policy_url'])}" target="_blank" rel="noopener noreferrer">{html.escape(pn['llm_policy_url'])}</a>.</span></p>
         </div>
+      </div>
+    </section>"""
+
+
+def pqc_vaults_band(lang: str) -> str:
+    L = pick(lang)
+    doc = json.loads((PUB / "cases" / "vericull-sota-record.json").read_text(encoding="utf-8"))
+    v1, v2 = doc["vaults"][0], doc["vaults"][1]
+    head = "".join(
+        f'<th scope="col">{c}</th>'
+        for c in (
+            L("Vault tier & spec", "금고 계층·규격"),
+            L("Cryptographic architecture", "암호 구조"),
+            L("Verified measurements & gates", "실측 근거·적용 관문"),
+            L("Limits & boundaries", "한계와 경계"),
+        )
+    )
+    rows = f"""            <tr>
+              <td data-label="{L('Vault tier & spec', '금고 계층·규격')}"><strong>{html.escape(L(v1['name_en'], v1['name_ko']))}</strong><br><code>{html.escape(v1['tier'])} · {html.escape(v1['spec_id'])}</code><br><a href="https://wallet.risconlabs.com/" target="_blank" rel="noopener noreferrer">wallet.risconlabs.com</a> · <a href="https://sillok.risconlabs.com/" target="_blank" rel="noopener noreferrer">sillok.risconlabs.com</a></td>
+              <td data-label="{L('Cryptographic architecture', '암호 구조')}">{L("ML-KEM-768 (NIST FIPS 203) + AES-256-GCM (deterministic AAD binding) + dual Ed25519 and selectable PQC signatures (ML-DSA-65 FIPS 204, SLH-DSA-SHAKE-128f/192s FIPS 205). On-chain Pure-EVM ML-DSA-44 verifier with a one-way Q-Day Kill-Switch.", "ML-KEM-768(NIST FIPS 203) + AES-256-GCM(결정론적 AAD 결합)과 Ed25519·PQC 이중 서명(ML-DSA-65 FIPS 204, SLH-DSA-SHAKE-128f·192s FIPS 205)을 결합합니다. 온체인 Pure-EVM ML-DSA-44 검증기와 단방향 Q-Day Kill-Switch를 포함합니다.")}</td>
+              <td data-label="{L('Verified measurements & gates', '실측 근거·적용 관문')}">{L("Non-author Attempt #2 hostile audit PASS (seq 3830/3831; Attempt #1 miss kept at seq 3826): Pure-EVM ML-DSA-44 avg 834,112 gas (-30.08% vs ZKNox 1,192,929; -31.98% vs Fireblocks 1,226,311; 0 custom precompiles), 40/40 blind holdout, 45/45 on-chain NIST ACVP, Go WASM v2 8/8 win (3.21x–9.11x), Lean 4.36.0 MontgomerySWAR.lean 0 sorry. Active gates: <code>asset_peg</code>, <code>identity_sillok</code>, <code>testied_medical</code>, <code>prose_evidence</code>.", "비제작자 2회차 독립 적대 감사 PASS(seq 3830·3831, 1회차 미달 seq 3826 보존): Pure-EVM ML-DSA-44 834,112 gas(중위값 835,198 gas, ZKNox 1,192,929 대비 -30.08%, Fireblocks 1,226,311 대비 -31.98%, 커스텀 프리컴파일 0건), 블라인드 홀드아웃 40/40, 온체인 NIST ACVP 45/45, Go WASM v2 8/8 전승(3.21~9.11배), Lean 4.36.0 MontgomerySWAR.lean sorry 0건. 적용 관문: <code>asset_peg</code>, <code>identity_sillok</code>, <code>testied_medical</code>, <code>prose_evidence</code>.")}</td>
+              <td data-label="{L('Limits & boundaries', '한계와 경계')}">{L("Gas measured on Anvil Cancun only; mainnet/L2 fee pricing, external third-party audit, Go WASM side-channel constant-time properties, and Chrome Web Store packaging are outside scope; source repository stays private.", "온체인 가스는 Anvil Cancun 실측 한정입니다. 메인넷·L2 수수료 단가, 외부 제3자 감사, Go WASM 부채널 상수시간성, Chrome Web Store 패키징은 미검증이며 소스 저장소는 비공개입니다.")}</td>
+            </tr>
+            <tr>
+              <td data-label="{L('Vault tier & spec', '금고 계층·규격')}"><strong>{html.escape(L(v2['name_en'], v2['name_ko']))}</strong><br><code>{html.escape(v2['tier'])} · {html.escape(v2['spec_id'])}</code><br><a href="https://bio.sillok.risconlabs.com/" target="_blank" rel="noopener noreferrer">bio.sillok.risconlabs.com</a> · <a href="https://neural.sillok.risconlabs.com/" target="_blank" rel="noopener noreferrer">neural.sillok.risconlabs.com</a></td>
+              <td data-label="{L('Cryptographic architecture', '암호 구조')}">{L("Designed for lifetime-irrevocable data even if lattice cryptography breaks later: mandatory hash-only SLH-DSA-SHAKE-192s (FIPS 205; lattice signatures fail-closed rejected), AES-256-GCM composed with XChaCha20-Poly1305 via HKDF-SHA-512 over ML-KEM-768 shared secret and a Tier-2 symmetric root key, constant-time GF(256) Shamir t-of-n recovery split (SILLOK-SHARD-V2), and cancelable salted HMAC-SHA-512 commitments.", "미래에 격자 암호가 약화되더라도 유전체·정맥·신경 같은 비가역 자료가 복호화되지 않도록 설계했습니다. 격자 비의존 해시 서명 SLH-DSA-SHAKE-192s(FIPS 205)를 강제하고, AES-256-GCM과 XChaCha20-Poly1305 이중 암호 캐스케이드를 HKDF-SHA-512(ML-KEM-768 공유비밀과 2계층 비밀 루트키 결합)로 구동하며, 상수시간 GF(256) Shamir t-of-n 분산 복구(SILLOK-SHARD-V2)와 취소 가능한 솔트 HMAC-SHA-512 약정을 적용합니다.")}</td>
+              <td data-label="{L('Verified measurements & gates', '실측 근거·적용 관문')}">{L("Zero raw biometric, genomic, or neural bytes leave local custody. Active gates: <code>bio_dna_vein</code> and <code>neural_bci</code> (enforcing Write=0 stimulation-absent logs, firmware hash binding, and reproducible public test vectors from PhysioNet EEGMMIDB ODC-By v1.0). All 3 rounds of MV3 channel adversarial audits passed static and Chromium E2E checks.", "생체·유전체·신경 원본 파일은 0바이트도 외부로 전송하지 않습니다. 적용 관문: <code>bio_dna_vein</code>, <code>neural_bci</code>(출력 차단 Write=0 기록, 펌웨어 해시 결합, 공개 PhysioNet EEGMMIDB ODC-By v1.0 시험 벡터 검증). MV3 확장 통로 3차 적대 감사 보강 후 정적·Chromium E2E 검증을 통과했습니다.")}</td>
+              <td data-label="{L('Limits & boundaries', '한계와 경계')}">{L("External revocation registry is not yet deployed. Performs cryptographic hash commitment and signature checks only (no biometric or neural identity matching). Controlled cohorts (ADNI, OASIS-3, PhysioNet credentialed, TUH EEG, EPAD, NACC) are never used.", "외부 폐기 등록부는 아직 구현 전입니다. 암호 해시 약정과 서명 검증만 수행하며 생체·신경 신원 판별 기능은 없습니다. ADNI·OASIS-3·PhysioNet 자격 자료·TUH EEG·EPAD·NACC 등 통제 코호트는 입력이나 시험 벡터로 쓰지 않습니다.")}</td>
+            </tr>"""
+    return f"""    <section class="dom-band" id="pqc-vaults" aria-labelledby="pqc-vaults-title">
+      <div class="wrap">
+        <p class="eyebrow">VERICULL · SILLOK · {L("TWO-TIER CRYPTOGRAPHIC VAULTS", "2계층 암호화금고")} · <span class="ember-inline">{L("TIER 1 PQC · TIER 2 BEYOND-PQC", "1계층 양자내성 · 2계층 탈양자내성")}</span></p>
+        <h2 class="heading" id="pqc-vaults-title">{L("Post-Quantum Cryptographic Vault and Beyond-PQC Irrevocable-Data Vault", "양자내성암호화금고와 탈양자내성암호화금고")}</h2>
+        <p class="body-sm mt-8">{L("Sillok isolates six domain gates inside one local wallet and separates cryptographic custody into two tiers: Tier 1 combines NIST post-quantum lattice/hash standards with EVM verification, while Tier 2 protects lifetime-irrevocable records against future lattice breaks using hash-only signatures, dual-cipher cascades, and information-theoretic Shamir splitting. Machine-readable summary: ", "실록은 단일 로컬 지갑 안에서 6개 도메인 관문을 출처별로 격리하고 암호 금고를 두 계층으로 분리합니다. 1계층은 NIST 양자내성 표준과 온체인 검증을 결합하고, 2계층은 미래의 격자 암호 해독까지 대비해 해시 기반 서명·이중 암호 캐스케이드·정보이론적 Shamir 분할로 평생 비가역 자료를 보호합니다. 기록 파일: ")}<a href="/cases/vericull-sota-record.json">/cases/vericull-sota-record.json</a>.</p>
+        <table class="dom-table" id="pqc-vaults-table">
+          <thead><tr>{head}</tr></thead>
+          <tbody>
+{rows}
+          </tbody>
+        </table>
+      </div>
+    </section>"""
+
+
+def sota_record_band(lang: str) -> str:
+    L = pick(lang)
+    doc = json.loads((PUB / "cases" / "vericull-sota-record.json").read_text(encoding="utf-8"))
+    head_sota = "".join(
+        f'<th scope="col">{c}</th>'
+        for c in (
+            L("Asset & scope", "자산·과제"),
+            L("Pre-locked non-author result", "선봉인 비제작자 단판 실측"),
+            L("Scope limits & prior misses", "범위 한계·선행 미달"),
+            L("Public Sillok hash", "공개 실록 해시"),
+        )
+    )
+    sota_rows = []
+    for item in doc["sota_achieved"]:
+        sota_rows.append(
+            f"""            <tr>
+              <td data-label="{L('Asset & scope', '자산·과제')}"><strong>{html.escape(L(item['name_en'], item['name_ko']))}</strong><br>{html.escape(L(item['scope_en'], item['scope_ko']))}<br><code>{html.escape(item['date'])} · {html.escape(item['visibility'])}</code></td>
+              <td data-label="{L('Pre-locked non-author result', '선봉인 비제작자 단판 실측')}">{html.escape(L(item['result_en'], item['result_ko']))}</td>
+              <td data-label="{L('Scope limits & prior misses', '범위 한계·선행 미달')}">{html.escape(L(item['limits_en'], item['limits_ko']))}</td>
+              <td data-label="{L('Public Sillok hash', '공개 실록 해시')}"><code>seq {item['sillok_seq']}</code><br><code class="triage-hash" title="{item['line_sha256']}">{item['line_sha256'][:16]}…</code></td>
+            </tr>"""
+        )
+    head_near = "".join(
+        f'<th scope="col">{c}</th>'
+        for c in (
+            L("Asset", "자산"),
+            L("Status", "상태"),
+            L("Verified D5 / blind result", "검증된 D5·블라인드 실측"),
+            L("Remaining gap to SOTA", "SOTA 미달·보류 사유"),
+        )
+    )
+    near_rows = []
+    for item in doc["near_sota"]:
+        near_rows.append(
+            f"""            <tr>
+              <td data-label="{L('Asset', '자산')}"><strong>{html.escape(L(item['name_en'], item['name_ko']))}</strong><br><code>seq {item['sillok_seq']}</code></td>
+              <td data-label="{L('Status', '상태')}"><code>{html.escape(item['status'])}</code></td>
+              <td data-label="{L('Verified D5 / blind result', '검증된 D5·블라인드 실측')}">{html.escape(L(item['result_en'], item['result_ko']))}</td>
+              <td data-label="{L('Remaining gap to SOTA', 'SOTA 미달·보류 사유')}">{html.escape(L(item['gap_en'], item['gap_ko']))}</td>
+            </tr>"""
+        )
+    full_hashes = "\n".join(
+        f"""            <li><code>{html.escape(item['id'])}</code> · <code>seq {item['sillok_seq']}</code> · line_sha256 <code>{item['line_sha256']}</code></li>"""
+        for item in (*doc["sota_achieved"], *doc["near_sota"])
+    )
+    return f"""    <section class="dom-band" id="vericull-sota-record" aria-labelledby="vericull-sota-title">
+      <div class="wrap">
+        <p class="eyebrow">VERICULL · {L("PUBLIC SOTA & NEAR-SOTA LEDGER", "VERICULL SOTA · 근접 공개 성과")} · <span class="ember-inline">{L("6 SOTA ACHIEVED · 4 D5 NEAR-SOTA / HOLD", "SOTA 달성 6건 · 근접·보류 4건")}</span></p>
+        <h2 class="heading" id="vericull-sota-title">{L("Vericull SOTA achievements and near-SOTA D5 records (publicly disclosable scope)", "Vericull SOTA 달성 및 SOTA 근접(D5) 성과 목록 (공개 가능 범위)")}</h2>
+        <p class="body-sm mt-8">{L("Every SOTA entry below passed a pre-locked, one-shot blind holdout run executed and audited by a non-author model family, with prior misses and scope limits preserved alongside the passing metrics. These verdicts follow RISCON's internal evaluation protocol; independent external third-party evaluation is the next stage.", "아래 SOTA 달성 6건은 엔진과 규칙을 사전 봉인한 뒤 비제작 계열 모델이 신규 미개봉 홀드아웃으로 단판 채점해 통과한 공개 가능 범위 기록입니다. 앞선 시도 미달과 범위 한계를 함께 남겼습니다. 이 판정은 RISCON 자체 시스템·엔진 평가 기준이며 외부 제3자 평가는 다음 단계입니다.")}</p>
+        <h3 class="heading-sm mt-8">{L("SOTA Achieved (6 Vericull-developed / audited assets)", "SOTA 달성 (Vericull 개발·감사 6건)")}</h3>
+        <table class="dom-table" id="vericull-sota-table">
+          <thead><tr>{head_sota}</tr></thead>
+          <tbody>
+{chr(10).join(sota_rows)}
+          </tbody>
+        </table>
+        <h3 class="heading-sm mt-8">{L("Near-SOTA / Independent D5 Blind Pass & Held Records (4 assets)", "SOTA 근접 · 독립 D5 단판 통과 및 절차 보류 (4건)")}</h3>
+        <table class="dom-table" id="vericull-near-sota-table">
+          <thead><tr>{head_near}</tr></thead>
+          <tbody>
+{chr(10).join(near_rows)}
+          </tbody>
+        </table>
+        <details class="dom-files mt-8" id="vericull-sota-hashes">
+          <summary>{L("Full public Sillok line_sha256 anchors for all 10 entries", "10건 전체 공개 실록 line_sha256 고정값")}</summary>
+          <ul class="dom-list">
+{full_hashes}
+          </ul>
+          <p class="body-sm mt-8">{L("Verify any line_sha256 at https://sillok.risconlabs.com/api/chain. Structured ledger: ", "각 line_sha256은 https://sillok.risconlabs.com/api/chain에서 대조할 수 있습니다. 기록 파일: ")}<a href="/cases/vericull-sota-record.json">/cases/vericull-sota-record.json</a>.</p>
+        </details>
+      </div>
+    </section>"""
+
+
+def cve_advisories_band(lang: str) -> str:
+    L = pick(lang)
+    doc = json.loads((PUB / "cases" / "vericull-sota-record.json").read_text(encoding="utf-8"))
+    head = "".join(
+        f'<th scope="col">{c}</th>'
+        for c in (
+            L("CVE & CNA", "CVE · CNA"),
+            L("Affected package & patch", "대상 패키지 · 패치"),
+            L("Summary & credit", "요약 · 발견자 표기"),
+            L("Official links & coordination", "공식 링크 · 조율 현황"),
+        )
+    )
+    rows = []
+    for c in doc["cve_advisories"]:
+        rows.append(
+            f"""            <tr>
+              <td data-label="{L('CVE & CNA', 'CVE · CNA')}"><strong><a href="{html.escape(c['cve_url'])}" target="_blank" rel="noopener noreferrer">{html.escape(c['cve_id'])}</a></strong><br><code>{html.escape(c['state'])} · {html.escape(c['cna'])} CNA</code><br>{html.escape(c['published_utc'])}<br><code>{html.escape(c['severity'])}</code></td>
+              <td data-label="{L('Affected package & patch', '대상 패키지 · 패치')}"><code>{html.escape(c['package'])}</code><br>{L('Affected', '영향 범위')}: <code>{html.escape(c['affected'])}</code><br>{L('Patched', '패치 버전')}: <code>{html.escape(c['patched'])}</code></td>
+              <td data-label="{L('Summary & credit', '요약 · 발견자 표기')}">{html.escape(L(c['summary_en'], c['summary_ko']))}<br>{L('Credit', '발견자 표기')}: <code>{html.escape(c['credit'])}</code></td>
+              <td data-label="{L('Official links & coordination', '공식 링크 · 조율 현황')}"><a href="{html.escape(c['cve_url'])}" target="_blank" rel="noopener noreferrer">CVE.org</a> · <a href="{html.escape(c['ghsa_url'])}" target="_blank" rel="noopener noreferrer">{html.escape(c['ghsa_id'])}</a> · <a href="{html.escape(c['coordination_url'])}" target="_blank" rel="noopener noreferrer">Issue #2235</a><br>{html.escape(L(c['coordination_note_en'], c['coordination_note_ko']))}<br><code>seq {c['sillok_seq']} · {c['line_sha256'][:16]}…</code></td>
+            </tr>"""
+        )
+    return f"""    <section class="dom-band" id="cve-advisories" aria-labelledby="cve-advisories-title">
+      <div class="wrap">
+        <p class="eyebrow">VERICULL · {L("COORDINATED VULNERABILITY DISCLOSURE", "공식 취약점 제보 · CVE 발행")}</p>
+        <h2 class="heading" id="cve-advisories-title">{L("Published CVE advisories (coordinated disclosure)", "공식 발행된 CVE 취약점 안내")}</h2>
+        <p class="body-sm mt-8">{L("Vericull publishes vulnerability records only after maintainer notification, remediation release, and official CVE publication. Unpatched or embargoed reports are never listed here. Machine-readable record: ", "Vericull은 유지보수자 사전 통보, 패치 릴리스, 공식 CVE 발행이 끝난 취약점만 이 절에 공개합니다. 미패치·비공개 조율 중인 사안은 공개하지 않습니다. 기록 파일: ")}<a href="/cases/vericull-sota-record.json">/cases/vericull-sota-record.json</a>.</p>
+        <table class="dom-table" id="cve-advisories-table">
+          <thead><tr>{head}</tr></thead>
+          <tbody>
+{chr(10).join(rows)}
+          </tbody>
+        </table>
       </div>
     </section>"""
 

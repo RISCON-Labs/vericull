@@ -125,9 +125,9 @@
     <section class="subpage-hero" aria-labelledby="cases-title">
       <div class="wrap">
         <p class="eyebrow">VERICULL · AI INCIDENT SECURITY · <span class="ember-inline">SOFTWARE, COMPANY AND DATA</span></p>
-        <h1 class="subpage-title" id="cases-title">Security by business: what each RISCON line has to be able to prove.</h1>
+        <h1 class="subpage-title" id="cases-title">Security by business:<br>what each RISCON line has to be able to prove.</h1>
         <p class="serif-lead">Vericull is security for AI incidents. RISCON Labs works where a wrong answer costs most: law, defence and national security, semiconductors and design, medicine, finance, personal data. Each business below rests on a promise that holds only if something can be proved. This page names the promise, what has to be provable, the check that covers it, and how far that check is built.</p>
-        <p class="body-sm mt-8 case-toc" id="cases-toc">On this page: <a href="#case-tiers">tiered openness</a> · <a href="#wstiger-kernel-lab">WebAssembly kernels</a> · <a href="#case-receipts">receipt re-verification</a> · <a href="#case-galenos">GALENOS</a> · <a href="#cohort-governance">approved cohort governance</a> · <a href="#case-sillok">Sillok</a> · <a href="#case-simul">SIMUL</a> · <a href="#external-triage">external triage ledger</a> · <a href="#deep-audit-tracks">deep audit tracks</a></p>
+        <p class="body-sm mt-8 case-toc" id="cases-toc">On this page: <a href="#case-tiers">tiered openness</a> · <a href="#wstiger-kernel-lab">WebAssembly kernels</a> · <a href="#case-receipts">receipt re-verification</a> · <a href="#case-galenos">GALENOS</a> · <a href="#cohort-governance">approved cohort governance</a> · <a href="#pqc-vaults">PQC & Beyond-PQC vaults</a> · <a href="#vericull-sota-record">Vericull SOTA record</a> · <a href="#cve-advisories">published CVEs</a> · <a href="#external-triage">external triage ledger</a> · <a href="#deep-audit-tracks">deep audit tracks</a></p>
         <p class="body-sm mt-8" id="cases-count">12 businesses: 5 with a published record, 7 with a check in the suite, 0 defined and not yet built. For those 0, what is listed is what has to be built, not what exists.</p>
       </div>
     </section>
@@ -486,14 +486,14 @@
             <dt>What has to be provable</dt>
             <dd><ul class="dom-list">
               <li>C11 reference kernel, release galenos-1.0.0+6dbdeaa5e3: 3-way bit-identical build, 518/518 ABI v2 vectors identical to 0 ULP across C11, Python, JavaScript and a clean-room build, CBMC 12/12 and Z3 13/13 source-pinned proofs, and an Azure SEV-SNP quote matched 764/764 with 5/5 negative controls rejected.</li>
-              <li>Data held under Vericull: the PhysioNet credential was applied for on 2026-11-23 and awaits final review. Models, features, thresholds and HOLD rules were locked by SHA-256 before any full MIMIC-IV access, with a 2,000-sample patient-clustered bootstrap planned. Raw data stays in a git-ignored folder (0 tracked files) and is never copied into a site.</li>
-              <li>Status NOT_CLEARED_DRY_LAB_ONLY: 0 prospective IRB trials, 0 external CRO runs, no physician sign-off, and every SOTA column stays not_met. D5 means independent blind checks of specification, replay and cohort, not clinical or commercial clearance.</li>
+              <li>Data held under Vericull: PhysioNet credentialed access (applied 2026-11-23) was approved on 2026-12-13 with 129/129 Tier-1 files SHA-256 verified across 8 credentialed and 2 open releases. Models, features, thresholds and HOLD rules were locked by SHA-256 before any full MIMIC-IV access, with a 2,000-sample patient-clustered bootstrap planned. Raw data stays in a git-ignored folder (0 tracked files), follows the PhysioNet LLM Responsible Use Policy (0 patient rows to hosted LLMs), and is never copied into a site.</li>
+              <li>Status NOT_CLEARED_DRY_LAB_ONLY: 0 prospective IRB trials, 0 external CRO runs, no physician sign-off, and no clinical or commercial clearance. D5 means independent blind checks of specification, replay and cohort, not clinical approval.</li>
               <li>Unfavourable results kept: omics11_63 (IPF lung transcriptome) stays D4/L5 after 3 blind D5 misses; the C11 kernel keeps a 24-hour blind miss (1,413/1,419, pk 394/400) next to its D5 pass; ecg11_36 kept a first-attempt miss before its second cohort passed; 4 files drifted from the signed release and wait for re-signing.</li>
-              <li>Approved external cohort handling: tabular files used under the OASIS-3 Data Use Agreement (2026-12-08, 40/40 files SHA-256 matched) and ADNI access approved on 2026-12-09 (75/75 files SHA-256 matched) carry machine-readable DUA tags, pre-read per-subject holdout locks, aggregate-only exports (0 raw IDs), and kept HOLD/MISS verdicts (OASIS-3 AUROC 0.7228, ECE 0.4678; ADNI Attempt #1 Harrell C 0.754174 vs Cox L2 0.761361). Neither cohort is used in Sillok wallet bio_dna_vein or neural_bci gates.</li>
+              <li>Approved external cohort handling: six controlled cohorts are approved (OASIS-3 40/40, ADNI 75/75, PhysioNet Tier-1 129/129, TUH EEG rsync access verified, EPAD LCS v.IMI granted, NACC #20949 + ADSP-PHC 7/7) and CPAD V2, Vivli (#00018544/#00018551) and NSRR (#31728) remain under review. Machine-readable DUA tags, pre-read holdout locks, aggregate-only exports (0 raw IDs), and kept HOLD/MISS verdicts (OASIS-3 AUROC 0.7228, ECE 0.4678; ADNI Attempt #1 Harrell C 0.754174 vs Cox L2 0.761361) apply across cohorts; none is used in Sillok wallet bio_dna_vein or neural_bci gates.</li>
             </ul></dd>
             <dt>Covered by</dt><dd>Vericull audit gates M1-M5 and G1-G4 on the 14 live solvers (solver-free AST isolation, patient isolation, KR/EN MFDS DUR parity, oracle-copy and constant-collapse rejection, output_hash replay), a five-site federated Merkle root, and Sigstore Rekor, FreeTSA, DigiCert RFC 3161 and Sillok anchors.</dd>
           </dl>
-          <p class="case-lab-jump"><a href="#cohort-governance">Read the OASIS-3 & ADNI approved cohort handling record, Sillok hashes, and DUA attributions →</a></p>
+          <p class="case-lab-jump"><a href="#cohort-governance">Read the 6 approved cohort handling records (OASIS-3, ADNI, PhysioNet, TUH EEG, EPAD, NACC), pending reviews, and DUA attributions</a></p>
         </article>
         <article class="case-card" id="case-apostolus">
           <p class="case-chips"><span class="case-field">Health research</span><span class="case-chip">Data</span><span class="case-chip">Software</span><span class="case-state case-state-suite">In the suite</span></p>
@@ -551,6 +551,7 @@
             </ul></dd>
             <dt>Covered by</dt><dd>Vericull seal verification: chain recompute, RFC 3161 token check against pinned roots, OpenTimestamps and SLH-DSA anchor check, and the public SHA-256 portal at sillok.risconlabs.com.</dd>
           </dl>
+          <p class="case-lab-jump"><a href="#pqc-vaults">Read the Tier 1 Post-Quantum Vault and Tier 2 Beyond-PQC Vault specifications and audit metrics</a></p>
         </article>
         <article class="case-card" id="case-simul">
           <p class="case-chips"><span class="case-field">Synthetic data</span><span class="case-chip">Data</span><span class="case-chip">Software</span><span class="case-chip">Company</span><span class="case-state case-state-published">Record published</span></p>
@@ -573,26 +574,61 @@
 
     <section class="dom-band" id="cohort-governance" aria-labelledby="cohort-governance-title">
       <div class="wrap">
-        <p class="eyebrow">GALENOS · VERICULL · APPROVED EXTERNAL COHORT GOVERNANCE · <span class="ember-inline">PRE-READ LOCK · AGGREGATE ONLY · HOLD/MISS KEPT</span></p>
-        <h2 class="heading" id="cohort-governance-title">Approved external cohort handling, pre-read holdout sealing, and kept HOLD/MISS verdicts (OASIS-3 & ADNI)</h2>
-        <p class="body-sm mt-8" id="cohort-governance-intro">This record documents data-handling governance and audit provenance for tabular files used under the OASIS-3 Data Use Agreement (2026-12-08) and ADNI access approved on 2026-12-09. Data access approval states permission to use data, not endorsement or evaluation of results. Zero participant-level rows, zero subject IDs, zero cells with n &lt; 10, zero raw imaging, and zero model weights are published. Both Data Use Agreements are pinned as machine-readable constraints (<code>redistribution_prohibited</code>, <code>public_ai_input_prohibited</code>, <code>commercial_model_weights_allowed: false</code>, OASIS-3 re-identification and facial-reconstruction ban, and 30-day prior Avid review if AV45/AV1451 PET is used) in <code>DATASET_GOVERNANCE.json</code> (SHA-256 <code>c559990b…</code>). Neither OASIS-3 nor ADNI contains EEG or vascular-vein scans, and both prohibit redistribution and re-identification, so neither is used as input, demonstration data, or test vectors in Sillok wallet <code>bio_dna_vein</code> or <code>neural_bci</code> gates.</p>
+        <p class="eyebrow">GALENOS · VERICULL · APPROVED EXTERNAL COHORT GOVERNANCE · <span class="ember-inline">6 APPROVED · 2 ACTIVE CLINICAL REVIEWS · PRE-READ LOCK</span></p>
+        <h2 class="heading" id="cohort-governance-title">Approved external cohort handling (OASIS-3, ADNI, PhysioNet, TUH EEG, EPAD, NACC) and pending reviews</h2>
+        <p class="body-sm mt-8" id="cohort-governance-intro">This record documents data-handling governance and audit provenance for six approved controlled cohorts under GALENOS (OASIS-3, ADNI, PhysioNet, TUH EEG, EPAD LCS v.IMI, and NACC #20949 + ADSP-PHC). Data access approval states permission to use data, not endorsement or evaluation of results. Zero participant-level rows, zero subject IDs, zero cells with n &lt; 10, zero raw clinical imagery, and zero model weights are published. Data Use Agreement constraints (<code>redistribution_prohibited</code>, <code>public_ai_input_prohibited</code>, <code>commercial_model_weights_allowed: false</code>, OASIS-3 re-identification and facial-reconstruction ban, 30-day prior Avid review if AV45/AV1451 PET is used, and PhysioNet LLM Responsible Use Policy) are pinned in <code>DATASET_GOVERNANCE.json</code> (SHA-256 <code>6aea8ac1…</code>). None of these controlled cohorts is used as input, demonstration data, or test vectors in Sillok wallet <code>bio_dna_vein</code> or <code>neural_bci</code> gates.</p>
         <table class="dom-table" id="cohort-governance-table">
-          <thead><tr><th scope="col">Cohort & DUA</th><th scope="col">Files & SHA-256</th><th scope="col">Pre-read sealed holdout</th><th scope="col">Aggregate output & verdict</th></tr></thead>
+          <thead><tr><th scope="col">Cohort & DUA</th><th scope="col">Files & SHA-256</th><th scope="col">Access & lock boundary</th><th scope="col">Aggregate output & verdict</th></tr></thead>
           <tbody>
             <tr>
               <td data-label="Cohort & DUA"><strong>OASIS-3</strong><br>Used under the OASIS Data Use Agreement Terms July 2025 (2026-12-08). Tabular-first policy: no bulk raw MRI/PET download.</td>
               <td data-label="Files & SHA-256">40/40 tabular files (69,722,117 B) SHA-256 matched; 1,378 subjects cataloged.</td>
-              <td data-label="Pre-read sealed holdout">Locked unread (0 B read) in v1 (seq 3878), then v2 (seq 3881): 273 sealed (20%) / 1,105 dev (80%).</td>
+              <td data-label="Access & lock boundary">Locked unread (0 B read) in v1 (seq 3878), then v2 (seq 3881): 273 sealed (20%) / 1,105 dev (80%).</td>
               <td data-label="Aggregate output & verdict">2026-12-08 external cross-sectional CDR check (n = 1,236, 2,305 visits, PET unused, frozen OASIS-2 model with zero retraining): AUROC 0.7228 (95% CI 0.6929–0.7537), ECE 0.4678, Brier 0.3779, integrity gate 11/11, raw ID leaks 0. Verdict: <code>HOLD</code> (rank transfer observed; calibration degraded, clinical use held).</td>
             </tr>
             <tr>
               <td data-label="Cohort & DUA"><strong>ADNI</strong><br>Access approved on 2026-12-09 (USC LONI IDA; full unrestricted academic access confirmed 2026-12-10; download date: 2026-12-09). No bulk raw MRI/PET download.</td>
               <td data-label="Files & SHA-256">75/75 official Study Files (712,748,509 B / 679.73 MiB: 57 tabular, 3 dictionaries, 15 methods PDFs) SHA-256 matched (manifest <code>64d15a77…</code>).</td>
-              <td data-label="Pre-read sealed holdout">Locked unread in v1 (seq 3878, 5,207 subjects), then v2 (seq 3881, v1 unmodified): 1,573 non-CDR stratified sealed (30%) / 3,634 dev (70%).</td>
+              <td data-label="Access & lock boundary">Locked unread in v1 (seq 3878, 5,207 subjects), then v2 (seq 3881, v1 unmodified): 1,573 non-CDR stratified sealed (30%) / 3,634 dev (70%).</td>
               <td data-label="Aggregate output & verdict">2026-12-09 Attempt #1 one-shot external conversion survival grade (n = 2,250, 812 events, PET/CSF unused, raw IDs 0, seq 3697): exceeded 5/6 baselines (CatBoost, RSF, DeepSurv, XGBoost, LightGBM) and met calibration bars (IBS 0.120191 ≤ 0.121031, 36m ECE 0.048598 ≤ 0.05), but missed primary C1 bar against Cox L2 (0.761361) at Harrell C 0.754174 (delta -0.007187, 95% CI -0.015416 to +0.000994). Verdict: <code>MISS</code> (sample consumed; unaltered miss kept).</td>
+            </tr>
+            <tr>
+              <td data-label="Cohort & DUA"><strong>PhysioNet (MIT LCP)</strong><br>Credentialed access approved on 2026-12-13 (DUA 1.5.0 signed on 8 credentialed releases: MIMIC-IV 3.1, MIMIC-IV-ED 2.2, MIMIC-IV-Note 2.2, eICU-CRD 2.0, MIMIC-III 1.4, BRSET 1.0.0, MIMIC-CXR-JPG 2.1.0, MIMIC-CXR 2.1.0; plus 2 open ODbL 1.0 waveform releases).</td>
+              <td data-label="Files & SHA-256">Tier-1 tabular/notes/reports/metadata 129/129 SHA-256 matched (credentialed 121/121, open 8/8). Tier-2 verified as of 2026-12-14 14:16 KST: MIMIC4WDB 14,613/14,613 (13.73 GB), BRSET 16,268/16,268 (16.71 GB), MIMIC-IV-ECG 1,601,076/1,601,076 (97.07 GB); MIMIC-CXR-JPG (612.39 GB) SHA-256 check in progress.</td>
+              <td data-label="Access & lock boundary">Authorized applicant only; redistribution and re-identification prohibited; PhysioNet LLM Responsible Use Policy enforced (0 patient rows, notes, or images transmitted to hosted LLMs; domestic isolated processing). Recorded at seq 4494 and seq 4509.</td>
+              <td data-label="Aggregate output & verdict"><code>LOCKED_PENDING_GRADE</code>: models, features, thresholds, and HOLD rules were SHA-256 locked before full MIMIC-IV access. No credentialed MIMIC/eICU evaluation metric published yet.</td>
+            </tr>
+            <tr>
+              <td data-label="Cohort & DUA"><strong>TUH EEG Corpus</strong><br>Approved by Temple University NEDC on 2026-12-12 (Access Form v6.0; non-commercial research and technology development only; delete on completion).</td>
+              <td data-label="Files & SHA-256">ED25519 rsync connectivity check passed on 2026-12-13 (<code>TEST</code> 96 B, SHA-256 <code>5867d8a0…</code>). Bulk EEG corpus (TUEG/TUAB/TUSZ) not downloaded yet.</td>
+              <td data-label="Access & lock boundary">No third-party sharing, no credential sharing, no re-identification; older releases deleted on upgrade; controlled corpus excluded from Sillok wallet neural_bci test vectors. Recorded at seq 4375.</td>
+              <td data-label="Aggregate output & verdict"><code>ACCESS_VERIFIED</code>: selective benchmark subset (TUAB/TUSZ/TUEV) staging awaits pre-registered evaluation lock. No TUH EEG score published yet.</td>
+            </tr>
+            <tr>
+              <td data-label="Cohort & DUA"><strong>EPAD LCS v.IMI</strong><br>Data access request granted on 2026-12-11 via AD Workbench / ADDI (tabular EPAD LCS V.IMI release; non-commercial).</td>
+              <td data-label="Files & SHA-256">Zero local download. Analysis runs inside an isolated 16-week AD Workbench remote Linux workspace once provisioned.</td>
+              <td data-label="Access & lock boundary">Workspace creation held until analysis code, splits, and scoring gates are sealed (seq 4066). No participant-level rows or trained weights leave the workspace; cells &lt; 10 suppressed; no pooling with other cohorts.</td>
+              <td data-label="Aggregate output & verdict"><code>GRANTED_WORKSPACE_HELD</code>: awaiting pre-registered European preclinical/prodromal calibration analysis inside AD Workbench. No EPAD metric published yet.</td>
+            </tr>
+            <tr>
+              <td data-label="Cohort & DUA"><strong>NACC (#20949) &amp; ADSP-PHC</strong><br>Approved and received on 2026-12-12 (NACC September 2026 freeze commercial-consent subset + ADSP-PHC February 2026 harmonized release ng00067.v20).</td>
+              <td data-label="Files & SHA-256">7/7 files (1,135,870,082 B) verified against server sizes and SHA-256 locked: 6 Quick-Access files (980,848,824 B, incl. UDS 187,204 rows × 1,736 cols) + 1 ADSP-PHC archive (155,021,258 B).</td>
+              <td data-label="Access & lock boundary">Stored read-only with row values unread pending pre-read holdout sealing (seq 4261). Abstracts and manuscripts submit through Publish with NACC Data with required NACC and ADSP-PHC grant citations.</td>
+              <td data-label="Aggregate output & verdict"><code>RECEIVED_UNREAD</code>: awaiting pre-read per-subject holdout seal before external evaluation. No NACC metric published yet.</td>
             </tr>
           </tbody>
         </table>
+        <div class="mt-8" id="cohort-pending-reviews">
+          <p class="body-sm"><strong>Applications currently under committee review (0 files acquired):</strong> CPAD V2 (C-Path CODR, submitted 2026-12-11, seq 4071), Vivli (#00018544 · #00018551, submitted 2026-12-12, supplement 2026-12-13, seq 4491), and NSRR (#31728, resubmitted 2026-12-08).</p>
+          <details class="dom-files mt-8">
+            <summary>Pending review ledger details (CPAD · Vivli · NSRR)</summary>
+            <ul class="dom-list" lang="en">
+            <li><strong>CPAD V2 (Critical Path Institute CODR)</strong> (SUBMITTED_UNDER_REVIEW, 2026-12-11) · Application submitted to C-Path Online Data Repository; under committee review. Zero files acquired.</li>
+            <li><strong>Vivli (#00018544 · #00018551)</strong> (SUBMITTED_UNDER_REVIEW, 2026-12-12) · Control-arm Alzheimer&#x27;s clinical trial data requests submitted with supplementary documentation on 2026-12-13; under review. Zero files acquired.</li>
+            <li><strong>NSRR (Request #31728)</strong> (RESUBMITTED_UNDER_REVIEW, 2026-12-08) · Sleep cohort request (SHHS, MrOS, SOF; MESA Commercial Use, STAGES) resubmitted; under review. Zero files acquired.</li>
+            </ul>
+          </details>
+        </div>
         <details class="dom-files mt-8" id="cohort-sillok-anchors">
           <summary>Public Sillok anchors (seq · line_sha256) and 8-item pre-publication checklist</summary>
           <ul class="dom-list">
@@ -600,13 +636,162 @@
             <li><code>seq 3881</code> (SNAPSHOT, 2026-12-10T12:43:31Z) · <code>sample_ledger_v2_preread_lock</code> · line_sha256 <code>54cd8c2f56a7de470e205d6858c461044b9fe2ae61ba7a3d9120fbfc04bf0ce7</code> · sample_ledger_v2.json (12,261,761 B, sha256 <code>6e1cbe316df6463ea659ee12032b64f1f5d5ccbb7b31e893c9b269527d901582</code>)</li>
             <li><code>seq 3884</code> (REPORT, 2026-12-10T12:49:13Z) · <code>publication_conditions_checklist</code> · line_sha256 <code>9b04656e052aba7e532529b131e6483e5f5dda555775de306c78820d0ed80fbb</code> · PUBLISH-CONDITIONS.md (5,785 B, sha256 <code>21b1123d10832c1166b4dd9f44f053551939a899b65687d10b5a389418dcab9e</code>)</li>
             <li><code>seq 3697</code> (RESOLUTION, 2026-12-09T04:29:59Z) · <code>adni_attempt1_miss_grade</code> · line_sha256 <code>93632214976dcd69aab314877d740a7484505ce19625d1000323eca32d2a4a82</code> · fable52_standalone_r3_grade.txt (2,159 B, sha256 <code>e81b838670f33ca0179088e6df2a9380bbc51a22046eff7b867b161429aa110a</code>)</li>
+            <li><code>seq 4066</code> (REPORT, 2026-12-11T02:52:56Z) · <code>epad_granted_status_record</code> · line_sha256 <code>d289bca78fb01fbc35d7081c50b4c95f4e1e130fede5fa1ee11758d1e9b2d057</code></li>
+            <li><code>seq 4071</code> (REPORT, 2026-12-11T03:12:08Z) · <code>cpad_submission_record</code> · line_sha256 <code>39c9af5b32433fd074db7b34f10fbf1ddca9a81e34d5895f4a594cf2c42567d2</code></li>
+            <li><code>seq 4261</code> (REPORT, 2026-12-11T22:23:38Z) · <code>nacc_20949_adsp_phc_receipt</code> · line_sha256 <code>7271ac0c6592332417a23fb55f1ffee111fc41d398d1385d66e002808ff521cb</code></li>
+            <li><code>seq 4375</code> (REPORT, 2026-12-12T18:55:47Z) · <code>tuh_eeg_rsync_access_verified</code> · line_sha256 <code>6c9a6f48bbf862d7ea911d445f414c877a31aa7773392a65c6491f235c61a20e</code></li>
+            <li><code>seq 4491</code> (REPORT, 2026-12-13T08:41:10Z) · <code>vivli_review_supplement_record</code> · line_sha256 <code>11147e6c2c750c0e9a519d2e30b0161cc77def115163035257bcfb5f6210f95c</code></li>
+            <li><code>seq 4494</code> (REPORT, 2026-12-13T09:09:19Z) · <code>physionet_credentialed_sync_record</code> · line_sha256 <code>d3dfa0b14dfe57504db620d3cff806e416238c78a00af28e53c064a12a46639e</code></li>
+            <li><code>seq 4509</code> (REPORT, 2026-12-13T12:08:12Z) · <code>physionet_mimic_cxr_v210_dua_record</code> · line_sha256 <code>a8e1be4370e0660f91c1cc6cf1ac808a67d22a8545c28fe3cfd5ad5f0dd02ec2</code></li>
           </ul>
-          <p class="body-sm mt-8">An 8-item pre-publication checklist verified against both Data Use Agreements (0 participant-level records, cells &lt; 10 suppressed, verbatim attribution/citation, download date recorded, 30-day AV45/AV1451 review check, separation from pricing/commercial solicitation, and weights withheld) is sealed at Sillok seq 3884. How to check: open https://sillok.risconlabs.com/api/chain and compare <code>lineSha256</code> at each seq with the hashes above. Governance ledger: <a href="/cases/cohort-governance.json">/cases/cohort-governance.json</a>.</p>
+          <p class="body-sm mt-8">An 8-item pre-publication checklist verified against Data Use Agreements (0 participant-level records, cells &lt; 10 suppressed, verbatim attribution/citation, download date recorded, 30-day AV45/AV1451 review check, separation from pricing/commercial solicitation, and weights withheld) is sealed at Sillok seq 3884. How to check: open https://sillok.risconlabs.com/api/chain and compare <code>lineSha256</code> at each seq with the hashes above. Governance ledger: <a href="/cases/cohort-governance.json">/cases/cohort-governance.json</a>.</p>
         </details>
         <div id="cohort-attributions">
-          <p class="body-sm mt-8" id="cohort-attribution-oasis3"><strong>OASIS-3 Acknowledgment &amp; Citation (DUA Terms July 2025, Clause 7; AV45/AV1451 PET unused in 2026-12-08 evaluation):</strong> Data were provided in part by OASIS: OASIS-3: Longitudinal Multimodal Neuroimaging: Principal Investigators: T. Benzinger, D. Marcus, J. Morris; NIH P30 AG066444, P50 AG00561, P30 NS09857781, P01 AG026276, P01 AG003991, R01 AG043434, UL1 TR000448, R01 EB009352. AV-45 doses were provided by Avid Radiopharmaceuticals, a wholly owned subsidiary of Eli Lilly. Citation: <a href="https://doi.org/10.1101/2019.12.13.19014902" target="_blank" rel="noopener noreferrer">https://doi.org/10.1101/2019.12.13.19014902</a>.</p>
-          <p class="body-sm mt-8" id="cohort-attribution-adni"><strong>ADNI Acknowledgment &amp; Funding (DUA Short-Form; full manuscripts require prior ADNI DPC review and complete DUA funding text):</strong> Data used in preparation of this summary were obtained from the Alzheimer&#x27;s Disease Neuroimaging Initiative (ADNI) database (adni.loni.usc.edu, download date: 2026-12-09). As such, the investigators within the ADNI contributed to the design and implementation of ADNI and/or provided data but did not participate in the analysis or writing of this report. Data collection and sharing for the Alzheimer&#x27;s Disease Neuroimaging Initiative (ADNI) is funded by the National Institute on Aging (National Institutes of Health Grant U19AG024904). The grantee organization is the Northern California Institute for Research and Education.</p>
+          <p class="body-sm mt-8" id="cohort-attribution-oasis3"><strong>OASIS-3 Acknowledgment &amp; Citation (DUA Terms July 2025, Clause 7; AV45/AV1451 PET unused in 2026-12-08 evaluation):</strong> <span lang="en">Data were provided in part by OASIS: OASIS-3: Longitudinal Multimodal Neuroimaging: Principal Investigators: T. Benzinger, D. Marcus, J. Morris; NIH P30 AG066444, P50 AG00561, P30 NS09857781, P01 AG026276, P01 AG003991, R01 AG043434, UL1 TR000448, R01 EB009352. AV-45 doses were provided by Avid Radiopharmaceuticals, a wholly owned subsidiary of Eli Lilly. Citation: <a href="https://doi.org/10.1101/2019.12.13.19014902" target="_blank" rel="noopener noreferrer">https://doi.org/10.1101/2019.12.13.19014902</a>.</span></p>
+          <p class="body-sm mt-8" id="cohort-attribution-adni"><strong>ADNI Acknowledgment &amp; Funding (DUA Short-Form; full manuscripts require prior ADNI DPC review and complete DUA funding text):</strong> <span lang="en">Data used in preparation of this summary were obtained from the Alzheimer&#x27;s Disease Neuroimaging Initiative (ADNI) database (adni.loni.usc.edu, download date: 2026-12-09). As such, the investigators within the ADNI contributed to the design and implementation of ADNI and/or provided data but did not participate in the analysis or writing of this report. Data collection and sharing for the Alzheimer&#x27;s Disease Neuroimaging Initiative (ADNI) is funded by the National Institute on Aging (National Institutes of Health Grant U19AG024904). The grantee organization is the Northern California Institute for Research and Education.</span></p>
+          <p class="body-sm mt-8" id="cohort-attribution-nacc"><strong>NACC &amp; ADSP-PHC Acknowledgment:</strong> <span lang="en">The ADSP Phenotype Harmonization Consortium (ADSP-PHC) is funded by NIA (U24 AG074855, U01 AG068057 and R01 AG059716). Additional acknowledgments include the National Institute on Aging Genetics of Alzheimer&#x27;s Disease Data Storage Site (NIAGADS, U24AG041689) at the University of Pennsylvania, funded by NIA. NACC was not involved in this harmonization project. Abstracts and publications using NACC data are submitted via Publish with NACC Data (naccdata.org/publish-with-nacc-data/) with the required NACC grant citations.</span></p>
+          <p class="body-sm mt-8" id="cohort-attribution-epad-tuh"><strong>EPAD LCS v.IMI &amp; TUH EEG Mandatory Citations:</strong> <span lang="en">EPAD LCS (NCT02804789, <a href="https://doi.org/10.34688/epadlcs_v.imi_20.10.30" target="_blank" rel="noopener noreferrer">https://doi.org/10.34688/epadlcs_v.imi_20.10.30</a>; EPAD project supported by EU/EFPIA Innovative Medicines Initiative Joint Undertaking grant agreement no. 115736 and Alzheimer&#x27;s Association Grant SG-21-818099-EPAD; AD Workbench (McHugh et al. 2025).) · TUH EEG: Obeid I, Picone J. The Temple University Hospital EEG Data Corpus. Front Neurosci. 2016;10:196. doi:10.3389/fnins.2016.00196. PhysioNet LLM policy: <a href="https://physionet.org/news/post/llm-responsible-use/" target="_blank" rel="noopener noreferrer">https://physionet.org/news/post/llm-responsible-use/</a>.</span></p>
         </div>
+      </div>
+    </section>
+
+    <section class="dom-band" id="pqc-vaults" aria-labelledby="pqc-vaults-title">
+      <div class="wrap">
+        <p class="eyebrow">VERICULL · SILLOK · TWO-TIER CRYPTOGRAPHIC VAULTS · <span class="ember-inline">TIER 1 PQC · TIER 2 BEYOND-PQC</span></p>
+        <h2 class="heading" id="pqc-vaults-title">Post-Quantum Cryptographic Vault and Beyond-PQC Irrevocable-Data Vault</h2>
+        <p class="body-sm mt-8">Sillok isolates six domain gates inside one local wallet and separates cryptographic custody into two tiers: Tier 1 combines NIST post-quantum lattice/hash standards with EVM verification, while Tier 2 protects lifetime-irrevocable records against future lattice breaks using hash-only signatures, dual-cipher cascades, and information-theoretic Shamir splitting. Machine-readable summary: <a href="/cases/vericull-sota-record.json">/cases/vericull-sota-record.json</a>.</p>
+        <table class="dom-table" id="pqc-vaults-table">
+          <thead><tr><th scope="col">Vault tier & spec</th><th scope="col">Cryptographic architecture</th><th scope="col">Verified measurements & gates</th><th scope="col">Limits & boundaries</th></tr></thead>
+          <tbody>
+            <tr>
+              <td data-label="Vault tier & spec"><strong>Post-Quantum Cryptographic Vault (PQC Vault)</strong><br><code>Tier 1 · SILLOK-PQC-CIPHER-V1</code><br><a href="https://wallet.risconlabs.com/" target="_blank" rel="noopener noreferrer">wallet.risconlabs.com</a> · <a href="https://sillok.risconlabs.com/" target="_blank" rel="noopener noreferrer">sillok.risconlabs.com</a></td>
+              <td data-label="Cryptographic architecture">ML-KEM-768 (NIST FIPS 203) + AES-256-GCM (deterministic AAD binding) + dual Ed25519 and selectable PQC signatures (ML-DSA-65 FIPS 204, SLH-DSA-SHAKE-128f/192s FIPS 205). On-chain Pure-EVM ML-DSA-44 verifier with a one-way Q-Day Kill-Switch.</td>
+              <td data-label="Verified measurements & gates">Non-author Attempt #2 hostile audit PASS (seq 3830/3831; Attempt #1 miss kept at seq 3826): Pure-EVM ML-DSA-44 avg 834,112 gas (-30.08% vs ZKNox 1,192,929; -31.98% vs Fireblocks 1,226,311; 0 custom precompiles), 40/40 blind holdout, 45/45 on-chain NIST ACVP, Go WASM v2 8/8 win (3.21x–9.11x), Lean 4.36.0 MontgomerySWAR.lean 0 sorry. Active gates: <code>asset_peg</code>, <code>identity_sillok</code>, <code>testied_medical</code>, <code>prose_evidence</code>.</td>
+              <td data-label="Limits & boundaries">Gas measured on Anvil Cancun only; mainnet/L2 fee pricing, external third-party audit, Go WASM side-channel constant-time properties, and Chrome Web Store packaging are outside scope; source repository stays private.</td>
+            </tr>
+            <tr>
+              <td data-label="Vault tier & spec"><strong>Beyond-PQC Irrevocable-Data Vault</strong><br><code>Tier 2 · SILLOK-BEYONDPQC-V1</code><br><a href="https://bio.sillok.risconlabs.com/" target="_blank" rel="noopener noreferrer">bio.sillok.risconlabs.com</a> · <a href="https://neural.sillok.risconlabs.com/" target="_blank" rel="noopener noreferrer">neural.sillok.risconlabs.com</a></td>
+              <td data-label="Cryptographic architecture">Designed for lifetime-irrevocable data even if lattice cryptography breaks later: mandatory hash-only SLH-DSA-SHAKE-192s (FIPS 205; lattice signatures fail-closed rejected), AES-256-GCM composed with XChaCha20-Poly1305 via HKDF-SHA-512 over ML-KEM-768 shared secret and a Tier-2 symmetric root key, constant-time GF(256) Shamir t-of-n recovery split (SILLOK-SHARD-V2), and cancelable salted HMAC-SHA-512 commitments.</td>
+              <td data-label="Verified measurements & gates">Zero raw biometric, genomic, or neural bytes leave local custody. Active gates: <code>bio_dna_vein</code> and <code>neural_bci</code> (enforcing Write=0 stimulation-absent logs, firmware hash binding, and reproducible public test vectors from PhysioNet EEGMMIDB ODC-By v1.0). All 3 rounds of MV3 channel adversarial audits passed static and Chromium E2E checks.</td>
+              <td data-label="Limits & boundaries">External revocation registry is not yet deployed. Performs cryptographic hash commitment and signature checks only (no biometric or neural identity matching). Controlled cohorts (ADNI, OASIS-3, PhysioNet credentialed, TUH EEG, EPAD, NACC) are never used.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="dom-band" id="vericull-sota-record" aria-labelledby="vericull-sota-title">
+      <div class="wrap">
+        <p class="eyebrow">VERICULL · PUBLIC SOTA & NEAR-SOTA LEDGER · <span class="ember-inline">6 SOTA ACHIEVED · 4 D5 NEAR-SOTA / HOLD</span></p>
+        <h2 class="heading" id="vericull-sota-title">Vericull SOTA achievements and near-SOTA D5 records (publicly disclosable scope)</h2>
+        <p class="body-sm mt-8">Every SOTA entry below passed a pre-locked, one-shot blind holdout run executed and audited by a non-author model family, with prior misses and scope limits preserved alongside the passing metrics. These verdicts follow RISCON's internal evaluation protocol; independent external third-party evaluation is the next stage.</p>
+        <h3 class="heading-sm mt-8">SOTA Achieved (6 Vericull-developed / audited assets)</h3>
+        <table class="dom-table" id="vericull-sota-table">
+          <thead><tr><th scope="col">Asset & scope</th><th scope="col">Pre-locked non-author result</th><th scope="col">Scope limits & prior misses</th><th scope="col">Public Sillok hash</th></tr></thead>
+          <tbody>
+            <tr>
+              <td data-label="Asset & scope"><strong>DomainRE v0.6.0</strong><br>Stripped AArch64 ELF function start and exact boundary recovery<br><code>2026-12-05 · Tier 2 (compiled bundle / public specs)</code></td>
+              <td data-label="Pre-locked non-author result">Unseen holdout (7 projects, 112 binaries: 56 with_eh_frame, 56 no_eh_frame): Start F1 0.9963/0.9967, Exact Boundary F1 0.9941/0.9955; beat 5 open tools (Ghidra 12.2, FunProbe, angr 10.0.8, rizin 0.9.1, objdump), narrowest 95% CI lower bound +0.0155 (delta +0.0310 vs FunProbe no_eh_frame).</td>
+              <td data-label="Scope limits & prior misses">IDA Pro not executed (literature reference only); single macOS arm64 host; GCC 13.3 / Clang 18.1.</td>
+              <td data-label="Public Sillok hash"><code>seq 2544</code><br><code class="triage-hash" title="738c76018a031ca0eb977ec78262faf08644d6a57f2c956e9148ba72eff2b441">738c76018a031ca0…</code></td>
+            </tr>
+            <tr>
+              <td data-label="Asset & scope"><strong>PQC Inventory v0.6.0</strong><br>Post-quantum cryptography migration inventory and CBOM detection<br><code>2026-12-07 · Public repo (RISCON-Labs/pqc-inventory)</code></td>
+              <td data-label="Pre-locked non-author result">Attempt #3 HIT on fresh 24-project / 262-file / 535-GT / 65-HN holdout (0% overlap with prior 97 projects): Det F1 0.9319 (P 0.9874 / R 0.8822), VW F1 0.9175, HN FPR 0.0000 (0/65); 14/14 bootstrap wins vs 7 open-source competitors (lowest 95% CI lower bound +0.3289).</td>
+              <td data-label="Scope limits & prior misses">Attempt #1–#2 misses kept (seq 3374, 3427); lower recall on OpenSSH config (0.444), C (0.710), weak hashes (0.639); closed commercial tools excluded.</td>
+              <td data-label="Public Sillok hash"><code>seq 3443</code><br><code class="triage-hash" title="ee59956d97f811bacda9d6166637029c975d4cf440134590e8770978dfa61b1c">ee59956d97f811ba…</code></td>
+            </tr>
+            <tr>
+              <td data-label="Asset & scope"><strong>N2 Machine-Verified Formal Prover (Dafny)</strong><br>Deterministic, LLM-free automated Dafny verification<br><code>2026-12-08 · Internal engine (public audit summary)</code></td>
+              <td data-label="Pre-locked non-author result">Attempt #1 HIT on AWS Seoul g6.2xlarge: 167/236 (70.76%) verified on unseen DafnyBench (Apache-2.0) holdout vs 4 deterministic baselines (36.02%–37.29%), 95% bootstrap CI lower bound &gt;= +0.2754, exact McNemar p &lt;= 1.74e-23, 100% clean dafny verify replay, 0 soundness violations.</td>
+              <td data-label="Scope limits & prior misses">Scoped to Dafny 4.11.0-compatible 468-cluster subset (236 holdout); paid LLM provers are outside the deterministic LLM-free comparison scope.</td>
+              <td data-label="Public Sillok hash"><code>seq 3574</code><br><code class="triage-hash" title="2ede49bda53d05a015b4b7d94dc546c9fc1f99a5f906eabd642914fae56e474d">2ede49bda53d05a0…</code></td>
+            </tr>
+            <tr>
+              <td data-label="Asset & scope"><strong>Sillok PQC &amp; Beyond-PQC Wallet / Vault</strong><br>Pure-EVM ML-DSA-44 verification, Go WASM PQC engine, and 2-tier vault<br><code>2026-12-10 · Private repo (live gates at wallet/bio/neural.sillok.risconlabs.com)</code></td>
+              <td data-label="Pre-locked non-author result">Attempt #2 HIT (C0/H0/M0/L0/I4): Pure-EVM ML-DSA-44 avg 834,112 gas (-30.08% vs ZKNox, -31.98% vs Fireblocks), 40/40 blind holdout, 45/45 on-chain NIST ACVP, Go WASM v2 8/8 win (3.21x–9.11x), Lean 4.36.0 MontgomerySWAR.lean 0 sorry.</td>
+              <td data-label="Scope limits & prior misses">Attempt #1 miss kept (seq 3826, 987,979 gas); Anvil Cancun only; mainnet gas pricing, external audit, and WASM constant-time side-channel checks not included.</td>
+              <td data-label="Public Sillok hash"><code>seq 3831</code><br><code class="triage-hash" title="286359dbd18de409342237fd79c9e9c207b8471a67bfedcc2c8601b3d34cf14f">286359dbd18de409…</code></td>
+            </tr>
+            <tr>
+              <td data-label="Asset & scope"><strong>Core 21 Bit-Packing Rev 3 (Vericull-built, WSTiger)</strong><br>Sequential u32 Delta decode throughput (16M stream, widths 1–20)<br><code>2026-12-05 · Tier 2 (compiled WASM on /cases/#wstiger-kernel-lab)</code></td>
+              <td data-label="Pre-locked non-author result">Beat FastLanes, TurboPFor, simdcomp, and FastPFor across Apple M2 Max, AMD Zen 4 AVX-512, and Zen 4 AVX2 (95% CI lower bound 1.347x–3.840x, 20/20 widths); native-vs-WASM byte-exact 42/42.</td>
+              <td data-label="Scope limits & prior misses">Lower compression ratio (3.31x vs 3.69–3.81x); 0.91–0.93x on two constant columns on Zen 4; frozen Rev 3 header source unpublished (compiled WASM verifiable on this page).</td>
+              <td data-label="Public Sillok hash"><code>seq 2549</code><br><code class="triage-hash" title="7ca378d32f1b8514ad2220fc58ef47d5dd5a6f124e0b570ad5228d2e82619bee">7ca378d32f1b8514…</code></td>
+            </tr>
+            <tr>
+              <td data-label="Asset & scope"><strong>Core 22 AAD Tape Engine v3 (Vericull-built, WSTiger)</strong><br>Reverse-mode operator-overloading C++ automatic differentiation<br><code>2026-12-07 · Tier 1 public repo + Tier 2 WASM (/cases/#wstiger-kernel-lab)</code></td>
+              <td data-label="Pre-locked non-author result">Attempt #2 HIT on fresh non-author holdout: 72/72 wins (1.08x–9.23x, lowest 95% CI lower bound 1.0502x) vs 5 open C++ AD libraries (Adept 2.1.3, CoDiPack v3.1.3, CppAD, Stan Math 5.4.0, XAD v2.3.0), worst max abs error 4.263e-14, -O0/-O3 32/32 0-ULP.</td>
+              <td data-label="Scope limits & prior misses">Attempt #1 miss kept (seq 3378); scoped to Apple M2 Max macOS arm64 AppleClang 21 OO C++ AD libraries (Enzyme/LLVM IR and Linux x86-64 excluded).</td>
+              <td data-label="Public Sillok hash"><code>seq 3434</code><br><code class="triage-hash" title="48f47322108328acb58649435db5564b64e6b69ad25d0bb434759ce991d138fd">48f47322108328ac…</code></td>
+            </tr>
+          </tbody>
+        </table>
+        <h3 class="heading-sm mt-8">Near-SOTA / Independent D5 Blind Pass & Held Records (4 assets)</h3>
+        <table class="dom-table" id="vericull-near-sota-table">
+          <thead><tr><th scope="col">Asset</th><th scope="col">Status</th><th scope="col">Verified D5 / blind result</th><th scope="col">Remaining gap to SOTA</th></tr></thead>
+          <tbody>
+            <tr>
+              <td data-label="Asset"><strong>Core 24 Sparse LDLT + Proximal Mehrotra IPM QP (Vericull-built, WSTiger)</strong><br><code>seq 892</code></td>
+              <td data-label="Status"><code>D5_NEAR_SOTA_NOT_MET</code></td>
+              <td data-label="Verified D5 / blind result">6/6 pre-locked gates PASS (seq 892): Maros-Mészáros 138 (low 86.23%, mid 74.64%, high 57.97%, 0 false solved, beat 6 of 7 public solvers), mpc_qpbenchmark 64/64 (100% mid/high), 21 Lean 4 KKT theorems.</td>
+              <td data-label="Remaining gap to SOTA">Remains not_met on SOTA: trails PIQP (73%) on Maros-Mészáros high-accuracy tier (57.97%).</td>
+            </tr>
+            <tr>
+              <td data-label="Asset"><strong>Vericull Core v5 (C11 / C++17 / Python / JS)</strong><br><code>seq 1034</code></td>
+              <td data-label="Status"><code>D5_NEAR_SOTA_NOT_MET</code></td>
+              <td data-label="Verified D5 / blind result">6/6 pre-locked blind gates PASS (seq 1034, 1408): Wycheproof Ed25519 210 vectors, 8-language hallucination suite 96/96 (BAcc 1.000, C11 187.77 MB/s), 3-runtime drift 0/1,086, CBMC + Z3 verified.</td>
+              <td data-label="Remaining gap to SOTA">External commercial benchmark ranking is not yet established; SOTA column kept not_met.</td>
+            </tr>
+            <tr>
+              <td data-label="Asset"><strong>Release &amp; Build Evidence Monitor</strong><br><code>seq 3753</code></td>
+              <td data-label="Status"><code>D5_NEAR_SOTA_NOT_MET</code></td>
+              <td data-label="Verified D5 / blind result">24h pre-locked cross-family blind HIT (seq 3753): gate_state 1,422/1,422, lifecycle 1,956/1,956, rows 626/626, refusal_probes 554 with 0 false allows.</td>
+              <td data-label="Remaining gap to SOTA">Scoped to D5 specification/reproducibility pass rather than external commercial SOTA comparison.</td>
+            </tr>
+            <tr>
+              <td data-label="Asset"><strong>Cost-Aware Triage Router (route-budget)</strong><br><code>seq 3416</code></td>
+              <td data-label="Status"><code>INCONCLUSIVE_HOLD</code></td>
+              <td data-label="Verified D5 / blind result">Attempt #6 passed 5/5 gates on 1,927-row holdout (seq 3416): Pareto AUC 0.42153 (#1 vs 5 baselines, 95% CI &gt; 0), Acc@B35 0.40477 with 0 budget violations, Py/Node 21/21 match, 5/5 adversarial refusals.</td>
+              <td data-label="Remaining gap to SOTA">Held inconclusive (not counted as SOTA) because the holdout filename appeared in the author-side spec before lock; requires a fresh post-lock non-author holdout.</td>
+            </tr>
+          </tbody>
+        </table>
+        <details class="dom-files mt-8" id="vericull-sota-hashes">
+          <summary>Full public Sillok line_sha256 anchors for all 10 entries</summary>
+          <ul class="dom-list">
+            <li><code>vericull-domainre</code> · <code>seq 2544</code> · line_sha256 <code>738c76018a031ca0eb977ec78262faf08644d6a57f2c956e9148ba72eff2b441</code></li>
+            <li><code>pqc-inventory</code> · <code>seq 3443</code> · line_sha256 <code>ee59956d97f811bacda9d6166637029c975d4cf440134590e8770978dfa61b1c</code></li>
+            <li><code>vericull-n2-dafny-prover</code> · <code>seq 3574</code> · line_sha256 <code>2ede49bda53d05a015b4b7d94dc546c9fc1f99a5f906eabd642914fae56e474d</code></li>
+            <li><code>riscon-wallet</code> · <code>seq 3831</code> · line_sha256 <code>286359dbd18de409342237fd79c9e9c207b8471a67bfedcc2c8601b3d34cf14f</code></li>
+            <li><code>repo-cpp-kernels-core21-bitpack-rev3</code> · <code>seq 2549</code> · line_sha256 <code>7ca378d32f1b8514ad2220fc58ef47d5dd5a6f124e0b570ad5228d2e82619bee</code></li>
+            <li><code>repo-cpp-kernels-core22-aad</code> · <code>seq 3434</code> · line_sha256 <code>48f47322108328acb58649435db5564b64e6b69ad25d0bb434759ce991d138fd</code></li>
+            <li><code>repo-cpp-kernels-core24-qp</code> · <code>seq 892</code> · line_sha256 <code>968fd908d61b4131c18b6274c6b817f38ed7de44a726c58c1f9da338162dc943</code></li>
+            <li><code>repo-vericull</code> · <code>seq 1034</code> · line_sha256 <code>b2fe57d52172e2159242db34e35d111565818f338dd88e48fea133d72a31e441</code></li>
+            <li><code>vericull-release-monitor</code> · <code>seq 3753</code> · line_sha256 <code>c648023b23e24a9664ae773dc6328804a97956cc06dc1f4d59b453eb36837500</code></li>
+            <li><code>vericull-suite-route-budget</code> · <code>seq 3416</code> · line_sha256 <code>4f6db1c877479e1155b924e6f9efbef357a957a03beb57ac96a9240a1ea5141f</code></li>
+          </ul>
+          <p class="body-sm mt-8">Verify any line_sha256 at https://sillok.risconlabs.com/api/chain. Structured ledger: <a href="/cases/vericull-sota-record.json">/cases/vericull-sota-record.json</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="dom-band" id="cve-advisories" aria-labelledby="cve-advisories-title">
+      <div class="wrap">
+        <p class="eyebrow">VERICULL · COORDINATED VULNERABILITY DISCLOSURE</p>
+        <h2 class="heading" id="cve-advisories-title">Published CVE advisories (coordinated disclosure)</h2>
+        <p class="body-sm mt-8">Vericull publishes vulnerability records only after maintainer notification, remediation release, and official CVE publication. Unpatched or embargoed reports are never listed here. Machine-readable record: <a href="/cases/vericull-sota-record.json">/cases/vericull-sota-record.json</a>.</p>
+        <table class="dom-table" id="cve-advisories-table">
+          <thead><tr><th scope="col">CVE & CNA</th><th scope="col">Affected package & patch</th><th scope="col">Summary & credit</th><th scope="col">Official links & coordination</th></tr></thead>
+          <tbody>
+            <tr>
+              <td data-label="CVE & CNA"><strong><a href="https://www.cve.org/CVERecord?id=CVE-2026-151186" target="_blank" rel="noopener noreferrer">CVE-2026-151186</a></strong><br><code>PUBLISHED · VulnCheck CNA</code><br>2026-12-14T02:22:24Z<br><code>High</code></td>
+              <td data-label="Affected package & patch"><code>doobidoo/mcp-memory-service (PyPI)</code><br>Affected: <code>&gt;= 12.4.0, &lt; 12.11.0</code><br>Patched: <code>12.11.0</code></td>
+              <td data-label="Summary & credit">Per-store write credentials (write:&lt;store&gt;) bypassed store confinement when memory_store ran with auto_extract=true, writing and superseding memories in unauthorized stores. Patched in 12.11.0 by maintainer Henry Krupp.<br>Credit: <code>RISCON Labs (RISCON-Labs)</code></td>
+              <td data-label="Official links & coordination"><a href="https://www.cve.org/CVERecord?id=CVE-2026-151186" target="_blank" rel="noopener noreferrer">CVE.org</a> · <a href="https://github.com/doobidoo/mcp-memory-service/security/advisories/GHSA-989p-hfjf-q97q" target="_blank" rel="noopener noreferrer">GHSA-989p-hfjf-q97q</a> · <a href="https://github.com/doobidoo/mcp-memory-service/issues/2235" target="_blank" rel="noopener noreferrer">Issue #2235</a><br>Published by VulnCheck CNA on 2026-12-14; maintainer notified on pre-coordinated issue #2235 to withdraw the pending GitHub CNA request and attach CVE-2026-151186 to GHSA-989p-hfjf-q97q (upstream advisory update pending).<br><code>seq 4679 · 738963fea5249b72…</code></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 

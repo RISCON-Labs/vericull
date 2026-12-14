@@ -3227,21 +3227,30 @@ if (process.argv.includes("--python")) {
   check(sha256(readFileSync(join(PUB, "scripts/wstiger-pit-gatekeeper-lab.js"))) === "91d14bbcff1aa9a63f83af9eff929c23cbe9f4fc310075569de8364fec3f420c",
     "S1-8 wstiger-pit-gatekeeper-lab.js is byte-for-byte unchanged (91d14bbc…)");
 
-  // S1-9 approved external cohort governance (OASIS-3 & ADNI): public Sillok anchors, verbatim DUA attributions,
-  // wallet non-use boundary, kept HOLD/MISS verdicts, and zero forbidden endorsement wording.
+  // S1-9 approved external cohort governance (6 approved: OASIS-3, ADNI, PhysioNet, TUH EEG, EPAD, NACC;
+  // 3 pending: CPAD, Vivli, NSRR): public Sillok anchors, verbatim DUA attributions, wallet non-use boundary,
+  // kept HOLD/MISS verdicts, and zero forbidden endorsement wording.
   {
     const cg = JSON.parse(read("cases/cohort-governance.json"));
     const seqs = (cg.sillok_anchors || []).map((a) => a.seq);
     const has4Anchors = JSON.stringify(seqs) === JSON.stringify([3878, 3881, 3884, 3697])
       && cg.sillok_anchors.every((a) => /^[0-9a-f]{64}$/.test(a.line_sha256) && /^[0-9a-f]{64}$/.test(a.artifact_sha256) && a.chain_url === "https://sillok.risconlabs.com/api/chain");
+    const extraSeqs = (cg.additional_cohort_anchors || []).map((a) => a.seq);
+    const has7Extra = JSON.stringify(extraSeqs) === JSON.stringify([4066, 4071, 4261, 4375, 4491, 4494, 4509])
+      && cg.additional_cohort_anchors.every((a) => /^[0-9a-f]{64}$/.test(a.line_sha256) && a.chain_url === "https://sillok.risconlabs.com/api/chain");
+    const cohortNames = (cg.cohorts || []).map((c) => c.name || "").join(" | ");
+    const pendingNames = (cg.pending_review_cohorts || []).map((p) => p.name || "").join(" | ");
     const gov = cg.governance_ledger || {};
     const wb = cg.wallet_gate_boundary || {};
     check(
-      cg.schema === "vericull.cohort-governance.v1" && has4Anchors
+      cg.schema === "vericull.cohort-governance.v1" && has4Anchors && has7Extra
+        && (cg.cohorts || []).length === 6
+        && ["OASIS-3", "ADNI", "PhysioNet", "TUH EEG", "EPAD", "NACC"].every((tok) => cohortNames.includes(tok))
+        && ["CPAD", "Vivli", "NSRR"].every((tok) => pendingNames.includes(tok))
         && gov.redistribution_prohibited === true && gov.public_ai_input_prohibited === true
         && gov.commercial_model_weights_allowed === false && gov.raw_multi_tb_imaging_bulk_downloaded === false
         && wb.bio_dna_vein_used === false && wb.neural_bci_used === false,
-      "S1-9 cohort-governance.json: schema v1, 4 public Sillok seq+line_sha256 anchors (3878/3881/3884/3697), DUA flags pinned, and bio_dna_vein/neural_bci non-use recorded"
+      "S1-9 cohort-governance.json: schema v1, 6 approved cohorts, 3 pending reviews (CPAD/Vivli/NSRR), 11 public Sillok seq+line_sha256 anchors, DUA flags pinned, and bio_dna_vein/neural_bci non-use recorded"
     );
     const FORBIDDEN_COHORT = /인증|제휴|파트너|공식\s*협력|ADNI가\s*검증|ADNI[·,\s]+OASIS-3로\s*검증|의료\s*등급|생체\s*인증/i;
     for (const [lang, rel] of [["en", "cases/index.html"], ["ko", "ko/cases/index.html"]]) {
@@ -3253,15 +3262,85 @@ if (process.argv.includes("--python")) {
       const requiredTokens = [
         "40/40", "69,722,117", "1,378", "273", "1,105", "0.7228", "0.4678", "HOLD",
         "75/75", "712,748,509", "5,207", "1,573", "3,634", "0.754174", "0.761361", "MISS",
+        "PhysioNet", "129/129", "1,601,076", "TUH EEG", "EPAD LCS", "NACC", "ng00067.v20",
+        "CPAD", "Vivli", "NSRR", "NCT02804789", "10.34688/epadlcs_v.imi_20.10.30", "Obeid",
         "bio_dna_vein", "neural_bci", "/cases/cohort-governance.json", "sillok.risconlabs.com/api/chain",
         "P30 AG066444", "https://doi.org/10.1101/2019.12.13.19014902",
         "U19AG024904", "download date: 2026-12-09", "did not participate in the analysis or writing",
         ...cg.sillok_anchors.map((a) => a.line_sha256),
+        ...cg.additional_cohort_anchors.map((a) => a.line_sha256),
       ];
       check(
         band.length > 0 && requiredTokens.every((tok) => band.includes(tok))
           && !FORBIDDEN_COHORT.test(bandText) && !FORBIDDEN_COHORT.test(galText),
-        `S1-9 ${rel}: approved cohort governance band renders OASIS-3/ADNI metrics, HOLD/MISS verdicts, 4 public Sillok line_sha256 hashes, verbatim DUA attributions, wallet gate non-use, and 0 forbidden endorsement terms`
+        `S1-9 ${rel}: approved cohort governance band renders 6 approved cohorts + CPAD/Vivli/NSRR pending reviews, 11 public Sillok line_sha256 hashes, verbatim DUA attributions, wallet gate non-use, and 0 forbidden endorsement terms`
+      );
+    }
+  }
+
+  // S1-10 Two-tier cryptographic vaults, Vericull public SOTA & near-SOTA ledger, published CVE advisory,
+  // and concise SOTA + CVE summary on /about/ and /ko/about/.
+  {
+    const sr = JSON.parse(read("cases/vericull-sota-record.json"));
+    const vaultsOk = (sr.vaults || []).length === 2
+      && sr.vaults[0].spec_id === "SILLOK-PQC-CIPHER-V1"
+      && sr.vaults[1].spec_id === "SILLOK-BEYONDPQC-V1";
+    const sotaOk = (sr.sota_achieved || []).length === 6
+      && sr.sota_achieved.every((a) => Number.isInteger(a.sillok_seq) && /^[0-9a-f]{64}$/.test(a.line_sha256));
+    const nearOk = (sr.near_sota || []).length === 4
+      && sr.near_sota.every((a) => Number.isInteger(a.sillok_seq) && /^[0-9a-f]{64}$/.test(a.line_sha256));
+    const cve = (sr.cve_advisories || []).find((c) => c.cve_id === "CVE-2026-151186");
+    const cveOk = Boolean(cve && cve.cna === "VulnCheck" && cve.ghsa_id === "GHSA-989p-hfjf-q97q"
+      && String(cve.package || "").startsWith("doobidoo/mcp-memory-service") && cve.patched === "12.11.0"
+      && /^[0-9a-f]{64}$/.test(cve.line_sha256));
+    check(
+      sr.schema === "vericull.public-achievements.v1" && vaultsOk && sotaOk && nearOk && cveOk,
+      "S1-10 vericull-sota-record.json: schema v1, 2 vaults (Tier 1 PQC / Tier 2 Beyond-PQC), 6 SOTA + 4 near-SOTA with 64-hex Sillok hashes, and CVE-2026-151186 (VulnCheck)"
+    );
+    const FORBIDDEN_VAULT = /인증|제휴|파트너|공식\s*협력|ADNI가\s*검증|ADNI[·,\s]+OASIS-3로\s*검증|의료\s*등급|생체\s*인증/i;
+    for (const [lang, rel] of [["en", "cases/index.html"], ["ko", "ko/cases/index.html"]]) {
+      const html = read(rel);
+      const vaultBand = (html.match(/<section class="dom-band" id="pqc-vaults"[\s\S]*?<\/section>/) || ["", ""])[0];
+      const sotaBand = (html.match(/<section class="dom-band" id="vericull-sota-record"[\s\S]*?<\/section>/) || ["", ""])[0];
+      const cveBand = (html.match(/<section class="dom-band" id="cve-advisories"[\s\S]*?<\/section>/) || ["", ""])[0];
+      const vaultTokens = [
+        "SILLOK-PQC-CIPHER-V1", "SILLOK-BEYONDPQC-V1", "ML-KEM-768", "SLH-DSA-SHAKE-192s",
+        "SILLOK-SHARD-V2", "834,112 gas", "bio.sillok.risconlabs.com", "neural.sillok.risconlabs.com",
+        "Write=0", "/cases/vericull-sota-record.json",
+      ];
+      const sotaTokens = [
+        ...sr.sota_achieved.map((a) => a.line_sha256),
+        ...sr.near_sota.map((a) => a.line_sha256),
+        "/cases/vericull-sota-record.json", "sillok.risconlabs.com/api/chain",
+      ];
+      const cveTokens = [
+        "CVE-2026-151186", "VulnCheck", "GHSA-989p-hfjf-q97q", "doobidoo/mcp-memory-service",
+        "12.11.0", "RISCON Labs (RISCON-Labs)", "Issue #2235", cve.line_sha256.slice(0, 16),
+      ];
+      check(
+        vaultBand.length > 0 && vaultTokens.every((t) => vaultBand.includes(t)) && !FORBIDDEN_VAULT.test(textOf9(vaultBand)),
+        `S1-10 ${rel}: #pqc-vaults renders Tier 1 PQC + Tier 2 Beyond-PQC vault specs, real metrics, boundaries, and 0 forbidden terms`
+      );
+      check(
+        sotaBand.length > 0 && sotaTokens.every((t) => sotaBand.includes(t)),
+        `S1-10 ${rel}: #vericull-sota-record renders all 10 SOTA/near-SOTA Sillok line_sha256 anchors and JSON link`
+      );
+      check(
+        cveBand.length > 0 && cveTokens.every((t) => cveBand.includes(t)),
+        `S1-10 ${rel}: #cve-advisories renders CVE-2026-151186, VulnCheck CNA, GHSA-989p-hfjf-q97q, patch 12.11.0, and Sillok hash`
+      );
+    }
+    for (const [lang, rel] of [["en", "about/index.html"], ["ko", "ko/about/index.html"]]) {
+      const html = read(rel);
+      const aboutSota = (html.match(/<article[^>]*id="sec-sota"[\s\S]*?<\/article>/) || ["", ""])[0];
+      const expectedHref = lang === "ko" ? "/ko/cases/#vericull-sota-record" : "/cases/#vericull-sota-record";
+      const aboutTokens = [
+        "DomainRE", "PQC Inventory", "Dafny", "Sillok", "Core 21 Rev 3", "Core 22 AAD",
+        "CVE-2026-151186", "VulnCheck", expectedHref,
+      ];
+      check(
+        aboutSota.length > 0 && aboutTokens.every((t) => aboutSota.includes(t)),
+        `S1-10 ${rel}: #sec-sota renders concise 6 SOTA achievements, CVE-2026-151186, and link to ${expectedHref}`
       );
     }
   }

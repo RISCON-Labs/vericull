@@ -58,6 +58,14 @@ def render_about(lang: str, head: str, nav: str, footer: str) -> str:
       <div class="wrap">
         <h1 class="subpage-title" id="about-title">{L("About Vericull", "Vericull 소개")}</h1>
         <p class="serif-lead">{L("Vericull is a cybersecurity research and development group within RISCON Labs. We build systems that make security claims and their supporting evidence available for rechecking.", "Vericull은 RISCON Labs 소속 사이버보안 연구개발 조직입니다. 보안 주장과 뒷받침 근거를 다시 확인할 수 있게 하는 시스템을 개발합니다.")}</p>
+        <div class="about-company">
+          <p>{L("RISCON Co., Ltd. conducts research under the name RISCON Labs.", "주식회사 리스콘은 RISCON Labs라는 이름으로 연구합니다.")}</p>
+          <ul>
+            <li>{L("Busan, Republic of Korea", "대한민국 부산")}</li>
+            <li>{L("Business registration no.", "사업자등록번호")} 578-88-03643</li>
+            <li><a href="https://www.risconlabs.com{p}/company#registration" target="_blank" rel="noopener noreferrer">{L("Company registration and CEO", "대표이사 및 법인 정보")}</a></li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -67,6 +75,7 @@ def render_about(lang: str, head: str, nav: str, footer: str) -> str:
           <div class="about-toc-track">
           <a href="#sec-purpose">{L("What we build", "우리가 만드는 것")}</a>
           <a href="#sec-scope">{L("Implemented scope", "구현 범위")}</a>
+          <a href="#sec-sota">{L("Verified SOTA benchmarks", "검증된 SOTA급 성과")}</a>
           <a href="#sec-evidence">{L("Evidence and limits", "근거와 한계")}</a>
           <a href="#sec-sources">{L("Read the sources", "원문 보기")}</a>
           </div>
@@ -89,6 +98,20 @@ def render_about(lang: str, head: str, nav: str, footer: str) -> str:
             <p class="serif-prose">{L("These services evaluate submitted records, markers, source structures, and counts. The Arena does not conduct attacks against external ASI systems, and the RTL service does not perform general RTL formal verification.", "이 서비스들은 제출된 기록·표지·소스 구조·횟수를 평가합니다. 아레나는 외부 ASI 시스템을 공격하지 않으며, RTL 서비스는 일반적인 RTL 형식 검증을 수행하지 않습니다.")}</p>
           </article>
 
+          <article class="docs-section" id="sec-sota" aria-labelledby="h-sota">
+            <h2 class="heading-lg" id="h-sota">{L("Verified SOTA benchmarks", "검증된 SOTA급 성과")}</h2>
+            <p class="serif-prose">{L("Across Vericull-developed security, cryptography, formal verification, and high-throughput kernel lines, six systems have passed pre-locked, one-shot blind holdout SOTA checks run by a non-author model family, alongside one published CVE:", "Vericull이 개발한 보안·암호·형식 검증·고성능 커널 계열에서 6개 시스템이 사전 봉인 뒤 비제작 계열 모델의 단판 블라인드 SOTA 채점을 통과했고, 공식 CVE 1건이 발행되었습니다.")}</p>
+            <ul class="dom-list">
+              <li><strong>DomainRE v0.6.0.</strong> {L("Stripped AArch64 ELF function boundary recovery: Exact Boundary F1 0.9941/0.9955 on 112 unseen binaries, outperforming 5 open tools (Ghidra 12.2, FunProbe, angr 10.0.8, rizin 0.9.1, objdump).", "스트립 AArch64 ELF 112개 미개봉 바이너리에서 정확 경계 F1 0.9941/0.9955로 공개 도구 5종(Ghidra 12.2·FunProbe·angr 10.0.8·rizin 0.9.1·objdump)을 모두 상회했습니다.")}</li>
+              <li><strong>PQC Inventory v0.6.0.</strong> {L("Post-quantum migration CBOM detection: Det F1 0.9319 and HN FPR 0.0000 (0/65) on a fresh 24-project holdout, winning 14/14 bootstrap comparisons against 7 open-source tools.", "신규 24개 프로젝트 홀드아웃에서 Det F1 0.9319·HN 오탐률 0.0000(0/65)을 기록해 공개 OSS 도구 7종 대비 14/14 전승했습니다.")}</li>
+              <li><strong>{L("N2 Machine-Verified Formal Prover (Dafny).", "N2 기계 검증 형식 증명기 (Dafny).")}</strong> {L("Deterministic, LLM-free prover verifying 167/236 (70.76%) unseen DafnyBench tasks against 36.02%–37.29% baselines with 0 soundness violations.", "무-LLM 결정론 증명기로 DafnyBench 미개봉 236과제 중 167건(70.76%)을 통과해 비교 대상(36.02%~37.29%)을 크게 상회했으며 건전성 위반 0건을 유지했습니다.")}</li>
+              <li><strong>{L("Sillok PQC &amp; Beyond-PQC Vault.", "Sillok 양자내성·탈양자내성 금고.")}</strong> {L("Pure-EVM ML-DSA-44 verification averaging 834,112 gas (-30.08% vs ZKNox, -31.98% vs Fireblocks), 40/40 blind holdout, Go WASM v2 8/8 win (3.21x–9.11x), Lean 4.36.0 0 sorry, plus Tier-2 hash-only SLH-DSA and Shamir GF(256) custody.", "Pure-EVM ML-DSA-44 834,112 gas(중위값 835,198 gas, ZKNox 대비 -30.08%, Fireblocks 대비 -31.98%), 블라인드 40/40, Go WASM v2 8/8 전승(3.21~9.11배), Lean 4.36.0 sorry 0건과 2계층 해시 기반 SLH-DSA·Shamir GF(256) 금고를 구현했습니다.")}</li>
+              <li><strong>{L("Core 21 Rev 3 &amp; Core 22 AAD v3 (WSTiger).", "Core 21 Rev 3 · Core 22 AAD v3 (WSTiger).")}</strong> {L("Vericull-built C++20 kernels: Core 21 beat 4 public bit-packing codecs across M2 Max and Zen 4 (1.347x–3.840x lower bound), and Core 22 won 72/72 (1.08x–9.23x, 0-ULP) against 5 open C++ AD libraries.", "Vericull 개발 C++20 커널로, Core 21은 M2 Max·Zen 4 전 조합에서 공개 엔진 4종을 상회(95% 하한 1.347~3.840배)했고 Core 22는 공개 C++ AD 5종 대비 72/72 전승(1.08~9.23배, 0-ULP)했습니다.")}</li>
+              <li><strong>CVE-2026-151186 (VulnCheck CNA, 2026-12-14).</strong> {L("Store confinement bypass in doobidoo/mcp-memory-service (&gt;= 12.4.0, &lt; 12.11.0; GHSA-989p-hfjf-q97q), credited to RISCON Labs and patched in 12.11.0.", "doobidoo/mcp-memory-service(12.4.0 이상 12.11.0 미만, GHSA-989p-hfjf-q97q)의 저장소 격리 우회 결함을 제보해 RISCON Labs 발견자 표기로 공식 발행되었으며 12.11.0에서 패치되었습니다.")}</li>
+            </ul>
+            <p class="serif-prose">{L("All SOTA verdicts follow RISCON's internal pre-locked evaluation standard; external third-party evaluation is the next stage. Full metrics, scope limits, prior misses, and public Sillok hashes are listed on ", "모든 SOTA 판정은 RISCON 자체 선봉인 평가 기준이며 외부 제3자 평가는 다음 단계입니다. 세부 수치, 범위 한계, 선행 미달 기록, 공개 실록 해시는 ")}<a href="{p}/cases/#vericull-sota-record">{L("Cases · SOTA &amp; CVE record", "사례 · SOTA 및 CVE 기록")}</a>{L(".", "에서 확인할 수 있습니다.")}</p>
+          </article>
+
           <article class="docs-section" id="sec-evidence" aria-labelledby="h-evidence">
             <h2 class="heading-lg" id="h-evidence">{L("Evidence and limits", "근거와 한계")}</h2>
             <p class="serif-prose">{L("The VCSF-36 model has 36 features and 64 trees. The model file records 95% out-of-fold accuracy from fixture-grouped five-fold cross-validation on 480 synthetic records from 48 fixture families.", "VCSF-36 모델은 특징 36개와 트리 64개로 이루어져 있습니다. 48개 픽스처 계열에서 생성한 합성 레코드 480건을 픽스처 계열 단위로 묶어 5-폴드 교차검증한 결과, 모델 파일에는 out-of-fold 정확도 95%가 기록돼 있습니다.")}</p>
@@ -101,10 +124,10 @@ def render_about(lang: str, head: str, nav: str, footer: str) -> str:
             <h2 class="heading-lg" id="h-sources">{L("Read the sources", "원문 보기")}</h2>
             <p class="serif-prose">{L("The specifications, released code, and signed reference records are available for inspection.", "사양과 배포된 코드, 서명된 기준 기록을 직접 확인할 수 있습니다.")}</p>
             <ul class="dom-list">
-              <li><a href="{p}/docs/">{L("Technical specifications", "기술 사양")}</a> — {L("claim formats, model, rules, API, and C11 interface.", "클레임 형식, 모델, 규칙, API, C11 인터페이스.")}</li>
-              <li><a href="{p}/downloads/">{L("Downloads", "다운로드")}</a> — {L("CLI, source SDK, and offline verifier.", "CLI, 소스 SDK, 오프라인 검증기.")}</li>
-              <li><a href="{p}/downloads/#pkg-manifest">{L("Release manifest", "릴리스 목록")}</a> — {L("release hashes, the publisher key, and recorded model metrics.", "릴리스 해시, 발행자 키, 기록된 모델 지표.")}</li>
-              <li><a href="{p}/downloads/#pkg-bundle">{L("Signed reference dossiers", "서명된 기준 사건 기록")}</a> — {L("example inputs and their signed verdicts.", "예제 입력과 해당 서명 판정.")}</li>
+              <li><a href="{p}/docs/">{L("Technical specifications", "기술 사양")}</a> {L("—", "·")} {L("claim formats, model, rules, API, and C11 interface.", "클레임 형식, 모델, 규칙, API, C11 인터페이스.")}</li>
+              <li><a href="{p}/downloads/">{L("Downloads", "다운로드")}</a> {L("—", "·")} {L("CLI, source SDK, and offline verifier.", "CLI, 소스 SDK, 오프라인 검증기.")}</li>
+              <li><a href="{p}/downloads/#pkg-manifest">{L("Release manifest", "릴리스 목록")}</a> {L("—", "·")} {L("release hashes, the publisher key, and recorded model metrics.", "릴리스 해시, 발행자 키, 기록된 모델 지표.")}</li>
+              <li><a href="{p}/downloads/#pkg-bundle">{L("Signed reference dossiers", "서명된 기준 사건 기록")}</a> {L("—", "·")} {L("example inputs and their signed verdicts.", "예제 입력과 해당 서명 판정.")}</li>
             </ul>
           </article>
         </div>

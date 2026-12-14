@@ -127,6 +127,14 @@
       <div class="wrap">
         <h1 class="subpage-title" id="about-title">About Vericull</h1>
         <p class="serif-lead">Vericull is a cybersecurity research and development group within RISCON Labs. We build systems that make security claims and their supporting evidence available for rechecking.</p>
+        <div class="about-company">
+          <p>RISCON Co., Ltd. conducts research under the name RISCON Labs.</p>
+          <ul>
+            <li>Busan, Republic of Korea</li>
+            <li>Business registration no. 578-88-03643</li>
+            <li><a href="https://www.risconlabs.com/company#registration" target="_blank" rel="noopener noreferrer">Company registration and CEO</a></li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -136,6 +144,7 @@
           <div class="about-toc-track">
           <a href="#sec-purpose">What we build</a>
           <a href="#sec-scope">Implemented scope</a>
+          <a href="#sec-sota">Verified SOTA benchmarks</a>
           <a href="#sec-evidence">Evidence and limits</a>
           <a href="#sec-sources">Read the sources</a>
           </div>
@@ -160,6 +169,20 @@
               <li><strong>Post-Mortem Memory Promoter.</strong> Groups supported incidents, excludes holdouts from promotion, and hashes the resulting rules.</li>
             </ul>
             <p class="serif-prose">These services evaluate submitted records, markers, source structures, and counts. The Arena does not conduct attacks against external ASI systems, and the RTL service does not perform general RTL formal verification.</p>
+          </article>
+
+          <article class="docs-section" id="sec-sota" aria-labelledby="h-sota">
+            <h2 class="heading-lg" id="h-sota">Verified SOTA benchmarks</h2>
+            <p class="serif-prose">Across Vericull-developed security, cryptography, formal verification, and high-throughput kernel lines, six systems have passed pre-locked, one-shot blind holdout SOTA checks run by a non-author model family, alongside one published CVE:</p>
+            <ul class="dom-list">
+              <li><strong>DomainRE v0.6.0.</strong> Stripped AArch64 ELF function boundary recovery: Exact Boundary F1 0.9941/0.9955 on 112 unseen binaries, outperforming 5 open tools (Ghidra 12.2, FunProbe, angr 10.0.8, rizin 0.9.1, objdump).</li>
+              <li><strong>PQC Inventory v0.6.0.</strong> Post-quantum migration CBOM detection: Det F1 0.9319 and HN FPR 0.0000 (0/65) on a fresh 24-project holdout, winning 14/14 bootstrap comparisons against 7 open-source tools.</li>
+              <li><strong>N2 Machine-Verified Formal Prover (Dafny).</strong> Deterministic, LLM-free prover verifying 167/236 (70.76%) unseen DafnyBench tasks against 36.02%–37.29% baselines with 0 soundness violations.</li>
+              <li><strong>Sillok PQC &amp; Beyond-PQC Vault.</strong> Pure-EVM ML-DSA-44 verification averaging 834,112 gas (-30.08% vs ZKNox, -31.98% vs Fireblocks), 40/40 blind holdout, Go WASM v2 8/8 win (3.21x–9.11x), Lean 4.36.0 0 sorry, plus Tier-2 hash-only SLH-DSA and Shamir GF(256) custody.</li>
+              <li><strong>Core 21 Rev 3 &amp; Core 22 AAD v3 (WSTiger).</strong> Vericull-built C++20 kernels: Core 21 beat 4 public bit-packing codecs across M2 Max and Zen 4 (1.347x–3.840x lower bound), and Core 22 won 72/72 (1.08x–9.23x, 0-ULP) against 5 open C++ AD libraries.</li>
+              <li><strong>CVE-2026-151186 (VulnCheck CNA, 2026-12-14).</strong> Store confinement bypass in doobidoo/mcp-memory-service (&gt;= 12.4.0, &lt; 12.11.0; GHSA-989p-hfjf-q97q), credited to RISCON Labs and patched in 12.11.0.</li>
+            </ul>
+            <p class="serif-prose">All SOTA verdicts follow RISCON's internal pre-locked evaluation standard; external third-party evaluation is the next stage. Full metrics, scope limits, prior misses, and public Sillok hashes are listed on <a href="/cases/#vericull-sota-record">Cases · SOTA &amp; CVE record</a>.</p>
           </article>
 
           <article class="docs-section" id="sec-evidence" aria-labelledby="h-evidence">

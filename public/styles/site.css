@@ -1724,6 +1724,14 @@ html[lang="ko"] .subpage-title {
   word-break: keep-all;
 }
 
+#cases-title {
+  max-width: 28ch;
+}
+
+html[lang="ko"] #cases-title {
+  max-width: none;
+}
+
 .docs-band {
   padding: 20px 0 84px;
 }
@@ -2559,8 +2567,12 @@ h1, h2, h3, .heading-lg, .heading, .heading-sm {
     position: absolute;
     width: 1px;
     height: 1px;
+    padding: 0;
+    margin: -1px;
     overflow: hidden;
     clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
   }
   .dom-table tr {
     display: block;
@@ -3657,6 +3669,8 @@ html.rav-scroll-lock {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  max-width: 100%;
+  min-width: 0;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   color: var(--driftwood);
@@ -3665,6 +3679,7 @@ html.rav-scroll-lock {
 .klab-field input,
 .klab-field select {
   min-width: 96px;
+  max-width: 100%;
   padding: 7px 10px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
@@ -3856,4 +3871,55 @@ html.rav-scroll-lock {
 #vd-elf-holdout-table th:first-child,
 #vd-elf-holdout-table td:first-child {
   min-width: 11rem;
+}
+
+@media (min-width: 681px) {
+  #cohort-governance-table,
+  #pqc-vaults-table,
+  #vericull-sota-table,
+  #vericull-near-sota-table,
+  #cve-advisories-table,
+  #deep-audit-table,
+  #external-triage-table {
+    table-layout: fixed;
+  }
+
+  #cohort-governance-table th:nth-child(1) { width: 21%; }
+  #cohort-governance-table th:nth-child(2) { width: 23%; }
+  #cohort-governance-table th:nth-child(3) { width: 24%; }
+  #cohort-governance-table th:nth-child(4) { width: 32%; }
+
+  #pqc-vaults-table th:nth-child(1) { width: 21%; }
+  #pqc-vaults-table th:nth-child(2) { width: 28%; }
+  #pqc-vaults-table th:nth-child(3) { width: 29%; }
+  #pqc-vaults-table th:nth-child(4) { width: 22%; }
+
+  #vericull-sota-table th:nth-child(1) { width: 22%; }
+  #vericull-sota-table th:nth-child(2) { width: 33%; }
+  #vericull-sota-table th:nth-child(3) { width: 27%; }
+  #vericull-sota-table th:nth-child(4) { width: 18%; }
+
+  #vericull-near-sota-table th:nth-child(1) { width: 22%; }
+  #vericull-near-sota-table th:nth-child(2) { width: 17%; }
+  #vericull-near-sota-table th:nth-child(3) { width: 33%; }
+  #vericull-near-sota-table th:nth-child(4) { width: 28%; }
+
+  #cve-advisories-table th:nth-child(1) { width: 20%; }
+  #cve-advisories-table th:nth-child(2) { width: 23%; }
+  #cve-advisories-table th:nth-child(3) { width: 31%; }
+  #cve-advisories-table th:nth-child(4) { width: 26%; }
+
+  #deep-audit-table th:nth-child(1) { width: 14%; }
+  #deep-audit-table th:nth-child(2) { width: 28%; }
+  #deep-audit-table th:nth-child(3) { width: 23%; }
+  #deep-audit-table th:nth-child(4) { width: 35%; }
+
+  #external-triage-table th:nth-child(1) { width: 10%; }
+  #external-triage-table th:nth-child(2) { width: 14%; }
+  #external-triage-table th:nth-child(3) { width: 9%; }
+  #external-triage-table th:nth-child(4) { width: 12%; }
+  #external-triage-table th:nth-child(5) { width: 13%; }
+  #external-triage-table th:nth-child(6) { width: 10%; }
+  #external-triage-table th:nth-child(7) { width: 12%; }
+  #external-triage-table th:nth-child(8) { width: 20%; }
 }

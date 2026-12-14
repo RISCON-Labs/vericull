@@ -128,6 +128,14 @@
       <div class="wrap">
         <h1 class="subpage-title" id="about-title">Vericull 소개</h1>
         <p class="serif-lead">Vericull은 RISCON Labs 소속 <span class="ko-keep">사이버보안 연구개발</span> 조직입니다. <span class="ko-keep">보안 주장과</span> <span class="ko-keep">뒷받침 근거를</span> 다시 <span class="ko-keep">확인할 수 있게</span> 하는 시스템을 개발합니다.</p>
+        <div class="about-company">
+          <p>주식회사 리스콘은 RISCON Labs라는 이름으로 연구합니다.</p>
+          <ul>
+            <li>대한민국 부산</li>
+            <li>사업자등록번호 578-88-03643</li>
+            <li><a href="https://www.risconlabs.com/ko/company#registration" target="_blank" rel="noopener noreferrer">대표이사 및 법인 정보</a></li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -137,6 +145,7 @@
           <div class="about-toc-track">
           <a href="#sec-purpose">우리가 만드는 것</a>
           <a href="#sec-scope">구현 범위</a>
+          <a href="#sec-sota">검증된 SOTA급 성과</a>
           <a href="#sec-evidence">근거와 한계</a>
           <a href="#sec-sources">원문 보기</a>
           </div>
@@ -163,6 +172,20 @@
             <p class="serif-prose">이 서비스들은 제출된 <span class="ko-keep">기록·표지·소스</span> <span class="ko-keep">구조·횟수를</span> 평가합니다. 아레나는 <span class="ko-keep">외부 ASI</span> 시스템을 공격하지 않으며, RTL 서비스는 일반적인 RTL <span class="ko-keep">형식 검증을</span> 수행하지 않습니다.</p>
           </article>
 
+          <article class="docs-section" id="sec-sota" aria-labelledby="h-sota">
+            <h2 class="heading-lg" id="h-sota">검증된 SOTA급 성과</h2>
+            <p class="serif-prose">Vericull이 개발한 <span class="ko-keep">보안·암호·형식</span> <span class="ko-keep">검증·고성능</span> 커널 계열에서 6개 시스템이 사전 <span class="ko-keep">봉인 뒤</span> 비제작 계열 모델의 단판 블라인드 SOTA 채점을 통과했고, 공식 CVE 1건이 발행되었습니다.</p>
+            <ul class="dom-list">
+              <li><strong>DomainRE v0.6.0.</strong> 스트립 AArch64 ELF 112개 미개봉 바이너리에서 정확 경계 F1 0.9941/0.9955로 공개 도구 5종(Ghidra 12.<span class="ko-keep">2·FunProbe·angr</span> 10.0.<span class="ko-keep">8·rizin</span> 0.9.<span class="ko-keep">1·objdump</span>)을 모두 상회했습니다.</li>
+              <li><strong>PQC Inventory v0.6.0.</strong> 신규 24개 프로젝트 홀드아웃에서 Det F1 0.<span class="ko-keep">9319·HN</span> 오탐률 0.0000(0/65)을 기록해 공개 OSS 도구 7종 대비 14/14 전승했습니다.</li>
+              <li><strong>N2 기계 검증 형식 증명기 (Dafny).</strong> 무-LLM 결정론 증명기로 DafnyBench 미개봉 236과제 중 167건(70.76%)을 통과해 비교 대상(36.02%~37.29%)을 크게 상회했으며 건전성 위반 0건을 유지했습니다.</li>
+              <li><strong>Sillok <span class="ko-keep">양자내성·탈양자내성</span> 금고.</strong> Pure-EVM ML-DSA-44 834,112 gas(중위값 835,198 gas, ZKNox 대비 -30.08%, Fireblocks 대비 -31.98%), 블라인드 40/40, Go WASM v2 8/8 전승(3.21~9.11배), Lean 4.36.0 sorry 0건과 2계층 해시 기반 <span class="ko-keep">SLH-DSA·Shamir</span> GF(256) 금고를 구현했습니다.</li>
+              <li><strong>Core 21 Rev 3 · Core 22 AAD v3 (WSTiger).</strong> Vericull 개발 C++20 커널로, Core 21은 M2 <span class="ko-keep">Max·Zen</span> 4 전 조합에서 <span class="ko-keep">공개 엔진</span> 4종을 상회(95% 하한 1.347~3.840배)했고 Core 22는 공개 C++ AD 5종 대비 72/72 전승(1.08~9.23배, 0-ULP)했습니다.</li>
+              <li><strong>CVE-2026-151186 (VulnCheck CNA, 2026-12-14).</strong> doobidoo/mcp-memory-service(12.4.0 이상 12.11.0 미만, GHSA-989p-hfjf-q97q)의 저장소 격리 우회 결함을 제보해 RISCON Labs 발견자 표기로 공식 발행되었으며 12.11.0에서 패치되었습니다.</li>
+            </ul>
+            <p class="serif-prose">모든 SOTA 판정은 RISCON 자체 선봉인 평가 기준이며 외부 제3자 평가는 다음 단계입니다. <span class="ko-keep">세부 수</span>치, 범위 한계, 선행 미달 기록, 공개 실록 해시는 <a href="/ko/cases/#vericull-sota-record">사례 · SOTA 및 CVE 기록</a>에서 <span class="ko-keep">확인할 수 있습니다.</span></p>
+          </article>
+
           <article class="docs-section" id="sec-evidence" aria-labelledby="h-evidence">
             <h2 class="heading-lg" id="h-evidence">근거와 한계</h2>
             <p class="serif-prose">VCSF-36 모델은 특징 36개와 트리 64개로 이루어져 있습니다. 48개 픽스처 계열에서 생성한 합성 레코드 480건을 픽스처 계열 단위로 묶어 5-폴드 교차검증한 결과, 모델 파일에는 out-of-fold 정확도 95%가 기록돼 있습니다.</p>
@@ -175,10 +198,10 @@
             <h2 class="heading-lg" id="h-sources">원문 보기</h2>
             <p class="serif-prose">사양과 배포된 코드, 서명된 <span class="ko-keep">기준 기록을</span> 직접 <span class="ko-keep">확인할 수 있습니다.</span></p>
             <ul class="dom-list">
-              <li><a href="/ko/docs/">기술 사양</a> — 클레임 형식, 모델, 규칙, API, C11 인터페이스.</li>
-              <li><a href="/ko/downloads/">다운로드</a> — CLI, 소스 SDK, <span class="ko-keep">오프라인 검증기.</span></li>
-              <li><a href="/ko/downloads/#pkg-manifest">릴리스 목록</a> — 릴리스 해시, <span class="ko-keep">발행자 키,</span> 기록된 모델 지표.</li>
-              <li><a href="/ko/downloads/#pkg-bundle">서명된 기준 사건 기록</a> — 예제 입력과 해당 서명 판정.</li>
+              <li><a href="/ko/docs/">기술 사양</a> · 클레임 형식, 모델, 규칙, API, C11 인터페이스.</li>
+              <li><a href="/ko/downloads/">다운로드</a> · CLI, 소스 SDK, <span class="ko-keep">오프라인 검증기.</span></li>
+              <li><a href="/ko/downloads/#pkg-manifest">릴리스 목록</a> · 릴리스 해시, <span class="ko-keep">발행자 키,</span> 기록된 모델 지표.</li>
+              <li><a href="/ko/downloads/#pkg-bundle">서명된 기준 사건 기록</a> · 예제 입력과 해당 서명 판정.</li>
             </ul>
           </article>
         </div>

@@ -1,16 +1,17 @@
 {
   "schema": "vericull.cohort-governance.v1",
-  "updated_utc": "2026-12-10T14:15Z",
-  "scope_notice": "Data-handling governance, pre-read holdout sealing, and aggregate-only audit trail for approved external neurodegeneration cohorts under GALENOS. Data access approval is permission to access data, not endorsement, certification, or evaluation of results. Zero participant-level records, zero subject IDs, zero cells with n < 10, and zero model weights are published.",
+  "updated_utc": "2026-12-14T05:30Z",
+  "scope_notice": "Data-handling governance, pre-read holdout sealing, and aggregate-only audit trail for approved external clinical and neurodegeneration cohorts under GALENOS (6 approved: OASIS-3, ADNI, PhysioNet, TUH EEG, EPAD LCS v.IMI, NACC + ADSP-PHC; 2 under review: CPAD V2, Vivli; plus NSRR resubmitted under review). Data access approval is permission to access data, not endorsement, certification, or evaluation of results. Zero participant-level records, zero subject IDs, zero cells with n < 10, and zero model weights are published.",
   "wallet_gate_boundary": {
     "bio_dna_vein_used": false,
     "neural_bci_used": false,
-    "reason": "OASIS-3 and ADNI tabular releases contain neither EEG nor vascular-vein scans, and both Data Use Agreements prohibit redistribution and re-identification. Neither cohort is used as input, demonstration data, or test vectors for Sillok wallet biometric or neural gates."
+    "reason": "Controlled clinical and neurodegeneration cohorts (OASIS-3, ADNI, PhysioNet credentialed releases, TUH EEG, EPAD, NACC) are governed by separate Data Use Agreements prohibiting redistribution and re-identification. None of these controlled cohorts is used as input, demonstration data, or test vectors for Sillok wallet biometric (bio_dna_vein) or neural (neural_bci) gates."
   },
   "governance_ledger": {
     "schema_version": "riscon-galenos-dua-governance-v1.0",
     "file_name": "DATASET_GOVERNANCE.json",
-    "file_sha256": "c559990be75ceb204dcd3a06dcc416dcb49da7d8dbde01020b544ab6a8e3a174",
+    "file_sha256": "6aea8ac1a4ed25110514d11dac493cd301689b38fa39261dc9504f775f99df72",
+    "prior_v1_sha256": "c559990be75ceb204dcd3a06dcc416dcb49da7d8dbde01020b544ab6a8e3a174",
     "redistribution_prohibited": true,
     "public_ai_input_prohibited": true,
     "commercial_use_allowed": false,
@@ -23,6 +24,7 @@
     {
       "cohort_id": "oasis3",
       "name": "OASIS-3",
+      "status": "APPROVED_AND_ACQUIRED",
       "access_basis": "Used under the OASIS Data Use Agreement Terms July 2025",
       "acquired_date_kst": "2026-12-08",
       "files_verified": 40,
@@ -56,6 +58,7 @@
     {
       "cohort_id": "adni",
       "name": "ADNI",
+      "status": "APPROVED_AND_ACQUIRED",
       "access_basis": "Access approved on 2026-12-09 (USC LONI IDA; full unrestricted academic access confirmed 2026-12-10)",
       "approved_date_kst": "2026-12-09",
       "download_date_kst": "2026-12-09",
@@ -98,6 +101,114 @@
         "funding_verbatim": "Data collection and sharing for the Alzheimer's Disease Neuroimaging Initiative (ADNI) is funded by the National Institute on Aging (National Institutes of Health Grant U19AG024904). The grantee organization is the Northern California Institute for Research and Education.",
         "manuscript_note": "Full-length academic manuscripts require prior review by the ADNI Data and Publications Committee (DPC) and the full ADNI DUA funding acknowledgment."
       }
+    },
+    {
+      "cohort_id": "physionet",
+      "name": "PhysioNet (MIT LCP)",
+      "status": "APPROVED_AND_ACQUIRED",
+      "access_basis": "Credentialed access approved on 2026-12-13 (PhysioNet Credentialed Health Data Use Agreement 1.5.0 signed on 8 credentialed releases; plus 2 open ODbL 1.0 waveform releases)",
+      "approved_date_kst": "2026-12-13",
+      "credentialed_releases": [
+        "mimiciv/3.1",
+        "mimic-iv-ed/2.2",
+        "mimic-iv-note/2.2",
+        "eicu-crd/2.0",
+        "mimiciii/1.4",
+        "brazilian-ophthalmological/1.0.0",
+        "mimic-cxr-jpg/2.1.0",
+        "mimic-cxr/2.1.0"
+      ],
+      "open_odbl_releases": [
+        "mimic-iv-ecg/1.0",
+        "mimic4wdb/0.1.0"
+      ],
+      "tier1_files_verified": 129,
+      "tier1_files_total": 129,
+      "tier1_breakdown": {
+        "credentialed_tabular_notes_reports_meta": "121/121",
+        "open_waveform_meta": "8/8"
+      },
+      "tier2_verified_as_of_kst": "2026-12-14 14:16 KST",
+      "tier2_verified": [
+        { "dataset": "mimic4wdb/0.1.0", "files_verified": 14613, "files_total": 14613, "bytes": 13733227941 },
+        { "dataset": "brazilian-ophthalmological/1.0.0", "files_verified": 16268, "files_total": 16268, "bytes": 16712097879 },
+        { "dataset": "mimic-iv-ecg/1.0", "files_verified": 1601076, "files_total": 1601076, "bytes": 97072986316 }
+      ],
+      "tier2_in_progress": "mimic-cxr-jpg/2.1.0 (612,394,022,919 B SHA-256 verification in progress as of 2026-12-14 14:16 KST)",
+      "llm_policy_url": "https://physionet.org/news/post/llm-responsible-use/",
+      "evaluation_status": "PENDING_PREREAD_LOCK_AND_SCORING (models, features, thresholds, and HOLD rules pre-locked by SHA-256 before full MIMIC-IV access; 0 patient rows, notes, or images sent to hosted LLMs)"
+    },
+    {
+      "cohort_id": "tuh_eeg",
+      "name": "TUH EEG Corpus (Temple University NEDC)",
+      "status": "APPROVED_ACCESS_VERIFIED",
+      "access_basis": "Approved under NEDC TUH EEG Access Form v6.0 (authorized users confirmed 2026-12-12; ED25519 key rsync test passed 2026-12-13)",
+      "approved_date_kst": "2026-12-12",
+      "access_test_date_kst": "2026-12-13",
+      "test_file_bytes": 96,
+      "test_file_sha256": "5867d8a0ae1e362d5f7d1d324c8943cf543934255d9205cdff10052210643f28",
+      "corpus_bulk_downloaded": false,
+      "restrictions": "Non-commercial research and technology development only; no third-party sharing, no credential sharing, no re-identification, delete older versions and delete upon completion.",
+      "mandatory_citation": "Obeid I, Picone J. The Temple University Hospital EEG Data Corpus. Front Neurosci. 2016;10:196. doi:10.3389/fnins.2016.00196"
+    },
+    {
+      "cohort_id": "epad",
+      "name": "EPAD LCS v.IMI (AD Workbench / ADDI)",
+      "status": "APPROVED_WORKSPACE_PENDING",
+      "access_basis": "Data access request granted on 2026-12-11 (AD Workbench; tabular EPAD LCS V.IMI release)",
+      "approved_date_kst": "2026-12-11",
+      "local_download": false,
+      "workspace_status": "Granted; 16-week AD Workbench remote Linux workspace held until analysis code, split rules, and scoring gates are locked. No participant-level rows or model weights leave the workspace; cells with n < 10 suppressed; no pooling with other cohorts.",
+      "attribution": {
+        "clinicaltrials_id": "NCT02804789",
+        "dataset_doi": "https://doi.org/10.34688/epadlcs_v.imi_20.10.30",
+        "funding_note": "EPAD project supported by EU/EFPIA Innovative Medicines Initiative Joint Undertaking grant agreement no. 115736 and Alzheimer's Association Grant SG-21-818099-EPAD; AD Workbench (McHugh et al. 2025)."
+      }
+    },
+    {
+      "cohort_id": "nacc",
+      "name": "NACC (#20949) & ADSP-PHC (ng00067.v20)",
+      "status": "APPROVED_AND_ACQUIRED",
+      "access_basis": "NACC Quick-Access Request #20949 (September 2026 data freeze, commercial-consent participant subset) and ADSP-PHC Harmonized Data (February 2026 release ng00067.v20) approved and received on 2026-12-12",
+      "approved_date_kst": "2026-12-12",
+      "download_date_kst": "2026-12-12",
+      "files_verified": 7,
+      "files_total": 7,
+      "qaf_files": 6,
+      "qaf_bytes": 980848824,
+      "uds_rows": 187204,
+      "uds_columns": 1736,
+      "adsp_phc_files": 1,
+      "adsp_phc_bytes": 155021258,
+      "total_bytes": 1135870082,
+      "read_state": "Stored read-only; row values unread pending pre-read holdout sealing and design lock.",
+      "attribution": {
+        "nacc_note": "Abstracts and publications using NACC data are submitted via Publish with NACC Data (naccdata.org/publish-with-nacc-data/) with the required NACC grant citations.",
+        "adsp_phc_verbatim": "The ADSP Phenotype Harmonization Consortium (ADSP-PHC) is funded by NIA (U24 AG074855, U01 AG068057 and R01 AG059716). Additional acknowledgments include the National Institute on Aging Genetics of Alzheimer's Disease Data Storage Site (NIAGADS, U24AG041689) at the University of Pennsylvania, funded by NIA. NACC was not involved in this harmonization project."
+      }
+    }
+  ],
+  "pending_review_cohorts": [
+    {
+      "cohort_id": "cpad",
+      "name": "CPAD V2 (Critical Path Institute CODR)",
+      "status": "SUBMITTED_UNDER_REVIEW",
+      "submitted_date_kst": "2026-12-11",
+      "note": "Application submitted to C-Path Online Data Repository; under committee review. Zero files acquired."
+    },
+    {
+      "cohort_id": "vivli",
+      "name": "Vivli (#00018544 · #00018551)",
+      "status": "SUBMITTED_UNDER_REVIEW",
+      "submitted_date_kst": "2026-12-12",
+      "note": "Control-arm Alzheimer's clinical trial data requests submitted with supplementary documentation on 2026-12-13; under review. Zero files acquired."
+    },
+    {
+      "cohort_id": "nsrr",
+      "name": "NSRR (Request #31728)",
+      "status": "RESUBMITTED_UNDER_REVIEW",
+      "submitted_date_kst": "2026-12-08",
+      "note": "Sleep cohort request (SHHS, MrOS, SOF; MESA Commercial Use, STAGES) resubmitted; under review. Zero files acquired."
     }
   ],
   "sillok_anchors": [
@@ -143,6 +254,64 @@
       "artifact_name": "fable52_standalone_r3_grade.txt",
       "artifact_sha256": "e81b838670f33ca0179088e6df2a9380bbc51a22046eff7b867b161429aa110a",
       "artifact_bytes": 2159,
+      "chain_url": "https://sillok.risconlabs.com/api/chain"
+    }
+  ],
+  "additional_cohort_anchors": [
+    {
+      "role": "epad_granted_status_record",
+      "seq": 4066,
+      "ts_utc": "2026-12-11T02:52:56Z",
+      "kind": "REPORT",
+      "line_sha256": "d289bca78fb01fbc35d7081c50b4c95f4e1e130fede5fa1ee11758d1e9b2d057",
+      "chain_url": "https://sillok.risconlabs.com/api/chain"
+    },
+    {
+      "role": "cpad_submission_record",
+      "seq": 4071,
+      "ts_utc": "2026-12-11T03:12:08Z",
+      "kind": "REPORT",
+      "line_sha256": "39c9af5b32433fd074db7b34f10fbf1ddca9a81e34d5895f4a594cf2c42567d2",
+      "chain_url": "https://sillok.risconlabs.com/api/chain"
+    },
+    {
+      "role": "nacc_20949_adsp_phc_receipt",
+      "seq": 4261,
+      "ts_utc": "2026-12-11T22:23:38Z",
+      "kind": "REPORT",
+      "line_sha256": "7271ac0c6592332417a23fb55f1ffee111fc41d398d1385d66e002808ff521cb",
+      "chain_url": "https://sillok.risconlabs.com/api/chain"
+    },
+    {
+      "role": "tuh_eeg_rsync_access_verified",
+      "seq": 4375,
+      "ts_utc": "2026-12-12T18:55:47Z",
+      "kind": "REPORT",
+      "line_sha256": "6c9a6f48bbf862d7ea911d445f414c877a31aa7773392a65c6491f235c61a20e",
+      "chain_url": "https://sillok.risconlabs.com/api/chain"
+    },
+    {
+      "role": "vivli_review_supplement_record",
+      "seq": 4491,
+      "ts_utc": "2026-12-13T08:41:10Z",
+      "kind": "REPORT",
+      "line_sha256": "11147e6c2c750c0e9a519d2e30b0161cc77def115163035257bcfb5f6210f95c",
+      "chain_url": "https://sillok.risconlabs.com/api/chain"
+    },
+    {
+      "role": "physionet_credentialed_sync_record",
+      "seq": 4494,
+      "ts_utc": "2026-12-13T09:09:19Z",
+      "kind": "REPORT",
+      "line_sha256": "d3dfa0b14dfe57504db620d3cff806e416238c78a00af28e53c064a12a46639e",
+      "chain_url": "https://sillok.risconlabs.com/api/chain"
+    },
+    {
+      "role": "physionet_mimic_cxr_v210_dua_record",
+      "seq": 4509,
+      "ts_utc": "2026-12-13T12:08:12Z",
+      "kind": "REPORT",
+      "line_sha256": "a8e1be4370e0660f91c1cc6cf1ac808a67d22a8545c28fe3cfd5ad5f0dd02ec2",
       "chain_url": "https://sillok.risconlabs.com/api/chain"
     }
   ]
