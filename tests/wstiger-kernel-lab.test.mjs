@@ -40,7 +40,7 @@ test("WSTiger WASM SOURCE.json SHA-256 digests match all 8 compiled artifacts wi
     assert.equal(buf.length, meta.bytes, `${name} byte size`);
     assert.equal(createHash("sha256").update(buf).digest("hex"), meta.sha256, `${name} sha256`);
     const latin = buf.toString("latin1");
-    for (const bad of ["/Volumes/", "/Users/", "byungchullee", "emsdk-riscon"]) {
+    for (const bad of ["/Volumes/", "/Users/", "/home/", "emsdk-riscon"]) {
       assert.equal(latin.includes(bad), false, `${name} must not leak ${bad}`);
     }
   }

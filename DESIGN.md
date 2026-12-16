@@ -1,4 +1,4 @@
-# Vericull — Design System Contract (`Refero 4e3b4717-84c8-4599-baaf-a343c3d619b6`)
+# Vericull: Design System Contract (`Refero 4e3b4717-84c8-4599-baaf-a343c3d619b6`)
 
 Grounded in the Refero style specification `https://styles.refero.design/style/4e3b4717-84c8-4599-baaf-a343c3d619b6` (*"Warm parchment atelier lit by embers"*).
 
@@ -14,7 +14,7 @@ Grounded in the Refero style specification `https://styles.refero.design/style/4
    - Muted Labels / Icons / CLI Prompt (`$`): `#5e5d59` (**Ash**), Captions: `#666665` (**Mist**)
    - The three text greys were darkened on 2026-11-14 so that body-size text reaches WCAG AA 4.5:1 on Parchment, Bone and Linen. Before the change they measured 3.50 (`#84847e`), 4.06 (`#7a7974`) and 2.41 (`#a1a19f`) on Parchment. Driftwood now matches the secondary text of Vericull NTSB.
 2. **Chromatic Restraint**:
-   - `#f54e00` (**Ember**): Rules, borders, and small decorative marks **ONLY** — never used as a button background, card fill, or large surface. Text in this hue (inline links, eyebrow emphasis) uses `#b33f0a` (**Ember Text**).
+   - `#f54e00` (**Ember**): Rules, borders, and small decorative marks **ONLY**; never used as a button background, card fill, or large surface. Text in this hue (inline links, eyebrow emphasis) uses `#b33f0a` (**Ember Text**).
    - `#c08532` (**Amber**), `#34785c` (**Forest**), `#1f8a65` (**Verdant**), `#cf2d56` (**Crimson**): Reserved strictly for in-workbench mockup actions and verification tags (`CONFIRMED`, `REJECTED`) as fills and borders. Text in these hues uses `#865d23` (**Amber Text**), `#1a7254` (**Verdant Text**), and `#bd294f` (**Crimson Text**), each 4.5:1 or better on the three paper grounds.
    - `::selection`: `#8BC4F8`.
 3. **4px Paper-Cut Geometry**:

@@ -1,6 +1,6 @@
-# Vericull v5.0.1 — Architecture & Suite Specification (SIMUL Edition 24)
+# Vericull v5.0.1: Architecture & Suite Specification (SIMUL Edition 24)
 
-- **Brand Name**: Vericull (`Verify` + `Cull` — *"Verify the proof, cull the noise"*)
+- **Brand Name**: Vericull (`Verify` + `Cull`: *"Verify the proof, cull the noise"*)
 - **SIMUL Edition**: Edition 24 (`simul.risconlabs.com`)
 - **Public Subdomain**: `https://vericull.risconlabs.com` (`/` English primary, `/ko/` Korean mirror)
 - **License**: **`MIT OR Apache-2.0`** (`Copyright (c) 2026 RISCON Co., Ltd. and Vericull Contributors`)

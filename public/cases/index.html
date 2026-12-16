@@ -157,7 +157,7 @@
       <div class="wrap">
         <p class="eyebrow">WSTIGER · COMPILED C++20/C11 WEBASSEMBLY · <span class="ember-inline">DEVELOPED IN VERICULL</span></p>
         <h2 class="heading" id="klab-title">Run WSTiger's compiled C++20/C11 kernels directly in this browser</h2>
-        <p class="body-sm mt-8">The first three tabs run real .wasm binaries compiled with Emscripten 7.0.3 inside a Web Worker. Each binary is checked against its SHA-256 in SOURCE.json before it runs, and nothing is sent to a server. The fourth tab is not WebAssembly. It is an abbreviated JavaScript demo on synthetic data that ports only some of the leak gate's rules. The three engines are Core 24 v6.8 (Sparse LDLᵀ + Proximal Mehrotra IPM QP + independent C11 KKT verifier), Core 21 (WASM SIMD128 columnar bit-packing + zone map) and Core 22 (reverse-mode AAD tape). The Core 21 tab also has a Rev 3 mode: core21_rev3.wasm, compiled from the frozen sequential-delta header whose source is not published.</p>
+        <p class="body-sm mt-8">The first three tabs run real .wasm binaries compiled with Emscripten 7.0.3 inside a Web Worker. Each binary is checked against its SHA-256 in SOURCE.json before it runs, and nothing is sent to a server. The fourth tab is not WebAssembly. It is an abbreviated JavaScript demo on synthetic data that ports only some of the leak gate's rules. The three engines are Core 24 v6.8 (Sparse LDLT + Proximal Mehrotra IPM QP + independent C11 KKT verifier), Core 21 (WASM SIMD128 columnar bit-packing + zone map) and Core 22 (reverse-mode AAD tape). The Core 21 tab also has a Rev 3 mode: core21_rev3.wasm, compiled from the frozen sequential-delta header whose source is not published.</p>
 
         <div class="klab-shell">
           <div class="klab-tabs" role="tablist" aria-label="WSTiger WebAssembly kernels and PIT demo">
@@ -169,7 +169,7 @@
 
           <div data-lab-panel="c24">
             <div class="klab-panel-head">
-              <h3 class="klab-panel-title">Core 24 v6.8: Sparse LDLᵀ + Proximal Mehrotra IPM QP and Independent C11 KKT Verifier</h3>
+              <h3 class="klab-panel-title">Core 24 v6.8: Sparse LDLT + Proximal Mehrotra IPM QP and Independent C11 KKT Verifier</h3>
               <p class="klab-panel-desc">Solves a factor-model portfolio QP (up to 1,020 variables), the public ECB FX 10-currency min-variance QP, or your own local portfolio CSV inside core24_qp.wasm, checks every KKT residual with the independent C11 Sterbenz-Neumaier verifier (QP_VFY_OK means a KKT point within the shown tolerances; optimum holds only when P is positive semidefinite), and lets you inject four faults (x tamper, dual sign flip, non-convex P, NaN input).</p>
             </div>
             <div class="klab-controls">

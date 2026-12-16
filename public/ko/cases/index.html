@@ -158,7 +158,7 @@
       <div class="wrap">
         <p class="eyebrow">WSTIGER · C++20/C11 WEBASSEMBLY 실구동 · <span class="ember-inline">VERICULL 개발</span></p>
         <h2 class="heading" id="klab-title">WSTiger C++20/C11 핵심 커널 WebAssembly 바로 검증</h2>
-        <p class="body-sm mt-8">앞의 세 탭은 Emscripten 7.0.3으로 컴파일한 실제 .wasm 바이너리를 Web Worker에서 실행합니다. 실행 전에 SOURCE.json의 SHA-256과 대조하고, 서버로 보내는 것은 없습니다. <span class="ko-keep">네 번</span>째 탭은 WebAssembly가 아닙니다. 합성 자료로 도는 JavaScript 축약 시연이고, 누설 관문의 일부 규칙만 옮겼습니다. 세 엔진은 Core 24 v6.8(Sparse LDLᵀ + Proximal Mehrotra IPM QP 및 독립 C11 KKT 검증기), Core 21(WASM SIMD128 컬럼 비트 <span class="ko-keep">패킹·구역</span> 지도), Core 22(역방향 AAD 테이프)입니다. Core 21 탭에는 Rev 3 모드도 있습니다: 소스를 공개하지 않는 동결 순차 델타 헤더로 컴파일한 core21_rev3.wasm입니다.</p>
+        <p class="body-sm mt-8">앞의 세 탭은 Emscripten 7.0.3으로 컴파일한 실제 .wasm 바이너리를 Web Worker에서 실행합니다. 실행 전에 SOURCE.json의 SHA-256과 대조하고, 서버로 보내는 것은 없습니다. <span class="ko-keep">네 번</span>째 탭은 WebAssembly가 아닙니다. 합성 자료로 도는 JavaScript 축약 시연이고, 누설 관문의 일부 규칙만 옮겼습니다. 세 엔진은 Core 24 v6.8(Sparse LDLT + Proximal Mehrotra IPM QP 및 독립 C11 KKT 검증기), Core 21(WASM SIMD128 컬럼 비트 <span class="ko-keep">패킹·구역</span> 지도), Core 22(역방향 AAD 테이프)입니다. Core 21 탭에는 Rev 3 모드도 있습니다: 소스를 공개하지 않는 동결 순차 델타 헤더로 컴파일한 core21_rev3.wasm입니다.</p>
 
         <div class="klab-shell">
           <div class="klab-tabs" role="tablist" aria-label="WSTiger WebAssembly 커널 및 누설 관문 시연 선택">
@@ -170,7 +170,7 @@
 
           <div data-lab-panel="c24">
             <div class="klab-panel-head">
-              <h3 class="klab-panel-title">Core 24 v6.8: Sparse LDLᵀ + Proximal Mehrotra IPM QP 풀이와 독립 C11 KKT 검증</h3>
+              <h3 class="klab-panel-title">Core 24 v6.8: Sparse LDLT + Proximal Mehrotra IPM QP 풀이와 독립 C11 KKT 검증</h3>
               <p class="klab-panel-desc">core24_qp.wasm 안에서 팩터 포트폴리오 QP(최대 1,020변수), 공개 ECB 10통화 최소분산 QP 또는 사용자 로컬 CSV를 풀고 독립 C11 Sterbenz-Neumaier 검증기로 KKT 잔차를 검산합니다(QP_VFY_OK는 표시된 허용 오차 안의 KKT 점이며 최적은 P가 양의 준<span class="ko-keep">정부호일 때만</span> 성립합니다). 해 변조, 듀얼(dual) 부호 반전, 비볼록 P, NaN 입력 4종의 결함 주입 거부도 바로 확인합니다.</p>
             </div>
             <div class="klab-controls">
