@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { userInfo } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import {
@@ -22,6 +23,32 @@ function callJson(inst, fn, ...args) {
   return JSON.parse(inst.UTF8ToString(inst["_" + fn](...args)));
 }
 
+function buildLeakDenyTokens(env = process.env, runtimeUser = null) {
+  const tokens = new Set(["/Volumes/", "/Users/", "/home/", "emsdk-riscon"]);
+  let user = runtimeUser;
+  if (user === null) {
+    try {
+      user = userInfo().username;
+    } catch {
+      user = "";
+    }
+  }
+  if (typeof user === "string" && user.length >= 4) {
+    tokens.add(user);
+  }
+  const extra = typeof env?.VERICULL_LEAK_DENYLIST === "string" ? env.VERICULL_LEAK_DENYLIST : "";
+  for (const raw of extra.split(",")) {
+    const tok = raw.trim();
+    if (tok.length >= 4) tokens.add(tok);
+  }
+  return [...tokens];
+}
+
+function findLeakedTokens(buf, denyTokens) {
+  const latin = buf.toString("latin1");
+  return denyTokens.filter((bad) => latin.includes(bad));
+}
+
 test("WSTiger WASM SOURCE.json SHA-256 digests match all 8 compiled artifacts with zero local path leaks", () => {
   const manifest = JSON.parse(readFileSync(join(ENG, "SOURCE.json"), "utf8"));
   const entries = Object.entries(manifest.artifacts);
@@ -35,15 +62,24 @@ test("WSTiger WASM SOURCE.json SHA-256 digests match all 8 compiled artifacts wi
   const pitBuf = readFileSync(join(ROOT, "public/scripts/wstiger-pit-gatekeeper-lab.js"));
   assert.equal(pitBuf.length, pitMeta.bytes);
   assert.equal(createHash("sha256").update(pitBuf).digest("hex"), pitMeta.sha256);
+  const denyTokens = buildLeakDenyTokens();
   for (const [name, meta] of entries) {
     const buf = readFileSync(join(ENG, name));
     assert.equal(buf.length, meta.bytes, `${name} byte size`);
     assert.equal(createHash("sha256").update(buf).digest("hex"), meta.sha256, `${name} sha256`);
-    const latin = buf.toString("latin1");
-    for (const bad of ["/Volumes/", "/Users/", "/home/", "emsdk-riscon"]) {
-      assert.equal(latin.includes(bad), false, `${name} must not leak ${bad}`);
-    }
+    const leaks = findLeakedTokens(buf, denyTokens);
+    assert.deepEqual(leaks, [], `${name} must not leak local paths or runner identifiers`);
   }
+  // Negative control: bare runtime username or env denylist token without a /Users/ prefix must be caught.
+  const syntheticTokens = buildLeakDenyTokens({ VERICULL_LEAK_DENYLIST: "ci_secret_acct" }, "synthetic_dev_user");
+  assert.deepEqual(
+    findLeakedTokens(Buffer.from("wasm-build-meta:synthetic_dev_user:ok", "latin1"), syntheticTokens),
+    ["synthetic_dev_user"],
+  );
+  assert.deepEqual(
+    findLeakedTokens(Buffer.from("wasm-build-meta:ci_secret_acct:ok", "latin1"), syntheticTokens),
+    ["ci_secret_acct"],
+  );
 });
 
 test("Real Core 24 v6.8 WASM solves n=210 and n=1020 factor QPs and catches all 4 fault modes", async () => {
