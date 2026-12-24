@@ -3351,12 +3351,18 @@ if (process.argv.includes("--python")) {
       const aboutSota = (html.match(/<article[^>]*id="sec-sota"[\s\S]*?<\/article>/) || ["", ""])[0];
       const expectedHref = lang === "ko" ? "/ko/cases/#vericull-sota-record" : "/cases/#vericull-sota-record";
       const aboutTokens = [
-        "DomainRE", "PQC Inventory", "Dafny", "Sillok", "Core 21 Rev 3", "Core 22 AAD",
-        "CVE-2026-151186", "VulnCheck", expectedHref,
+        "DomainRE", "PQC Inventory", "Dafny", "Sillok", "Core 21 Rev 3", "Core 22 AAD", expectedHref,
       ];
       check(
         aboutSota.length > 0 && aboutTokens.every((t) => aboutSota.includes(t)),
-        `S1-10 ${rel}: #sec-sota renders concise 6 SOTA achievements, CVE-2026-151186, and link to ${expectedHref}`
+        `S1-10 ${rel}: #sec-sota renders concise 6 SOTA achievements and link to ${expectedHref}`
+      );
+      // The CVE has had its own section since 2026-12-15: a credited disclosure is not a benchmark score.
+      const aboutCve = (html.match(/<article[^>]*id="disclosures"[\s\S]*?<\/article>/) || ["", ""])[0];
+      const cveHref = lang === "ko" ? "/ko/cases/#cve-advisories" : "/cases/#cve-advisories";
+      check(
+        ["CVE-2026-151186", "VulnCheck", "GHSA-989p-hfjf-q97q", "v12.11.0", cveHref].every((t) => aboutCve.includes(t)) && !aboutSota.includes("CVE-"),
+        `S1-10 ${rel}: #disclosures renders CVE-2026-151186, VulnCheck, the GHSA, the fixed version and link to ${cveHref}, apart from the benchmarks`
       );
     }
   }

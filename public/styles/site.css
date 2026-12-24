@@ -493,14 +493,6 @@ html[lang="ko"] .subpage-hero .body-sm {
   text-decoration-color: var(--ember-text);
 }
 
-@media (max-width: 720px) {
-  .hero-disclosure a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 40px;
-  }
-}
-
 .btn {
   display: inline-flex;
   align-items: center;
@@ -2358,6 +2350,12 @@ h1, h2, h3, .heading-lg, .heading, .heading-sm {
     grid-column: 3;
     grid-row: 1;
     align-self: center;
+  }
+
+  .hero-disclosure a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
   }
 }
 
