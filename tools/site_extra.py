@@ -1380,7 +1380,7 @@ def pqc_external_section(lang: str) -> str:
         <p class="body-sm mt-8">{L("On 25 December 2026 we scored pqc-inventory v0.6.0 on three benchmarks that other groups published. We froze the scanner first, then scored each benchmark once with its own scorer. These are those first scores, including the ones where we did worse.",
             "2026년 12월 25일에 다른 연구자와 기업이 공개한 벤치마크 세 가지로 pqc-inventory v0.6.0을 채점했습니다. 스캐너를 먼저 고정한 뒤, 벤치마크마다 그쪽 채점기로 한 번만 채점했습니다. 성적이 낮은 항목까지 처음 나온 점수 그대로 공개합니다.")}</p>
 
-        <h3 class="heading dom-gap" id="pqc-external-groundtruth">{link(gt["repository"], "groundtruth-pqc " + gt["release"])}</h3>
+        <h3 class="heading dom-gap" id="pqc-external-groundtruth">{L("", "코드 {total}건 시험: ")}{link(gt["repository"], "groundtruth-pqc " + gt["release"])}</h3>
         <p class="body-sm mt-8">{L(f"This benchmark labels {total} uses of cryptography in Python, Java, Go and C code. Of the {len(order)} tools in the table, pqc-inventory has the highest F1 in all four languages. In Java its lead over CBOMkit is not settled: the 95% interval for the difference runs from {near[0]:.3f} to +{near[1]:.3f}.",
             f"Python, Java, Go, C 코드의 암호 사용 {total}건에 정답을 붙인 벤치마크입니다. 표에 있는 도구 {len(order)}개 가운데 네 언어 모두에서 pqc-inventory의 F1이 가장 높았습니다. 다만 Java에서는 CBOMkit보다 앞선다고 단정할 수 없습니다. 차이의 95% 구간이 {near[0]:.3f}에서 +{near[1]:.3f}까지입니다.")}</p>
         <table class="dom-table" id="pqc-external-gt">{head(gt_labels)}<tbody>
@@ -1389,7 +1389,7 @@ def pqc_external_section(lang: str) -> str:
         <p class="body-sm mt-8">{L(f"Its weak spot is an algorithm chosen at run time: it found {kinds['runtime-config']['found']} of {kinds['runtime-config']['of']}. It found {kinds['wrapper']['found']} of {kinds['wrapper']['of']} uses behind a wrapper function and {kinds['direct']['found']} of {kinds['direct']['of']} direct calls. The other tools' findings are the ones stored in the benchmark repository, scored again here.",
             f"실행 중에 알고리즘이 정해지는 코드에 가장 약해 {kinds['runtime-config']['of']}건 중 {kinds['runtime-config']['found']}건만 찾았습니다. 다른 함수를 거친 호출은 {kinds['wrapper']['of']}건 중 {kinds['wrapper']['found']}건, 직접 호출은 {kinds['direct']['of']}건 중 {kinds['direct']['found']}건을 찾았습니다. 다른 도구의 결과는 벤치마크 저장소에 저장된 것을 다시 채점했습니다.")}</p>
 
-        <h3 class="heading dom-gap" id="pqc-external-scanoss">{link(suite["repository"], "SCANOSS crypto-benchmark, Suite C")}</h3>
+        <h3 class="heading dom-gap" id="pqc-external-scanoss">{L("", "실제 저장소 10개 시험: ")}{link(suite["repository"], "SCANOSS crypto-benchmark, Suite C")}</h3>
         <p class="body-sm mt-8">{L("Ten real open-source repositories. crypto-finder is the scanner of SCANOSS, the company that built the benchmark.", "실제 오픈소스 저장소 10개로 만든 시험입니다. crypto-finder는 벤치마크를 만든 SCANOSS의 스캐너입니다.")}</p>
         <table class="dom-table" id="pqc-external-suite-c">{head(su_labels)}<tbody>
 {chr(10).join(su_rows)}
@@ -1397,7 +1397,7 @@ def pqc_external_section(lang: str) -> str:
         <p class="body-sm mt-8">{L(f"The two first runs are level. SCANOSS then ran its scanner again with test folders included, after seeing its first score, and that run is well ahead of ours. pqc-inventory v0.6.0 found none of the {cert} certificate, {proto} protocol and {material} key-material entries. On Suite A, a larger set by the same company, pqc-inventory scores F1 {a_ours:.4f}. The published counts for crypto-finder 0.54.0 give {a_other:.4f}.",
             f"두 스캐너의 1차 실행 점수는 거의 같습니다. SCANOSS는 1차 점수를 본 뒤 테스트 폴더까지 넣어 다시 실행했고, 그 F1은 pqc-inventory보다 {c['crypto-finder-include-tests']['f1'] - c['pqc-inventory']['f1']:.2f} 높습니다. pqc-inventory v0.6.0은 인증서 {cert}건, 통신 규약 {proto}건, 키 관련 자료 {material}건을 하나도 찾지 못했습니다. 같은 회사가 만든 더 큰 시험인 Suite A에서는 F1 {a_ours:.4f}입니다. 공개된 건수로 계산한 crypto-finder 0.54.0의 F1은 {a_other:.4f}입니다.")}</p>
 
-        <h3 class="heading dom-gap" id="pqc-external-micro">{link(micro["repository"], "BF-CBOM micro")}</h3>
+        <h3 class="heading dom-gap" id="pqc-external-micro">{L("", "작은 프로그램 시험: ")}{link(micro["repository"], "BF-CBOM micro")}</h3>
         <p class="body-sm mt-8">{L(f"Short programs in Python, Java and Go. pqc-inventory found all {hit} of {calls} calls and reported {false_hits} of the {decoys} decoys. Several other tools also reach the maximum in some languages, so this test does not separate the leaders.",
             f"Python, Java, Go로 쓴 작은 프로그램입니다. pqc-inventory는 호출 {calls}건 중 {hit}건을 찾았고 함정 {decoys}건 중 잘못 보고한 것은 {false_hits}건입니다. 일부 언어에서는 다른 도구 여러 개도 만점이어서 상위권의 순서를 가릴 수 없는 시험입니다.")}</p>
 
@@ -1419,7 +1419,7 @@ def render_pqc(lang: str, head: str, nav: str, footer: str) -> str:
     for sid, name, kind, std, url, state, role, evidence, gate_cmd in PQC_SPOKES:
         cards.append(f"""        <article class="case-card" id="pqc-spoke-{sid}">
           <p class="case-chips"><span class="case-field">{html.escape(L(*kind))}</span><span class="case-chip">{html.escape(L(*std))}</span><span class="case-state case-state-{state}">{html.escape(L(*STATES[state]))}</span></p>
-          <h2 class="heading"><a href="{url}" target="_blank" rel="noopener noreferrer">{html.escape(name)}</a></h2>
+          <h2 class="heading"><a href="{url}" target="_blank" rel="noopener noreferrer">{html.escape(name)}{L("", " 대비 안내") if sid == "pq-firstaid" else ""}</a></h2>
           <dl class="case-facts">
             <dt>{L("Role", "역할")}</dt><dd>{html.escape(L(*role))}</dd>
             <dt>{L("Measured evidence", "실측 근거")}</dt><dd>{html.escape(L(*evidence))}</dd>
