@@ -466,6 +466,41 @@ html[lang="ko"] .subpage-hero .body-sm {
   margin-top: 24px;
 }
 
+.hero-disclosure {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ash);
+  margin-top: 14px;
+  margin-bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+}
+
+.hero-disclosure a {
+  color: var(--ember-text);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ember-text) 35%, transparent);
+  text-underline-offset: 4px;
+  white-space: nowrap;
+  transition: text-decoration-color 0.15s ease;
+}
+
+.hero-disclosure a:hover,
+.hero-disclosure a:focus-visible {
+  text-decoration-color: var(--ember-text);
+}
+
+@media (max-width: 720px) {
+  .hero-disclosure a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+}
+
 .btn {
   display: inline-flex;
   align-items: center;

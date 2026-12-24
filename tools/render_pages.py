@@ -1085,6 +1085,7 @@ def render_home(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
               <a class="btn btn-secondary" href="#workbench" id="hero-open-rtl">{"Open RTL checks →" if not is_ko else "RTL 검사 열기 →"}</a>
               <a class="btn btn-secondary" href="#workbench" id="hero-open-sarif">{"Live SARIF 2.1.0 Gate →" if not is_ko else "실시간 SARIF 2.1.0 게이트 →"}</a>
             </div>
+            <p class="hero-disclosure">{"PUBLISHED DISCLOSURES · " if not is_ko else "공개 취약점 제보 · "}<a href="{"/about/#disclosures" if not is_ko else "/ko/about/#disclosures"}">VulnCheck CNA (CVE-2026-151186) →</a></p>
           </div>
 
           <aside class="hero-telemetry-aside" aria-label="{"Deterministic benchmark telemetry" if not is_ko else "결정론적 벤치마크 측정값"}">

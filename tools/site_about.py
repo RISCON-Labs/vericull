@@ -57,7 +57,7 @@ def render_about(lang: str, head: str, nav: str, footer: str) -> str:
     <section class="subpage-hero" aria-labelledby="about-title">
       <div class="wrap">
         <h1 class="subpage-title" id="about-title">{L("About Vericull", "Vericull 소개")}</h1>
-        <p class="serif-lead">{L("Vericull is a cybersecurity research and development group within RISCON Labs. We build systems that make security claims and their supporting evidence available for rechecking.", "Vericull은 RISCON Labs 소속 사이버보안 연구개발 조직입니다. 보안 주장과 뒷받침 근거를 다시 확인할 수 있게 하는 시스템을 개발합니다.")}</p>
+        <p class="serif-lead">{L("Vericull is the cybersecurity product and research group of RISCON Co., Ltd. (operating as RISCON Labs). We build evidence-verification software, conduct authorized internal adversarial testing on RISCON-owned systems, and participate in coordinated vulnerability disclosure.", "Vericull은 주식회사 리스콘(연구명 RISCON Labs)의 사이버보안 제품·연구 조직입니다. 보안 근거 검증 소프트웨어를 개발하고, 리스콘 보유 시스템을 대상으로 권한 내 내부 적대 보안 검증과 조율된 취약점 공개를 수행합니다.")}</p>
         <div class="about-company">
           <p>{L("RISCON Co., Ltd. conducts research under the name RISCON Labs.", "주식회사 리스콘은 RISCON Labs라는 이름으로 연구합니다.")}</p>
           <ul>
@@ -76,6 +76,7 @@ def render_about(lang: str, head: str, nav: str, footer: str) -> str:
           <a href="#sec-purpose">{L("What we build", "우리가 만드는 것")}</a>
           <a href="#sec-scope">{L("Implemented scope", "구현 범위")}</a>
           <a href="#sec-sota">{L("Verified SOTA benchmarks", "검증된 SOTA급 성과")}</a>
+          <a href="#disclosures">{L("Published disclosures", "공개 취약점 제보")}</a>
           <a href="#sec-evidence">{L("Evidence and limits", "근거와 한계")}</a>
           <a href="#sec-sources">{L("Read the sources", "원문 보기")}</a>
           </div>
@@ -96,20 +97,29 @@ def render_about(lang: str, head: str, nav: str, footer: str) -> str:
 {service_items}
             </ul>
             <p class="serif-prose">{L("These services evaluate submitted records, markers, source structures, and counts. The Arena does not conduct attacks against external ASI systems, and the RTL service does not perform general RTL formal verification.", "이 서비스들은 제출된 기록·표지·소스 구조·횟수를 평가합니다. 아레나는 외부 ASI 시스템을 공격하지 않으며, RTL 서비스는 일반적인 RTL 형식 검증을 수행하지 않습니다.")}</p>
+            <p class="serif-prose">{L("Separate from the automated Suite verifiers above, the Vericull Adversarial Security function runs isolated internal red-team and exploit-reproduction harnesses against RISCON-owned software (including the Sillok Chrome MV3 wallet and internal web and API services) under written internal Rules of Engagement, and reproduces open-source dependency vulnerabilities strictly in local isolated environments for coordinated disclosure.", "위 자동 검증 Suite와 별도로, Vericull 적대 보안 기능은 서면 내부 점검 규칙(Rules of Engagement)에 따라 격리된 로컬 환경에서 리스콘 보유 소프트웨어(Sillok Chrome MV3 지갑 및 내부 웹·API 서비스 포함)에 대한 내부 적대 검증·재현 하네스를 실행하며, 사용하는 오픈소스 의존성 취약점은 로컬 격리 환경에서만 재현해 조율 공개를 진행합니다.")}</p>
           </article>
 
           <article class="docs-section" id="sec-sota" aria-labelledby="h-sota">
             <h2 class="heading-lg" id="h-sota">{L("Verified SOTA benchmarks", "검증된 SOTA급 성과")}</h2>
-            <p class="serif-prose">{L("Across Vericull-developed security, cryptography, formal verification, and high-throughput kernel lines, six systems have passed pre-locked, one-shot blind holdout SOTA checks run by a non-author model family, alongside one published CVE:", "Vericull이 개발한 보안·암호·형식 검증·고성능 커널 계열에서 6개 시스템이 사전 봉인 뒤 비제작 계열 모델의 단판 블라인드 SOTA 채점을 통과했고, 공식 CVE 1건이 발행되었습니다.")}</p>
+            <p class="serif-prose">{L("Across Vericull-developed security, cryptography, formal verification, and high-throughput kernel lines, six systems have passed pre-locked, one-shot blind holdout SOTA checks run by a non-author model family:", "Vericull이 개발한 보안·암호·형식 검증·고성능 커널 계열에서 6개 시스템이 사전 봉인 뒤 비제작 계열 모델의 단판 블라인드 SOTA 채점을 통과했습니다.")}</p>
             <ul class="dom-list">
               <li><strong>DomainRE v0.6.0.</strong> {L("Stripped AArch64 ELF function boundary recovery: Exact Boundary F1 0.9941/0.9955 on 112 unseen binaries, outperforming 5 open tools (Ghidra 12.2, FunProbe, angr 10.0.8, rizin 0.9.1, objdump).", "스트립 AArch64 ELF 112개 미개봉 바이너리에서 정확 경계 F1 0.9941/0.9955로 공개 도구 5종(Ghidra 12.2·FunProbe·angr 10.0.8·rizin 0.9.1·objdump)을 모두 상회했습니다.")}</li>
               <li><strong>PQC Inventory v0.6.0.</strong> {L("Post-quantum migration CBOM detection: Det F1 0.9319 and HN FPR 0.0000 (0/65) on a fresh 24-project holdout, winning 14/14 bootstrap comparisons against 7 open-source tools.", "신규 24개 프로젝트 홀드아웃에서 Det F1 0.9319·HN 오탐률 0.0000(0/65)을 기록해 공개 OSS 도구 7종 대비 14/14 전승했습니다.")}</li>
               <li><strong>{L("N2 Machine-Verified Formal Prover (Dafny).", "N2 기계 검증 형식 증명기 (Dafny).")}</strong> {L("Deterministic, LLM-free prover verifying 167/236 (70.76%) unseen DafnyBench tasks against 36.02%–37.29% baselines with 0 soundness violations.", "무-LLM 결정론 증명기로 DafnyBench 미개봉 236과제 중 167건(70.76%)을 통과해 비교 대상(36.02%~37.29%)을 크게 상회했으며 건전성 위반 0건을 유지했습니다.")}</li>
               <li><strong>{L("Sillok PQC &amp; Beyond-PQC Vault.", "Sillok 양자내성·탈양자내성 금고.")}</strong> {L("Pure-EVM ML-DSA-44 verification averaging 834,112 gas (-30.08% vs ZKNox, -31.98% vs Fireblocks), 40/40 blind holdout, Go WASM v2 8/8 win (3.21x–9.11x), Lean 4.36.0 0 sorry, plus Tier-2 hash-only SLH-DSA and Shamir GF(256) custody.", "Pure-EVM ML-DSA-44 834,112 gas(중위값 835,198 gas, ZKNox 대비 -30.08%, Fireblocks 대비 -31.98%), 블라인드 40/40, Go WASM v2 8/8 전승(3.21~9.11배), Lean 4.36.0 sorry 0건과 2계층 해시 기반 SLH-DSA·Shamir GF(256) 금고를 구현했습니다.")}</li>
               <li><strong>{L("Core 21 Rev 3 &amp; Core 22 AAD v3 (WSTiger).", "Core 21 Rev 3 · Core 22 AAD v3 (WSTiger).")}</strong> {L("Vericull-built C++20 kernels: Core 21 beat 4 public bit-packing codecs across M2 Max and Zen 4 (1.347x–3.840x lower bound), and Core 22 won 72/72 (1.08x–9.23x, 0-ULP) against 5 open C++ AD libraries.", "Vericull 개발 C++20 커널로, Core 21은 M2 Max·Zen 4 전 조합에서 공개 엔진 4종을 상회(95% 하한 1.347~3.840배)했고 Core 22는 공개 C++ AD 5종 대비 72/72 전승(1.08~9.23배, 0-ULP)했습니다.")}</li>
-              <li><strong>CVE-2026-151186 (VulnCheck CNA, 2026-12-14).</strong> {L("Store confinement bypass in doobidoo/mcp-memory-service (&gt;= 12.4.0, &lt; 12.11.0; GHSA-989p-hfjf-q97q), credited to RISCON Labs and patched in 12.11.0.", "doobidoo/mcp-memory-service(12.4.0 이상 12.11.0 미만, GHSA-989p-hfjf-q97q)의 저장소 격리 우회 결함을 제보해 RISCON Labs 발견자 표기로 공식 발행되었으며 12.11.0에서 패치되었습니다.")}</li>
             </ul>
             <p class="serif-prose">{L("All SOTA verdicts follow RISCON's internal pre-locked evaluation standard; external third-party evaluation is the next stage. Full metrics, scope limits, prior misses, and public Sillok hashes are listed on ", "모든 SOTA 판정은 RISCON 자체 선봉인 평가 기준이며 외부 제3자 평가는 다음 단계입니다. 세부 수치, 범위 한계, 선행 미달 기록, 공개 실록 해시는 ")}<a href="{p}/cases/#vericull-sota-record">{L("Cases · SOTA &amp; CVE record", "사례 · SOTA 및 CVE 기록")}</a>{L(".", "에서 확인할 수 있습니다.")}</p>
+          </article>
+
+          <article class="docs-section" id="disclosures" aria-labelledby="h-disclosures">
+            <h2 class="heading-lg" id="h-disclosures">{L("Published disclosures", "공개 취약점 제보")}</h2>
+            <p class="serif-prose">{L("Coordinated vulnerability disclosures publicly credited to RISCON Labs (RISCON-Labs) after upstream fixes shipped:", "업스트림 패치 배포 후 RISCON Labs(RISCON-Labs) 발견자 표기로 공개된 조율 취약점 제보 이력입니다.")}</p>
+            <ul class="dom-list">
+              <li><strong><a href="https://www.cve.org/CVERecord?id=CVE-2026-151186" target="_blank" rel="noopener noreferrer">CVE-2026-151186</a> (VulnCheck CNA, 2026-12-14).</strong> {L("Store confinement bypass in doobidoo/mcp-memory-service (&gt;= 12.4.0, &lt; 12.11.0), coordinated via ", "doobidoo/mcp-memory-service(12.4.0 이상 12.11.0 미만) 저장소 격리 우회 결함. ")}<a href="https://github.com/doobidoo/mcp-memory-service/security/advisories/GHSA-989p-hfjf-q97q" target="_blank" rel="noopener noreferrer">GHSA-989p-hfjf-q97q</a>{L(" and patched in ", " 권고로 조율되었으며 ")}<a href="https://github.com/doobidoo/mcp-memory-service/releases/tag/v12.11.0" target="_blank" rel="noopener noreferrer">v12.11.0</a>{L(". Credited to RISCON Labs (RISCON-Labs).", "에서 패치되었습니다. 발견자는 RISCON Labs(RISCON-Labs)로 공식 기록되었습니다.")}</li>
+            </ul>
+            <p class="serif-prose">{L("Full advisory verification links and coordinated-disclosure records are maintained on ", "세부 권고문 대조 링크와 조율 공개 기록은 ")}<a href="{p}/cases/#cve-advisories">{L("Cases · Public vulnerability disclosures", "사례 · 공개 취약점 제보")}</a>{L(".", "에서 확인할 수 있습니다.")}</p>
           </article>
 
           <article class="docs-section" id="sec-evidence" aria-labelledby="h-evidence">
@@ -128,6 +138,8 @@ def render_about(lang: str, head: str, nav: str, footer: str) -> str:
               <li><a href="{p}/downloads/">{L("Downloads", "다운로드")}</a> {L("—", "·")} {L("CLI, source SDK, and offline verifier.", "CLI, 소스 SDK, 오프라인 검증기.")}</li>
               <li><a href="{p}/downloads/#pkg-manifest">{L("Release manifest", "릴리스 목록")}</a> {L("—", "·")} {L("release hashes, the publisher key, and recorded model metrics.", "릴리스 해시, 발행자 키, 기록된 모델 지표.")}</li>
               <li><a href="{p}/downloads/#pkg-bundle">{L("Signed reference dossiers", "서명된 기준 사건 기록")}</a> {L("—", "·")} {L("example inputs and their signed verdicts.", "예제 입력과 해당 서명 판정.")}</li>
+              <li><a href="{p}/cases/#cve-advisories">{L("Public vulnerability disclosures", "공개 취약점 제보 기록")}</a> {L("—", "·")} {L("coordinated disclosures credited to RISCON Labs, including CVE-2026-151186 (GHSA-989p-hfjf-q97q).", "CVE-2026-151186(GHSA-989p-hfjf-q97q) 등 RISCON Labs 명의 조율 공개 이력.")}</li>
+              <li><a href="https://github.com/RISCON-Labs" target="_blank" rel="noopener noreferrer">{L("GitHub (@RISCON-Labs)", "GitHub (@RISCON-Labs)")}</a> {L("—", "·")} {L("official reporting handle and public repositories; security contact: alex@risconlabs.com.", "공식 제보 계정 및 공개 저장소, 보안 연락처 alex@risconlabs.com.")}</li>
             </ul>
           </article>
         </div>
