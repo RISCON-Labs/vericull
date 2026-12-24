@@ -9,7 +9,7 @@
   "mirror_on_CSAF_aggregators": false,
   "publisher": {
     "category": "discoverer",
-    "contact_details": "hello@risconlabs.com",
+    "contact_details": "security@risconlabs.com",
     "name": "RISCON Labs",
     "namespace": "https://vericull.risconlabs.com"
   },

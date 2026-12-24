@@ -1969,7 +1969,7 @@ for (const prefix of ["", "ko/"]) {
   {
     const expires = hasV5Manifest ? "2027-11-25T00:00:00Z" : "2027-11-23T00:00:00Z";
     const expected = hasV5Manifest
-      ? `Contact: mailto:hello@risconlabs.com\nExpires: ${expires}\nPreferred-Languages: en, ko\nCanonical: ${ORIGIN}/.well-known/security.txt\nCanonical: ${ORIGIN}/security.txt\nPolicy: ${ORIGIN}/security/disclosure/\n`
+      ? `Contact: mailto:security@risconlabs.com\nContact: mailto:hello@risconlabs.com\nExpires: ${expires}\nPreferred-Languages: en, ko\nCanonical: ${ORIGIN}/.well-known/security.txt\nCanonical: ${ORIGIN}/security.txt\nPolicy: ${ORIGIN}/security/disclosure/\n`
       : `Contact: mailto:hello@risconlabs.com\nExpires: ${expires}\nPreferred-Languages: en, ko\nCanonical: ${ORIGIN}/.well-known/security.txt\nCanonical: ${ORIGIN}/security.txt\n`;
     const securityTxt = read(".well-known/security.txt");
     const canonicals = securityTxt.split("\n").filter((line) => line.startsWith("Canonical: ")).map((line) => line.slice("Canonical: ".length));
@@ -3183,6 +3183,26 @@ if (process.argv.includes("--python")) {
     }
   }
 
+  // S1-6 external: the first score on the FunProbe benchmark is tied to the installed engine, adds up, and is shown as it was scored.
+  {
+    const x = JSON.parse(read("domainre/evidence/external-funprobe-v070.json"));
+    const zip = JSON.parse(read("domainre/engine/manifest.json")).files["engine.zip"].sha256;
+    const c = x.scores.domainre_v07.start;
+    const t = x.scores.eh_frame_table.start;
+    const f1 = (v) => 200 * v.tp / (2 * v.tp + v.fp + v.fn);
+    check(x.engine.bundle_zip_sha256 === zip && c.tp + c.fn === x.benchmark.functions && t.tp + t.fn === x.benchmark.functions && Math.abs(f1(c) - c.f1) < 1e-3 && Math.abs(f1(t) - t.f1) < 1e-3
+        && x.errors.missed_linker_stubs + x.errors.missed_real_functions === c.fn && x.errors.wrong_within_4_bytes_of_a_linker_stub + x.errors.wrong_elsewhere === c.fp
+        && ["gcc", "clang"].reduce((n, k) => n + x.scores.domainre_v07.by_compiler[k].tp, 0) === c.tp,
+      "S1-6 DomainRE external score: tied to the installed engine.zip, and the counts, F1 and error breakdown add up");
+    for (const rel of ["domainre/record/index.html", "ko/domainre/record/index.html"]) {
+      const html = read(rel);
+      const part = html.slice(html.indexOf('id="vd-elf-external"'), html.indexOf('id="vd-elf-v07"'));
+      check([c, t].every((v) => part.includes(`${v.tp.toLocaleString("en-US")} / ${v.fp.toLocaleString("en-US")} / ${v.fn.toLocaleString("en-US")}`) && part.includes(v.f1.toFixed(3)))
+          && ["99.79", "99.82", x.benchmark.url, ...Object.values(x.reproduce)].every((w) => part.includes(w)) && Object.values(x.reproduce).every((w) => existsSync(join(PUB, w))),
+        `S1-6 ${rel}: shows the external score, the table's score, the paper's numbers and the commands`);
+    }
+  }
+
   // S1-7 leaks: no internal Sillok receipt numbers, local paths or handoff paths in ANY textual file under public/.
   // The only exceptions are the two sealed v5.0.0 Phase 19 files, which are grandfathered bit-for-bit by SHA-256
   // (they are covered by the v5 assurance manifest and must not be rewritten). Future bundles use the public
@@ -3420,7 +3440,7 @@ if (process.argv.includes("--python")) {
       : ["within 5 business days", "within 15 business days", "They are targets, not guarantees.", "90 days after the report, or when the fix ships", "There is no bounty program.", "We will not start legal action", "We never post the reproducer publicly before a fix is released."];
     check(
       ["report", "process", "safe-harbor", "outbound", "timing", "records"].every((id) => policy.includes(`<article class="docs-section" id="${id}"`) && policy.includes(`<a href="#${id}">`))
-        && policy.includes('href="mailto:hello@risconlabs.com"') && must.every((token) => policyText.includes(token)),
+        && policy.includes('href="mailto:security@risconlabs.com"') && policy.includes('href="mailto:hello@risconlabs.com"') && must.every((token) => policyText.includes(token)),
       `S2-3 /${prefix}security/disclosure/: covers reporting to us, response targets, safe harbor, outbound reports and publication timing`
     );
     check(

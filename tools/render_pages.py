@@ -156,6 +156,7 @@ FAVICON_ICO_LINK = '<link rel="icon" href="/favicon.ico" sizes="32x32">'
 # (RFC 9116 section 2.5.2).
 PUBLISHER = {"@type": "Organization", "name": "RISCON Labs", "url": "https://risconlabs.com/"}
 SECURITY_TXT = (
+    "Contact: mailto:security@risconlabs.com\n"
     "Contact: mailto:hello@risconlabs.com\n"
     "Expires: 2027-11-25T00:00:00Z\n"
     "Preferred-Languages: en, ko\n"

@@ -157,6 +157,24 @@
           <p class="body-sm mt-8" id="vd-record-path">2026-11-14에 개발용 프로그램만으로 측정했습니다. 함수 186,706개가 포함된 프로그램 24개 가운데 23개는 <span class="ko-keep">분석 결과가</span> 해시까지 일치했습니다. 나머지: docker-credential-osxkeychain (flow:unknown).</p>
           <p class="body-sm mt-8">이 페이지의 디코더는 Capstone이고 명령줄은 LLVM을 씁니다. 실제 프로그램 8개에서 명령어 워드 5,386,177개 중 5,386,176개를 똑같이 읽었고, LLVM만 읽은 것은 1개였습니다.</p>
 
+          <h2 class="heading dom-gap" id="vd-elf-external">ELF64 AArch64 v0.7.0: 외부 벤치마크 1차 점수</h2>
+          <p class="body-sm mt-8">FunProbe(ESEC/FSE 2023) 저자들은 스트립된 AArch64 프로그램 2,928개와 정답을 함께 공개했습니다. v0.7.0과 채점 규칙을 먼저 <span class="ko-keep">고정한 뒤</span> 2026년 12월 25일에 <span class="ko-keep">한 번</span> 채점했습니다. v0.7.0은 함수 시작 1,031,894개 중 1,031,684개를 찾았고, 잘못 보고한 시작은 177개입니다.</p>
+          <table class="dom-table" id="vd-elf-external-table"><thead><tr><th scope="col">분석기</th><th scope="col">시작 정답 / 오탐 / 누락</th><th scope="col">시작 F1(%)</th><th scope="col">95% 구간</th><th scope="col">GCC 프로그램</th><th scope="col">Clang 프로그램</th></tr></thead><tbody>
+            <tr><td data-label="분석기"><strong>DomainRE v0.7.0</strong></td><td data-label="시작 정답 / 오탐 / 누락" class="num">1,031,684 / 177 / 210</td><td data-label="시작 F1(%)" class="num">99.981</td><td data-label="95% 구간" class="num">99.975–99.986</td><td data-label="GCC 프로그램" class="num">99.963</td><td data-label="Clang 프로그램" class="num">100.000</td></tr>
+            <tr><td data-label="분석기">.eh_frame 표를 그대로 옮긴 결과</td><td data-label="시작 정답 / 오탐 / 누락" class="num">1,016,150 / 0 / 15,744</td><td data-label="시작 F1(%)" class="num">99.231</td><td data-label="95% 구간" class="num">98.936–99.415</td><td data-label="GCC 프로그램" class="num">99.231</td><td data-label="Clang 프로그램" class="num">99.232</td></tr>
+            <tr><td data-label="분석기">FunProbe, 저자들이 발표한 값</td><td data-label="시작 정답 / 오탐 / 누락" class="num">—</td><td data-label="시작 F1(%)" class="num">—</td><td data-label="95% 구간" class="num">—</td><td data-label="GCC 프로그램" class="num">99.79</td><td data-label="Clang 프로그램" class="num">99.82</td></tr>
+          </tbody></table>
+          <p class="body-sm mt-8">놓친 시작 210개는 모두 링커가 프로세서 결함을 피하려고 넣은 작은 코드 조각입니다. 그 밖의 함수는 하나도 놓치지 않았습니다. 잘못 보고한 177개 중 172개는 이런 조각의 시작과 4바이트 차이입니다.</p>
+          <p class="body-sm mt-8">표를 그대로 옮긴 결과와의 차이는 95% 구간으로 0.56~1.05점입니다. FunProbe의 값은 저자들이 <span class="ko-keep">발표한 수</span>치를 옮긴 것이고 같은 파일에서 다시 실행하지 않았으므로 그 차이의 구간은 적지 않습니다. 이 프로그램들에는 .eh_frame 표가 남아 있습니다. 표가 없으면 점수가 내려갑니다. 표를 지운 자체 프로그램 112개에서 v0.7.0의 시작 F1은 99.67%입니다.</p>
+          <h3 class="heading-sm dom-gap">이 점수 직접 계산하기</h3>
+          <p class="body-sm mt-8"><a href="https://zenodo.org/records/10205548" target="_blank" rel="noopener noreferrer">bench.zip</a>(8.7GB)을 받아 bench 폴더를 풀어 주세요. 아래 명령은 이 사이트에 공개된 엔진을 실행하며, libLLVM이 필요합니다. 8코어에서 약 10분 걸립니다. <span class="ko-keep">모든 수</span>치는 <a href="/domainre/evidence/external-funprobe-v070.json">external-funprobe-v070.json</a>에 있습니다.</p>
+          <pre class="pre-wrap-code mt-8">curl -O https://vericull.risconlabs.com/domainre/engine/engine.zip
+curl -O https://vericull.risconlabs.com/domainre/evidence/funprobe/run.py
+curl -O https://vericull.risconlabs.com/domainre/evidence/funprobe/llvm_decoder.py
+curl -O https://vericull.risconlabs.com/domainre/evidence/funprobe/score.py
+python3 run.py engine.zip bench answers
+python3 score.py bench answers</pre>
+
           <h2 class="heading dom-gap" id="vd-elf-v07">ELF64 AArch64 v0.7.0: 정정 기록</h2>
           <p class="body-sm mt-8">v0.6.0 비교에는 가장 단순한 분석기가 빠져 있었습니다. 프로그램의 .eh_frame 표에 적힌 함수 시작과 끝을 그대로 옮기는 방법입니다. 2026년 12월 25일에 실행해 보니, 표가 있는 프로그램에서 시작 F1은 0.9988로 v0.6.0의 0.9963보다 높았습니다. v0.6.0은 다른 근거를 먼저 보고 이 표를 가장 나중에 참고했으며, 더 약한 근거가 표를 이기도록 두었습니다. v0.7.0은 표를 먼저 읽고, 함수에서 분리된 조각만 가리키는 항목은 제외하며, 호출처럼 직접적인 근거가 <span class="ko-keep">있을 때만</span> 표와 다르게 판단합니다. 이 사이트의 엔진은 v0.7.0입니다.</p>
           <table class="dom-table" id="vd-elf-v07-table"><thead><tr><th scope="col">분석기</th><th scope="col">.eh_frame 있음: 시작 정답 / 오탐 / 누락</th><th scope="col">.eh_frame 있음: 시작 F1</th><th scope="col">.eh_frame 있음: 정확 경계 F1</th><th scope="col">.eh_frame 없음: 시작 F1</th><th scope="col">.eh_frame 없음: 정확 경계 F1</th></tr></thead><tbody>
@@ -164,7 +182,7 @@
             <tr><td data-label="분석기">.eh_frame 표를 그대로 옮긴 결과</td><td data-label=".eh_frame 있음: 시작 정답 / 오탐 / 누락" class="num">23,814 / 0 / 57</td><td data-label=".eh_frame 있음: 시작 F1" class="num">0.9988</td><td data-label=".eh_frame 있음: 정확 경계 F1" class="num">0.9988</td><td data-label=".eh_frame 없음: 시작 F1" class="num">—</td><td data-label=".eh_frame 없음: 정확 경계 F1" class="num">—</td></tr>
             <tr><td data-label="분석기">DomainRE v0.6.0</td><td data-label=".eh_frame 있음: 시작 정답 / 오탐 / 누락" class="num">23,810 / 115 / 61</td><td data-label=".eh_frame 있음: 시작 F1" class="num">0.9963</td><td data-label=".eh_frame 있음: 정확 경계 F1" class="num">0.9941</td><td data-label=".eh_frame 없음: 시작 F1" class="num">0.9967</td><td data-label=".eh_frame 없음: 정확 경계 F1" class="num">0.9955</td></tr>
           </tbody></table>
-          <p class="body-sm mt-8">이 <span class="ko-keep">표는 수</span>정 확인용이며 홀드아웃 점수가 아닙니다. 프로그램 112개는 12월 4일에 이미 열렸고, v0.7.0은 v0.6.0의 오답을 <span class="ko-keep">읽은 뒤에</span> 만들었습니다. .eh_frame이 없는 조건에서는 두 버전의 점수가 같습니다. 다음 단계로 다른 연구자가 공개한 벤치마크에서 채점하고, 결과와 관계없이 그 점수를 여기에 공개합니다.</p>
+          <p class="body-sm mt-8">이 <span class="ko-keep">표는 수</span>정 확인용이며 홀드아웃 점수가 아닙니다. 프로그램 112개는 12월 4일에 이미 열렸고, v0.7.0은 v0.6.0의 오답을 <span class="ko-keep">읽은 뒤에</span> 만들었습니다. .eh_frame이 없는 조건에서는 두 버전의 점수가 같습니다. 외부 벤치마크 점수는 위에 있습니다.</p>
           <p class="body-sm mt-8">이 페이지의 엔진과 명령줄 엔진은 ELF 프로그램 44개 중 44개에서 시작과 끝을 똑같이 찾았고, Mach-O 프로그램 3개의 보고서는 이전과 같습니다. <span class="ko-keep">근거 파일:</span> <a href="/domainre/evidence/elf-v07-record.json">/domainre/evidence/elf-v07-record.json</a>.</p>
           <p class="body-sm mt-8">아래 v0.6.0 표를 <span class="ko-keep">읽을 때</span> 참고할 점이 <span class="ko-keep">두 가지</span> 있습니다. Ghidra 12.2에는 .eh_frame 항목으로 함수를 만들지 않게 됐다는 문제가 접수되어 있어(<a href="https://github.com/NationalSecurityAgency/ghidra/issues/9998" target="_blank" rel="noopener noreferrer">이슈 9998</a>) 이전 버전과도 비교해야 합니다. FunProbe 저자들이 자신들의 AArch64 프로그램에서 보고한 시작 F1은 99.79~99.82%이며, 아래의 <span class="ko-keep">낮은 수</span>치는 이 시험에 쓴 프로그램에서 나온 값입니다.</p>
 

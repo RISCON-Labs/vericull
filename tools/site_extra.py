@@ -1033,6 +1033,45 @@ ELF_RECORD = PUB / "domainre" / "evidence" / "elf-v06-record.json"
 ELF_RECORD_V07 = PUB / "domainre" / "evidence" / "elf-v07-record.json"
 
 
+ELF_EXTERNAL = PUB / "domainre" / "evidence" / "external-funprobe-v070.json"
+
+
+def elf_external_section(lang: str) -> str:
+    """The first score of v0.7.0 on programs and answers published by the FunProbe authors. Every number comes from the evidence file."""
+    L = pick(lang)
+    rec = json.loads(ELF_EXTERNAL.read_text(encoding="utf-8"))
+    bench, err, ci, paper = rec["benchmark"], rec["errors"], rec["start_f1_percent_ci95"], rec["published_by_the_benchmark_authors"]
+    s, n = rec["scores"]["domainre_v07"]["start"], rec["scores"]["eh_frame_table"]["start"]
+    old = json.loads(ELF_RECORD_V07.read_text(encoding="utf-8"))["scores"]["v06_comparison_programs"]["domainre_v07"]["no_eh_frame"]["start"]["f1"]
+    heads = (L("Reader", "분석기"), L("Starts right / wrong / missed", "시작 정답 / 오탐 / 누락"), L("Start F1, percent", "시작 F1(%)"), L("95% interval", "95% 구간"), L("GCC programs", "GCC 프로그램"), L("Clang programs", "Clang 프로그램"))
+    def cell(label, value, numeric=True):
+        return f'<td data-label="{html.escape(label)}"{" class=\"num\"" if numeric else ""}>{value}</td>'
+    def row(name, key):
+        r = rec["scores"][key]
+        c, by = r["start"], r["by_compiler"]
+        return ("            <tr>" + cell(heads[0], name, False) + cell(heads[1], f"{c['tp']:,} / {c['fp']:,} / {c['fn']:,}") + cell(heads[2], f"{c['f1']:.3f}")
+                + cell(heads[3], f"{ci[key][0]:.3f}–{ci[key][1]:.3f}") + cell(heads[4], f"{by['gcc']['f1']:.3f}") + cell(heads[5], f"{by['clang']['f1']:.3f}") + "</tr>")
+    rows = [row("<strong>DomainRE v0.7.0</strong>", "domainre_v07"), row(L("The .eh_frame table, repeated as it stands", ".eh_frame 표를 그대로 옮긴 결과"), "eh_frame_table"),
+            "            <tr>" + cell(heads[0], L("FunProbe, as reported in its paper", "FunProbe, 저자들이 발표한 값"), False) + "".join(cell(h, "—") for h in heads[1:4])
+            + cell(heads[4], f"{paper['start_f1_percent']['gcc']:.2f}") + cell(heads[5], f"{paper['start_f1_percent']['clang']:.2f}") + "</tr>"]
+    site = "https://vericull.risconlabs.com"
+    commands = "\n".join([f"curl -O {site}/domainre/engine/engine.zip", f"curl -O {site}{rec['reproduce']['run']}", f"curl -O {site}{rec['reproduce']['decoder']}", f"curl -O {site}{rec['reproduce']['score']}", "python3 run.py engine.zip bench answers", "python3 score.py bench answers"])
+    source = f'<a href="{bench["url"]}" target="_blank" rel="noopener noreferrer">bench.zip</a>'
+    return f"""          <h2 class="heading dom-gap" id="vd-elf-external">{L("ELF64 AArch64, v0.7.0: first score on another group's benchmark", "ELF64 AArch64 v0.7.0: 외부 벤치마크 1차 점수")}</h2>
+          <p class="body-sm mt-8">{L(f"The authors of FunProbe (ESEC/FSE 2023) published their {bench['programs']:,} stripped AArch64 programs together with the answers. We froze v0.7.0 and the scoring rule, then scored the benchmark once, on 25 December 2026. v0.7.0 found {s['tp']:,} of {bench['functions']:,} function starts and reported {s['fp']:,} wrong ones.",
+             f"FunProbe(ESEC/FSE 2023) 저자들은 스트립된 AArch64 프로그램 {bench['programs']:,}개와 정답을 함께 공개했습니다. v0.7.0과 채점 규칙을 먼저 고정한 뒤 2026년 12월 25일에 한 번 채점했습니다. v0.7.0은 함수 시작 {bench['functions']:,}개 중 {s['tp']:,}개를 찾았고, 잘못 보고한 시작은 {s['fp']:,}개입니다.")}</p>
+          <table class="dom-table" id="vd-elf-external-table"><thead><tr>{"".join(f'<th scope="col">{h}</th>' for h in heads)}</tr></thead><tbody>
+{chr(10).join(rows)}
+          </tbody></table>
+          <p class="body-sm mt-8">{L(f"All {err['missed_linker_stubs']} missed starts are linker stubs, short pieces the linker adds to work around a processor erratum. No other function was missed. Of the {s['fp']:,} wrong starts, {err['wrong_within_4_bytes_of_a_linker_stub']} are 4 bytes away from such a stub.",
+             f"놓친 시작 {err['missed_linker_stubs']}개는 모두 링커가 프로세서 결함을 피하려고 넣은 작은 코드 조각입니다. 그 밖의 함수는 하나도 놓치지 않았습니다. 잘못 보고한 {s['fp']:,}개 중 {err['wrong_within_4_bytes_of_a_linker_stub']}개는 이런 조각의 시작과 4바이트 차이입니다.")}</p>
+          <p class="body-sm mt-8">{L(f"The lead over the table is {ci['difference'][0]:.2f} to {ci['difference'][1]:.2f} points (95 percent interval). FunProbe's numbers are copied from its paper, and we have not run it again on these files, so we give no interval for that difference. These programs keep their .eh_frame table. Without that table the task is harder: on our own 112 programs v0.7.0 scores {100 * old:.2f} percent.",
+             f"표를 그대로 옮긴 결과와의 차이는 95% 구간으로 {ci['difference'][0]:.2f}~{ci['difference'][1]:.2f}점입니다. FunProbe의 값은 저자들이 발표한 수치를 옮긴 것이고 같은 파일에서 다시 실행하지 않았으므로 그 차이의 구간은 적지 않습니다. 이 프로그램들에는 .eh_frame 표가 남아 있습니다. 표가 없으면 점수가 내려갑니다. 표를 지운 자체 프로그램 112개에서 v0.7.0의 시작 F1은 {100 * old:.2f}%입니다.")}</p>
+          <h3 class="heading-sm dom-gap">{L("Compute this score yourself", "이 점수 직접 계산하기")}</h3>
+          <p class="body-sm mt-8">{L("Download ", "")}{source}{L(" (8.7 GB) and unpack its bench folder. The commands run the engine published on this site and need libLLVM. They take about 10 minutes on 8 cores. All counts are in ", "(8.7GB)을 받아 bench 폴더를 풀어 주세요. 아래 명령은 이 사이트에 공개된 엔진을 실행하며, libLLVM이 필요합니다. 8코어에서 약 10분 걸립니다. 모든 수치는 ")}<a href="/domainre/evidence/external-funprobe-v070.json">external-funprobe-v070.json</a>{L(".", "에 있습니다.")}</p>
+          <pre class="pre-wrap-code mt-8">{html.escape(commands)}</pre>"""
+
+
 def elf_v07_section(lang: str) -> str:
     """v0.7.0 on programs that are open now, next to the reader the v0.6.0 comparison left out."""
     L = pick(lang)
@@ -1056,8 +1095,8 @@ def elf_v07_section(lang: str) -> str:
           <table class="dom-table" id="vd-elf-v07-table"><thead><tr>{"".join(f'<th scope="col">{h}</th>' for h in heads)}</tr></thead><tbody>
 {chr(10).join(rows)}
           </tbody></table>
-          <p class="body-sm mt-8">{L("This is a regression check, not a held-out score. The 112 programs have been open since 4 December, and v0.7.0 was written after reading v0.6.0's errors on them. Without .eh_frame the two versions give the same score. A score on a benchmark published by other researchers comes next, and it will be posted here whatever it shows.",
-             "이 표는 수정 확인용이며 홀드아웃 점수가 아닙니다. 프로그램 112개는 12월 4일에 이미 열렸고, v0.7.0은 v0.6.0의 오답을 읽은 뒤에 만들었습니다. .eh_frame이 없는 조건에서는 두 버전의 점수가 같습니다. 다음 단계로 다른 연구자가 공개한 벤치마크에서 채점하고, 결과와 관계없이 그 점수를 여기에 공개합니다.")}</p>
+          <p class="body-sm mt-8">{L("This is a regression check, not a held-out score. The 112 programs have been open since 4 December, and v0.7.0 was written after reading v0.6.0's errors on them. Without .eh_frame the two versions give the same score. The score on another group's benchmark is above.",
+             "이 표는 수정 확인용이며 홀드아웃 점수가 아닙니다. 프로그램 112개는 12월 4일에 이미 열렸고, v0.7.0은 v0.6.0의 오답을 읽은 뒤에 만들었습니다. .eh_frame이 없는 조건에서는 두 버전의 점수가 같습니다. 외부 벤치마크 점수는 위에 있습니다.")}</p>
           <p class="body-sm mt-8">{L(f"The engine on this page and the command line gave the same starts and the same ends on {web['same_starts']} of {web['programs']} ELF programs, and the reports for {len(web['macho'])} Mach-O programs did not change. Evidence file: ",
              f"이 페이지의 엔진과 명령줄 엔진은 ELF 프로그램 {web['programs']}개 중 {web['same_starts']}개에서 시작과 끝을 똑같이 찾았고, Mach-O 프로그램 {len(web['macho'])}개의 보고서는 이전과 같습니다. 근거 파일: ")}<a href="/domainre/evidence/elf-v07-record.json">/domainre/evidence/elf-v07-record.json</a>.</p>
           <p class="body-sm mt-8">{L("Two notes on the v0.6.0 table below. Ghidra 12.2 has an open report that it no longer creates functions from .eh_frame entries (", "아래 v0.6.0 표를 읽을 때 참고할 점이 두 가지 있습니다. Ghidra 12.2에는 .eh_frame 항목으로 함수를 만들지 않게 됐다는 문제가 접수되어 있어(")}<a href="https://github.com/NationalSecurityAgency/ghidra/issues/9998" target="_blank" rel="noopener noreferrer">{L("issue 9998", "이슈 9998")}</a>{L("), so an earlier version should be compared as well. FunProbe's authors report a start F1 of 99.79 to 99.82 percent on their own AArch64 programs; the lower figure below is for ours.", ") 이전 버전과도 비교해야 합니다. FunProbe 저자들이 자신들의 AArch64 프로그램에서 보고한 시작 F1은 99.79~99.82%이며, 아래의 낮은 수치는 이 시험에 쓴 프로그램에서 나온 값입니다.")}</p>"""
@@ -1179,6 +1218,8 @@ def render_domain_doc(lang: str, page: str, head: str, nav: str, footer: str) ->
           <h2 class="heading dom-gap">{L("This page's engine against the command line", "이 페이지 엔진과 명령줄 엔진 대조")}</h2>
           <p class="body-sm mt-8" id="vd-record-path">{L(f"Measured {path['measured']} on development programs only. Of {_n(analysis['programs'])} programs with {_n(analysis['functions'])} functions, {_n(analysis['programs_with_every_statement_identical'])} gave statements identical down to the hash. The other: {html.escape(differ)}.", f"{path['measured']}에 개발용 프로그램만으로 측정했습니다. 함수 {_n(analysis['functions'])}개가 포함된 프로그램 {_n(analysis['programs'])}개 가운데 {_n(analysis['programs_with_every_statement_identical'])}개는 분석 결과가 해시까지 일치했습니다. 나머지: {html.escape(differ)}.")}</p>
           <p class="body-sm mt-8">{L(f"The decoder here is Capstone; the command line uses LLVM. On {len(real['programs'])} real programs, {_n(real['same_mnemonic_operands_and_branch_target'])} of {_n(real['words_read_by_either_decoder'])} instruction words read the same; {_n(real['read_only_by_llvm'])} was read by LLVM only.", f"이 페이지의 디코더는 Capstone이고 명령줄은 LLVM을 씁니다. 실제 프로그램 {len(real['programs'])}개에서 명령어 워드 {_n(real['words_read_by_either_decoder'])}개 중 {_n(real['same_mnemonic_operands_and_branch_target'])}개를 똑같이 읽었고, LLVM만 읽은 것은 {_n(real['read_only_by_llvm'])}개였습니다.")}</p>
+
+{elf_external_section(lang)}
 
 {elf_v07_section(lang)}
 

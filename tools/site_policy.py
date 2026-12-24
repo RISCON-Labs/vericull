@@ -49,12 +49,13 @@ def render_policy(lang: str, font: str) -> str:
     title = L("Vulnerability Disclosure Policy · Vericull", "취약점 제보·공개 정책 · Vericull")
     lead = L("How to report a vulnerability to RISCON Labs, and how RISCON Labs reports the vulnerabilities it finds in other projects.",
              "RISCON Labs에 취약점을 제보하는 방법과, RISCON Labs가 다른 프로젝트에서 찾은 취약점을 제보하는 절차를 안내합니다.")
+    mail = '<a href="mailto:security@risconlabs.com">security@risconlabs.com</a>'
     hello = '<a href="mailto:hello@risconlabs.com">hello@risconlabs.com</a>'
     limits = out_link(REPO_FILE + "KNOWN-LIMITATIONS.md", "KNOWN-LIMITATIONS.md")
     sections = [
         ("report", L("Report a vulnerability to us", "RISCON Labs에 제보하기"), [
-            L(f"Email {hello} and put “security” in the subject line. You can write in English or Korean.",
-              f"{hello}으로 메일을 보내 주세요. 제목에 ‘보안’이라고 적어 주세요. 한국어와 영어로 받습니다."),
+            L(f"Email {mail}. {hello} reaches us as well. You can write in English or Korean.",
+              f"{mail}으로 메일을 보내 주세요. {hello}으로 보낸 메일도 확인합니다. 한국어와 영어로 받습니다."),
             L("Please do not open a public issue for an unfixed vulnerability.",
               "아직 고치지 않은 취약점은 공개 이슈 대신 메일로 알려 주세요."),
         ], [
@@ -123,7 +124,7 @@ def render_policy(lang: str, font: str) -> str:
         <p class="serif-lead">{lead}</p>
         <p class="body-sm mt-12">{L("Version 1.0, in effect from 2026-12-25.", "1.0판, 2026-12-25부터 적용합니다.")}</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="mailto:hello@risconlabs.com?subject=security">{L("Email a report", "메일로 제보하기")}</a>
+          <a class="btn btn-primary" href="mailto:security@risconlabs.com">{L("Email a report", "메일로 제보하기")}</a>
           <a class="btn btn-secondary" href="{p}{LEDGER_PATH}">{L("Disclosure ledger", "취약점 제보 현황")}</a>
         </div>
       </div>
