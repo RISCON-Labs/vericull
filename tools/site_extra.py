@@ -1329,6 +1329,87 @@ PQC_SPOKES = [
 ]
 
 
+PQC_EXTERNAL = Path(__file__).resolve().parent.parent / "public" / "pqc" / "evidence" / "external-v060.json"
+
+
+def pqc_external_section(lang: str) -> str:
+    """The first scores of pqc-inventory on benchmarks other groups published. Every number comes from external-v060.json."""
+    L = pick(lang)
+    rec = json.loads(PQC_EXTERNAL.read_text(encoding="utf-8"))
+    gt, suite, micro = rec["groundtruth_pqc"], rec["scanoss_crypto_benchmark"], rec["bf_cbom_micro"]
+    link = lambda url, name: f'<a href="{html.escape(url)}" target="_blank" rel="noopener noreferrer">{html.escape(name)}</a>'
+    head = lambda cells: "<thead><tr>" + "".join(f'<th scope="col">{c}</th>' for c in cells) + "</tr></thead>"
+    row = lambda labels, cells: "            <tr>" + "".join(f'<td{"" if i == 0 else " class=\"num\""} data-label="{html.escape(label)}">{cell}</td>' for i, (label, cell) in enumerate(zip(labels, cells))) + "</tr>"
+    ours = "<strong>pqc-inventory 0.6.0</strong>"
+    none = L("not supported", "지원 안 함")
+
+    langs = (("python", "Python"), ("java", "Java"), ("go", "Go"), ("c", "C"))
+    by_tool: dict = {}
+    for r in gt["rows"]:
+        by_tool.setdefault(r["tool"], {})[r["language"]] = r
+    mean = lambda rows: sum(r["f1"] for r in rows.values()) / len(rows)
+    order = sorted(by_tool, key=lambda t: (t != "pqc-inventory", -len(by_tool[t]), -mean(by_tool[t])))
+    total = sum(r["tp"] + r["fn"] for r in by_tool["pqc-inventory"].values())
+    leads = all(by_tool["pqc-inventory"][k]["f1"] > max(by_tool[t][k]["f1"] for t in order[1:] if k in by_tool[t]) for k, _ in langs)
+    if not leads:
+        raise ValueError("the sentence below says pqc-inventory has the highest F1 in every language")
+    near = by_tool["cbomkit"]["java"]["our_lead_ci95"]
+    kinds = gt["our_recall_by_case_type"]
+    gt_labels = (L("Tool", "도구"), *(f"{name} F1" for _, name in langs))
+    gt_rows = [row(gt_labels, [ours if t == "pqc-inventory" else html.escape(t), *(f"{by_tool[t][k]['f1']:.4f}" if k in by_tool[t] else none for k, _ in langs)]) for t in order]
+
+    names = (("pqc-inventory", ours), ("crypto-finder-first", L("crypto-finder 0.53.1, first run", "crypto-finder 0.53.1, 1차 실행")),
+             ("crypto-finder-include-tests", L("crypto-finder 0.53.1, test folders included", "crypto-finder 0.53.1, 테스트 폴더 포함")),
+             ("sonar", L("sonar-cryptography 1.7.0, 6 repositories", "sonar-cryptography 1.7.0, 저장소 6개")), ("cdxgen", "cdxgen 13.6.0"))
+    su_labels = (L("Tool", "도구"), L("Right", "정답"), L("Wrong", "오탐"), L("Missed", "누락"), L("Precision", "정밀도"), L("Recall", "재현율"), "F1")
+    c = suite["suite_c_files"]
+    su_rows = [row(su_labels, [name, c[k]["tp"], c[k]["fp"], c[k]["fn"], f"{c[k]['precision']:.4f}", f"{c[k]['recall']:.4f}", f"{c[k]['f1']:.4f}"]) for k, name in names]
+    kind = c["pqc-inventory"]["by_asset_type"]
+    cert, proto, material = (kind[k]["fn"] for k in ("certificate", "protocol", "related-crypto-material"))
+    if any(kind[k]["tp"] for k in ("certificate", "protocol", "related-crypto-material")):
+        raise ValueError("the sentence below says none of these were found")
+    a_ours, a_first = suite["suite_a"]["pqc-inventory"]["f1"], suite["suite_a"]["published_by_the_benchmark"]["crypto-finder 0.54.0"]
+    a_other = 2 * a_first["tp"] / (2 * a_first["tp"] + a_first["fp"] + a_first["fn"])
+    m = micro["pqc-inventory"].values()
+    calls, hit, decoys, false_hits = (sum(r[k] for r in m) for k in ("calls", "strict", "decoys", "decoys_hit"))
+    commands = (f"git clone {gt['repository']}\ngit -C groundtruth-pqc checkout {gt['commit']}\nfor f in score.py ours-python.cdx.json ours-java.cdx.json ours-go.cdx.json ours-c.cdx.json; do\n"
+                "  curl -sO https://vericull.risconlabs.com/pqc/evidence/groundtruth/$f\ndone\npython3 score.py groundtruth-pqc")
+    return f"""    <section class="dom-band" id="pqc-external" aria-label="{L("External benchmark scores", "외부 벤치마크 점수")}">
+      <div class="wrap dom-doc">
+        <h2 class="heading">{L("pqc-inventory on benchmarks published by others", "외부 공개 벤치마크로 잰 pqc-inventory 점수")}</h2>
+        <p class="body-sm mt-8">{L("On 25 December 2026 we scored pqc-inventory v0.6.0 on three benchmarks that other groups published. We froze the scanner first, then scored each benchmark once with its own scorer. These are those first scores, including the ones where we did worse.",
+            "2026년 12월 25일에 다른 연구자와 기업이 공개한 벤치마크 세 가지로 pqc-inventory v0.6.0을 채점했습니다. 스캐너를 먼저 고정한 뒤, 벤치마크마다 그쪽 채점기로 한 번만 채점했습니다. 성적이 낮은 항목까지 처음 나온 점수 그대로 공개합니다.")}</p>
+
+        <h3 class="heading dom-gap" id="pqc-external-groundtruth">{link(gt["repository"], "groundtruth-pqc " + gt["release"])}</h3>
+        <p class="body-sm mt-8">{L(f"This benchmark labels {total} uses of cryptography in Python, Java, Go and C code. Of the {len(order)} tools in the table, pqc-inventory has the highest F1 in all four languages. In Java its lead over CBOMkit is not settled: the 95% interval for the difference runs from {near[0]:.3f} to +{near[1]:.3f}.",
+            f"Python, Java, Go, C 코드의 암호 사용 {total}건에 정답을 붙인 벤치마크입니다. 표에 있는 도구 {len(order)}개 가운데 네 언어 모두에서 pqc-inventory의 F1이 가장 높았습니다. 다만 Java에서는 CBOMkit보다 앞선다고 단정할 수 없습니다. 차이의 95% 구간이 {near[0]:.3f}에서 +{near[1]:.3f}까지입니다.")}</p>
+        <table class="dom-table" id="pqc-external-gt">{head(gt_labels)}<tbody>
+{chr(10).join(gt_rows)}
+        </tbody></table>
+        <p class="body-sm mt-8">{L(f"Its weak spot is an algorithm chosen at run time: it found {kinds['runtime-config']['found']} of {kinds['runtime-config']['of']}. It found {kinds['wrapper']['found']} of {kinds['wrapper']['of']} uses behind a wrapper function and {kinds['direct']['found']} of {kinds['direct']['of']} direct calls. The other tools' findings are the ones stored in the benchmark repository, scored again here.",
+            f"실행 중에 알고리즘이 정해지는 코드에 가장 약해 {kinds['runtime-config']['of']}건 중 {kinds['runtime-config']['found']}건만 찾았습니다. 다른 함수를 거친 호출은 {kinds['wrapper']['of']}건 중 {kinds['wrapper']['found']}건, 직접 호출은 {kinds['direct']['of']}건 중 {kinds['direct']['found']}건을 찾았습니다. 다른 도구의 결과는 벤치마크 저장소에 저장된 것을 다시 채점했습니다.")}</p>
+
+        <h3 class="heading dom-gap" id="pqc-external-scanoss">{link(suite["repository"], "SCANOSS crypto-benchmark, Suite C")}</h3>
+        <p class="body-sm mt-8">{L("Ten real open-source repositories. crypto-finder is the scanner of SCANOSS, the company that built the benchmark.", "실제 오픈소스 저장소 10개로 만든 시험입니다. crypto-finder는 벤치마크를 만든 SCANOSS의 스캐너입니다.")}</p>
+        <table class="dom-table" id="pqc-external-suite-c">{head(su_labels)}<tbody>
+{chr(10).join(su_rows)}
+        </tbody></table>
+        <p class="body-sm mt-8">{L(f"The two first runs are level. SCANOSS then ran its scanner again with test folders included, after seeing its first score, and that run is well ahead of ours. pqc-inventory v0.6.0 found none of the {cert} certificate, {proto} protocol and {material} key-material entries. On Suite A, a larger set by the same company, pqc-inventory scores F1 {a_ours:.4f}. The published counts for crypto-finder 0.54.0 give {a_other:.4f}.",
+            f"두 스캐너의 1차 실행 점수는 거의 같습니다. SCANOSS는 1차 점수를 본 뒤 테스트 폴더까지 넣어 다시 실행했고, 그 F1은 pqc-inventory보다 {c['crypto-finder-include-tests']['f1'] - c['pqc-inventory']['f1']:.2f} 높습니다. pqc-inventory v0.6.0은 인증서 {cert}건, 통신 규약 {proto}건, 키 관련 자료 {material}건을 하나도 찾지 못했습니다. 같은 회사가 만든 더 큰 시험인 Suite A에서는 F1 {a_ours:.4f}입니다. 공개된 건수로 계산한 crypto-finder 0.54.0의 F1은 {a_other:.4f}입니다.")}</p>
+
+        <h3 class="heading dom-gap" id="pqc-external-micro">{link(micro["repository"], "BF-CBOM micro")}</h3>
+        <p class="body-sm mt-8">{L(f"Short programs in Python, Java and Go. pqc-inventory found all {hit} of {calls} calls and reported {false_hits} of the {decoys} decoys. Several other tools also reach the maximum in some languages, so this test does not separate the leaders.",
+            f"Python, Java, Go로 쓴 작은 프로그램입니다. pqc-inventory는 호출 {calls}건 중 {hit}건을 찾았고 함정 {decoys}건 중 잘못 보고한 것은 {false_hits}건입니다. 일부 언어에서는 다른 도구 여러 개도 만점이어서 상위권의 순서를 가릴 수 없는 시험입니다.")}</p>
+
+        <h3 class="heading dom-gap" id="pqc-external-recompute">{L("Compute the first table yourself", "맨 위 표 직접 계산하기")}</h3>
+        <p class="body-sm mt-8">{L("These commands download our output files and score them with the benchmark's code. All scores, tool versions and intervals are in ", "아래 명령은 pqc-inventory의 출력 파일을 받아 벤치마크의 코드로 채점합니다. 모든 점수와 도구 버전, 구간은 ")}<a href="/pqc/evidence/external-v060.json">external-v060.json</a>{L(". The scanner itself is ", "에 있습니다. 채점한 스캐너는 ")}{link(rec["engine"]["repository"] + "/tree/" + rec["engine"]["commit"], "pqc-inventory " + rec["engine"]["commit"][:7])}{L(".", "입니다.")}</p>
+        <pre class="pre-wrap-code mt-8">{html.escape(commands)}</pre>
+      </div>
+    </section>
+
+"""
+
+
 def render_pqc(lang: str, head: str, nav: str, footer: str) -> str:
     L = pick(lang)
     th = lambda *cells: "".join(f'<th scope="col">{cell}</th>' for cell in cells)
@@ -1410,7 +1491,7 @@ def render_pqc(lang: str, head: str, nav: str, footer: str) -> str:
       </div>
     </section>
 
-    <section class="dom-band" id="pqc-gate" aria-label="{L("Vericull PQC evidence gate", "Vericull PQC 증거 게이트")}">
+{pqc_external_section(lang)}    <section class="dom-band" id="pqc-gate" aria-label="{L("Vericull PQC evidence gate", "Vericull PQC 증거 게이트")}">
       <div class="wrap dom-doc">
         <h2 class="heading">{L("Vericull PQC evidence gate (pure standard library)", "Vericull PQC 증거 게이트 (표준 라이브러리 단독 실행)")}</h2>
         <p class="body-sm mt-8">{L("Run tools/vericull_pqc_gate.py under python3 -I with zero third-party packages. Every subcommand emits a canonical SHA-256 receipt (vericull.pqc-gate-receipt.v1) with composite_score set to none and is_human_approval set to false.", "외부 패키지 없이 python3 -I 환경에서 tools/vericull_pqc_gate.py를 실행합니다. 모든 하위 명령은 종합 점수를 쓰지 않고(composite_score: none) 인간 승인으로 표기하지 않는(is_human_approval: false) 정규 SHA-256 영수증(vericull.pqc-gate-receipt.v1)을 출력합니다.")}</p>

@@ -183,6 +183,56 @@
       </div>
     </section>
 
+    <section class="dom-band" id="pqc-external" aria-label="외부 벤치마크 점수">
+      <div class="wrap dom-doc">
+        <h2 class="heading">외부 공개 벤치마크로 잰 pqc-inventory 점수</h2>
+        <p class="body-sm mt-8">2026년 12월 25일에 다른 연구자와 기업이 공개한 벤치마크 <span class="ko-keep">세 가지로</span> pqc-inventory v0.6.0을 채점했습니다. 스캐너를 먼저 <span class="ko-keep">고정한 뒤,</span> 벤치마크마다 그쪽 채점기로 <span class="ko-keep">한 번만</span> 채점했습니다. 성적이 낮은 항목까지 처음 나온 점수 그대로 공개합니다.</p>
+
+        <h3 class="heading dom-gap" id="pqc-external-groundtruth"><a href="https://github.com/staraysiv/groundtruth-pqc" target="_blank" rel="noopener noreferrer">groundtruth-pqc v0.24</a></h3>
+        <p class="body-sm mt-8">Python, Java, Go, C 코드의 암호 사용 326건에 정답을 붙인 벤치마크입니다. 표에 있는 도구 14개 가운데 네 언어 모두에서 pqc-inventory의 F1이 가장 높았습니다. 다만 Java에서는 CBOMkit보다 앞선다고 <span class="ko-keep">단정할 수 없습니다.</span> 차이의 95% 구간이 -0.011에서 +0.181까지입니다.</p>
+        <table class="dom-table" id="pqc-external-gt"><thead><tr><th scope="col">도구</th><th scope="col">Python F1</th><th scope="col">Java F1</th><th scope="col">Go F1</th><th scope="col">C F1</th></tr></thead><tbody>
+            <tr><td data-label="도구"><strong>pqc-inventory 0.6.0</strong></td><td class="num" data-label="Python F1">0.8667</td><td class="num" data-label="Java F1">0.7519</td><td class="num" data-label="Go F1">0.8099</td><td class="num" data-label="C F1">0.7598</td></tr>
+            <tr><td data-label="도구">cryptoscan</td><td class="num" data-label="Python F1">0.7241</td><td class="num" data-label="Java F1">0.5167</td><td class="num" data-label="Go F1">0.6609</td><td class="num" data-label="C F1">0.3504</td></tr>
+            <tr><td data-label="도구">pqblocks-scan</td><td class="num" data-label="Python F1">0.5714</td><td class="num" data-label="Java F1">0.4615</td><td class="num" data-label="Go F1">0.6018</td><td class="num" data-label="C F1">0.5890</td></tr>
+            <tr><td data-label="도구">cipherscope</td><td class="num" data-label="Python F1">0.5833</td><td class="num" data-label="Java F1">0.3673</td><td class="num" data-label="Go F1">0.5567</td><td class="num" data-label="C F1">0.4203</td></tr>
+            <tr><td data-label="도구">pqc-cbom-scan</td><td class="num" data-label="Python F1">0.6422</td><td class="num" data-label="Java F1">0.3585</td><td class="num" data-label="Go F1">0.4800</td><td class="num" data-label="C F1">0.2727</td></tr>
+            <tr><td data-label="도구">oqs-scanner</td><td class="num" data-label="Python F1">0.5055</td><td class="num" data-label="Java F1">0.4510</td><td class="num" data-label="Go F1">0.4783</td><td class="num" data-label="C F1">0.3101</td></tr>
+            <tr><td data-label="도구">regex-baseline</td><td class="num" data-label="Python F1">0.4848</td><td class="num" data-label="Java F1">0.3168</td><td class="num" data-label="Go F1">0.3918</td><td class="num" data-label="C F1">0.2537</td></tr>
+            <tr><td data-label="도구">pqswitch</td><td class="num" data-label="Python F1">0.1351</td><td class="num" data-label="Java F1">0.0494</td><td class="num" data-label="Go F1">0.2500</td><td class="num" data-label="C F1">0.0536</td></tr>
+            <tr><td data-label="도구">codeql</td><td class="num" data-label="Python F1">0.4583</td><td class="num" data-label="Java F1">0.4860</td><td class="num" data-label="Go F1">지원 안 함</td><td class="num" data-label="C F1">0.2836</td></tr>
+            <tr><td data-label="도구">cryptosweep</td><td class="num" data-label="Python F1">0.4186</td><td class="num" data-label="Java F1">0.2247</td><td class="num" data-label="Go F1">0.3529</td><td class="num" data-label="C F1">지원 안 함</td></tr>
+            <tr><td data-label="도구">semgrep</td><td class="num" data-label="Python F1">0.2500</td><td class="num" data-label="Java F1">0.1190</td><td class="num" data-label="Go F1">0.1558</td><td class="num" data-label="C F1">지원 안 함</td></tr>
+            <tr><td data-label="도구">qcbom-scanner</td><td class="num" data-label="Python F1">0.1333</td><td class="num" data-label="Java F1">0.1190</td><td class="num" data-label="Go F1">0.1081</td><td class="num" data-label="C F1">지원 안 함</td></tr>
+            <tr><td data-label="도구">cbomkit</td><td class="num" data-label="Python F1">0.2105</td><td class="num" data-label="Java F1">0.6723</td><td class="num" data-label="Go F1">지원 안 함</td><td class="num" data-label="C F1">지원 안 함</td></tr>
+            <tr><td data-label="도구">torvon</td><td class="num" data-label="Python F1">지원 안 함</td><td class="num" data-label="Java F1">0.6379</td><td class="num" data-label="Go F1">지원 안 함</td><td class="num" data-label="C F1">지원 안 함</td></tr>
+        </tbody></table>
+        <p class="body-sm mt-8">실행 중에 알고리즘이 정해지는 코드에 가장 약해 27건 중 2건만 찾았습니다. 다른 함수를 거친 호출은 43건 중 18건, 직접 호출은 224건 중 179건을 찾았습니다. 다른 도구의 결과는 벤치마크 저장소에 저장된 것을 다시 채점했습니다.</p>
+
+        <h3 class="heading dom-gap" id="pqc-external-scanoss"><a href="https://github.com/scanoss/crypto-benchmark" target="_blank" rel="noopener noreferrer">SCANOSS crypto-benchmark, Suite C</a></h3>
+        <p class="body-sm mt-8">실제 오픈소스 저장소 10개로 만든 시험입니다. crypto-finder는 벤치마크를 만든 SCANOSS의 스캐너입니다.</p>
+        <table class="dom-table" id="pqc-external-suite-c"><thead><tr><th scope="col">도구</th><th scope="col">정답</th><th scope="col">오탐</th><th scope="col">누락</th><th scope="col">정밀도</th><th scope="col">재현율</th><th scope="col">F1</th></tr></thead><tbody>
+            <tr><td data-label="도구"><strong>pqc-inventory 0.6.0</strong></td><td class="num" data-label="정답">107</td><td class="num" data-label="오탐">6</td><td class="num" data-label="누락">107</td><td class="num" data-label="정밀도">0.9469</td><td class="num" data-label="재현율">0.5000</td><td class="num" data-label="F1">0.6544</td></tr>
+            <tr><td data-label="도구">crypto-finder 0.53.1, 1차 실행</td><td class="num" data-label="정답">108</td><td class="num" data-label="오탐">8</td><td class="num" data-label="누락">106</td><td class="num" data-label="정밀도">0.9310</td><td class="num" data-label="재현율">0.5047</td><td class="num" data-label="F1">0.6545</td></tr>
+            <tr><td data-label="도구">crypto-finder 0.53.1, 테스트 폴더 포함</td><td class="num" data-label="정답">184</td><td class="num" data-label="오탐">14</td><td class="num" data-label="누락">30</td><td class="num" data-label="정밀도">0.9293</td><td class="num" data-label="재현율">0.8598</td><td class="num" data-label="F1">0.8932</td></tr>
+            <tr><td data-label="도구">sonar-cryptography 1.7.0, 저장소 6개</td><td class="num" data-label="정답">28</td><td class="num" data-label="오탐">0</td><td class="num" data-label="누락">97</td><td class="num" data-label="정밀도">1.0000</td><td class="num" data-label="재현율">0.2240</td><td class="num" data-label="F1">0.3660</td></tr>
+            <tr><td data-label="도구">cdxgen 13.6.0</td><td class="num" data-label="정답">18</td><td class="num" data-label="오탐">33</td><td class="num" data-label="누락">196</td><td class="num" data-label="정밀도">0.3529</td><td class="num" data-label="재현율">0.0841</td><td class="num" data-label="F1">0.1358</td></tr>
+        </tbody></table>
+        <p class="body-sm mt-8">두 스캐너의 1차 실행 점수는 거의 같습니다. SCANOSS는 1차 점수를 <span class="ko-keep">본 뒤</span> 테스트 폴더까지 넣어 다시 실행했고, 그 F1은 pqc-inventory보다 0.24 높습니다. pqc-inventory v0.6.0은 인증서 11건, 통신 규약 18건, 키 관련 자료 17건을 하나도 찾지 못했습니다. 같은 회사가 만든 더 큰 시험인 Suite A에서는 F1 0.4816입니다. 공개된 건수로 계산한 crypto-finder 0.54.0의 F1은 0.9958입니다.</p>
+
+        <h3 class="heading dom-gap" id="pqc-external-micro"><a href="https://github.com/SEG-UNIBE/BF-CBOM" target="_blank" rel="noopener noreferrer">BF-CBOM micro</a></h3>
+        <p class="body-sm mt-8">Python, Java, Go로 쓴 작은 프로그램입니다. pqc-inventory는 호출 42건 중 42건을 찾았고 함정 24건 중 잘못 보고한 것은 0건입니다. 일부 언어에서는 다른 도구 여러 개도 만점이어서 상위권의 순서를 <span class="ko-keep">가릴 수 없는</span> 시험입니다.</p>
+
+        <h3 class="heading dom-gap" id="pqc-external-recompute">맨 위 표 직접 계산하기</h3>
+        <p class="body-sm mt-8">아래 명령은 pqc-inventory의 출력 파일을 받아 벤치마크의 코드로 채점합니다. 모든 점수와 도구 버전, 구간은 <a href="/pqc/evidence/external-v060.json">external-v060.json</a>에 있습니다. 채점한 스캐너는 <a href="https://github.com/RISCON-Labs/pqc-inventory/tree/bc8fbdeed24155782faa9803c94d9a92f1d1e40d" target="_blank" rel="noopener noreferrer">pqc-inventory bc8fbde</a>입니다.</p>
+        <pre class="pre-wrap-code mt-8">git clone https://github.com/staraysiv/groundtruth-pqc
+git -C groundtruth-pqc checkout ad9c7564673276945a72ecea478c7badec0b659a
+for f in score.py ours-python.cdx.json ours-java.cdx.json ours-go.cdx.json ours-c.cdx.json; do
+  curl -sO https://vericull.risconlabs.com/pqc/evidence/groundtruth/$f
+done
+python3 score.py groundtruth-pqc</pre>
+      </div>
+    </section>
+
     <section class="dom-band" id="pqc-gate" aria-label="Vericull PQC 증거 게이트">
       <div class="wrap dom-doc">
         <h2 class="heading">Vericull PQC 증거 게이트 (표준 라이브러리 단독 실행)</h2>
