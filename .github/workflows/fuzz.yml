@@ -1,0 +1,53 @@
+# Coverage-guided fuzzing of the native core that reads untrusted text (libFuzzer, ASan, UBSan)
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name: Fuzz
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    paths: ["native/**", "include/**", "tests/fuzz/**", ".github/workflows/fuzz.yml"]
+  schedule:
+    - cron: "40 2 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  core-v5:
+    name: libFuzzer on the ABI 500 core
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build
+        run: |
+          clang -std=c11 -g -O1 -ffp-contract=off -fsanitize=fuzzer,address,undefined -fno-sanitize-recover=undefined \
+            -Iinclude -Inative tests/fuzz/fuzz_core_v5.c native/vericull_core_v5.c -o fuzz_core_v5
+
+      - name: Fuzz (5 minutes on a change, 40 minutes on the weekly run)
+        run: |
+          mkdir -p corpus crashes
+          ./fuzz_core_v5 -max_len=6000 -timeout=20 -print_final_stats=1 -artifact_prefix=crashes/ \
+            -max_total_time=${{ github.event_name == 'schedule' && 2400 || 300 }} -jobs=4 -workers=4 corpus
+          tail -n 12 fuzz-*.log
+
+      - name: Keep the failing inputs
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fuzz-crashes
+          path: |
+            crashes/
+            fuzz-*.log
+          retention-days: 30
