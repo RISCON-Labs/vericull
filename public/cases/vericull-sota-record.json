@@ -200,8 +200,8 @@
       "cve_url": "https://www.cve.org/CVERecord?id=CVE-2026-151186",
       "ghsa_url": "https://github.com/doobidoo/mcp-memory-service/security/advisories/GHSA-989p-hfjf-q97q",
       "coordination_url": "https://github.com/doobidoo/mcp-memory-service/issues/2235",
-      "coordination_note_en": "Published by VulnCheck CNA on 2026-12-14; maintainer notified on pre-coordinated issue #2235 to withdraw the pending GitHub CNA request and attach CVE-2026-151186 to GHSA-989p-hfjf-q97q (upstream advisory update pending).",
-      "coordination_note_ko": "2026-12-14 VulnCheck CNA가 공식 발행했으며, 사전 조율 이슈 #2235를 통해 기존 GitHub CNA 요청 취소와 GHSA-989p-hfjf-q97q 번호 병기를 요청했습니다(권고문 반영 대기 중).",
+      "coordination_note_en": "Published by VulnCheck CNA on 2026-12-14. The maintainer added CVE-2026-151186 to GHSA-989p-hfjf-q97q and closed coordination issue #2235 the same day.",
+      "coordination_note_ko": "2026-12-14 VulnCheck CNA가 공식 발행했습니다. 당일 유지보수자가 GHSA-989p-hfjf-q97q에 CVE-2026-151186을 추가하고 조율 이슈 #2235를 종료했습니다.",
       "sillok_seq": 4679,
       "line_sha256": "738963fea5249b7225faa9a3d46922eea49aced3be5ebe0e9ddd14dda3fd921a",
       "chain_url": "https://sillok.risconlabs.com/api/chain"

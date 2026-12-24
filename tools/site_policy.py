@@ -49,13 +49,12 @@ def render_policy(lang: str, font: str) -> str:
     title = L("Vulnerability Disclosure Policy · Vericull", "취약점 제보·공개 정책 · Vericull")
     lead = L("How to report a vulnerability to RISCON Labs, and how RISCON Labs reports the vulnerabilities it finds in other projects.",
              "RISCON Labs에 취약점을 제보하는 방법과, RISCON Labs가 다른 프로젝트에서 찾은 취약점을 제보하는 절차를 안내합니다.")
-    mail = '<a href="mailto:security@risconlabs.com">security@risconlabs.com</a>'
     hello = '<a href="mailto:hello@risconlabs.com">hello@risconlabs.com</a>'
     limits = out_link(REPO_FILE + "KNOWN-LIMITATIONS.md", "KNOWN-LIMITATIONS.md")
     sections = [
         ("report", L("Report a vulnerability to us", "RISCON Labs에 제보하기"), [
-            L(f"Email {mail}. If that address does not work, use {hello}. You can write in English or Korean.",
-              f"{mail}으로 메일을 보내 주세요. 메일이 보내지지 않으면 {hello}을 이용해 주세요. 한국어와 영어로 받습니다."),
+            L(f"Email {hello} and put “security” in the subject line. You can write in English or Korean.",
+              f"{hello}으로 메일을 보내 주세요. 제목에 ‘보안’이라고 적어 주세요. 한국어와 영어로 받습니다."),
             L("Please do not open a public issue for an unfixed vulnerability.",
               "아직 고치지 않은 취약점은 공개 이슈 대신 메일로 알려 주세요."),
         ], [
@@ -91,7 +90,7 @@ def render_policy(lang: str, font: str) -> str:
             L("The report names the exact version or commit we tested and includes a minimal working reproducer.", "시험한 버전이나 Git 해시를 정확히 적고, 실제로 동작하는 최소 재현 코드를 넣습니다."),
             L("When possible, we include a proposed fix and a test for it.", "가능하면 수정안과 테스트도 함께 보냅니다."),
             L("We do not inflate severity. The report states the conditions an attacker needs.", "심각도를 부풀리지 않습니다. 공격에 필요한 조건을 제보에 적습니다."),
-            L("We use AI tools in this research and say so in the report. A person at RISCON Labs reads and sends every report.", "연구에 AI 도구를 사용하며 그 사실을 제보에 밝힙니다. 모든 제보는 RISCON Labs의 담당자가 직접 읽고 보냅니다."),
+            L("We use AI tools in this research. RISCON Labs is responsible for every report it sends.", "이 연구에는 AI 도구를 사용합니다. 보낸 제보에 대한 책임은 모두 RISCON Labs에 있습니다."),
         ]),
         ("timing", L("When we publish", "공개 시점"), [
             L("By default we publish 90 days after the report, or when the fix ships if that is earlier. The project and RISCON Labs can agree to extend the date.",
@@ -124,7 +123,7 @@ def render_policy(lang: str, font: str) -> str:
         <p class="serif-lead">{lead}</p>
         <p class="body-sm mt-12">{L("Version 1.0, in effect from 2026-12-25.", "1.0판, 2026-12-25부터 적용합니다.")}</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="mailto:security@risconlabs.com">{L("Email a report", "메일로 제보하기")}</a>
+          <a class="btn btn-primary" href="mailto:hello@risconlabs.com?subject=security">{L("Email a report", "메일로 제보하기")}</a>
           <a class="btn btn-secondary" href="{p}{LEDGER_PATH}">{L("Disclosure ledger", "취약점 제보 현황")}</a>
         </div>
       </div>

@@ -139,7 +139,7 @@ def render_about(lang: str, head: str, nav: str, footer: str) -> str:
               <li><a href="{p}/downloads/#pkg-manifest">{L("Release manifest", "릴리스 목록")}</a> {L("—", "·")} {L("release hashes, the publisher key, and recorded model metrics.", "릴리스 해시, 발행자 키, 기록된 모델 지표.")}</li>
               <li><a href="{p}/downloads/#pkg-bundle">{L("Signed reference dossiers", "서명된 기준 사건 기록")}</a> {L("—", "·")} {L("example inputs and their signed verdicts.", "예제 입력과 해당 서명 판정.")}</li>
               <li><a href="{p}/cases/#cve-advisories">{L("Public vulnerability disclosures", "공개 취약점 제보 기록")}</a> {L("—", "·")} {L("coordinated disclosures credited to RISCON Labs, including CVE-2026-151186 (GHSA-989p-hfjf-q97q).", "CVE-2026-151186(GHSA-989p-hfjf-q97q) 등 RISCON Labs 명의 조율 공개 이력.")}</li>
-              <li><a href="https://github.com/RISCON-Labs" target="_blank" rel="noopener noreferrer">{L("GitHub (@RISCON-Labs)", "GitHub (@RISCON-Labs)")}</a> {L("—", "·")} {L("official reporting handle and public repositories; security contact: alex@risconlabs.com.", "공식 제보 계정 및 공개 저장소, 보안 연락처 alex@risconlabs.com.")}</li>
+              <li><a href="https://github.com/RISCON-Labs" target="_blank" rel="noopener noreferrer">{L("GitHub (@RISCON-Labs)", "GitHub (@RISCON-Labs)")}</a> {L("—", "·")} {L("official reporting handle and public repositories; security contact: hello@risconlabs.com.", "공식 제보 계정 및 공개 저장소, 보안 연락처 hello@risconlabs.com.")}</li>
             </ul>
           </article>
         </div>

@@ -1969,7 +1969,7 @@ for (const prefix of ["", "ko/"]) {
   {
     const expires = hasV5Manifest ? "2027-11-25T00:00:00Z" : "2027-11-23T00:00:00Z";
     const expected = hasV5Manifest
-      ? `Contact: mailto:security@risconlabs.com\nContact: mailto:hello@risconlabs.com\nExpires: ${expires}\nPreferred-Languages: en, ko\nCanonical: ${ORIGIN}/.well-known/security.txt\nCanonical: ${ORIGIN}/security.txt\nPolicy: ${ORIGIN}/security/disclosure/\n`
+      ? `Contact: mailto:hello@risconlabs.com\nExpires: ${expires}\nPreferred-Languages: en, ko\nCanonical: ${ORIGIN}/.well-known/security.txt\nCanonical: ${ORIGIN}/security.txt\nPolicy: ${ORIGIN}/security/disclosure/\n`
       : `Contact: mailto:hello@risconlabs.com\nExpires: ${expires}\nPreferred-Languages: en, ko\nCanonical: ${ORIGIN}/.well-known/security.txt\nCanonical: ${ORIGIN}/security.txt\n`;
     const securityTxt = read(".well-known/security.txt");
     const canonicals = securityTxt.split("\n").filter((line) => line.startsWith("Canonical: ")).map((line) => line.slice("Canonical: ".length));
@@ -3420,7 +3420,7 @@ if (process.argv.includes("--python")) {
       : ["within 5 business days", "within 15 business days", "They are targets, not guarantees.", "90 days after the report, or when the fix ships", "There is no bounty program.", "We will not start legal action", "We never post the reproducer publicly before a fix is released."];
     check(
       ["report", "process", "safe-harbor", "outbound", "timing", "records"].every((id) => policy.includes(`<article class="docs-section" id="${id}"`) && policy.includes(`<a href="#${id}">`))
-        && policy.includes('href="mailto:security@risconlabs.com"') && policy.includes('href="mailto:hello@risconlabs.com"') && must.every((token) => policyText.includes(token)),
+        && policy.includes('href="mailto:hello@risconlabs.com"') && must.every((token) => policyText.includes(token)),
       `S2-3 /${prefix}security/disclosure/: covers reporting to us, response targets, safe harbor, outbound reports and publication timing`
     );
     check(
