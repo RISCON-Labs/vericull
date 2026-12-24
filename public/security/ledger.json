@@ -1,0 +1,66 @@
+{
+  "schema": "vericull.disclosure-ledger.v1",
+  "version": "1.0.0",
+  "as_of": "2026-12-24",
+  "policy_url": "https://vericull.risconlabs.com/security/disclosure/",
+  "scope": "Private vulnerability reports that RISCON Labs has sent to software projects and vendors outside RISCON Labs. Each report is counted once, under its current outcome.",
+  "counts": {
+    "sent": 8,
+    "accepted": 1,
+    "bug_not_vulnerability": 0,
+    "duplicate": 1,
+    "rejected": 0,
+    "waiting": 6
+  },
+  "cve_published": 1,
+  "definitions": {
+    "sent": "Reports sent privately through the project's or vendor's own channel.",
+    "accepted": "The project confirmed the vulnerability.",
+    "bug_not_vulnerability": "The project agreed that it is a bug and decided that it is not a vulnerability.",
+    "duplicate": "The project closed the report because the same problem had already been reported.",
+    "rejected": "The project decided that the report does not describe a problem.",
+    "waiting": "The project has not decided yet. A waiting report is not an accepted vulnerability.",
+    "cve_published": "CVE records published for accepted reports. These reports are already counted under accepted."
+  },
+  "undisclosed": {
+    "total": 7,
+    "duplicate": 1,
+    "waiting": 6,
+    "note": "Published as counts only. Recipients, products and technical details are left out until the project publishes or agrees."
+  },
+  "advisories": [
+    {
+      "cve_id": "CVE-2026-151186",
+      "ghsa_id": "GHSA-989p-hfjf-q97q",
+      "outcome": "accepted",
+      "project": "doobidoo/mcp-memory-service",
+      "package": "mcp-memory-service (PyPI)",
+      "weakness": "CWE-863",
+      "cvss_v3_1": { "score": 7.1, "severity": "HIGH", "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:L" },
+      "affected": ">= 12.4.0, < 12.11.0",
+      "fixed_in": "12.11.0",
+      "reporter": "RISCON Labs (RISCON-Labs)",
+      "fixed_by": "Henry Krupp, maintainer",
+      "cna": "VulnCheck",
+      "timeline_utc": {
+        "reported": "2026-11-15T20:59:12Z",
+        "fix_released": "2026-11-16T10:31:36Z",
+        "advisory_published": "2026-11-20T13:29:25Z",
+        "cve_published": "2026-12-14T02:22:24Z"
+      },
+      "links": {
+        "cve": "https://www.cve.org/CVERecord?id=CVE-2026-151186",
+        "advisory": "https://github.com/doobidoo/mcp-memory-service/security/advisories/GHSA-989p-hfjf-q97q",
+        "release": "https://github.com/doobidoo/mcp-memory-service/releases/tag/v12.11.0",
+        "csaf": "https://vericull.risconlabs.com/security/csaf/2026/riscon-adv-2026-001.json"
+      }
+    }
+  ],
+  "public_issue_triage": {
+    "sealed": 7,
+    "graded": 0,
+    "included_in_counts": false,
+    "record": "https://vericull.risconlabs.com/cases/external-triage.json",
+    "note": "Judgements on public issues, sealed before the maintainers decided. They are not reports sent by RISCON Labs."
+  }
+}

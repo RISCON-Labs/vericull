@@ -162,7 +162,7 @@ SECURITY_TXT = (
     "Preferred-Languages: en, ko\n"
     f"Canonical: {ORIGIN}/.well-known/security.txt\n"
     f"Canonical: {ORIGIN}/security.txt\n"
-    f"Policy: {ORIGIN}/security/\n"
+    f"Policy: {ORIGIN}/security/disclosure/\n"
 )
 ROBOTS_TXT = f"User-agent: *\nAllow: /\nSitemap: {ORIGIN}/sitemap.xml\n"
 _DASHES = "\u2014\u2013"
@@ -450,6 +450,8 @@ LLMS_PAGES = (
     ("/downloads/", "Downloads", "CLI, source SDK, public header and SHA-256 digests", "다운로드", "CLI, 소스 SDK, 공개 헤더, SHA-256 해시"),
     ("/pilot/", "Keys and registry", "free CI key and enclave verifier key registry", "키 발급과 레지스트리", "무료 CI 키, 엔클레이브 검증키 레지스트리"),
     ("/security/", "Security", "supply-chain evidence review in the browser and the security scope", "보안", "브라우저에서 하는 공급망 근거 검토와 보안 범위"),
+    ("/security/disclosure/", "Vulnerability disclosure policy", "how to report a vulnerability to RISCON Labs and how it reports to other projects", "취약점 제보·공개 정책", "RISCON Labs에 취약점을 제보하는 방법과 다른 프로젝트에 제보하는 절차"),
+    ("/security/ledger/", "Disclosure ledger", "private vulnerability reports sent to other projects, counted by outcome", "취약점 제보 현황", "다른 프로젝트에 비공개로 보낸 취약점 제보의 결과별 집계"),
     ("/cases/", "Security by business", "what each RISCON Labs business has to prove and the check that covers it", "사업별 보안", "리스콘랩스 사업별 증명 요건과 담당 검사"),
     ("/ntsb/", "Vericull NTSB", "AI incident investigation: log custody and scenario replay", "Vericull NTSB", "AI 사고조사: 로그 원본 보관과 시나리오 재현"),
     ("/domainre/", "Vericull Domain", "reads a compiled Mach-O arm64 or stripped ELF64 AArch64 program inside the browser", "Vericull Domain", "컴파일된 Mach-O arm64·스트립된 ELF64 AArch64 프로그램을 브라우저 안에서 분석합니다"),
@@ -468,6 +470,8 @@ LLMS_FILES = (
     ("/data/forensic-dossiers.json", "signed reference bundle (synthetic fixtures)"),
     ("/LICENSE.txt", "license text"),
     ("/.well-known/security.txt", "security contact"),
+    ("/security/ledger.json", "disclosure ledger: reports sent, by outcome, and published advisories"),
+    ("/security/csaf/2026/riscon-adv-2026-001.json", "CSAF 2.0 advisory for CVE-2026-151186, published as the discoverer"),
 )
 
 
@@ -754,6 +758,8 @@ def footer_block(lang: str, en_path: str, ko_path: str) -> str:
           <ul class="footer-links">
             <li><a href="{p}/">{"워크벤치 (3-패널 검증 + RTL 탭)" if is_ko else "Workbench (3-Pane Triage + RTL Tab)"}</a></li>
             <li><a href="{p}/security/">{"사이버 보안" if is_ko else "Cybersecurity"}</a></li>
+            <li><a href="{p}/security/disclosure/">{"취약점 제보·공개 정책" if is_ko else "Vulnerability disclosure policy"}</a></li>
+            <li><a href="{p}/security/ledger/">{"취약점 제보 현황" if is_ko else "Disclosure ledger"}</a></li>
             <li>
               <a href="{p}/suite/">{"Vericull 5대 통합 검증 서비스" if is_ko else "Vericull 5-Service Suite"}</a>
               <ul class="footer-links footer-suite-links">

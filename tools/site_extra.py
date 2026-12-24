@@ -29,6 +29,8 @@ def menu_sections(lang: str):
             ("about", f"{p}/about/", L("About Vericull", "회사 소개"), L("Our research group, implemented tools and verification scope.", "연구 조직과 구현한 도구, 검증 범위를 소개합니다.")),
             ("suite", f"{p}/suite/", L("5-Service Suite", "5대 서비스"), L("Audit gate, red-team arena, RTL checks, triage router and post-mortem memory.", "감사 게이트, 레드팀 아레나, RTL 검사, 트리아지 라우터, 사후강평 기억.")),
             ("security", f"{p}/security/", L("Cybersecurity", "사이버 보안"), L("The evidence behind security decisions, from asset inventory to incident recovery.", "자산 목록부터 사고 복구까지, 보안 판정의 근거를 검토합니다.")),
+            ("security-disclosure", f"{p}/security/disclosure/", L("Disclosure policy", "취약점 제보·공개 정책"), L("How to report a vulnerability to us, and how we report to other projects.", "취약점을 제보하는 방법과 다른 프로젝트에 제보하는 절차입니다.")),
+            ("security-ledger", f"{p}/security/ledger/", L("Disclosure ledger", "취약점 제보 현황"), L("Every private report we have sent, counted by outcome.", "비공개로 보낸 제보를 결과별로 집계합니다.")),
             ("cases", f"{p}/cases/", L("Security by business", "사업별 보안"), L("Law, defence, finance, medicine, design: what each RISCON business has to be able to prove.", "법률·국방·금융·의료·설계 분야에서 리스콘 각 사업이 증명해야 하는 요건을 정리합니다.")),
         ]),
         ("VERICULL", L("Build it in", "연동 및 다운로드"), [

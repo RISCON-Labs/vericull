@@ -489,6 +489,8 @@ const pagePairs = [
   { slug: "downloads", en: "downloads/index.html", ko: "ko/downloads/index.html" },
   { slug: "pilot", en: "pilot/index.html", ko: "ko/pilot/index.html" },
   { slug: "security", en: "security/index.html", ko: "ko/security/index.html" },
+  { slug: "security-disclosure", en: "security/disclosure/index.html", ko: "ko/security/disclosure/index.html" },
+  { slug: "security-ledger", en: "security/ledger/index.html", ko: "ko/security/ledger/index.html" },
 ];
 // Vericull Domain exists only while its engine bundle is installed (tools/install_domain_engine.py).
 const domainEngine = existsSync(join(PUB, "domainre/engine/manifest.json"));
@@ -1967,7 +1969,7 @@ for (const prefix of ["", "ko/"]) {
   {
     const expires = hasV5Manifest ? "2027-11-25T00:00:00Z" : "2027-11-23T00:00:00Z";
     const expected = hasV5Manifest
-      ? `Contact: mailto:security@risconlabs.com\nContact: mailto:hello@risconlabs.com\nExpires: ${expires}\nPreferred-Languages: en, ko\nCanonical: ${ORIGIN}/.well-known/security.txt\nCanonical: ${ORIGIN}/security.txt\nPolicy: ${ORIGIN}/security/\n`
+      ? `Contact: mailto:security@risconlabs.com\nContact: mailto:hello@risconlabs.com\nExpires: ${expires}\nPreferred-Languages: en, ko\nCanonical: ${ORIGIN}/.well-known/security.txt\nCanonical: ${ORIGIN}/security.txt\nPolicy: ${ORIGIN}/security/disclosure/\n`
       : `Contact: mailto:hello@risconlabs.com\nExpires: ${expires}\nPreferred-Languages: en, ko\nCanonical: ${ORIGIN}/.well-known/security.txt\nCanonical: ${ORIGIN}/security.txt\n`;
     const securityTxt = read(".well-known/security.txt");
     const canonicals = securityTxt.split("\n").filter((line) => line.startsWith("Canonical: ")).map((line) => line.slice("Canonical: ".length));
@@ -1982,8 +1984,8 @@ for (const prefix of ["", "ko/"]) {
     );
     if (hasV5Manifest) {
       check(
-        /^Policy:\s+https:\/\/vericull\.risconlabs\.com\/security\/$/m.test(securityTxt) && existsSync(join(PUB, "security/index.html")),
-        "security.txt Policy field resolves to existing /security/ page (RFC 9116 2.5.7)"
+        /^Policy:\s+https:\/\/vericull\.risconlabs\.com\/security\/disclosure\/$/m.test(securityTxt) && existsSync(join(PUB, "security/disclosure/index.html")),
+        "security.txt Policy field resolves to the vulnerability disclosure policy page /security/disclosure/ (RFC 9116 2.5.7)"
       );
     } else {
       check(!/^Policy:/im.test(securityTxt), "security.txt has no Policy field, since there is no vulnerability disclosure policy page (RFC 9116 2.5.7)");
@@ -3366,6 +3368,110 @@ if (process.argv.includes("--python")) {
       );
     }
   }
+}
+
+
+// S2 Disclosure policy, disclosure ledger and the CSAF 2.0 advisory. Every figure is read from
+// public/security/ledger.json; undisclosed reports may appear there as counts only.
+{
+  const ORIGIN = "https://vericull.risconlabs.com";
+  const plain = (html) => html.replace(/<script\b[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ");
+  const ledger = JSON.parse(read("security/ledger.json"));
+  const triage = JSON.parse(read("cases/external-triage.json"));
+  const c = ledger.counts;
+  const outcomes = ["accepted", "bug_not_vulnerability", "duplicate", "rejected", "waiting"];
+  const hidden = ledger.undisclosed;
+  const named = (key) => ledger.advisories.filter((a) => a.outcome === key).length;
+  check(
+    ledger.schema === "vericull.disclosure-ledger.v1" && /^\d+\.\d+\.\d+$/.test(ledger.version) && /^\d{4}-\d{2}-\d{2}$/.test(ledger.as_of)
+      && JSON.stringify(Object.keys(c)) === JSON.stringify(["sent", ...outcomes]) && Object.values(c).every((n) => Number.isInteger(n) && n >= 0)
+      && c.sent === outcomes.reduce((sum, key) => sum + c[key], 0) && c.sent === hidden.total + ledger.advisories.length
+      && outcomes.every((key) => c[key] === named(key) + (hidden[key] || 0)) && ledger.cve_published === ledger.advisories.filter((a) => a.cve_id).length,
+    `S2-1 ledger.json: ${c.sent} reports sent equal ${outcomes.map((key) => `${c[key]} ${key}`).join(" + ")}, and ${ledger.cve_published} published CVE`
+  );
+  check(
+    JSON.stringify(Object.keys(hidden).sort()) === JSON.stringify(["duplicate", "note", "total", "waiting"]) && !/\d/.test(hidden.note),
+    "S2-1 ledger.json: undisclosed reports are counts and one fixed note, with no recipient, product, bug class or date"
+  );
+  check(
+    ledger.public_issue_triage.sealed === triage.entries.length && ledger.public_issue_triage.graded === triage.resolved_count && ledger.public_issue_triage.included_in_counts === false,
+    `S2-1 ledger.json: public issue triage matches external-triage.json (${triage.entries.length} sealed, ${triage.resolved_count} graded) and is outside the report counts`
+  );
+  const record = JSON.parse(read("cases/vericull-sota-record.json")).cve_advisories;
+  check(
+    ledger.advisories.every((a) => record.some((r) => r.cve_id === a.cve_id && r.ghsa_id === a.ghsa_id && r.patched === a.fixed_in && r.affected === a.affected
+      && r.published_utc === a.timeline_utc.cve_published && r.cna === a.cna && r.credit === a.reporter && r.cve_url === a.links.cve && r.ghsa_url === a.links.advisory)),
+    "S2-1 ledger.json: each advisory agrees with the CVE record on /cases/ (IDs, versions, date, CNA, credit and links)"
+  );
+  for (const [lang, prefix] of [["en", ""], ["ko", "ko/"]]) {
+    const html = read(`${prefix}security/ledger/index.html`);
+    const rows = Object.fromEntries([...html.matchAll(/<tr data-outcome="([a-z_]+)">[\s\S]*?<td class="num"[^>]*>(\d+)<\/td>/g)].map((m) => [m[1], Number(m[2])]));
+    const text = plain(html);
+    check(
+      JSON.stringify(rows) === JSON.stringify(c) && html.includes('href="/security/ledger.json"') && text.includes(ledger.as_of)
+        && ledger.advisories.every((a) => [a.cve_id, a.ghsa_id, a.fixed_in].every((token) => text.includes(token)) && [a.links.cve, a.links.advisory].every((href) => html.includes(`href="${href}"`)))
+        && text.includes(lang === "ko" ? "결정을 기다리는 제보는 인정된 취약점이 아닙니다." : "A report that is waiting for a decision is not an accepted vulnerability."),
+      `S2-2 /${prefix}security/ledger/: prints the ${c.sent} reports by outcome from ledger.json, the published advisory, and that a waiting report is not an accepted vulnerability`
+    );
+    const policy = read(`${prefix}security/disclosure/index.html`);
+    const policyText = plain(policy);
+    const must = lang === "ko"
+      ? ["영업일 기준 5일", "영업일 기준 15일", "목표이며 보장은 아닙니다", "제보일부터 90일 뒤이며", "포상금 제도는 없습니다", "법적 조치를 하지 않으며", "수정판이 나오기 전에는 재현 코드를 공개하지 않습니다"]
+      : ["within 5 business days", "within 15 business days", "They are targets, not guarantees.", "90 days after the report, or when the fix ships", "There is no bounty program.", "We will not start legal action", "We never post the reproducer publicly before a fix is released."];
+    check(
+      ["report", "process", "safe-harbor", "outbound", "timing", "records"].every((id) => policy.includes(`<article class="docs-section" id="${id}"`) && policy.includes(`<a href="#${id}">`))
+        && policy.includes('href="mailto:security@risconlabs.com"') && policy.includes('href="mailto:hello@risconlabs.com"') && must.every((token) => policyText.includes(token)),
+      `S2-3 /${prefix}security/disclosure/: covers reporting to us, response targets, safe harbor, outbound reports and publication timing`
+    );
+    check(
+      ["disclosure", "ledger"].every((slug) => read(`${prefix}security/index.html`).split("<main")[1].split("</main>")[0].includes(`href="/${prefix}security/${slug}/"`)
+        && read(`${prefix}index.html`).split(`href="/${prefix}security/${slug}/"`).length === 3),
+      `S2-4 /${prefix}security/ links both pages in its body, and the home page menu and footer link them`
+    );
+  }
+  // CSAF 2.0: the schema rules and the mandatory tests (section 6.1) that apply to this document.
+  const meta = JSON.parse(read(".well-known/csaf/provider-metadata.json"));
+  const index = read("security/csaf/index.txt").trim().split("\n");
+  const csafProblems = [];
+  for (const rel of index) {
+    const doc = JSON.parse(read(`security/csaf/${rel}`));
+    const need = (ok2, what) => { if (!ok2) csafProblems.push(`${rel}: ${what}`); };
+    const { document: d, product_tree: tree, vulnerabilities: vulns } = doc;
+    const track = d.tracking;
+    const stamp = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
+    need(rel === `${track.initial_release_date.slice(0, 4)}/${track.id.toLowerCase().replace(/[^+\-a-z0-9]+/g, "_")}.json`, "file name follows section 5.1 and the year folder");
+    need(d.category === "csaf_security_advisory" && d.csaf_version === "2.0" && d.title && d.distribution.tlp.label === "WHITE", "document header");
+    need(["coordinator", "discoverer", "other", "translator", "user", "vendor"].includes(d.publisher.category) && d.publisher.category === "discoverer" && d.publisher.name === "RISCON Labs" && d.publisher.namespace === ORIGIN, "publisher is the discoverer");
+    need(d.references.some((r) => r.category === "self" && r.url === `${ORIGIN}/security/csaf/${rel}`) && d.references.every((r) => r.summary && /^https:/.test(r.url)), "canonical self reference");
+    const revisions = track.revision_history;
+    need(track.status === "final" && /^[1-9]\d*$/.test(track.version) && revisions.every((r, i) => r.number === String(i + 1) && r.summary && stamp.test(r.date) && (i === 0 || r.date >= revisions[i - 1].date))
+      && revisions.at(-1).number === track.version && revisions.at(-1).date === track.current_release_date && revisions[0].date === track.initial_release_date, "tracking and revision history (6.1.14 to 6.1.22)");
+    const defined = [];
+    const visit = (branch) => { if (branch.product) defined.push(branch.product.product_id); (branch.branches || []).forEach(visit); };
+    tree.branches.forEach(visit);
+    need(defined.length > 0 && new Set(defined).size === defined.length, "product IDs are defined once (6.1.2)");
+    for (const v of vulns) {
+      const groups = Object.values(v.product_status);
+      const used = [...groups.flat(), ...v.scores.flatMap((s) => s.products), ...v.remediations.flatMap((r) => r.product_ids)];
+      need(used.every((id) => defined.includes(id)), "every product ID used is defined (6.1.1)");
+      need(new Set(groups.flat()).size === groups.flat().length, "no product has two statuses (6.1.6)");
+      need(v.notes.length > 0 && v.notes.every((n) => n.category && n.text), "vulnerability notes (6.1.27.5)");
+      const a = ledger.advisories.find((entry) => entry.cve_id === v.cve);
+      need(a && a.links.csaf === `${ORIGIN}/security/csaf/${rel}` && v.ids.some((i) => i.text === a.ghsa_id) && v.cwe.id === a.weakness && v.remediations.some((r) => r.category === "vendor_fix" && r.date === a.timeline_utc.fix_released && r.url === a.links.release), "agrees with ledger.json");
+      need(a && v.scores.every(({ cvss_v3: s }) => s.version === "3.1" && s.vectorString === a.cvss_v3_1.vector && s.baseScore === a.cvss_v3_1.score && s.baseSeverity === a.cvss_v3_1.severity), "CVSS agrees with ledger.json");
+    }
+  }
+  const changes = read("security/csaf/changes.csv").trim().split("\n");
+  check(
+    csafProblems.length === 0 && JSON.stringify(changes) === JSON.stringify(index.map((rel) => `"${rel}","${JSON.parse(read(`security/csaf/${rel}`)).document.tracking.current_release_date}"`)),
+    `S2-5 CSAF 2.0: ${index.length} advisory passes the schema and section 6.1 rules checked here, names RISCON Labs as discoverer, and matches ledger.json, index.txt and changes.csv${csafProblems.length ? ` (${csafProblems.join("; ")})` : ""}`
+  );
+  check(
+    meta.canonical_url === `${ORIGIN}/.well-known/csaf/provider-metadata.json` && meta.metadata_version === "2.0" && meta.role === "csaf_publisher" && !("public_openpgp_keys" in meta)
+      && meta.publisher.category === "discoverer" && meta.publisher.namespace === ORIGIN && typeof meta.list_on_CSAF_aggregators === "boolean" && typeof meta.mirror_on_CSAF_aggregators === "boolean"
+      && !Number.isNaN(Date.parse(meta.last_updated)) && meta.distributions.every((x) => x.directory_url === `${ORIGIN}/security/csaf/`),
+    "S2-5 CSAF provider-metadata.json: role csaf_publisher (not provider or trusted provider), same publisher as the advisory"
+  );
 }
 
 

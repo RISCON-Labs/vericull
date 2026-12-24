@@ -6,6 +6,7 @@ from pathlib import Path
 
 from build_security_package import package_release
 from render_pages import find_pretendard_woff2, footer_block, head_block, nav_block, write_page, write_site_files
+from site_policy import write_policy_pages
 
 
 EN_PATH = "/security/"
@@ -31,6 +32,11 @@ COPY = {
         "scope": "SIMUL security scope",
         "framework": "NIST Cybersecurity Framework 2.0",
         "scope_lead": "Use the six functions of the {framework} to track controls, evidence, and gaps across SIMUL companies.",
+        "reports": "Vulnerability reports",
+        "policy_link": "Vulnerability disclosure policy",
+        "policy_body": "How to report a vulnerability to RISCON Labs, and how we report to other projects.",
+        "ledger_link": "Disclosure ledger",
+        "ledger_body": "Every private report we have sent to another project, counted by outcome.",
         "integrations": "Open-source tools and review skill",
         "package": "Download the Vericull security package v{version}",
         "package_body": "Seal the case, source hashes, target digest, and policy result with an Ed25519 key you manage. Recheck the same originals with a trusted public key.",
@@ -56,6 +62,11 @@ COPY = {
         "scope": "SIMUL 보안 담당 범위",
         "framework": "NIST 사이버보안 프레임워크 2.0",
         "scope_lead": "{framework}의 여섯 기능을 기준으로 SIMUL 회사 전반의 보안 통제, 근거, 보완 영역을 기록합니다.",
+        "reports": "취약점 제보",
+        "policy_link": "취약점 제보·공개 정책",
+        "policy_body": "RISCON Labs에 취약점을 제보하는 방법과, 다른 프로젝트에 제보하는 절차입니다.",
+        "ledger_link": "취약점 제보 현황",
+        "ledger_body": "다른 프로젝트에 비공개로 보낸 제보를 모두 결과별로 집계합니다.",
         "integrations": "오픈소스와 검토 스킬",
         "package": "Vericull 보안 패키지 v{version} 내려받기",
         "package_body": "직접 관리하는 Ed25519 키로 사건 번호, 원본 해시, 산출물 해시, 규칙 판정을 봉인합니다. 신뢰하는 공개키로 같은 원본을 다시 검증하세요.",
@@ -205,6 +216,15 @@ def render_security(lang, pretendard_href):
         </ul>
       </div>
     </section>
+    <section class="security-section" id="vulnerability-reports" aria-labelledby="security-reports-heading">
+      <div class="wrap">
+        <h2 class="heading-lg" id="security-reports-heading">{t["reports"]}</h2>
+        <dl class="security-tools">
+          <div><dt><a href="{prefix}/security/disclosure/">{t["policy_link"]}</a></dt><dd>{t["policy_body"]}</dd></div>
+          <div><dt><a href="{prefix}/security/ledger/">{t["ledger_link"]}</a></dt><dd>{t["ledger_body"]}</dd></div>
+        </dl>
+      </div>
+    </section>
     <section class="security-section security-integrations" aria-labelledby="security-integrations-heading">
       <div class="wrap">
         <h2 class="heading-lg" id="security-integrations-heading">{t["integrations"]}</h2>
@@ -227,5 +247,6 @@ if __name__ == "__main__":
     font_href = find_pretendard_woff2()
     write_page("security/index.html", render_security("en", font_href))
     write_page("ko/security/index.html", render_security("ko", font_href))
+    write_policy_pages(font_href)
     # The security pages are the last ones built, so the sitemap and llms.txt are written again here.
     write_site_files()

@@ -1,0 +1,147 @@
+{
+  "document": {
+    "category": "csaf_security_advisory",
+    "csaf_version": "2.0",
+    "distribution": {
+      "text": "This document may be shared without restriction.",
+      "tlp": { "label": "WHITE", "url": "https://www.first.org/tlp/" }
+    },
+    "lang": "en",
+    "notes": [
+      {
+        "category": "summary",
+        "title": "Summary",
+        "text": "mcp-memory-service 12.4.0 up to but not including 12.11.0 lets a client with write access to one memory store write to and supersede memories in another store. The maintainer fixed it in 12.11.0."
+      },
+      {
+        "category": "general",
+        "title": "Who publishes this document",
+        "text": "RISCON Labs found and reported this vulnerability and publishes this document as the discoverer. RISCON Labs does not maintain mcp-memory-service. The maintainer's own advisory is GHSA-989p-hfjf-q97q."
+      }
+    ],
+    "publisher": {
+      "category": "discoverer",
+      "contact_details": "security@risconlabs.com",
+      "name": "RISCON Labs",
+      "namespace": "https://vericull.risconlabs.com"
+    },
+    "references": [
+      {
+        "category": "self",
+        "summary": "RISCON-ADV-2026-001, canonical address",
+        "url": "https://vericull.risconlabs.com/security/csaf/2026/riscon-adv-2026-001.json"
+      },
+      {
+        "category": "external",
+        "summary": "Maintainer advisory GHSA-989p-hfjf-q97q",
+        "url": "https://github.com/doobidoo/mcp-memory-service/security/advisories/GHSA-989p-hfjf-q97q"
+      },
+      {
+        "category": "external",
+        "summary": "CVE record CVE-2026-151186",
+        "url": "https://www.cve.org/CVERecord?id=CVE-2026-151186"
+      }
+    ],
+    "title": "mcp-memory-service: a per-store write grant can write to another store through memory_store",
+    "tracking": {
+      "current_release_date": "2026-12-24T18:00:00Z",
+      "id": "RISCON-ADV-2026-001",
+      "initial_release_date": "2026-12-24T18:00:00Z",
+      "revision_history": [
+        {
+          "date": "2026-12-24T18:00:00Z",
+          "number": "1",
+          "summary": "First version, written after the fix, the maintainer's advisory and the CVE record were public."
+        }
+      ],
+      "status": "final",
+      "version": "1"
+    }
+  },
+  "product_tree": {
+    "branches": [
+      {
+        "category": "vendor",
+        "name": "doobidoo",
+        "branches": [
+          {
+            "category": "product_name",
+            "name": "mcp-memory-service",
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:pypi/>=12.4.0|<12.11.0",
+                "product": {
+                  "name": "mcp-memory-service 12.4.0 up to but not including 12.11.0",
+                  "product_id": "MCPMS-AFFECTED"
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "12.11.0",
+                "product": {
+                  "name": "mcp-memory-service 12.11.0",
+                  "product_id": "MCPMS-12.11.0",
+                  "product_identification_helper": { "purl": "pkg:pypi/mcp-memory-service@12.11.0" }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "acknowledgments": [
+        { "organization": "RISCON Labs", "summary": "Found and reported the vulnerability.", "urls": ["https://github.com/RISCON-Labs"] },
+        { "names": ["Henry Krupp"], "summary": "Maintainer. Wrote and released the fix." }
+      ],
+      "cve": "CVE-2026-151186",
+      "cwe": { "id": "CWE-863", "name": "Incorrect Authorization" },
+      "ids": [{ "system_name": "GitHub Security Advisory", "text": "GHSA-989p-hfjf-q97q" }],
+      "notes": [
+        {
+          "category": "description",
+          "title": "Description",
+          "text": "When memory_store runs with auto_extract=true, the memory itself is stored in the granted store, but the extracted candidates are written without that store. A client holding only write:<store> can insert memories into the default store or supersede similar memories there."
+        },
+        {
+          "category": "details",
+          "title": "Setting that does not help",
+          "text": "Setting MCP_AUTO_EXTRACT_DEFAULT=false is not a mitigation, because an explicit auto_extract argument takes precedence."
+        }
+      ],
+      "product_status": { "fixed": ["MCPMS-12.11.0"], "known_affected": ["MCPMS-AFFECTED"] },
+      "references": [
+        {
+          "category": "external",
+          "summary": "Fix commit",
+          "url": "https://github.com/doobidoo/mcp-memory-service/commit/15a9e9a95adb108e91235aa401511e915c8eb662"
+        }
+      ],
+      "release_date": "2026-11-20T13:29:25Z",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "date": "2026-11-16T10:31:36Z",
+          "details": "Upgrade to mcp-memory-service 12.11.0 or later.",
+          "product_ids": ["MCPMS-AFFECTED"],
+          "url": "https://github.com/doobidoo/mcp-memory-service/releases/tag/v12.11.0"
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 7.1,
+            "baseSeverity": "HIGH",
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:L",
+            "version": "3.1"
+          },
+          "products": ["MCPMS-AFFECTED"]
+        }
+      ],
+      "title": "Store confinement bypass through memory_store auto_extract"
+    }
+  ]
+}
