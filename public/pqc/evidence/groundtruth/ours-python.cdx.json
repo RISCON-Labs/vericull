@@ -1,0 +1,1555 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.6",
+ "serialNumber": "urn:uuid:ac179101-f0b6-42e3-a0fb-5a399e6ea219",
+ "version": 1,
+ "metadata": {
+  "timestamp": "2026-12-24T18:18:14Z",
+  "tools": {
+   "components": [
+    {
+     "type": "application",
+     "name": "pqc-inventory",
+     "version": "0.6.0"
+    }
+   ]
+  }
+ },
+ "components": [
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00001-17786bad68e8cb81",
+   "name": "RSA-3072",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "pke",
+     "classicalSecurityLevel": 128,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "RSA"
+    },
+    "oid": "1.2.840.113549.1.1.1"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "a01_rsa_alias/main.py",
+      "line": 3
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00002-8c75ac9f95b046c2",
+   "name": "MD5",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash",
+     "classicalSecurityLevel": 18,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "MD5"
+    },
+    "oid": "1.2.840.113549.2.5"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "a02_hashlib_alias/main.py",
+      "line": 5
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00003-6db487a04ee53dd8",
+   "name": "SHA-1",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash",
+     "classicalSecurityLevel": 63,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "SHA-1"
+    },
+    "oid": "1.3.14.3.2.26"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "a03_renamed_import/main.py",
+      "line": 5
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00004-a531b9e6f46a696f",
+   "name": "ECDSA-P384",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature",
+     "classicalSecurityLevel": 192,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "ECDSA"
+    },
+    "oid": "1.2.840.10045.4.3.3"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "a04_ec_renamed/main.py",
+      "line": 4
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00005-4a9ecc4a7abbf69b",
+   "name": "3DES",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "block-cipher",
+     "classicalSecurityLevel": 112,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "3DES"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "a05_pycryptodome_alias/main.py",
+      "line": 5
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00006-9a1d8b12be8475ac",
+   "name": "Dynamic-Crypto-Algorithm",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "unknown",
+     "classicalSecurityLevel": 0,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "UNKNOWN"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "a06_jwt_alg_constant/main.py",
+      "line": 7
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00007-bac55b26c89f516a",
+   "name": "SHA-1",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash",
+     "classicalSecurityLevel": 63,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "SHA-1"
+    },
+    "oid": "1.3.14.3.2.26"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "a07_function_alias/main.py",
+      "line": 3
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00008-7a522748022537d5",
+   "name": "Ed25519",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature",
+     "classicalSecurityLevel": 128,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "ED25519"
+    },
+    "oid": "1.3.101.112"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "a08_nacl_alias/main.py",
+      "line": 3
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00009-c17ab1cca6d82734",
+   "name": "Dynamic-Crypto-Algorithm",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "unknown",
+     "classicalSecurityLevel": 0,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "UNKNOWN"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "c01_env_default/main.py",
+      "line": 8
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00010-3a7318c9b3436769",
+   "name": "Dynamic-Crypto-Algorithm",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "unknown",
+     "classicalSecurityLevel": 0,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "UNKNOWN"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "c03_toml_config/main.py",
+      "line": 9
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00011-a0525cb649737c18",
+   "name": "Dynamic-Crypto-Algorithm",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "unknown",
+     "classicalSecurityLevel": 0,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "UNKNOWN"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "c04_cli_default/main.py",
+      "line": 7
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00012-c96e3a856bb94afd",
+   "name": "Dynamic-Crypto-Algorithm",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "unknown",
+     "classicalSecurityLevel": 0,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "UNKNOWN"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "c05_env_jwt/main.py",
+      "line": 9
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00013-03a28db1d37aa521",
+   "name": "ECDSA",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature",
+     "classicalSecurityLevel": 128,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "ECDSA"
+    },
+    "oid": "1.2.840.10045.2.1"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "c06_env_curve_name/main.py",
+      "line": 7
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00014-ca0c97d3000199d2",
+   "name": "RSA-2048",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "pke",
+     "classicalSecurityLevel": 112,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "RSA"
+    },
+    "oid": "1.2.840.113549.1.1.1"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d01_rsa_keygen/main.py",
+      "line": 3
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00015-2d1f0c0fac5b5352",
+   "name": "ECDSA-P256",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature",
+     "classicalSecurityLevel": 128,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "ECDSA"
+    },
+    "oid": "1.2.840.10045.4.3.2"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d02_ec_keygen/main.py",
+      "line": 3
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00016-ffcf655f95a6718a",
+   "name": "Ed25519",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature",
+     "classicalSecurityLevel": 128,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "ED25519"
+    },
+    "oid": "1.3.101.112"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d03_ed25519/main.py",
+      "line": 3
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00017-9c7ed3e53c0e4984",
+   "name": "X25519",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "key-agree",
+     "classicalSecurityLevel": 128,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "X25519"
+    },
+    "oid": "1.3.101.110"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d04_x25519/main.py",
+      "line": 3
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00018-8cd8822a46b96659",
+   "name": "MD5",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash",
+     "classicalSecurityLevel": 18,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "MD5"
+    },
+    "oid": "1.2.840.113549.2.5"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d05_md5/main.py",
+      "line": 5
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00019-74a41c82be716378",
+   "name": "SHA-1",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash",
+     "classicalSecurityLevel": 63,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "SHA-1"
+    },
+    "oid": "1.3.14.3.2.26"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d06_sha1/main.py",
+      "line": 5
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00020-75b27a6ad64649f9",
+   "name": "AES-256-GCM",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "ae",
+     "classicalSecurityLevel": 256,
+     "nistQuantumSecurityLevel": 5,
+     "algorithmFamily": "AES"
+    },
+    "oid": "2.16.840.1.101.3.4.1.46"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d07_aes_gcm/main.py",
+      "line": 5
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00021-31f9764915cb4bef",
+   "name": "DH",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "key-agree",
+     "classicalSecurityLevel": 112,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "DH"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d08_dh_params/main.py",
+      "line": 3
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00022-933a28eff4a765b0",
+   "name": "SHA-256",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash",
+     "classicalSecurityLevel": 256,
+     "nistQuantumSecurityLevel": 1,
+     "algorithmFamily": "SHA-2"
+    },
+    "oid": "2.16.840.1.101.3.4.2.1"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d09_sha256/main.py",
+      "line": 5
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00023-c0f2ff42e1b2f4da",
+   "name": "SHA-256",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash",
+     "classicalSecurityLevel": 256,
+     "nistQuantumSecurityLevel": 1,
+     "algorithmFamily": "SHA-2"
+    },
+    "oid": "2.16.840.1.101.3.4.2.1"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d10_hmac/main.py",
+      "line": 6
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00024-561f75832ae15f40",
+   "name": "HMAC-SHA256",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "mac",
+     "classicalSecurityLevel": 256,
+     "nistQuantumSecurityLevel": 1,
+     "algorithmFamily": "HMAC"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d10_hmac/main.py",
+      "line": 6
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00025-5602dace84b05b80",
+   "name": "3DES",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "block-cipher",
+     "classicalSecurityLevel": 112,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "3DES"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d11_triple_des/main.py",
+      "line": 5
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00026-3e752a88061b40d8",
+   "name": "ChaCha20-Poly1305",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "ae",
+     "classicalSecurityLevel": 256,
+     "nistQuantumSecurityLevel": 5,
+     "algorithmFamily": "CHACHA20-POLY1305"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d12_chacha20poly1305/main.py",
+      "line": 5
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00027-b00b6b109537ad0a",
+   "name": "scrypt",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "kdf",
+     "classicalSecurityLevel": 256,
+     "nistQuantumSecurityLevel": 1,
+     "algorithmFamily": "KDF"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d13_pyca_scrypt/main.py",
+      "line": 7
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00028-00a9523f1301f6c3",
+   "name": "SHA-256",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash",
+     "classicalSecurityLevel": 256,
+     "nistQuantumSecurityLevel": 1,
+     "algorithmFamily": "SHA-2"
+    },
+    "oid": "2.16.840.1.101.3.4.2.1"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d14_pyca_pbkdf2/main.py",
+      "line": 8
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00029-341d0ae3445339d0",
+   "name": "PBKDF2",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "kdf",
+     "classicalSecurityLevel": 256,
+     "nistQuantumSecurityLevel": 1,
+     "algorithmFamily": "KDF"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d14_pyca_pbkdf2/main.py",
+      "line": 8
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00030-50c106e2cc38bace",
+   "name": "RSA",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "pke",
+     "classicalSecurityLevel": 112,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "RSA"
+    },
+    "oid": "1.2.840.113549.1.1.1"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d15_rsa_oaep/main.py",
+      "line": 5
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00031-b7cd911c792e9ad6",
+   "name": "SHA-256",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash",
+     "classicalSecurityLevel": 256,
+     "nistQuantumSecurityLevel": 1,
+     "algorithmFamily": "SHA-2"
+    },
+    "oid": "2.16.840.1.101.3.4.2.1"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d15_rsa_oaep/main.py",
+      "line": 6
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00032-f0953531945ccd3c",
+   "name": "RSA-OAEP",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "pke",
+     "classicalSecurityLevel": 112,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "RSA"
+    },
+    "oid": "1.2.840.113549.1.1.7"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d15_rsa_oaep/main.py",
+      "line": 6
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00033-65c6cf13521d93a6",
+   "name": "PBKDF2",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "kdf",
+     "classicalSecurityLevel": 256,
+     "nistQuantumSecurityLevel": 1,
+     "algorithmFamily": "KDF"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d16_hashlib_pbkdf2/main.py",
+      "line": 6
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00034-687ab535e4adc251",
+   "name": "SHA-256",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash",
+     "classicalSecurityLevel": 256,
+     "nistQuantumSecurityLevel": 1,
+     "algorithmFamily": "SHA-2"
+    },
+    "oid": "2.16.840.1.101.3.4.2.1"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d16_hashlib_pbkdf2/main.py",
+      "line": 6
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00035-d080d378dbb2bcaa",
+   "name": "scrypt",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "kdf",
+     "classicalSecurityLevel": 256,
+     "nistQuantumSecurityLevel": 1,
+     "algorithmFamily": "KDF"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d17_hashlib_scrypt/main.py",
+      "line": 6
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00036-ee8e8c9489387aaa",
+   "name": "SHA3-256",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash",
+     "classicalSecurityLevel": 256,
+     "nistQuantumSecurityLevel": 1,
+     "algorithmFamily": "SHA-3"
+    },
+    "oid": "2.16.840.1.101.3.4.2.8"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d18_sha3/main.py",
+      "line": 5
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00037-4fc54ba5b75c2e2b",
+   "name": "ECDHE-P256",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "key-agree",
+     "classicalSecurityLevel": 128,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "ECDH"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d19_ssl_ecdh_curve/main.py",
+      "line": 4
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00038-f3a2e8eba3141930",
+   "name": "AES-256-GCM",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "ae",
+     "classicalSecurityLevel": 256,
+     "nistQuantumSecurityLevel": 5,
+     "algorithmFamily": "AES"
+    },
+    "oid": "2.16.840.1.101.3.4.1.46"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d20_pycryptodome_aes/main.py",
+      "line": 4
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00039-e749e2341e52e909",
+   "name": "RSA-2048",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "pke",
+     "classicalSecurityLevel": 112,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "RSA"
+    },
+    "oid": "1.2.840.113549.1.1.1"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d21_pycryptodome_rsa/main.py",
+      "line": 3
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00040-b8c021230830dfeb",
+   "name": "3DES",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "block-cipher",
+     "classicalSecurityLevel": 112,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "3DES"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d22_pycryptodome_des3/main.py",
+      "line": 5
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00041-5b8fc53fc01c4bfb",
+   "name": "MD5",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash",
+     "classicalSecurityLevel": 18,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "MD5"
+    },
+    "oid": "1.2.840.113549.2.5"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d23_pycryptodome_md5/main.py",
+      "line": 5
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00042-add58892601ad0be",
+   "name": "SHA-256",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash",
+     "classicalSecurityLevel": 256,
+     "nistQuantumSecurityLevel": 1,
+     "algorithmFamily": "SHA-2"
+    },
+    "oid": "2.16.840.1.101.3.4.2.1"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d24_pycryptodome_pkcs1_15/main.py",
+      "line": 6
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00043-a8ea3186c3be01ff",
+   "name": "RSA",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "pke",
+     "classicalSecurityLevel": 112,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "RSA"
+    },
+    "oid": "1.2.840.113549.1.1.1"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d24_pycryptodome_pkcs1_15/main.py",
+      "line": 7
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00044-ba63ab7d9b5b208b",
+   "name": "ChaCha20-Poly1305",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "ae",
+     "classicalSecurityLevel": 256,
+     "nistQuantumSecurityLevel": 5,
+     "algorithmFamily": "CHACHA20-POLY1305"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d25_pycryptodome_chacha20/main.py",
+      "line": 4
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00045-a54ad2fa75937829",
+   "name": "ECDSA-P256",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature",
+     "classicalSecurityLevel": 128,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "ECDSA"
+    },
+    "oid": "1.2.840.10045.4.3.2"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d26_pycryptodome_ecc/main.py",
+      "line": 3
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00046-fa2470aebea529e7",
+   "name": "Blowfish",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "block-cipher",
+     "classicalSecurityLevel": 64,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "BLOWFISH"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d27_pycryptodome_blowfish/main.py",
+      "line": 4
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00047-1e86ac5150d78248",
+   "name": "X25519",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "key-agree",
+     "classicalSecurityLevel": 128,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "X25519"
+    },
+    "oid": "1.3.101.110"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d28_nacl_box_keys/main.py",
+      "line": 3
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00048-90ff4fb215ebb83a",
+   "name": "X25519",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "key-agree",
+     "classicalSecurityLevel": 128,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "X25519"
+    },
+    "oid": "1.3.101.110"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d28_nacl_box_keys/main.py",
+      "line": 5
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00049-8aa8ca03fa79f388",
+   "name": "X25519",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "key-agree",
+     "classicalSecurityLevel": 128,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "X25519"
+    },
+    "oid": "1.3.101.110"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d28_nacl_box_keys/main.py",
+      "line": 4
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00050-34672261cb0c2693",
+   "name": "Ed25519",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature",
+     "classicalSecurityLevel": 128,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "ED25519"
+    },
+    "oid": "1.3.101.112"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d29_nacl_signing/main.py",
+      "line": 3
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00051-d59b9348623ec27d",
+   "name": "Ed25519",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature",
+     "classicalSecurityLevel": 128,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "ED25519"
+    },
+    "oid": "1.3.101.112"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d29_nacl_signing/main.py",
+      "line": 4
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00052-3ca8f902f2638b07",
+   "name": "Argon2id",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "kdf",
+     "classicalSecurityLevel": 256,
+     "nistQuantumSecurityLevel": 1,
+     "algorithmFamily": "KDF"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d30_nacl_argon2/main.py",
+      "line": 7
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00053-b693f74569bf46ab",
+   "name": "HS256",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "mac",
+     "classicalSecurityLevel": 256,
+     "nistQuantumSecurityLevel": 1,
+     "algorithmFamily": "HMAC"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d31_pyjwt_hs256/main.py",
+      "line": 5
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00054-cb75b5bd1697e147",
+   "name": "RS256",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature",
+     "classicalSecurityLevel": 112,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "RSA"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d32_pyjwt_rs256/main.py",
+      "line": 5
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00055-4e558139e44d4ec8",
+   "name": "ES256",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature",
+     "classicalSecurityLevel": 128,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "ECDSA"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d33_jose_es256/main.py",
+      "line": 5
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00056-66284fd715cb2b0b",
+   "name": "ML-KEM-768",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "kem",
+     "classicalSecurityLevel": 192,
+     "nistQuantumSecurityLevel": 3,
+     "algorithmFamily": "ML-KEM"
+    },
+    "oid": "2.16.840.1.101.3.4.4.2"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d34_liboqs_ml_kem/main.py",
+      "line": 3
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00057-ca95d17436db6e9a",
+   "name": "ML-DSA-65",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature",
+     "classicalSecurityLevel": 192,
+     "nistQuantumSecurityLevel": 3,
+     "algorithmFamily": "ML-DSA"
+    },
+    "oid": "2.16.840.1.101.3.4.3.18"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d35_liboqs_ml_dsa/main.py",
+      "line": 3
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00058-cff01a2e6249cc70",
+   "name": "bcrypt",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "kdf",
+     "classicalSecurityLevel": 192,
+     "nistQuantumSecurityLevel": 1,
+     "algorithmFamily": "KDF"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d36_bcrypt/main.py",
+      "line": 5
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00059-f6c5b967377e6f35",
+   "name": "Argon2id",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "kdf",
+     "classicalSecurityLevel": 256,
+     "nistQuantumSecurityLevel": 1,
+     "algorithmFamily": "KDF"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d37_argon2_cffi/main.py",
+      "line": 3
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00060-0a7ae01ceec9cc65",
+   "name": "SHA-256",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash",
+     "classicalSecurityLevel": 256,
+     "nistQuantumSecurityLevel": 1,
+     "algorithmFamily": "SHA-2"
+    },
+    "oid": "2.16.840.1.101.3.4.2.1"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d38_pyca_hkdf/main.py",
+      "line": 6
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00061-339ddb9972abc8d2",
+   "name": "HKDF",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "kdf",
+     "classicalSecurityLevel": 256,
+     "nistQuantumSecurityLevel": 1,
+     "algorithmFamily": "KDF"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "d38_pyca_hkdf/main.py",
+      "line": 6
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00062-fa96d89649f2a3b0",
+   "name": "MD5",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash",
+     "classicalSecurityLevel": 18,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "MD5"
+    },
+    "oid": "1.2.840.113549.2.5"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "w01_hashlib_new/main.py",
+      "line": 5
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00063-a6b23d25746424cc",
+   "name": "MD5",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash",
+     "classicalSecurityLevel": 18,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "MD5"
+    },
+    "oid": "1.2.840.113549.2.5"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "w03_dispatch_table/main.py",
+      "line": 4
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00064-d0e2d2e80115e656",
+   "name": "SHA-256",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash",
+     "classicalSecurityLevel": 256,
+     "nistQuantumSecurityLevel": 1,
+     "algorithmFamily": "SHA-2"
+    },
+    "oid": "2.16.840.1.101.3.4.2.1"
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "w03_dispatch_table/main.py",
+      "line": 5
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00065-f4d904a42ee62b80",
+   "name": "Dynamic-Crypto-Algorithm",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "unknown",
+     "classicalSecurityLevel": 0,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "UNKNOWN"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "w04_helper_module/helpers.py",
+      "line": 5
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00066-76bb2c181ad155da",
+   "name": "Dynamic-Crypto-Algorithm",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "unknown",
+     "classicalSecurityLevel": 0,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "UNKNOWN"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "w05_class_field/main.py",
+      "line": 9
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00067-a99e98444ebb1dce",
+   "name": "Dynamic-Crypto-Algorithm",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "unknown",
+     "classicalSecurityLevel": 0,
+     "nistQuantumSecurityLevel": 0,
+     "algorithmFamily": "UNKNOWN"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "w06_dataclass_default/main.py",
+      "line": 13
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cbom-00068-ef11c04f3dfbfc3c",
+   "name": "ChaCha20-Poly1305",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "ae",
+     "classicalSecurityLevel": 256,
+     "nistQuantumSecurityLevel": 5,
+     "algorithmFamily": "CHACHA20-POLY1305"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "w08_helper_class_file/vault.py",
+      "line": 8
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -30,6 +30,8 @@
 - [Downloads](https://vericull.risconlabs.com/downloads/): CLI, source SDK, public header and SHA-256 digests
 - [Keys and registry](https://vericull.risconlabs.com/pilot/): free CI key and enclave verifier key registry
 - [Security](https://vericull.risconlabs.com/security/): supply-chain evidence review in the browser and the security scope
+- [Vulnerability disclosure policy](https://vericull.risconlabs.com/security/disclosure/): how to report a vulnerability to RISCON Labs and how it reports to other projects
+- [Disclosure ledger](https://vericull.risconlabs.com/security/ledger/): private vulnerability reports sent to other projects, counted by outcome
 - [Security by business](https://vericull.risconlabs.com/cases/): what each RISCON Labs business has to prove and the check that covers it
 - [Vericull NTSB](https://vericull.risconlabs.com/ntsb/): AI incident investigation: log custody and scenario replay
 - [Vericull Domain](https://vericull.risconlabs.com/domainre/): reads a compiled Mach-O arm64 or stripped ELF64 AArch64 program inside the browser
@@ -48,6 +50,8 @@
 - [다운로드](https://vericull.risconlabs.com/ko/downloads/): CLI, 소스 SDK, 공개 헤더, SHA-256 해시
 - [키 발급과 레지스트리](https://vericull.risconlabs.com/ko/pilot/): 무료 CI 키, 엔클레이브 검증키 레지스트리
 - [보안](https://vericull.risconlabs.com/ko/security/): 브라우저에서 하는 공급망 근거 검토와 보안 범위
+- [취약점 제보·공개 정책](https://vericull.risconlabs.com/ko/security/disclosure/): RISCON Labs에 취약점을 제보하는 방법과 다른 프로젝트에 제보하는 절차
+- [취약점 제보 현황](https://vericull.risconlabs.com/ko/security/ledger/): 다른 프로젝트에 비공개로 보낸 취약점 제보의 결과별 집계
 - [사업별 보안](https://vericull.risconlabs.com/ko/cases/): 리스콘랩스 사업별 증명 요건과 담당 검사
 - [Vericull NTSB](https://vericull.risconlabs.com/ko/ntsb/): AI 사고조사: 로그 원본 보관과 시나리오 재현
 - [Vericull Domain](https://vericull.risconlabs.com/ko/domainre/): 컴파일된 Mach-O arm64·스트립된 ELF64 AArch64 프로그램을 브라우저 안에서 분석합니다
@@ -67,6 +71,8 @@
 - [/data/forensic-dossiers.json](https://vericull.risconlabs.com/data/forensic-dossiers.json): signed reference bundle (synthetic fixtures)
 - [/LICENSE.txt](https://vericull.risconlabs.com/LICENSE.txt): license text
 - [/.well-known/security.txt](https://vericull.risconlabs.com/.well-known/security.txt): security contact
+- [/security/ledger.json](https://vericull.risconlabs.com/security/ledger.json): disclosure ledger: reports sent, by outcome, and published advisories
+- [/security/csaf/2026/riscon-adv-2026-001.json](https://vericull.risconlabs.com/security/csaf/2026/riscon-adv-2026-001.json): CSAF 2.0 advisory for CVE-2026-151186, published as the discoverer
 
 ## Boundaries
 

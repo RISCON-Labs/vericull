@@ -29,6 +29,8 @@ def menu_sections(lang: str):
             ("about", f"{p}/about/", L("About Vericull", "회사 소개"), L("Our research group, implemented tools and verification scope.", "연구 조직과 구현한 도구, 검증 범위를 소개합니다.")),
             ("suite", f"{p}/suite/", L("5-Service Suite", "5대 서비스"), L("Audit gate, red-team arena, RTL checks, triage router and post-mortem memory.", "감사 게이트, 레드팀 아레나, RTL 검사, 트리아지 라우터, 사후강평 기억.")),
             ("security", f"{p}/security/", L("Cybersecurity", "사이버 보안"), L("The evidence behind security decisions, from asset inventory to incident recovery.", "자산 목록부터 사고 복구까지, 보안 판정의 근거를 검토합니다.")),
+            ("security-disclosure", f"{p}/security/disclosure/", L("Disclosure policy", "취약점 제보·공개 정책"), L("How to report a vulnerability to us, and how we report to other projects.", "취약점을 제보하는 방법과 다른 프로젝트에 제보하는 절차입니다.")),
+            ("security-ledger", f"{p}/security/ledger/", L("Disclosure ledger", "취약점 제보 현황"), L("Every private report we have sent, counted by outcome.", "비공개로 보낸 제보를 결과별로 집계합니다.")),
             ("cases", f"{p}/cases/", L("Security by business", "사업별 보안"), L("Law, defence, finance, medicine, design: what each RISCON business has to be able to prove.", "법률·국방·금융·의료·설계 분야에서 리스콘 각 사업이 증명해야 하는 요건을 정리합니다.")),
         ]),
         ("VERICULL", L("Build it in", "연동 및 다운로드"), [
@@ -560,8 +562,8 @@ def tiers_band(lang: str) -> str:
         ("tier-1", L("Tier 1 · open source", "1계층 · 소스 공개"),
          L("Verifiers and sealers, 100% source: the Vericull verifier in three runtimes (C11, Python, JavaScript), the independent Core 24 C11 KKT verifier, the four PQC tools, and the Sillok verification rules. Anyone can rebuild them and check our receipts without us.", "검증기와 봉인기는 소스를 모두 공개합니다: 세 실행 환경(C11·Python·JavaScript)의 Vericull 검증기, 독립 Core 24 C11 KKT 검증기, PQC 도구 4종, 실록 검증 규약. 누구나 다시 빌드해 우리 없이 영수증을 확인할 수 있습니다.")),
         ("tier-2", L("Tier 2 · hash first, three forms", "2계층 · 해시 우선 공개, 세 가지 형태"),
-         L("SHA-256 is published first, in three different forms. (a) Compiled binaries, frozen source closed: Core 24 v6.8 and Core 21 Rev 3 ship as .wasm, and this browser runs only the bytes whose hash it has just checked; their C++20 engine source is not published. (b) A browser-run bundle, source readable: DomainRE v0.6.0 ships its readable pure-Python engine in engine.zip alongside the separately loaded Capstone WASM disassembler, run here through Pyodide; the Python files inside engine.zip match the frozen hashes, so this source is not closed. (c) Records and external links only: the GALENOS C11 kernel is shown through its verification records and links; it does not run in this browser.",
-           "SHA-256을 먼저 공개하며 형태는 세 가지입니다. (가) 컴파일본, 동결 소스 비공개: Core 24 v6.8과 Core 21 Rev 3은 .wasm으로 내보내고, 이 브라우저는 방금 해시를 확인한 바로 그 바이트만 실행합니다. C++20 엔진 소스는 공개하지 않습니다. (나) 브라우저 실행 묶음, 소스 공개: DomainRE v0.6.0은 순수 Python 엔진을 담은 engine.zip과 별도로 내려받는 Capstone WASM 명령어 디코더를 이 브라우저에서 Pyodide로 함께 실행합니다. 안의 Python 파일은 그대로 읽을 수 있고 동결 해시와 일치하므로 이 소스는 비공개가 아닙니다. (다) 기록과 외부 링크만: GALENOS C11 커널은 검증 기록과 링크로 보여 주며 이 브라우저에서 실행하지 않습니다.")),
+         L("SHA-256 is published first, in three different forms. (a) Compiled binaries, frozen source closed: Core 24 v6.8 and Core 21 Rev 3 ship as .wasm, and this browser runs only the bytes whose hash it has just checked; their C++20 engine source is not published. (b) A browser-run bundle, source readable: DomainRE v0.7.0 ships its readable pure-Python engine in engine.zip alongside the separately loaded Capstone WASM disassembler, run here through Pyodide; the Python files inside engine.zip match the frozen hashes, so this source is not closed. (c) Records and external links only: the GALENOS C11 kernel is shown through its verification records and links; it does not run in this browser.",
+           "SHA-256을 먼저 공개하며 형태는 세 가지입니다. (가) 컴파일본, 동결 소스 비공개: Core 24 v6.8과 Core 21 Rev 3은 .wasm으로 내보내고, 이 브라우저는 방금 해시를 확인한 바로 그 바이트만 실행합니다. C++20 엔진 소스는 공개하지 않습니다. (나) 브라우저 실행 묶음, 소스 공개: DomainRE v0.7.0은 순수 Python 엔진을 담은 engine.zip과 별도로 내려받는 Capstone WASM 명령어 디코더를 이 브라우저에서 Pyodide로 함께 실행합니다. 안의 Python 파일은 그대로 읽을 수 있고 동결 해시와 일치하므로 이 소스는 비공개가 아닙니다. (다) 기록과 외부 링크만: GALENOS C11 커널은 검증 기록과 링크로 보여 주며 이 브라우저에서 실행하지 않습니다.")),
         ("tier-3", L("Tier 3 · zero bytes out", "3계층 · 0바이트 비공개"),
          L("Private source data and strategy never leave: 0 bytes are published. What is shown instead is the wall itself: the OS Seatbelt denial, HSM signing receipts over digests only, and BLOCK records when a gate refuses.", "비공개 원료와 전략은 0바이트도 공개하지 않습니다. 대신 차단 장치 자체를 공개합니다: 운영체제 Seatbelt 차단, 다이제스트만 서명한 HSM 영수증, 관문이 거부한 BLOCK 기록.")),
     ]
@@ -980,7 +982,7 @@ def domain_pages(lang: str):
     return [
         ("domainre", "/domainre/", L("Reader", "분석기"), L("Read a Mach-O arm64 or stripped ELF64 AArch64 program in this browser. The file does not leave it.", "Mach-O arm64·스트립된 ELF64 AArch64 프로그램을 브라우저 안에서 분석합니다. 파일은 브라우저 밖으로 전송되지 않습니다.")),
         ("domain-how", "/domainre/how/", L("How it reads", "분석 방법"), L("Four readers, the grades they give, the seal, and what runs in your browser.", "분석기 네 가지와 등급 체계, 봉인 방식, 브라우저 실행 환경을 설명합니다.")),
-        ("domain-record", "/domainre/record/", L("Measured record", "실측 기록"), L("How often each grade was right on programs the engine had never seen, and the ELF v0.6.0 held-out score against five public tools.", "엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지, 그리고 ELF v0.6.0 홀드아웃 점수를 공개 도구 5종과 비교한 기록입니다.")),
+        ("domain-record", "/domainre/record/", L("Measured record", "실측 기록"), L("How often each grade was right on programs the engine had never seen, the ELF score against public tools, and a correction to it.", "엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지, ELF 점수를 공개 도구와 비교한 기록과 그 정정 내용입니다.")),
         ("domain-limits", "/domainre/limits/", L("Scope and limits", "범위와 한계"), L("What it reads, what it leaves open, and what it does not do.", "분석 범위, 판정 유보 항목, 미지원 범위를 안내합니다.")),
     ]
 
@@ -1028,6 +1030,37 @@ def _rate(counted):
 
 
 ELF_RECORD = PUB / "domainre" / "evidence" / "elf-v06-record.json"
+ELF_RECORD_V07 = PUB / "domainre" / "evidence" / "elf-v07-record.json"
+
+
+def elf_v07_section(lang: str) -> str:
+    """v0.7.0 on programs that are open now, next to the reader the v0.6.0 comparison left out."""
+    L = pick(lang)
+    rec = json.loads(ELF_RECORD_V07.read_text(encoding="utf-8"))
+    scores, web = rec["scores"]["v06_comparison_programs"], rec["browser_vs_command_line"]
+    heads = (L("Reader", "분석기"), L("With .eh_frame: starts right / wrong / missed", ".eh_frame 있음: 시작 정답 / 오탐 / 누락"), L("With .eh_frame: start F1", ".eh_frame 있음: 시작 F1"),
+             L("With .eh_frame: exact bound F1", ".eh_frame 있음: 정확 경계 F1"), L("Without: start F1", ".eh_frame 없음: 시작 F1"), L("Without: exact bound F1", ".eh_frame 없음: 정확 경계 F1"))
+    names = (("domainre_v07", "<strong>DomainRE v0.7.0</strong>"), ("eh_frame_table", L("The .eh_frame table, repeated as it stands", ".eh_frame 표를 그대로 옮긴 결과")), ("domainre_v06", "DomainRE v0.6.0"))
+    def cell(label, value, numeric=True):
+        return f'<td data-label="{html.escape(label)}"{" class=\"num\"" if numeric else ""}>{value}</td>'
+    rows = []
+    for key, name in names:
+        w, n = scores[key]["with_eh_frame"], scores[key].get("no_eh_frame")
+        c = w["start"]
+        rows.append("            <tr>" + cell(heads[0], name, False) + cell(heads[1], f"{c['tp']:,} / {c['fp']} / {c['fn']}") + cell(heads[2], f"{c['f1']:.4f}") + cell(heads[3], f"{w['bound']['f1']:.4f}")
+                    + cell(heads[4], f"{n['start']['f1']:.4f}" if n else "—") + cell(heads[5], f"{n['bound']['f1']:.4f}" if n else "—") + "</tr>")
+    v7, v6, table = (scores[k]["with_eh_frame"]["start"]["f1"] for k in ("domainre_v07", "domainre_v06", "eh_frame_table"))
+    return f"""          <h2 class="heading dom-gap" id="vd-elf-v07">{L("ELF64 AArch64, v0.7.0: a correction", "ELF64 AArch64 v0.7.0: 정정 기록")}</h2>
+          <p class="body-sm mt-8">{L(f"Our v0.6.0 comparison left out the simplest reader: one that repeats the function starts and ends already written in a program's .eh_frame table. We ran it on 25 December 2026. Where the table is present it scores {table:.4f} on starts, and v0.6.0 scored {v6:.4f}. v0.6.0 used the table last and let weaker evidence overrule it. v0.7.0 reads the table first, leaves out entries that are only split-off pieces of a function, and lets only direct evidence, such as a call, overrule it. The engine on this site is v0.7.0.",
+             f"v0.6.0 비교에는 가장 단순한 분석기가 빠져 있었습니다. 프로그램의 .eh_frame 표에 적힌 함수 시작과 끝을 그대로 옮기는 방법입니다. 2026년 12월 25일에 실행해 보니, 표가 있는 프로그램에서 시작 F1은 {table:.4f}로 v0.6.0의 {v6:.4f}보다 높았습니다. v0.6.0은 다른 근거를 먼저 보고 이 표를 가장 나중에 참고했으며, 더 약한 근거가 표를 이기도록 두었습니다. v0.7.0은 표를 먼저 읽고, 함수에서 분리된 조각만 가리키는 항목은 제외하며, 호출처럼 직접적인 근거가 있을 때만 표와 다르게 판단합니다. 이 사이트의 엔진은 v0.7.0입니다.")}</p>
+          <table class="dom-table" id="vd-elf-v07-table"><thead><tr>{"".join(f'<th scope="col">{h}</th>' for h in heads)}</tr></thead><tbody>
+{chr(10).join(rows)}
+          </tbody></table>
+          <p class="body-sm mt-8">{L("This is a regression check, not a held-out score. The 112 programs have been open since 4 December, and v0.7.0 was written after reading v0.6.0's errors on them. Without .eh_frame the two versions give the same score. A score on a benchmark published by other researchers comes next, and it will be posted here whatever it shows.",
+             "이 표는 수정 확인용이며 홀드아웃 점수가 아닙니다. 프로그램 112개는 12월 4일에 이미 열렸고, v0.7.0은 v0.6.0의 오답을 읽은 뒤에 만들었습니다. .eh_frame이 없는 조건에서는 두 버전의 점수가 같습니다. 다음 단계로 다른 연구자가 공개한 벤치마크에서 채점하고, 결과와 관계없이 그 점수를 여기에 공개합니다.")}</p>
+          <p class="body-sm mt-8">{L(f"The engine on this page and the command line gave the same starts and the same ends on {web['same_starts']} of {web['programs']} ELF programs, and the reports for {len(web['macho'])} Mach-O programs did not change. Evidence file: ",
+             f"이 페이지의 엔진과 명령줄 엔진은 ELF 프로그램 {web['programs']}개 중 {web['same_starts']}개에서 시작과 끝을 똑같이 찾았고, Mach-O 프로그램 {len(web['macho'])}개의 보고서는 이전과 같습니다. 근거 파일: ")}<a href="/domainre/evidence/elf-v07-record.json">/domainre/evidence/elf-v07-record.json</a>.</p>
+          <p class="body-sm mt-8">{L("Two notes on the v0.6.0 table below. Ghidra 12.2 has an open report that it no longer creates functions from .eh_frame entries (", "아래 v0.6.0 표를 읽을 때 참고할 점이 두 가지 있습니다. Ghidra 12.2에는 .eh_frame 항목으로 함수를 만들지 않게 됐다는 문제가 접수되어 있어(")}<a href="https://github.com/NationalSecurityAgency/ghidra/issues/9998" target="_blank" rel="noopener noreferrer">{L("issue 9998", "이슈 9998")}</a>{L("), so an earlier version should be compared as well. FunProbe's authors report a start F1 of 99.79 to 99.82 percent on their own AArch64 programs; the lower figure below is for ours.", ") 이전 버전과도 비교해야 합니다. FunProbe 저자들이 자신들의 AArch64 프로그램에서 보고한 시작 F1은 99.79~99.82%이며, 아래의 낮은 수치는 이 시험에 쓴 프로그램에서 나온 값입니다.")}</p>"""
 
 
 def elf_record_sections(lang: str) -> str:
@@ -1072,7 +1105,7 @@ def elf_record_sections(lang: str) -> str:
           </tbody></table>
           <p class="body-sm mt-8">{L(f"Interval: {hold['interval']}. Every lower bound is above 0 (smallest {min(lows):+.4f}). ", f"구간: 프로젝트 7개를 묶음으로 한 대응 부트스트랩(B=10,000, 시드 20261204)의 95% 구간입니다. 모든 하한이 0을 웃돕니다(가장 작은 값 {min(lows):+.4f}). ")}{L(html.escape(hold['funprobe_note']), "FunProbe는 .eh_frame이 있는 56개 모두에서 멈췄습니다(AArch64 PAC CFI 명령 DW_CFA_AARCH64_negate_ra_state, 0x2d에서 B2R2 NotImplementedException). 그래서 이 조건의 F1은 0이고 그 구간은 정확도의 근거가 되지 않습니다. FunProbe는 시작 위치만 보고하므로 경계 점수가 없습니다.")} {L(html.escape(hold['not_compared']), "IDA Pro와는 비교하지 않았습니다: IDA Free는 AArch64를 지원하지 않고 상용 라이선스는 사거나 실행하지 않았습니다. 문헌에 보고된 값만 있으며 이 홀드아웃과 비교할 수 없습니다.")}</p>
 
-          <h2 class="heading dom-gap" id="vd-elf-browser">{L("The ELF engine in this browser against the command line", "이 브라우저의 ELF 엔진과 명령줄 엔진 대조")}</h2>
+          <h2 class="heading dom-gap" id="vd-elf-browser">{L("The v0.6.0 browser engine against the command line", "v0.6.0 브라우저 엔진과 명령줄 엔진 대조")}</h2>
           <table class="dom-table" id="vd-elf-browser-table"><thead><tr>{th(L("What was compared", "대조 항목"), L("This page (Capstone WebAssembly)", "이 페이지(Capstone WebAssembly)"), L("Command line (LLVM)", "명령줄(LLVM)"))}</tr></thead><tbody>
             <tr>{cell(L("What was compared", "대조 항목"), L(f"Function starts, {bvc['elf_binaries']} DEV ELF programs (TP / FP / FN, F1)", f"함수 시작, DEV ELF 프로그램 {bvc['elf_binaries']}개 (TP / FP / FN, F1)"), False)}{cell(L("This page (Capstone WebAssembly)", "이 페이지(Capstone WebAssembly)"), f"{mc['tp_s']:,} / {mc['fp_s']} / {mc['fn_s']} · {mc['start_f1']:.3f}")}{cell(L("Command line (LLVM)", "명령줄(LLVM)"), f"{ll['tp_s']:,} / {ll['fp_s']} / {ll['fn_s']} · {ll['start_f1']:.3f}")}</tr>
             <tr>{cell(L("What was compared", "대조 항목"), L("Exact start-and-end pairs, same programs", "정확한 시작·끝 주소 조합, 같은 프로그램"), False)}{cell(L("This page (Capstone WebAssembly)", "이 페이지(Capstone WebAssembly)"), f"{mc['tp_b']:,} / {mc['fp_b']} / {mc['fn_b']} · {mc['exact_bound_f1']:.3f}")}{cell(L("Command line (LLVM)", "명령줄(LLVM)"), f"{ll['tp_b']:,} / {ll['fp_b']} / {ll['fn_b']} · {ll['exact_bound_f1']:.3f}")}</tr>
@@ -1146,6 +1179,8 @@ def render_domain_doc(lang: str, page: str, head: str, nav: str, footer: str) ->
           <h2 class="heading dom-gap">{L("This page's engine against the command line", "이 페이지 엔진과 명령줄 엔진 대조")}</h2>
           <p class="body-sm mt-8" id="vd-record-path">{L(f"Measured {path['measured']} on development programs only. Of {_n(analysis['programs'])} programs with {_n(analysis['functions'])} functions, {_n(analysis['programs_with_every_statement_identical'])} gave statements identical down to the hash. The other: {html.escape(differ)}.", f"{path['measured']}에 개발용 프로그램만으로 측정했습니다. 함수 {_n(analysis['functions'])}개가 포함된 프로그램 {_n(analysis['programs'])}개 가운데 {_n(analysis['programs_with_every_statement_identical'])}개는 분석 결과가 해시까지 일치했습니다. 나머지: {html.escape(differ)}.")}</p>
           <p class="body-sm mt-8">{L(f"The decoder here is Capstone; the command line uses LLVM. On {len(real['programs'])} real programs, {_n(real['same_mnemonic_operands_and_branch_target'])} of {_n(real['words_read_by_either_decoder'])} instruction words read the same; {_n(real['read_only_by_llvm'])} was read by LLVM only.", f"이 페이지의 디코더는 Capstone이고 명령줄은 LLVM을 씁니다. 실제 프로그램 {len(real['programs'])}개에서 명령어 워드 {_n(real['words_read_by_either_decoder'])}개 중 {_n(real['same_mnemonic_operands_and_branch_target'])}개를 똑같이 읽었고, LLVM만 읽은 것은 {_n(real['read_only_by_llvm'])}개였습니다.")}</p>
+
+{elf_v07_section(lang)}
 
 {elf_record_sections(lang)}
 
@@ -1294,6 +1329,87 @@ PQC_SPOKES = [
 ]
 
 
+PQC_EXTERNAL = Path(__file__).resolve().parent.parent / "public" / "pqc" / "evidence" / "external-v060.json"
+
+
+def pqc_external_section(lang: str) -> str:
+    """The first scores of pqc-inventory on benchmarks other groups published. Every number comes from external-v060.json."""
+    L = pick(lang)
+    rec = json.loads(PQC_EXTERNAL.read_text(encoding="utf-8"))
+    gt, suite, micro = rec["groundtruth_pqc"], rec["scanoss_crypto_benchmark"], rec["bf_cbom_micro"]
+    link = lambda url, name: f'<a href="{html.escape(url)}" target="_blank" rel="noopener noreferrer">{html.escape(name)}</a>'
+    head = lambda cells: "<thead><tr>" + "".join(f'<th scope="col">{c}</th>' for c in cells) + "</tr></thead>"
+    row = lambda labels, cells: "            <tr>" + "".join(f'<td{"" if i == 0 else " class=\"num\""} data-label="{html.escape(label)}">{cell}</td>' for i, (label, cell) in enumerate(zip(labels, cells))) + "</tr>"
+    ours = "<strong>pqc-inventory 0.6.0</strong>"
+    none = L("not supported", "지원 안 함")
+
+    langs = (("python", "Python"), ("java", "Java"), ("go", "Go"), ("c", "C"))
+    by_tool: dict = {}
+    for r in gt["rows"]:
+        by_tool.setdefault(r["tool"], {})[r["language"]] = r
+    mean = lambda rows: sum(r["f1"] for r in rows.values()) / len(rows)
+    order = sorted(by_tool, key=lambda t: (t != "pqc-inventory", -len(by_tool[t]), -mean(by_tool[t])))
+    total = sum(r["tp"] + r["fn"] for r in by_tool["pqc-inventory"].values())
+    leads = all(by_tool["pqc-inventory"][k]["f1"] > max(by_tool[t][k]["f1"] for t in order[1:] if k in by_tool[t]) for k, _ in langs)
+    if not leads:
+        raise ValueError("the sentence below says pqc-inventory has the highest F1 in every language")
+    near = by_tool["cbomkit"]["java"]["our_lead_ci95"]
+    kinds = gt["our_recall_by_case_type"]
+    gt_labels = (L("Tool", "도구"), *(f"{name} F1" for _, name in langs))
+    gt_rows = [row(gt_labels, [ours if t == "pqc-inventory" else html.escape(t), *(f"{by_tool[t][k]['f1']:.4f}" if k in by_tool[t] else none for k, _ in langs)]) for t in order]
+
+    names = (("pqc-inventory", ours), ("crypto-finder-first", L("crypto-finder 0.53.1, first run", "crypto-finder 0.53.1, 1차 실행")),
+             ("crypto-finder-include-tests", L("crypto-finder 0.53.1, test folders included", "crypto-finder 0.53.1, 테스트 폴더 포함")),
+             ("sonar", L("sonar-cryptography 1.7.0, 6 repositories", "sonar-cryptography 1.7.0, 저장소 6개")), ("cdxgen", "cdxgen 13.6.0"))
+    su_labels = (L("Tool", "도구"), L("Right", "정답"), L("Wrong", "오탐"), L("Missed", "누락"), L("Precision", "정밀도"), L("Recall", "재현율"), "F1")
+    c = suite["suite_c_files"]
+    su_rows = [row(su_labels, [name, c[k]["tp"], c[k]["fp"], c[k]["fn"], f"{c[k]['precision']:.4f}", f"{c[k]['recall']:.4f}", f"{c[k]['f1']:.4f}"]) for k, name in names]
+    kind = c["pqc-inventory"]["by_asset_type"]
+    cert, proto, material = (kind[k]["fn"] for k in ("certificate", "protocol", "related-crypto-material"))
+    if any(kind[k]["tp"] for k in ("certificate", "protocol", "related-crypto-material")):
+        raise ValueError("the sentence below says none of these were found")
+    a_ours, a_first = suite["suite_a"]["pqc-inventory"]["f1"], suite["suite_a"]["published_by_the_benchmark"]["crypto-finder 0.54.0"]
+    a_other = 2 * a_first["tp"] / (2 * a_first["tp"] + a_first["fp"] + a_first["fn"])
+    m = micro["pqc-inventory"].values()
+    calls, hit, decoys, false_hits = (sum(r[k] for r in m) for k in ("calls", "strict", "decoys", "decoys_hit"))
+    commands = (f"git clone {gt['repository']}\ngit -C groundtruth-pqc checkout {gt['commit']}\nfor f in score.py ours-python.cdx.json ours-java.cdx.json ours-go.cdx.json ours-c.cdx.json; do\n"
+                "  curl -sO https://vericull.risconlabs.com/pqc/evidence/groundtruth/$f\ndone\npython3 score.py groundtruth-pqc")
+    return f"""    <section class="dom-band" id="pqc-external" aria-label="{L("External benchmark scores", "외부 벤치마크 점수")}">
+      <div class="wrap dom-doc">
+        <h2 class="heading">{L("pqc-inventory on benchmarks published by others", "외부 공개 벤치마크로 잰 pqc-inventory 점수")}</h2>
+        <p class="body-sm mt-8">{L("On 25 December 2026 we scored pqc-inventory v0.6.0 on three benchmarks that other groups published. We froze the scanner first, then scored each benchmark once with its own scorer. These are those first scores, including the ones where we did worse.",
+            "2026년 12월 25일에 다른 연구자와 기업이 공개한 벤치마크 세 가지로 pqc-inventory v0.6.0을 채점했습니다. 스캐너를 먼저 고정한 뒤, 벤치마크마다 그쪽 채점기로 한 번만 채점했습니다. 성적이 낮은 항목까지 처음 나온 점수 그대로 공개합니다.")}</p>
+
+        <h3 class="heading dom-gap" id="pqc-external-groundtruth">{L("", "코드 {total}건 시험: ")}{link(gt["repository"], "groundtruth-pqc " + gt["release"])}</h3>
+        <p class="body-sm mt-8">{L(f"This benchmark labels {total} uses of cryptography in Python, Java, Go and C code. Of the {len(order)} tools in the table, pqc-inventory has the highest F1 in all four languages. In Java its lead over CBOMkit is not settled: the 95% interval for the difference runs from {near[0]:.3f} to +{near[1]:.3f}.",
+            f"Python, Java, Go, C 코드의 암호 사용 {total}건에 정답을 붙인 벤치마크입니다. 표에 있는 도구 {len(order)}개 가운데 네 언어 모두에서 pqc-inventory의 F1이 가장 높았습니다. 다만 Java에서는 CBOMkit보다 앞선다고 단정할 수 없습니다. 차이의 95% 구간이 {near[0]:.3f}에서 +{near[1]:.3f}까지입니다.")}</p>
+        <table class="dom-table" id="pqc-external-gt">{head(gt_labels)}<tbody>
+{chr(10).join(gt_rows)}
+        </tbody></table>
+        <p class="body-sm mt-8">{L(f"Its weak spot is an algorithm chosen at run time: it found {kinds['runtime-config']['found']} of {kinds['runtime-config']['of']}. It found {kinds['wrapper']['found']} of {kinds['wrapper']['of']} uses behind a wrapper function and {kinds['direct']['found']} of {kinds['direct']['of']} direct calls. The other tools' findings are the ones stored in the benchmark repository, scored again here.",
+            f"실행 중에 알고리즘이 정해지는 코드에 가장 약해 {kinds['runtime-config']['of']}건 중 {kinds['runtime-config']['found']}건만 찾았습니다. 다른 함수를 거친 호출은 {kinds['wrapper']['of']}건 중 {kinds['wrapper']['found']}건, 직접 호출은 {kinds['direct']['of']}건 중 {kinds['direct']['found']}건을 찾았습니다. 다른 도구의 결과는 벤치마크 저장소에 저장된 것을 다시 채점했습니다.")}</p>
+
+        <h3 class="heading dom-gap" id="pqc-external-scanoss">{L("", "실제 저장소 10개 시험: ")}{link(suite["repository"], "SCANOSS crypto-benchmark, Suite C")}</h3>
+        <p class="body-sm mt-8">{L("Ten real open-source repositories. crypto-finder is the scanner of SCANOSS, the company that built the benchmark.", "실제 오픈소스 저장소 10개로 만든 시험입니다. crypto-finder는 벤치마크를 만든 SCANOSS의 스캐너입니다.")}</p>
+        <table class="dom-table" id="pqc-external-suite-c">{head(su_labels)}<tbody>
+{chr(10).join(su_rows)}
+        </tbody></table>
+        <p class="body-sm mt-8">{L(f"The two first runs are level. SCANOSS then ran its scanner again with test folders included, after seeing its first score, and that run is well ahead of ours. pqc-inventory v0.6.0 found none of the {cert} certificate, {proto} protocol and {material} key-material entries. On Suite A, a larger set by the same company, pqc-inventory scores F1 {a_ours:.4f}. The published counts for crypto-finder 0.54.0 give {a_other:.4f}.",
+            f"두 스캐너의 1차 실행 점수는 거의 같습니다. SCANOSS는 1차 점수를 본 뒤 테스트 폴더까지 넣어 다시 실행했고, 그 F1은 pqc-inventory보다 {c['crypto-finder-include-tests']['f1'] - c['pqc-inventory']['f1']:.2f} 높습니다. pqc-inventory v0.6.0은 인증서 {cert}건, 통신 규약 {proto}건, 키 관련 자료 {material}건을 하나도 찾지 못했습니다. 같은 회사가 만든 더 큰 시험인 Suite A에서는 F1 {a_ours:.4f}입니다. 공개된 건수로 계산한 crypto-finder 0.54.0의 F1은 {a_other:.4f}입니다.")}</p>
+
+        <h3 class="heading dom-gap" id="pqc-external-micro">{L("", "작은 프로그램 시험: ")}{link(micro["repository"], "BF-CBOM micro")}</h3>
+        <p class="body-sm mt-8">{L(f"Short programs in Python, Java and Go. pqc-inventory found all {hit} of {calls} calls and reported {false_hits} of the {decoys} decoys. Several other tools also reach the maximum in some languages, so this test does not separate the leaders.",
+            f"Python, Java, Go로 쓴 작은 프로그램입니다. pqc-inventory는 호출 {calls}건 중 {hit}건을 찾았고 함정 {decoys}건 중 잘못 보고한 것은 {false_hits}건입니다. 일부 언어에서는 다른 도구 여러 개도 만점이어서 상위권의 순서를 가릴 수 없는 시험입니다.")}</p>
+
+        <h3 class="heading dom-gap" id="pqc-external-recompute">{L("Compute the first table yourself", "맨 위 표 직접 계산하기")}</h3>
+        <p class="body-sm mt-8">{L("These commands download our output files and score them with the benchmark's code. All scores, tool versions and intervals are in ", "아래 명령은 pqc-inventory의 출력 파일을 받아 벤치마크의 코드로 채점합니다. 모든 점수와 도구 버전, 구간은 ")}<a href="/pqc/evidence/external-v060.json">external-v060.json</a>{L(". The scanner itself is ", "에 있습니다. 채점한 스캐너는 ")}{link(rec["engine"]["repository"] + "/tree/" + rec["engine"]["commit"], "pqc-inventory " + rec["engine"]["commit"][:7])}{L(".", "입니다.")}</p>
+        <pre class="pre-wrap-code mt-8">{html.escape(commands)}</pre>
+      </div>
+    </section>
+
+"""
+
+
 def render_pqc(lang: str, head: str, nav: str, footer: str) -> str:
     L = pick(lang)
     th = lambda *cells: "".join(f'<th scope="col">{cell}</th>' for cell in cells)
@@ -1303,7 +1419,7 @@ def render_pqc(lang: str, head: str, nav: str, footer: str) -> str:
     for sid, name, kind, std, url, state, role, evidence, gate_cmd in PQC_SPOKES:
         cards.append(f"""        <article class="case-card" id="pqc-spoke-{sid}">
           <p class="case-chips"><span class="case-field">{html.escape(L(*kind))}</span><span class="case-chip">{html.escape(L(*std))}</span><span class="case-state case-state-{state}">{html.escape(L(*STATES[state]))}</span></p>
-          <h2 class="heading"><a href="{url}" target="_blank" rel="noopener noreferrer">{html.escape(name)}</a></h2>
+          <h2 class="heading"><a href="{url}" target="_blank" rel="noopener noreferrer">{html.escape(name)}{L("", " 대비 안내") if sid == "pq-firstaid" else ""}</a></h2>
           <dl class="case-facts">
             <dt>{L("Role", "역할")}</dt><dd>{html.escape(L(*role))}</dd>
             <dt>{L("Measured evidence", "실측 근거")}</dt><dd>{html.escape(L(*evidence))}</dd>
@@ -1375,7 +1491,7 @@ def render_pqc(lang: str, head: str, nav: str, footer: str) -> str:
       </div>
     </section>
 
-    <section class="dom-band" id="pqc-gate" aria-label="{L("Vericull PQC evidence gate", "Vericull PQC 증거 게이트")}">
+{pqc_external_section(lang)}    <section class="dom-band" id="pqc-gate" aria-label="{L("Vericull PQC evidence gate", "Vericull PQC 증거 게이트")}">
       <div class="wrap dom-doc">
         <h2 class="heading">{L("Vericull PQC evidence gate (pure standard library)", "Vericull PQC 증거 게이트 (표준 라이브러리 단독 실행)")}</h2>
         <p class="body-sm mt-8">{L("Run tools/vericull_pqc_gate.py under python3 -I with zero third-party packages. Every subcommand emits a canonical SHA-256 receipt (vericull.pqc-gate-receipt.v1) with composite_score set to none and is_human_approval set to false.", "외부 패키지 없이 python3 -I 환경에서 tools/vericull_pqc_gate.py를 실행합니다. 모든 하위 명령은 종합 점수를 쓰지 않고(composite_score: none) 인간 승인으로 표기하지 않는(is_human_approval: false) 정규 SHA-256 영수증(vericull.pqc-gate-receipt.v1)을 출력합니다.")}</p>

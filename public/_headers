@@ -53,6 +53,15 @@
   Content-Type: text/plain; charset=utf-8
   Cache-Control: no-cache
 
+/security/ledger.json
+  Cache-Control: no-cache
+
+/security/csaf/*
+  Cache-Control: no-cache
+
+/.well-known/csaf/*
+  Cache-Control: no-cache
+
 /favicon.ico
   Content-Type: image/x-icon
   Cache-Control: public, max-age=86400

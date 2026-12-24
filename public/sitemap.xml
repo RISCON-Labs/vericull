@@ -85,6 +85,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/security/"/>
   </url>
   <url>
+    <loc>https://vericull.risconlabs.com/security/disclosure/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/security/disclosure/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/security/disclosure/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/security/disclosure/"/>
+  </url>
+  <url>
+    <loc>https://vericull.risconlabs.com/security/ledger/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/security/ledger/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/security/ledger/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/security/ledger/"/>
+  </url>
+  <url>
     <loc>https://vericull.risconlabs.com/suite/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/suite/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/suite/"/>
@@ -173,6 +185,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/security/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/security/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/security/"/>
+  </url>
+  <url>
+    <loc>https://vericull.risconlabs.com/ko/security/disclosure/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/security/disclosure/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/security/disclosure/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/security/disclosure/"/>
+  </url>
+  <url>
+    <loc>https://vericull.risconlabs.com/ko/security/ledger/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/security/ledger/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/security/ledger/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/security/ledger/"/>
   </url>
   <url>
     <loc>https://vericull.risconlabs.com/ko/suite/</loc>

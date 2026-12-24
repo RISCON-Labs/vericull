@@ -56,6 +56,8 @@
               <li><a href="/ko/about/"><strong>회사 소개</strong><span>연구 조직과 구현한 도구, 검증 범위를 소개합니다.</span></a></li>
               <li><a href="/ko/suite/"><strong>5대 서비스</strong><span>감사 게이트, 레드팀 아레나, RTL 검사, 트리아지 라우터, 사후강평 기억.</span></a></li>
               <li><a href="/ko/security/"><strong>사이버 보안</strong><span>자산 목록부터 사고 복구까지, 보안 판정의 근거를 검토합니다.</span></a></li>
+              <li><a href="/ko/security/disclosure/"><strong>취약점 제보·공개 정책</strong><span>취약점을 제보하는 방법과 다른 프로젝트에 제보하는 절차입니다.</span></a></li>
+              <li><a href="/ko/security/ledger/"><strong>취약점 제보 현황</strong><span>비공개로 보낸 제보를 결과별로 집계합니다.</span></a></li>
               <li><a href="/ko/cases/" aria-current="page"><strong>사업별 보안</strong><span>법률·국방·금융·의료·설계 분야에서 리스콘 각 사업이 증명해야 하는 요건을 정리합니다.</span></a></li>
             </ul>
           </section>
@@ -80,7 +82,7 @@
             <ul class="site-menu-list">
               <li><a href="/ko/domainre/"><strong>분석기</strong><span>Mach-O arm64·스트립된 ELF64 AArch64 프로그램을 브라우저 안에서 분석합니다. 파일은 브라우저 밖으로 전송되지 않습니다.</span></a></li>
               <li><a href="/ko/domainre/how/"><strong>분석 방법</strong><span>분석기 네 가지와 등급 체계, 봉인 방식, 브라우저 실행 환경을 설명합니다.</span></a></li>
-              <li><a href="/ko/domainre/record/"><strong>실측 기록</strong><span>엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지, 그리고 ELF v0.6.0 홀드아웃 점수를 공개 도구 5종과 비교한 기록입니다.</span></a></li>
+              <li><a href="/ko/domainre/record/"><strong>실측 기록</strong><span>엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지, ELF 점수를 공개 도구와 비교한 기록과 그 정정 내용입니다.</span></a></li>
               <li><a href="/ko/domainre/limits/"><strong>범위와 한계</strong><span>분석 범위, 판정 유보 항목, 미지원 범위를 안내합니다.</span></a></li>
             </ul>
           </section>
@@ -144,7 +146,7 @@
           </article>
           <article class="case-tier" id="tier-2">
             <h3 class="heading-sm">2계층 · 해시 우선 공개, <span class="ko-keep">세 가지</span> 형태</h3>
-            <p class="body-sm">SHA-256을 먼저 공개하며 형태는 <span class="ko-keep">세 가지</span>입니다. (가) 컴파일본, 동결 소스 비공개: Core 24 v6.8과 Core 21 Rev 3은 .wasm으로 내보내고, 이 브라우저는 방금 해시를 확인한 바로 그 바이트만 실행합니다. C++20 엔진 소스는 공개하지 않습니다. (나) 브라우저 실행 묶음, 소스 공개: DomainRE v0.6.0은 순수 Python 엔진을 담은 engine.zip과 별도로 내려받는 Capstone WASM 명령어 디코더를 이 브라우저에서 Pyodide로 함께 실행합니다. 안의 Python 파일은 그대로 <span class="ko-keep">읽을 수 있고</span> 동결 해시와 일치하므로 이 소스는 비공개가 아닙니다. (다) 기록과 외부 링크만: GALENOS C11 커널은 검증 기록과 링크로 보여 주며 이 브라우저에서 실행하지 않습니다.</p>
+            <p class="body-sm">SHA-256을 먼저 공개하며 형태는 <span class="ko-keep">세 가지</span>입니다. (가) 컴파일본, 동결 소스 비공개: Core 24 v6.8과 Core 21 Rev 3은 .wasm으로 내보내고, 이 브라우저는 방금 해시를 확인한 바로 그 바이트만 실행합니다. C++20 엔진 소스는 공개하지 않습니다. (나) 브라우저 실행 묶음, 소스 공개: DomainRE v0.7.0은 순수 Python 엔진을 담은 engine.zip과 별도로 내려받는 Capstone WASM 명령어 디코더를 이 브라우저에서 Pyodide로 함께 실행합니다. 안의 Python 파일은 그대로 <span class="ko-keep">읽을 수 있고</span> 동결 해시와 일치하므로 이 소스는 비공개가 아닙니다. (다) 기록과 외부 링크만: GALENOS C11 커널은 검증 기록과 링크로 보여 주며 이 브라우저에서 실행하지 않습니다.</p>
           </article>
           <article class="case-tier" id="tier-3">
             <h3 class="heading-sm">3계층 · 0바이트 비공개</h3>
@@ -693,7 +695,7 @@
             <tr>
               <td data-label="자산·과제"><strong>DomainRE v0.6.0</strong><br>스트립 AArch64 ELF 함수 시작점·정확 경계 복원<br><code>2026-12-05 · Tier 2 (compiled bundle / public specs)</code></td>
               <td data-label="선봉인 비제작자 단판 실측">미개봉 홀드아웃 7개 프로젝트 112개 바이너리(eh_frame 유무 각 56): 시작점 F1 0.9963/0.9967, 정확 경계 F1 0.9941/0.9955. 공개 도구 5종(Ghidra 12.2·FunProbe·angr 10.0.8·rizin 0.9.1·objdump) 대비 전승(최소 마진 +0.0310, 95% 하한 +0.0155).</td>
-              <td data-label="범위 한계·선행 미달">IDA Pro 미실행(문헌 참고), 단일 macOS 호스트, GCC 13.3·Clang 18.1 범위 한정.</td>
+              <td data-label="범위 한계·선행 미달">2026-12-25 정정: .eh_frame 표를 그대로 옮긴 결과(표가 있는 조건에서 0.9988)가 비교에서 빠져 있었고 v0.6.0보다 높았습니다. v0.7.0에서 고쳤습니다. IDA Pro 미실행(문헌 참고), 단일 macOS 호스트, GCC 13.3·Clang 18.1 범위 한정.</td>
               <td data-label="공개 실록 해시"><code>seq 2544</code><br><code class="triage-hash" title="738c76018a031ca0eb977ec78262faf08644d6a57f2c956e9148ba72eff2b441">738c76018a031ca0…</code></td>
             </tr>
             <tr>
@@ -789,7 +791,7 @@
               <td data-label="CVE · CNA"><strong><a href="https://www.cve.org/CVERecord?id=CVE-2026-151186" target="_blank" rel="noopener noreferrer">CVE-2026-151186</a></strong><br><code>PUBLISHED · VulnCheck CNA</code><br>2026-12-14T02:22:24Z<br><code>High</code></td>
               <td data-label="대상 패키지 · 패치"><code>doobidoo/mcp-memory-service (PyPI)</code><br>영향 범위: <code>&gt;= 12.4.0, &lt; 12.11.0</code><br>패치 버전: <code>12.11.0</code></td>
               <td data-label="요약 · 발견자 표기">저장소 단위 쓰기 권한(write:&lt;store&gt;)이 memory_store의 auto_extract=true 경로에서 저장소 격리를 우회해 미허가 저장소에 기억을 기록·덮어쓰는 결함입니다. 유지보수자 Henry Krupp이 12.11.0에서 패치했습니다.<br>발견자 표기: <code>RISCON Labs (RISCON-Labs)</code></td>
-              <td data-label="공식 링크 · 조율 현황"><a href="https://www.cve.org/CVERecord?id=CVE-2026-151186" target="_blank" rel="noopener noreferrer">CVE.org</a> · <a href="https://github.com/doobidoo/mcp-memory-service/security/advisories/GHSA-989p-hfjf-q97q" target="_blank" rel="noopener noreferrer">GHSA-989p-hfjf-q97q</a> · <a href="https://github.com/doobidoo/mcp-memory-service/issues/2235" target="_blank" rel="noopener noreferrer">Issue #2235</a><br>2026-12-14 VulnCheck CNA가 공식 발행했으며, 사전 조율 이슈 #2235를 통해 기존 GitHub CNA 요청 취소와 GHSA-989p-hfjf-q97q 번호 병기를 요청했습니다(권고문 반영 대기 중).<br><code>seq 4679 · 738963fea5249b72…</code></td>
+              <td data-label="공식 링크 · 조율 현황"><a href="https://www.cve.org/CVERecord?id=CVE-2026-151186" target="_blank" rel="noopener noreferrer">CVE.org</a> · <a href="https://github.com/doobidoo/mcp-memory-service/security/advisories/GHSA-989p-hfjf-q97q" target="_blank" rel="noopener noreferrer">GHSA-989p-hfjf-q97q</a> · <a href="https://github.com/doobidoo/mcp-memory-service/issues/2235" target="_blank" rel="noopener noreferrer">Issue #2235</a><br>2026-12-14 VulnCheck CNA가 공식 발행했습니다. 당일 유지보수자가 GHSA-989p-hfjf-q97q에 CVE-2026-151186을 추가하고 조율 이슈 #2235를 종료했습니다.<br><code>seq 4679 · 738963fea5249b72…</code></td>
             </tr>
           </tbody>
         </table>
@@ -883,6 +885,8 @@
           <ul class="footer-links">
             <li><a href="/ko/">워크벤치 (3-패널 검증 + RTL 탭)</a></li>
             <li><a href="/ko/security/">사이버 보안</a></li>
+            <li><a href="/ko/security/disclosure/">취약점 제보·공개 정책</a></li>
+            <li><a href="/ko/security/ledger/">취약점 제보 현황</a></li>
             <li>
               <a href="/ko/suite/">Vericull 5대 통합 검증 서비스</a>
               <ul class="footer-links footer-suite-links">

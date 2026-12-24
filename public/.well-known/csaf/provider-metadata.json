@@ -1,0 +1,17 @@
+{
+  "canonical_url": "https://vericull.risconlabs.com/.well-known/csaf/provider-metadata.json",
+  "distributions": [
+    { "directory_url": "https://vericull.risconlabs.com/security/csaf/" }
+  ],
+  "last_updated": "2026-12-24T18:00:00Z",
+  "list_on_CSAF_aggregators": true,
+  "metadata_version": "2.0",
+  "mirror_on_CSAF_aggregators": false,
+  "publisher": {
+    "category": "discoverer",
+    "contact_details": "hello@risconlabs.com",
+    "name": "RISCON Labs",
+    "namespace": "https://vericull.risconlabs.com"
+  },
+  "role": "csaf_publisher"
+}

@@ -55,6 +55,8 @@
               <li><a href="/about/"><strong>About Vericull</strong><span>Our research group, implemented tools and verification scope.</span></a></li>
               <li><a href="/suite/"><strong>5-Service Suite</strong><span>Audit gate, red-team arena, RTL checks, triage router and post-mortem memory.</span></a></li>
               <li><a href="/security/"><strong>Cybersecurity</strong><span>The evidence behind security decisions, from asset inventory to incident recovery.</span></a></li>
+              <li><a href="/security/disclosure/"><strong>Disclosure policy</strong><span>How to report a vulnerability to us, and how we report to other projects.</span></a></li>
+              <li><a href="/security/ledger/"><strong>Disclosure ledger</strong><span>Every private report we have sent, counted by outcome.</span></a></li>
               <li><a href="/cases/"><strong>Security by business</strong><span>Law, defence, finance, medicine, design: what each RISCON business has to be able to prove.</span></a></li>
             </ul>
           </section>
@@ -79,7 +81,7 @@
             <ul class="site-menu-list">
               <li><a href="/domainre/"><strong>Reader</strong><span>Read a Mach-O arm64 or stripped ELF64 AArch64 program in this browser. The file does not leave it.</span></a></li>
               <li><a href="/domainre/how/"><strong>How it reads</strong><span>Four readers, the grades they give, the seal, and what runs in your browser.</span></a></li>
-              <li><a href="/domainre/record/"><strong>Measured record</strong><span>How often each grade was right on programs the engine had never seen, and the ELF v0.6.0 held-out score against five public tools.</span></a></li>
+              <li><a href="/domainre/record/"><strong>Measured record</strong><span>How often each grade was right on programs the engine had never seen, the ELF score against public tools, and a correction to it.</span></a></li>
               <li><a href="/domainre/limits/"><strong>Scope and limits</strong><span>What it reads, what it leaves open, and what it does not do.</span></a></li>
             </ul>
           </section>
@@ -180,6 +182,56 @@
       </div>
     </section>
 
+    <section class="dom-band" id="pqc-external" aria-label="External benchmark scores">
+      <div class="wrap dom-doc">
+        <h2 class="heading">pqc-inventory on benchmarks published by others</h2>
+        <p class="body-sm mt-8">On 25 December 2026 we scored pqc-inventory v0.6.0 on three benchmarks that other groups published. We froze the scanner first, then scored each benchmark once with its own scorer. These are those first scores, including the ones where we did worse.</p>
+
+        <h3 class="heading dom-gap" id="pqc-external-groundtruth"><a href="https://github.com/staraysiv/groundtruth-pqc" target="_blank" rel="noopener noreferrer">groundtruth-pqc v0.24</a></h3>
+        <p class="body-sm mt-8">This benchmark labels 326 uses of cryptography in Python, Java, Go and C code. Of the 14 tools in the table, pqc-inventory has the highest F1 in all four languages. In Java its lead over CBOMkit is not settled: the 95% interval for the difference runs from -0.011 to +0.181.</p>
+        <table class="dom-table" id="pqc-external-gt"><thead><tr><th scope="col">Tool</th><th scope="col">Python F1</th><th scope="col">Java F1</th><th scope="col">Go F1</th><th scope="col">C F1</th></tr></thead><tbody>
+            <tr><td data-label="Tool"><strong>pqc-inventory 0.6.0</strong></td><td class="num" data-label="Python F1">0.8667</td><td class="num" data-label="Java F1">0.7519</td><td class="num" data-label="Go F1">0.8099</td><td class="num" data-label="C F1">0.7598</td></tr>
+            <tr><td data-label="Tool">cryptoscan</td><td class="num" data-label="Python F1">0.7241</td><td class="num" data-label="Java F1">0.5167</td><td class="num" data-label="Go F1">0.6609</td><td class="num" data-label="C F1">0.3504</td></tr>
+            <tr><td data-label="Tool">pqblocks-scan</td><td class="num" data-label="Python F1">0.5714</td><td class="num" data-label="Java F1">0.4615</td><td class="num" data-label="Go F1">0.6018</td><td class="num" data-label="C F1">0.5890</td></tr>
+            <tr><td data-label="Tool">cipherscope</td><td class="num" data-label="Python F1">0.5833</td><td class="num" data-label="Java F1">0.3673</td><td class="num" data-label="Go F1">0.5567</td><td class="num" data-label="C F1">0.4203</td></tr>
+            <tr><td data-label="Tool">pqc-cbom-scan</td><td class="num" data-label="Python F1">0.6422</td><td class="num" data-label="Java F1">0.3585</td><td class="num" data-label="Go F1">0.4800</td><td class="num" data-label="C F1">0.2727</td></tr>
+            <tr><td data-label="Tool">oqs-scanner</td><td class="num" data-label="Python F1">0.5055</td><td class="num" data-label="Java F1">0.4510</td><td class="num" data-label="Go F1">0.4783</td><td class="num" data-label="C F1">0.3101</td></tr>
+            <tr><td data-label="Tool">regex-baseline</td><td class="num" data-label="Python F1">0.4848</td><td class="num" data-label="Java F1">0.3168</td><td class="num" data-label="Go F1">0.3918</td><td class="num" data-label="C F1">0.2537</td></tr>
+            <tr><td data-label="Tool">pqswitch</td><td class="num" data-label="Python F1">0.1351</td><td class="num" data-label="Java F1">0.0494</td><td class="num" data-label="Go F1">0.2500</td><td class="num" data-label="C F1">0.0536</td></tr>
+            <tr><td data-label="Tool">codeql</td><td class="num" data-label="Python F1">0.4583</td><td class="num" data-label="Java F1">0.4860</td><td class="num" data-label="Go F1">not supported</td><td class="num" data-label="C F1">0.2836</td></tr>
+            <tr><td data-label="Tool">cryptosweep</td><td class="num" data-label="Python F1">0.4186</td><td class="num" data-label="Java F1">0.2247</td><td class="num" data-label="Go F1">0.3529</td><td class="num" data-label="C F1">not supported</td></tr>
+            <tr><td data-label="Tool">semgrep</td><td class="num" data-label="Python F1">0.2500</td><td class="num" data-label="Java F1">0.1190</td><td class="num" data-label="Go F1">0.1558</td><td class="num" data-label="C F1">not supported</td></tr>
+            <tr><td data-label="Tool">qcbom-scanner</td><td class="num" data-label="Python F1">0.1333</td><td class="num" data-label="Java F1">0.1190</td><td class="num" data-label="Go F1">0.1081</td><td class="num" data-label="C F1">not supported</td></tr>
+            <tr><td data-label="Tool">cbomkit</td><td class="num" data-label="Python F1">0.2105</td><td class="num" data-label="Java F1">0.6723</td><td class="num" data-label="Go F1">not supported</td><td class="num" data-label="C F1">not supported</td></tr>
+            <tr><td data-label="Tool">torvon</td><td class="num" data-label="Python F1">not supported</td><td class="num" data-label="Java F1">0.6379</td><td class="num" data-label="Go F1">not supported</td><td class="num" data-label="C F1">not supported</td></tr>
+        </tbody></table>
+        <p class="body-sm mt-8">Its weak spot is an algorithm chosen at run time: it found 2 of 27. It found 18 of 43 uses behind a wrapper function and 179 of 224 direct calls. The other tools' findings are the ones stored in the benchmark repository, scored again here.</p>
+
+        <h3 class="heading dom-gap" id="pqc-external-scanoss"><a href="https://github.com/scanoss/crypto-benchmark" target="_blank" rel="noopener noreferrer">SCANOSS crypto-benchmark, Suite C</a></h3>
+        <p class="body-sm mt-8">Ten real open-source repositories. crypto-finder is the scanner of SCANOSS, the company that built the benchmark.</p>
+        <table class="dom-table" id="pqc-external-suite-c"><thead><tr><th scope="col">Tool</th><th scope="col">Right</th><th scope="col">Wrong</th><th scope="col">Missed</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th></tr></thead><tbody>
+            <tr><td data-label="Tool"><strong>pqc-inventory 0.6.0</strong></td><td class="num" data-label="Right">107</td><td class="num" data-label="Wrong">6</td><td class="num" data-label="Missed">107</td><td class="num" data-label="Precision">0.9469</td><td class="num" data-label="Recall">0.5000</td><td class="num" data-label="F1">0.6544</td></tr>
+            <tr><td data-label="Tool">crypto-finder 0.53.1, first run</td><td class="num" data-label="Right">108</td><td class="num" data-label="Wrong">8</td><td class="num" data-label="Missed">106</td><td class="num" data-label="Precision">0.9310</td><td class="num" data-label="Recall">0.5047</td><td class="num" data-label="F1">0.6545</td></tr>
+            <tr><td data-label="Tool">crypto-finder 0.53.1, test folders included</td><td class="num" data-label="Right">184</td><td class="num" data-label="Wrong">14</td><td class="num" data-label="Missed">30</td><td class="num" data-label="Precision">0.9293</td><td class="num" data-label="Recall">0.8598</td><td class="num" data-label="F1">0.8932</td></tr>
+            <tr><td data-label="Tool">sonar-cryptography 1.7.0, 6 repositories</td><td class="num" data-label="Right">28</td><td class="num" data-label="Wrong">0</td><td class="num" data-label="Missed">97</td><td class="num" data-label="Precision">1.0000</td><td class="num" data-label="Recall">0.2240</td><td class="num" data-label="F1">0.3660</td></tr>
+            <tr><td data-label="Tool">cdxgen 13.6.0</td><td class="num" data-label="Right">18</td><td class="num" data-label="Wrong">33</td><td class="num" data-label="Missed">196</td><td class="num" data-label="Precision">0.3529</td><td class="num" data-label="Recall">0.0841</td><td class="num" data-label="F1">0.1358</td></tr>
+        </tbody></table>
+        <p class="body-sm mt-8">The two first runs are level. SCANOSS then ran its scanner again with test folders included, after seeing its first score, and that run is well ahead of ours. pqc-inventory v0.6.0 found none of the 11 certificate, 18 protocol and 17 key-material entries. On Suite A, a larger set by the same company, pqc-inventory scores F1 0.4816. The published counts for crypto-finder 0.54.0 give 0.9958.</p>
+
+        <h3 class="heading dom-gap" id="pqc-external-micro"><a href="https://github.com/SEG-UNIBE/BF-CBOM" target="_blank" rel="noopener noreferrer">BF-CBOM micro</a></h3>
+        <p class="body-sm mt-8">Short programs in Python, Java and Go. pqc-inventory found all 42 of 42 calls and reported 0 of the 24 decoys. Several other tools also reach the maximum in some languages, so this test does not separate the leaders.</p>
+
+        <h3 class="heading dom-gap" id="pqc-external-recompute">Compute the first table yourself</h3>
+        <p class="body-sm mt-8">These commands download our output files and score them with the benchmark's code. All scores, tool versions and intervals are in <a href="/pqc/evidence/external-v060.json">external-v060.json</a>. The scanner itself is <a href="https://github.com/RISCON-Labs/pqc-inventory/tree/bc8fbdeed24155782faa9803c94d9a92f1d1e40d" target="_blank" rel="noopener noreferrer">pqc-inventory bc8fbde</a>.</p>
+        <pre class="pre-wrap-code mt-8">git clone https://github.com/staraysiv/groundtruth-pqc
+git -C groundtruth-pqc checkout ad9c7564673276945a72ecea478c7badec0b659a
+for f in score.py ours-python.cdx.json ours-java.cdx.json ours-go.cdx.json ours-c.cdx.json; do
+  curl -sO https://vericull.risconlabs.com/pqc/evidence/groundtruth/$f
+done
+python3 score.py groundtruth-pqc</pre>
+      </div>
+    </section>
+
     <section class="dom-band" id="pqc-gate" aria-label="Vericull PQC evidence gate">
       <div class="wrap dom-doc">
         <h2 class="heading">Vericull PQC evidence gate (pure standard library)</h2>
@@ -224,6 +276,8 @@ python3 -I tools/vericull_pqc_gate.py verify-sidecar --artifact release.tar.gz -
           <ul class="footer-links">
             <li><a href="/">Workbench (3-Pane Triage + RTL Tab)</a></li>
             <li><a href="/security/">Cybersecurity</a></li>
+            <li><a href="/security/disclosure/">Vulnerability disclosure policy</a></li>
+            <li><a href="/security/ledger/">Disclosure ledger</a></li>
             <li>
               <a href="/suite/">Vericull 5-Service Suite</a>
               <ul class="footer-links footer-suite-links">

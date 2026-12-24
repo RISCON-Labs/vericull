@@ -56,6 +56,8 @@
               <li><a href="/ko/about/"><strong>회사 소개</strong><span>연구 조직과 구현한 도구, 검증 범위를 소개합니다.</span></a></li>
               <li><a href="/ko/suite/"><strong>5대 서비스</strong><span>감사 게이트, 레드팀 아레나, RTL 검사, 트리아지 라우터, 사후강평 기억.</span></a></li>
               <li><a href="/ko/security/"><strong>사이버 보안</strong><span>자산 목록부터 사고 복구까지, 보안 판정의 근거를 검토합니다.</span></a></li>
+              <li><a href="/ko/security/disclosure/"><strong>취약점 제보·공개 정책</strong><span>취약점을 제보하는 방법과 다른 프로젝트에 제보하는 절차입니다.</span></a></li>
+              <li><a href="/ko/security/ledger/"><strong>취약점 제보 현황</strong><span>비공개로 보낸 제보를 결과별로 집계합니다.</span></a></li>
               <li><a href="/ko/cases/"><strong>사업별 보안</strong><span>법률·국방·금융·의료·설계 분야에서 리스콘 각 사업이 증명해야 하는 요건을 정리합니다.</span></a></li>
             </ul>
           </section>
@@ -80,7 +82,7 @@
             <ul class="site-menu-list">
               <li><a href="/ko/domainre/" aria-current="page"><strong>분석기</strong><span>Mach-O arm64·스트립된 ELF64 AArch64 프로그램을 브라우저 안에서 분석합니다. 파일은 브라우저 밖으로 전송되지 않습니다.</span></a></li>
               <li><a href="/ko/domainre/how/"><strong>분석 방법</strong><span>분석기 네 가지와 등급 체계, 봉인 방식, 브라우저 실행 환경을 설명합니다.</span></a></li>
-              <li><a href="/ko/domainre/record/"><strong>실측 기록</strong><span>엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지, 그리고 ELF v0.6.0 홀드아웃 점수를 공개 도구 5종과 비교한 기록입니다.</span></a></li>
+              <li><a href="/ko/domainre/record/"><strong>실측 기록</strong><span>엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지, ELF 점수를 공개 도구와 비교한 기록과 그 정정 내용입니다.</span></a></li>
               <li><a href="/ko/domainre/limits/"><strong>범위와 한계</strong><span>분석 범위, 판정 유보 항목, 미지원 범위를 안내합니다.</span></a></li>
             </ul>
           </section>
@@ -198,7 +200,7 @@
           </details>
           <h2 class="heading-sm dom-gap" id="vd-scope-title">지원 범위와 한계</h2>
           <ul class="dom-list" id="vd-scope">
-          <li>Mach-O arm64 파일(<span class="ko-keep">단일·유니버설</span>)과 .text 구역이 있는 스트립된 little-endian ELF64 AArch64 파일을 읽습니다(ELF는 흐름 엔진 0.6.0).</li>
+          <li>Mach-O arm64 파일(<span class="ko-keep">단일·유니버설</span>)과 .text 구역이 있는 스트립된 little-endian ELF64 AArch64 파일을 읽습니다(ELF는 흐름 엔진 0.7.0).</li>
           <li>함수 시작 위치, 함수 간 호출, 점프 테이블, 그리고 설명하지 못한 항목을 보고합니다.</li>
           <li>디컴파일하지 않고, 함수의 용도를 설명하지 않으며, PE <span class="ko-keep">파일·32비트</span> <span class="ko-keep">ELF·x86</span>_64 코드는 읽지 않습니다.</li>
           <li>ELF 파일에서는 등급표 기록이 ‘측정 없음’으로 나옵니다. 등급 기록은 Mach-O로 <span class="ko-keep">보정했기 때</span>문입니다. ELF 기록은 실측 기록 페이지에 함수 <span class="ko-keep">시작·경계에</span> 대한 별도 홀드아웃 점수로 있습니다.</li>
@@ -226,6 +228,8 @@
           <ul class="footer-links">
             <li><a href="/ko/">워크벤치 (3-패널 검증 + RTL 탭)</a></li>
             <li><a href="/ko/security/">사이버 보안</a></li>
+            <li><a href="/ko/security/disclosure/">취약점 제보·공개 정책</a></li>
+            <li><a href="/ko/security/ledger/">취약점 제보 현황</a></li>
             <li>
               <a href="/ko/suite/">Vericull 5대 통합 검증 서비스</a>
               <ul class="footer-links footer-suite-links">

@@ -57,6 +57,8 @@
               <li><a href="/ko/about/" aria-current="page"><strong>회사 소개</strong><span>연구 조직과 구현한 도구, 검증 범위를 소개합니다.</span></a></li>
               <li><a href="/ko/suite/"><strong>5대 서비스</strong><span>감사 게이트, 레드팀 아레나, RTL 검사, 트리아지 라우터, 사후강평 기억.</span></a></li>
               <li><a href="/ko/security/"><strong>사이버 보안</strong><span>자산 목록부터 사고 복구까지, 보안 판정의 근거를 검토합니다.</span></a></li>
+              <li><a href="/ko/security/disclosure/"><strong>취약점 제보·공개 정책</strong><span>취약점을 제보하는 방법과 다른 프로젝트에 제보하는 절차입니다.</span></a></li>
+              <li><a href="/ko/security/ledger/"><strong>취약점 제보 현황</strong><span>비공개로 보낸 제보를 결과별로 집계합니다.</span></a></li>
               <li><a href="/ko/cases/"><strong>사업별 보안</strong><span>법률·국방·금융·의료·설계 분야에서 리스콘 각 사업이 증명해야 하는 요건을 정리합니다.</span></a></li>
             </ul>
           </section>
@@ -81,7 +83,7 @@
             <ul class="site-menu-list">
               <li><a href="/ko/domainre/"><strong>분석기</strong><span>Mach-O arm64·스트립된 ELF64 AArch64 프로그램을 브라우저 안에서 분석합니다. 파일은 브라우저 밖으로 전송되지 않습니다.</span></a></li>
               <li><a href="/ko/domainre/how/"><strong>분석 방법</strong><span>분석기 네 가지와 등급 체계, 봉인 방식, 브라우저 실행 환경을 설명합니다.</span></a></li>
-              <li><a href="/ko/domainre/record/"><strong>실측 기록</strong><span>엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지, 그리고 ELF v0.6.0 홀드아웃 점수를 공개 도구 5종과 비교한 기록입니다.</span></a></li>
+              <li><a href="/ko/domainre/record/"><strong>실측 기록</strong><span>엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지, ELF 점수를 공개 도구와 비교한 기록과 그 정정 내용입니다.</span></a></li>
               <li><a href="/ko/domainre/limits/"><strong>범위와 한계</strong><span>분석 범위, 판정 유보 항목, 미지원 범위를 안내합니다.</span></a></li>
             </ul>
           </section>
@@ -127,7 +129,7 @@
     <section class="subpage-hero" aria-labelledby="about-title">
       <div class="wrap">
         <h1 class="subpage-title" id="about-title">Vericull 소개</h1>
-        <p class="serif-lead">Vericull은 RISCON Labs 소속 <span class="ko-keep">사이버보안 연구개발</span> 조직입니다. <span class="ko-keep">보안 주장과</span> <span class="ko-keep">뒷받침 근거를</span> 다시 <span class="ko-keep">확인할 수 있게</span> 하는 시스템을 개발합니다.</p>
+        <p class="serif-lead">Vericull은 주식회사 리스콘(연구명 RISCON Labs)의 사이버보안 <span class="ko-keep">제품·연구</span> 조직입니다. 보안 근거 검증 소프트웨어를 개발하고, 리스콘 보유 시스템을 대상으로 권한 내 내부 적대 보안 검증과 조율된 취약점 <span class="ko-keep">공개를 수</span>행합니다.</p>
         <div class="about-company">
           <p>주식회사 리스콘은 RISCON Labs라는 이름으로 연구합니다.</p>
           <ul>
@@ -146,6 +148,7 @@
           <a href="#sec-purpose">우리가 만드는 것</a>
           <a href="#sec-scope">구현 범위</a>
           <a href="#sec-sota">검증된 SOTA급 성과</a>
+          <a href="#disclosures">공개 취약점 제보</a>
           <a href="#sec-evidence">근거와 한계</a>
           <a href="#sec-sources">원문 보기</a>
           </div>
@@ -170,20 +173,29 @@
               <li><strong>사후강평 기억 승격기.</strong> 근거가 있는 사고 기록을 묶고, 별도로 남겨 둔 평가 자료는 승격에서 제외하며, 생성된 규칙의 해시를 계산합니다.</li>
             </ul>
             <p class="serif-prose">이 서비스들은 제출된 <span class="ko-keep">기록·표지·소스</span> <span class="ko-keep">구조·횟수를</span> 평가합니다. 아레나는 <span class="ko-keep">외부 ASI</span> 시스템을 공격하지 않으며, RTL 서비스는 일반적인 RTL <span class="ko-keep">형식 검증을</span> 수행하지 않습니다.</p>
+            <p class="serif-prose">위 자동 검증 Suite와 별도로, Vericull 적대 보안 기능은 서면 내부 점검 규칙(Rules of Engagement)에 따라 격리된 로컬 환경에서 리스콘 보유 소프트웨어(Sillok Chrome MV3 지갑 및 내부 <span class="ko-keep">웹·API</span> 서비스 포함)에 대한 내부 적대 <span class="ko-keep">검증·재현</span> 하네스를 실행하며, 사용하는 오픈소스 의존성 취약점은 로컬 격리 환경에서만 재현해 조율 공개를 진행합니다.</p>
           </article>
 
           <article class="docs-section" id="sec-sota" aria-labelledby="h-sota">
             <h2 class="heading-lg" id="h-sota">검증된 SOTA급 성과</h2>
-            <p class="serif-prose">Vericull이 개발한 <span class="ko-keep">보안·암호·형식</span> <span class="ko-keep">검증·고성능</span> 커널 계열에서 6개 시스템이 사전 <span class="ko-keep">봉인 뒤</span> 비제작 계열 모델의 단판 블라인드 SOTA 채점을 통과했고, 공식 CVE 1건이 발행되었습니다.</p>
+            <p class="serif-prose">Vericull이 개발한 <span class="ko-keep">보안·암호·형식</span> <span class="ko-keep">검증·고성능</span> 커널 계열에서 6개 시스템이 사전 <span class="ko-keep">봉인 뒤</span> 비제작 계열 모델의 단판 블라인드 SOTA 채점을 통과했습니다.</p>
             <ul class="dom-list">
-              <li><strong>DomainRE v0.6.0.</strong> 스트립 AArch64 ELF 112개 미개봉 바이너리에서 정확 경계 F1 0.9941/0.9955로 공개 도구 5종(Ghidra 12.<span class="ko-keep">2·FunProbe·angr</span> 10.0.<span class="ko-keep">8·rizin</span> 0.9.<span class="ko-keep">1·objdump</span>)을 모두 상회했습니다.</li>
+              <li><strong>DomainRE v0.7.0.</strong> 스트립 AArch64 ELF 함수 경계 복원. v0.6.0은 미개봉 바이너리 112개에서 정확 경계 F1 0.9941(.eh_frame 있음)·0.9955(없음)로 공개 도구 5종(Ghidra 12.<span class="ko-keep">2·FunProbe·angr</span> 10.0.<span class="ko-keep">8·rizin</span> 0.9.<span class="ko-keep">1·objdump</span>)보다 높았습니다. 다만 .eh_frame 표를 그대로 옮긴 결과(0.9988)보다는 낮았고, v0.7.0에서 이를 고쳤습니다.</li>
               <li><strong>PQC Inventory v0.6.0.</strong> 신규 24개 프로젝트 홀드아웃에서 Det F1 0.<span class="ko-keep">9319·HN</span> 오탐률 0.0000(0/65)을 기록해 공개 OSS 도구 7종 대비 14/14 전승했습니다.</li>
               <li><strong>N2 기계 검증 형식 증명기 (Dafny).</strong> 무-LLM 결정론 증명기로 DafnyBench 미개봉 236과제 중 167건(70.76%)을 통과해 비교 대상(36.02%~37.29%)을 크게 상회했으며 건전성 위반 0건을 유지했습니다.</li>
               <li><strong>Sillok <span class="ko-keep">양자내성·탈양자내성</span> 금고.</strong> Pure-EVM ML-DSA-44 834,112 gas(중위값 835,198 gas, ZKNox 대비 -30.08%, Fireblocks 대비 -31.98%), 블라인드 40/40, Go WASM v2 8/8 전승(3.21~9.11배), Lean 4.36.0 sorry 0건과 2계층 해시 기반 <span class="ko-keep">SLH-DSA·Shamir</span> GF(256) 금고를 구현했습니다.</li>
               <li><strong>Core 21 Rev 3 · Core 22 AAD v3 (WSTiger).</strong> Vericull 개발 C++20 커널로, Core 21은 M2 <span class="ko-keep">Max·Zen</span> 4 전 조합에서 <span class="ko-keep">공개 엔진</span> 4종을 상회(95% 하한 1.347~3.840배)했고 Core 22는 공개 C++ AD 5종 대비 72/72 전승(1.08~9.23배, 0-ULP)했습니다.</li>
-              <li><strong>CVE-2026-151186 (VulnCheck CNA, 2026-12-14).</strong> doobidoo/mcp-memory-service(12.4.0 이상 12.11.0 미만, GHSA-989p-hfjf-q97q)의 저장소 격리 우회 결함을 제보해 RISCON Labs 발견자 표기로 공식 발행되었으며 12.11.0에서 패치되었습니다.</li>
             </ul>
             <p class="serif-prose">모든 SOTA 판정은 RISCON 자체 선봉인 평가 기준이며 외부 제3자 평가는 다음 단계입니다. <span class="ko-keep">세부 수</span>치, 범위 한계, 선행 미달 기록, 공개 실록 해시는 <a href="/ko/cases/#vericull-sota-record">사례 · SOTA 및 CVE 기록</a>에서 <span class="ko-keep">확인할 수 있습니다.</span></p>
+          </article>
+
+          <article class="docs-section" id="disclosures" aria-labelledby="h-disclosures">
+            <h2 class="heading-lg" id="h-disclosures">공개 취약점 제보</h2>
+            <p class="serif-prose">업스트림 패치 배포 후 RISCON Labs(RISCON-Labs) 발견자 표기로 공개된 조율 취약점 제보 이력입니다.</p>
+            <ul class="dom-list">
+              <li><strong><a href="https://www.cve.org/CVERecord?id=CVE-2026-151186" target="_blank" rel="noopener noreferrer">CVE-2026-151186</a> (VulnCheck CNA, 2026-12-14).</strong> doobidoo/mcp-memory-service(12.4.0 이상 12.11.0 미만) 저장소 격리 우회 결함. <a href="https://github.com/doobidoo/mcp-memory-service/security/advisories/GHSA-989p-hfjf-q97q" target="_blank" rel="noopener noreferrer">GHSA-989p-hfjf-q97q</a> 권고로 조율되었으며 <a href="https://github.com/doobidoo/mcp-memory-service/releases/tag/v12.11.0" target="_blank" rel="noopener noreferrer">v12.11.0</a>에서 패치되었습니다. 발견자는 RISCON Labs(RISCON-Labs)로 공식 기록되었습니다.</li>
+            </ul>
+            <p class="serif-prose">세부 권고문 대조 링크와 조율 공개 기록은 <a href="/ko/cases/#cve-advisories">사례 · 공개 취약점 제보</a>에서 <span class="ko-keep">확인할 수 있습니다.</span></p>
           </article>
 
           <article class="docs-section" id="sec-evidence" aria-labelledby="h-evidence">
@@ -202,6 +214,8 @@
               <li><a href="/ko/downloads/">다운로드</a> · CLI, 소스 SDK, <span class="ko-keep">오프라인 검증기.</span></li>
               <li><a href="/ko/downloads/#pkg-manifest">릴리스 목록</a> · 릴리스 해시, <span class="ko-keep">발행자 키,</span> 기록된 모델 지표.</li>
               <li><a href="/ko/downloads/#pkg-bundle">서명된 기준 사건 기록</a> · 예제 입력과 해당 서명 판정.</li>
+              <li><a href="/ko/cases/#cve-advisories">공개 취약점 제보 기록</a> · CVE-2026-151186(GHSA-989p-hfjf-q97q) 등 RISCON Labs 명의 조율 공개 이력.</li>
+              <li><a href="https://github.com/RISCON-Labs" target="_blank" rel="noopener noreferrer">GitHub (@RISCON-Labs)</a> · 공식 제보 계정 및 공개 저장소, 보안 연락처 hello@risconlabs.com.</li>
             </ul>
           </article>
         </div>
@@ -225,6 +239,8 @@
           <ul class="footer-links">
             <li><a href="/ko/">워크벤치 (3-패널 검증 + RTL 탭)</a></li>
             <li><a href="/ko/security/">사이버 보안</a></li>
+            <li><a href="/ko/security/disclosure/">취약점 제보·공개 정책</a></li>
+            <li><a href="/ko/security/ledger/">취약점 제보 현황</a></li>
             <li>
               <a href="/ko/suite/">Vericull 5대 통합 검증 서비스</a>
               <ul class="footer-links footer-suite-links">

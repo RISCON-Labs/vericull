@@ -489,6 +489,8 @@ const pagePairs = [
   { slug: "downloads", en: "downloads/index.html", ko: "ko/downloads/index.html" },
   { slug: "pilot", en: "pilot/index.html", ko: "ko/pilot/index.html" },
   { slug: "security", en: "security/index.html", ko: "ko/security/index.html" },
+  { slug: "security-disclosure", en: "security/disclosure/index.html", ko: "ko/security/disclosure/index.html" },
+  { slug: "security-ledger", en: "security/ledger/index.html", ko: "ko/security/ledger/index.html" },
 ];
 // Vericull Domain exists only while its engine bundle is installed (tools/install_domain_engine.py).
 const domainEngine = existsSync(join(PUB, "domainre/engine/manifest.json"));
@@ -1967,7 +1969,7 @@ for (const prefix of ["", "ko/"]) {
   {
     const expires = hasV5Manifest ? "2027-11-25T00:00:00Z" : "2027-11-23T00:00:00Z";
     const expected = hasV5Manifest
-      ? `Contact: mailto:security@risconlabs.com\nContact: mailto:hello@risconlabs.com\nExpires: ${expires}\nPreferred-Languages: en, ko\nCanonical: ${ORIGIN}/.well-known/security.txt\nCanonical: ${ORIGIN}/security.txt\nPolicy: ${ORIGIN}/security/\n`
+      ? `Contact: mailto:hello@risconlabs.com\nExpires: ${expires}\nPreferred-Languages: en, ko\nCanonical: ${ORIGIN}/.well-known/security.txt\nCanonical: ${ORIGIN}/security.txt\nPolicy: ${ORIGIN}/security/disclosure/\n`
       : `Contact: mailto:hello@risconlabs.com\nExpires: ${expires}\nPreferred-Languages: en, ko\nCanonical: ${ORIGIN}/.well-known/security.txt\nCanonical: ${ORIGIN}/security.txt\n`;
     const securityTxt = read(".well-known/security.txt");
     const canonicals = securityTxt.split("\n").filter((line) => line.startsWith("Canonical: ")).map((line) => line.slice("Canonical: ".length));
@@ -1982,8 +1984,8 @@ for (const prefix of ["", "ko/"]) {
     );
     if (hasV5Manifest) {
       check(
-        /^Policy:\s+https:\/\/vericull\.risconlabs\.com\/security\/$/m.test(securityTxt) && existsSync(join(PUB, "security/index.html")),
-        "security.txt Policy field resolves to existing /security/ page (RFC 9116 2.5.7)"
+        /^Policy:\s+https:\/\/vericull\.risconlabs\.com\/security\/disclosure\/$/m.test(securityTxt) && existsSync(join(PUB, "security/disclosure/index.html")),
+        "security.txt Policy field resolves to the vulnerability disclosure policy page /security/disclosure/ (RFC 9116 2.5.7)"
       );
     } else {
       check(!/^Policy:/im.test(securityTxt), "security.txt has no Policy field, since there is no vulnerability disclosure policy page (RFC 9116 2.5.7)");
@@ -2604,7 +2606,7 @@ if (process.argv.includes("--python")) {
 }
 
 // 9. Stage 1 front end: tiered openness, GALENOS before APOSTOLUS, Sillok and SIMUL records, in-card
-//    Ed25519 receipt re-verification, the external triage ledger, Core 21 Rev 3 and DomainRE v0.6.0 ELF.
+//    Ed25519 receipt re-verification, the external triage ledger, Core 21 Rev 3 and DomainRE v0.7.0 ELF.
 {
   const textOf9 = (html) => html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   const subset9 = new Set(readFileSync(join(SITE, "tools/fonts/subset-chars.txt"), "utf8"));
@@ -2652,8 +2654,8 @@ if (process.argv.includes("--python")) {
   for (const [lang, rel] of [["en", "cases/index.html"], ["ko", "ko/cases/index.html"]]) {
     const html = read(rel);
     const pos = (id) => html.indexOf(`id="${id}"`);
-    check(["tier-1", "tier-2", "tier-3"].every((id) => pos(id) > 0) && ["Core 24 v6.8", "Core 21 Rev 3", "DomainRE v0.6.0", "GALENOS C11"].every((w) => html.slice(pos("tier-2"), pos("tier-3")).includes(w)),
-      `S1-2 ${rel}: three openness tiers, with Core 24 v6.8, Core 21 Rev 3, DomainRE v0.6.0 and the GALENOS C11 kernel in Tier 2`);
+    check(["tier-1", "tier-2", "tier-3"].every((id) => pos(id) > 0) && ["Core 24 v6.8", "Core 21 Rev 3", "DomainRE v0.7.0", "GALENOS C11"].every((w) => html.slice(pos("tier-2"), pos("tier-3")).includes(w)),
+      `S1-2 ${rel}: three openness tiers, with Core 24 v6.8, Core 21 Rev 3, DomainRE v0.7.0 and the GALENOS C11 kernel in Tier 2`);
     check(pos("case-galenos") > 0 && pos("case-galenos") < pos("case-apostolus") && pos("case-sillok") > 0 && pos("case-simul") > 0,
       `S1-2 ${rel}: the GALENOS card comes before APOSTOLUS, and Sillok and SIMUL have cards`);
     const card = (id) => (html.match(new RegExp(`<article class="case-card" id="${id}">([\\s\\S]*?)</article>`)) || ["", ""])[1];
@@ -2760,7 +2762,7 @@ if (process.argv.includes("--python")) {
       check(lang === "en"
         ? ["frozen source closed: Core 24 v6.8 and Core 21 Rev 3", "pure-Python engine in engine.zip alongside the separately loaded Capstone WASM disassembler", "this source is not closed", "it does not run in this browser"].every((w) => tier2.includes(w)) && !tier2.includes("the frozen source stays closed: Core 24 v6.8, Core 21 Rev 3, DomainRE")
         : ["동결 소스 비공개: Core 24 v6.8과 Core 21 Rev 3", "순수 Python 엔진을 담은 engine.zip과 별도로 내려받는 Capstone WASM 명령어 디코더", "이 소스는 비공개가 아닙니다", "이 브라우저에서 실행하지 않습니다"].every((w) => tier2.includes(w)) && !tier2.includes("명령어 디코더를 담은 engine.zip"),
-        `F2 ${rel}: Tier 2 separates closed compiled .wasm (Core 24 v6.8, Core 21 Rev 3), the readable pure-Python engine.zip alongside separately loaded Capstone WASM (DomainRE v0.6.0) and records-only GALENOS`);
+        `F2 ${rel}: Tier 2 separates closed compiled .wasm (Core 24 v6.8, Core 21 Rev 3), the readable pure-Python engine.zip alongside separately loaded Capstone WASM (DomainRE v0.7.0) and records-only GALENOS`);
       check((lang === "en"
           ? ["(C11, C++20, Python and Z3)", "13/13 normal and rigged controls", "identity check on all 20 years", `${pq.rows}-row chain`, `the next ${pq.tail} rows`, pq.at, "0e75fb74"]
           : ["(C11, C++20, Python과 Z3)", "정상·조작 대조 13/13개", "20년 전체 항등식 검사", `체인 ${pq.rows}행`, `이후 ${pq.tail}행`, pq.at, "0e75fb74"]).every((w) => deep.includes(w))
@@ -3127,12 +3129,12 @@ if (process.argv.includes("--python")) {
     }
   }
 
-  // S1-6 DomainRE v0.6.0: engine, sample, reader page and record page.
+  // S1-6 DomainRE v0.7.0: engine, sample, reader page and record page.
   const dm = JSON.parse(read("domainre/engine/manifest.json"));
-  check(pinned("domainre/engine/engine.zip", "01debc38e9f60bcde9deaff1d95911b6dacce3ef3843aae9e0c707d47d292330", 103807)
-      && pinned("domainre/engine/manifest.json", "7e5d788d2b4972e1d4ee1dfafd847d478afdb5eef910c203354eb8c9f0a76299")
-      && dm.files["engine.zip"].sha256 === "01debc38e9f60bcde9deaff1d95911b6dacce3ef3843aae9e0c707d47d292330" && dm.engine.flow_by_format?.elf === "0.6.0" && dm.limits.takes.includes("ELF64 AArch64"),
-    "S1-6 DomainRE v0.6.0: engine.zip (01debc38…) and manifest.json (7e5d788d…) pinned; the manifest takes ELF64 AArch64 with flow engine 0.6.0");
+  check(pinned("domainre/engine/engine.zip", "df2fce514317ebb7fe6908dc177703547bf137b3411ae6de1a37553a2d11789f", 106735)
+      && pinned("domainre/engine/manifest.json", "df029436844394be10f1452e8bbe07404a5988626cbedc92841d69b6d83ae747")
+      && dm.files["engine.zip"].sha256 === "df2fce514317ebb7fe6908dc177703547bf137b3411ae6de1a37553a2d11789f" && dm.engine.flow_by_format?.elf === "0.7.0" && dm.limits.takes.includes("ELF64 AArch64"),
+    "S1-6 DomainRE v0.7.0: engine.zip (df2fce51…) and manifest.json (df029436…) pinned; the manifest takes ELF64 AArch64 with flow engine 0.7.0");
   check(pinned("domainre/samples/cjson-aarch64.elf", "e479613f6783b7593589d4b85ac06d44ddbed17120ef0a754546811ddc36060d", 67784)
       && pinned("domainre/samples/cJSON-LICENSE.txt", "a36dda207c36db5818729c54e7ad4e8b0c6fba847491ba64f372c1a2037b6d5c")
       && readFileSync(join(PUB, "domainre/samples/cjson-aarch64.elf")).subarray(0, 4).equals(Buffer.from([0x7f, 0x45, 0x4c, 0x46])),
@@ -3161,8 +3163,24 @@ if (process.argv.includes("--python")) {
     const rec = JSON.parse(read("domainre/evidence/elf-v06-record.json"));
     const lows = Object.values(rec.holdout.bootstrap).flatMap((cond) => Object.values(cond).flatMap((m) => Object.values(m).filter(Boolean).map((b) => b.ci95_lo)));
     check(rec.holdout.binaries === 112 && lows.length === 18 && lows.every((lo) => lo > 0) && rec.holdout.tools.funprobe.with_eh_frame.ok_bins === 0
-        && rec.engine.bundle_zip_sha256 === dm.files["engine.zip"].sha256 && rec.browser_vs_command_line.decoder_text.elf_adapter_differences === 0,
-      "S1-6 DomainRE: the evidence file holds 112 held-out programs, 18 intervals all above 0, the FunProbe with_eh_frame crash (0/56 ran) and the engine.zip it measured");
+        && rec.engine.bundle_zip_sha256 === "01debc38e9f60bcde9deaff1d95911b6dacce3ef3843aae9e0c707d47d292330" && rec.browser_vs_command_line.decoder_text.elf_adapter_differences === 0,
+      "S1-6 DomainRE: the evidence file holds 112 held-out programs, 18 intervals all above 0, the FunProbe with_eh_frame crash (0/56 ran) and the v0.6.0 engine.zip it measured");
+    // The v0.7.0 record: tied to the installed bundle, says it is not a held-out score, and names the reader v0.6.0 was not compared with.
+    const r7 = JSON.parse(read("domainre/evidence/elf-v07-record.json"));
+    const open7 = r7.scores.v06_comparison_programs;
+    const start = (reader, cond) => open7[reader][cond].start;
+    check(r7.engine.version === "0.7.0" && r7.engine.bundle_zip_sha256 === dm.files["engine.zip"].sha256 && /Not a held-out result/.test(r7.status) && /left out the simplest reader/.test(r7.correction)
+        && start("eh_frame_table", "with_eh_frame").f1 > start("domainre_v06", "with_eh_frame").f1 && start("domainre_v07", "with_eh_frame").f1 > start("eh_frame_table", "with_eh_frame").f1
+        && open7.domainre_v07.no_eh_frame.start.f1 === open7.domainre_v06.no_eh_frame.start.f1 && r7.browser_vs_command_line.same_starts === r7.browser_vs_command_line.programs
+        && r7.browser_vs_command_line.same_bounds === r7.browser_vs_command_line.programs && r7.browser_vs_command_line.macho.every((m) => m.same_full_report),
+      "S1-6 DomainRE v0.7.0: the record is tied to the installed engine.zip, is marked as not held-out, and keeps the .eh_frame table above v0.6.0 and below v0.7.0");
+    for (const rel of ["domainre/record/index.html", "ko/domainre/record/index.html"]) {
+      const html = read(rel);
+      const part = html.slice(html.indexOf('id="vd-elf-v07"'), html.indexOf('id="vd-elf-holdout"'));
+      check(["domainre_v07", "eh_frame_table", "domainre_v06"].every((k) => { const c = start(k, "with_eh_frame"); return part.includes(`${c.tp.toLocaleString("en-US")} / ${c.fp} / ${c.fn}`) && part.includes(c.f1.toFixed(4)); })
+          && part.includes("/domainre/evidence/elf-v07-record.json") && part.includes("99.79") && (rel.startsWith("ko/") ? part.includes("홀드아웃 점수가 아닙니다") : part.includes("not a held-out score")),
+        `S1-6 ${rel}: the v0.7.0 correction stands above the v0.6.0 table, with the .eh_frame table's own score and the not-held-out notice`);
+    }
   }
 
   // S1-7 leaks: no internal Sillok receipt numbers, local paths or handoff paths in ANY textual file under public/.
@@ -3335,15 +3353,125 @@ if (process.argv.includes("--python")) {
       const aboutSota = (html.match(/<article[^>]*id="sec-sota"[\s\S]*?<\/article>/) || ["", ""])[0];
       const expectedHref = lang === "ko" ? "/ko/cases/#vericull-sota-record" : "/cases/#vericull-sota-record";
       const aboutTokens = [
-        "DomainRE", "PQC Inventory", "Dafny", "Sillok", "Core 21 Rev 3", "Core 22 AAD",
-        "CVE-2026-151186", "VulnCheck", expectedHref,
+        "DomainRE", "PQC Inventory", "Dafny", "Sillok", "Core 21 Rev 3", "Core 22 AAD", expectedHref,
       ];
       check(
         aboutSota.length > 0 && aboutTokens.every((t) => aboutSota.includes(t)),
-        `S1-10 ${rel}: #sec-sota renders concise 6 SOTA achievements, CVE-2026-151186, and link to ${expectedHref}`
+        `S1-10 ${rel}: #sec-sota renders concise 6 SOTA achievements and link to ${expectedHref}`
+      );
+      // The CVE has had its own section since 2026-12-15: a credited disclosure is not a benchmark score.
+      const aboutCve = (html.match(/<article[^>]*id="disclosures"[\s\S]*?<\/article>/) || ["", ""])[0];
+      const cveHref = lang === "ko" ? "/ko/cases/#cve-advisories" : "/cases/#cve-advisories";
+      check(
+        ["CVE-2026-151186", "VulnCheck", "GHSA-989p-hfjf-q97q", "v12.11.0", cveHref].every((t) => aboutCve.includes(t)) && !aboutSota.includes("CVE-"),
+        `S1-10 ${rel}: #disclosures renders CVE-2026-151186, VulnCheck, the GHSA, the fixed version and link to ${cveHref}, apart from the benchmarks`
       );
     }
   }
+}
+
+
+// S2 Disclosure policy, disclosure ledger and the CSAF 2.0 advisory. Every figure is read from
+// public/security/ledger.json; undisclosed reports may appear there as counts only.
+{
+  const ORIGIN = "https://vericull.risconlabs.com";
+  const plain = (html) => html.replace(/<script\b[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ");
+  const ledger = JSON.parse(read("security/ledger.json"));
+  const triage = JSON.parse(read("cases/external-triage.json"));
+  const c = ledger.counts;
+  const outcomes = ["accepted", "bug_not_vulnerability", "duplicate", "rejected", "waiting"];
+  const hidden = ledger.undisclosed;
+  const named = (key) => ledger.advisories.filter((a) => a.outcome === key).length;
+  check(
+    ledger.schema === "vericull.disclosure-ledger.v1" && /^\d+\.\d+\.\d+$/.test(ledger.version) && /^\d{4}-\d{2}-\d{2}$/.test(ledger.as_of)
+      && JSON.stringify(Object.keys(c)) === JSON.stringify(["sent", ...outcomes]) && Object.values(c).every((n) => Number.isInteger(n) && n >= 0)
+      && c.sent === outcomes.reduce((sum, key) => sum + c[key], 0) && c.sent === hidden.total + ledger.advisories.length
+      && outcomes.every((key) => c[key] === named(key) + (hidden[key] || 0)) && ledger.cve_published === ledger.advisories.filter((a) => a.cve_id).length,
+    `S2-1 ledger.json: ${c.sent} reports sent equal ${outcomes.map((key) => `${c[key]} ${key}`).join(" + ")}, and ${ledger.cve_published} published CVE`
+  );
+  check(
+    JSON.stringify(Object.keys(hidden).sort()) === JSON.stringify(["duplicate", "note", "total", "waiting"]) && !/\d/.test(hidden.note),
+    "S2-1 ledger.json: undisclosed reports are counts and one fixed note, with no recipient, product, bug class or date"
+  );
+  check(
+    ledger.public_issue_triage.sealed === triage.entries.length && ledger.public_issue_triage.graded === triage.resolved_count && ledger.public_issue_triage.included_in_counts === false,
+    `S2-1 ledger.json: public issue triage matches external-triage.json (${triage.entries.length} sealed, ${triage.resolved_count} graded) and is outside the report counts`
+  );
+  const record = JSON.parse(read("cases/vericull-sota-record.json")).cve_advisories;
+  check(
+    ledger.advisories.every((a) => record.some((r) => r.cve_id === a.cve_id && r.ghsa_id === a.ghsa_id && r.patched === a.fixed_in && r.affected === a.affected
+      && r.published_utc === a.timeline_utc.cve_published && r.cna === a.cna && r.credit === a.reporter && r.cve_url === a.links.cve && r.ghsa_url === a.links.advisory)),
+    "S2-1 ledger.json: each advisory agrees with the CVE record on /cases/ (IDs, versions, date, CNA, credit and links)"
+  );
+  for (const [lang, prefix] of [["en", ""], ["ko", "ko/"]]) {
+    const html = read(`${prefix}security/ledger/index.html`);
+    const rows = Object.fromEntries([...html.matchAll(/<tr data-outcome="([a-z_]+)">[\s\S]*?<td class="num"[^>]*>(\d+)<\/td>/g)].map((m) => [m[1], Number(m[2])]));
+    const text = plain(html);
+    check(
+      JSON.stringify(rows) === JSON.stringify(c) && html.includes('href="/security/ledger.json"') && text.includes(ledger.as_of)
+        && ledger.advisories.every((a) => [a.cve_id, a.ghsa_id, a.fixed_in].every((token) => text.includes(token)) && [a.links.cve, a.links.advisory].every((href) => html.includes(`href="${href}"`)))
+        && text.includes(lang === "ko" ? "결정을 기다리는 제보는 인정된 취약점이 아닙니다." : "A report that is waiting for a decision is not an accepted vulnerability."),
+      `S2-2 /${prefix}security/ledger/: prints the ${c.sent} reports by outcome from ledger.json, the published advisory, and that a waiting report is not an accepted vulnerability`
+    );
+    const policy = read(`${prefix}security/disclosure/index.html`);
+    const policyText = plain(policy);
+    const must = lang === "ko"
+      ? ["영업일 기준 5일", "영업일 기준 15일", "목표이며 보장은 아닙니다", "제보일부터 90일 뒤이며", "포상금 제도는 없습니다", "법적 조치를 하지 않으며", "수정판이 나오기 전에는 재현 코드를 공개하지 않습니다"]
+      : ["within 5 business days", "within 15 business days", "They are targets, not guarantees.", "90 days after the report, or when the fix ships", "There is no bounty program.", "We will not start legal action", "We never post the reproducer publicly before a fix is released."];
+    check(
+      ["report", "process", "safe-harbor", "outbound", "timing", "records"].every((id) => policy.includes(`<article class="docs-section" id="${id}"`) && policy.includes(`<a href="#${id}">`))
+        && policy.includes('href="mailto:hello@risconlabs.com"') && must.every((token) => policyText.includes(token)),
+      `S2-3 /${prefix}security/disclosure/: covers reporting to us, response targets, safe harbor, outbound reports and publication timing`
+    );
+    check(
+      ["disclosure", "ledger"].every((slug) => read(`${prefix}security/index.html`).split("<main")[1].split("</main>")[0].includes(`href="/${prefix}security/${slug}/"`)
+        && read(`${prefix}index.html`).split(`href="/${prefix}security/${slug}/"`).length === 3),
+      `S2-4 /${prefix}security/ links both pages in its body, and the home page menu and footer link them`
+    );
+  }
+  // CSAF 2.0: the schema rules and the mandatory tests (section 6.1) that apply to this document.
+  const meta = JSON.parse(read(".well-known/csaf/provider-metadata.json"));
+  const index = read("security/csaf/index.txt").trim().split("\n");
+  const csafProblems = [];
+  for (const rel of index) {
+    const doc = JSON.parse(read(`security/csaf/${rel}`));
+    const need = (ok2, what) => { if (!ok2) csafProblems.push(`${rel}: ${what}`); };
+    const { document: d, product_tree: tree, vulnerabilities: vulns } = doc;
+    const track = d.tracking;
+    const stamp = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
+    need(rel === `${track.initial_release_date.slice(0, 4)}/${track.id.toLowerCase().replace(/[^+\-a-z0-9]+/g, "_")}.json`, "file name follows section 5.1 and the year folder");
+    need(d.category === "csaf_security_advisory" && d.csaf_version === "2.0" && d.title && d.distribution.tlp.label === "WHITE", "document header");
+    need(["coordinator", "discoverer", "other", "translator", "user", "vendor"].includes(d.publisher.category) && d.publisher.category === "discoverer" && d.publisher.name === "RISCON Labs" && d.publisher.namespace === ORIGIN, "publisher is the discoverer");
+    need(d.references.some((r) => r.category === "self" && r.url === `${ORIGIN}/security/csaf/${rel}`) && d.references.every((r) => r.summary && /^https:/.test(r.url)), "canonical self reference");
+    const revisions = track.revision_history;
+    need(track.status === "final" && /^[1-9]\d*$/.test(track.version) && revisions.every((r, i) => r.number === String(i + 1) && r.summary && stamp.test(r.date) && (i === 0 || r.date >= revisions[i - 1].date))
+      && revisions.at(-1).number === track.version && revisions.at(-1).date === track.current_release_date && revisions[0].date === track.initial_release_date, "tracking and revision history (6.1.14 to 6.1.22)");
+    const defined = [];
+    const visit = (branch) => { if (branch.product) defined.push(branch.product.product_id); (branch.branches || []).forEach(visit); };
+    tree.branches.forEach(visit);
+    need(defined.length > 0 && new Set(defined).size === defined.length, "product IDs are defined once (6.1.2)");
+    for (const v of vulns) {
+      const groups = Object.values(v.product_status);
+      const used = [...groups.flat(), ...v.scores.flatMap((s) => s.products), ...v.remediations.flatMap((r) => r.product_ids)];
+      need(used.every((id) => defined.includes(id)), "every product ID used is defined (6.1.1)");
+      need(new Set(groups.flat()).size === groups.flat().length, "no product has two statuses (6.1.6)");
+      need(v.notes.length > 0 && v.notes.every((n) => n.category && n.text), "vulnerability notes (6.1.27.5)");
+      const a = ledger.advisories.find((entry) => entry.cve_id === v.cve);
+      need(a && a.links.csaf === `${ORIGIN}/security/csaf/${rel}` && v.ids.some((i) => i.text === a.ghsa_id) && v.cwe.id === a.weakness && v.remediations.some((r) => r.category === "vendor_fix" && r.date === a.timeline_utc.fix_released && r.url === a.links.release), "agrees with ledger.json");
+      need(a && v.scores.every(({ cvss_v3: s }) => s.version === "3.1" && s.vectorString === a.cvss_v3_1.vector && s.baseScore === a.cvss_v3_1.score && s.baseSeverity === a.cvss_v3_1.severity), "CVSS agrees with ledger.json");
+    }
+  }
+  const changes = read("security/csaf/changes.csv").trim().split("\n");
+  check(
+    csafProblems.length === 0 && JSON.stringify(changes) === JSON.stringify(index.map((rel) => `"${rel}","${JSON.parse(read(`security/csaf/${rel}`)).document.tracking.current_release_date}"`)),
+    `S2-5 CSAF 2.0: ${index.length} advisory passes the schema and section 6.1 rules checked here, names RISCON Labs as discoverer, and matches ledger.json, index.txt and changes.csv${csafProblems.length ? ` (${csafProblems.join("; ")})` : ""}`
+  );
+  check(
+    meta.canonical_url === `${ORIGIN}/.well-known/csaf/provider-metadata.json` && meta.metadata_version === "2.0" && meta.role === "csaf_publisher" && !("public_openpgp_keys" in meta)
+      && meta.publisher.category === "discoverer" && meta.publisher.namespace === ORIGIN && typeof meta.list_on_CSAF_aggregators === "boolean" && typeof meta.mirror_on_CSAF_aggregators === "boolean"
+      && !Number.isNaN(Date.parse(meta.last_updated)) && meta.distributions.every((x) => x.directory_url === `${ORIGIN}/security/csaf/`),
+    "S2-5 CSAF provider-metadata.json: role csaf_publisher (not provider or trusted provider), same publisher as the advisory"
+  );
 }
 
 
