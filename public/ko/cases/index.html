@@ -80,7 +80,7 @@
             <ul class="site-menu-list">
               <li><a href="/ko/domainre/"><strong>분석기</strong><span>Mach-O arm64·스트립된 ELF64 AArch64 프로그램을 브라우저 안에서 분석합니다. 파일은 브라우저 밖으로 전송되지 않습니다.</span></a></li>
               <li><a href="/ko/domainre/how/"><strong>분석 방법</strong><span>분석기 네 가지와 등급 체계, 봉인 방식, 브라우저 실행 환경을 설명합니다.</span></a></li>
-              <li><a href="/ko/domainre/record/"><strong>실측 기록</strong><span>엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지, 그리고 ELF v0.6.0 홀드아웃 점수를 공개 도구 5종과 비교한 기록입니다.</span></a></li>
+              <li><a href="/ko/domainre/record/"><strong>실측 기록</strong><span>엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지, ELF 점수를 공개 도구와 비교한 기록과 그 정정 내용입니다.</span></a></li>
               <li><a href="/ko/domainre/limits/"><strong>범위와 한계</strong><span>분석 범위, 판정 유보 항목, 미지원 범위를 안내합니다.</span></a></li>
             </ul>
           </section>
@@ -144,7 +144,7 @@
           </article>
           <article class="case-tier" id="tier-2">
             <h3 class="heading-sm">2계층 · 해시 우선 공개, <span class="ko-keep">세 가지</span> 형태</h3>
-            <p class="body-sm">SHA-256을 먼저 공개하며 형태는 <span class="ko-keep">세 가지</span>입니다. (가) 컴파일본, 동결 소스 비공개: Core 24 v6.8과 Core 21 Rev 3은 .wasm으로 내보내고, 이 브라우저는 방금 해시를 확인한 바로 그 바이트만 실행합니다. C++20 엔진 소스는 공개하지 않습니다. (나) 브라우저 실행 묶음, 소스 공개: DomainRE v0.6.0은 순수 Python 엔진을 담은 engine.zip과 별도로 내려받는 Capstone WASM 명령어 디코더를 이 브라우저에서 Pyodide로 함께 실행합니다. 안의 Python 파일은 그대로 <span class="ko-keep">읽을 수 있고</span> 동결 해시와 일치하므로 이 소스는 비공개가 아닙니다. (다) 기록과 외부 링크만: GALENOS C11 커널은 검증 기록과 링크로 보여 주며 이 브라우저에서 실행하지 않습니다.</p>
+            <p class="body-sm">SHA-256을 먼저 공개하며 형태는 <span class="ko-keep">세 가지</span>입니다. (가) 컴파일본, 동결 소스 비공개: Core 24 v6.8과 Core 21 Rev 3은 .wasm으로 내보내고, 이 브라우저는 방금 해시를 확인한 바로 그 바이트만 실행합니다. C++20 엔진 소스는 공개하지 않습니다. (나) 브라우저 실행 묶음, 소스 공개: DomainRE v0.7.0은 순수 Python 엔진을 담은 engine.zip과 별도로 내려받는 Capstone WASM 명령어 디코더를 이 브라우저에서 Pyodide로 함께 실행합니다. 안의 Python 파일은 그대로 <span class="ko-keep">읽을 수 있고</span> 동결 해시와 일치하므로 이 소스는 비공개가 아닙니다. (다) 기록과 외부 링크만: GALENOS C11 커널은 검증 기록과 링크로 보여 주며 이 브라우저에서 실행하지 않습니다.</p>
           </article>
           <article class="case-tier" id="tier-3">
             <h3 class="heading-sm">3계층 · 0바이트 비공개</h3>
@@ -693,7 +693,7 @@
             <tr>
               <td data-label="자산·과제"><strong>DomainRE v0.6.0</strong><br>스트립 AArch64 ELF 함수 시작점·정확 경계 복원<br><code>2026-12-05 · Tier 2 (compiled bundle / public specs)</code></td>
               <td data-label="선봉인 비제작자 단판 실측">미개봉 홀드아웃 7개 프로젝트 112개 바이너리(eh_frame 유무 각 56): 시작점 F1 0.9963/0.9967, 정확 경계 F1 0.9941/0.9955. 공개 도구 5종(Ghidra 12.2·FunProbe·angr 10.0.8·rizin 0.9.1·objdump) 대비 전승(최소 마진 +0.0310, 95% 하한 +0.0155).</td>
-              <td data-label="범위 한계·선행 미달">IDA Pro 미실행(문헌 참고), 단일 macOS 호스트, GCC 13.3·Clang 18.1 범위 한정.</td>
+              <td data-label="범위 한계·선행 미달">2026-12-25 정정: .eh_frame 표를 그대로 옮긴 결과(표가 있는 조건에서 0.9988)가 비교에서 빠져 있었고 v0.6.0보다 높았습니다. v0.7.0에서 고쳤습니다. IDA Pro 미실행(문헌 참고), 단일 macOS 호스트, GCC 13.3·Clang 18.1 범위 한정.</td>
               <td data-label="공개 실록 해시"><code>seq 2544</code><br><code class="triage-hash" title="738c76018a031ca0eb977ec78262faf08644d6a57f2c956e9148ba72eff2b441">738c76018a031ca0…</code></td>
             </tr>
             <tr>

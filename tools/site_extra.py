@@ -560,8 +560,8 @@ def tiers_band(lang: str) -> str:
         ("tier-1", L("Tier 1 · open source", "1계층 · 소스 공개"),
          L("Verifiers and sealers, 100% source: the Vericull verifier in three runtimes (C11, Python, JavaScript), the independent Core 24 C11 KKT verifier, the four PQC tools, and the Sillok verification rules. Anyone can rebuild them and check our receipts without us.", "검증기와 봉인기는 소스를 모두 공개합니다: 세 실행 환경(C11·Python·JavaScript)의 Vericull 검증기, 독립 Core 24 C11 KKT 검증기, PQC 도구 4종, 실록 검증 규약. 누구나 다시 빌드해 우리 없이 영수증을 확인할 수 있습니다.")),
         ("tier-2", L("Tier 2 · hash first, three forms", "2계층 · 해시 우선 공개, 세 가지 형태"),
-         L("SHA-256 is published first, in three different forms. (a) Compiled binaries, frozen source closed: Core 24 v6.8 and Core 21 Rev 3 ship as .wasm, and this browser runs only the bytes whose hash it has just checked; their C++20 engine source is not published. (b) A browser-run bundle, source readable: DomainRE v0.6.0 ships its readable pure-Python engine in engine.zip alongside the separately loaded Capstone WASM disassembler, run here through Pyodide; the Python files inside engine.zip match the frozen hashes, so this source is not closed. (c) Records and external links only: the GALENOS C11 kernel is shown through its verification records and links; it does not run in this browser.",
-           "SHA-256을 먼저 공개하며 형태는 세 가지입니다. (가) 컴파일본, 동결 소스 비공개: Core 24 v6.8과 Core 21 Rev 3은 .wasm으로 내보내고, 이 브라우저는 방금 해시를 확인한 바로 그 바이트만 실행합니다. C++20 엔진 소스는 공개하지 않습니다. (나) 브라우저 실행 묶음, 소스 공개: DomainRE v0.6.0은 순수 Python 엔진을 담은 engine.zip과 별도로 내려받는 Capstone WASM 명령어 디코더를 이 브라우저에서 Pyodide로 함께 실행합니다. 안의 Python 파일은 그대로 읽을 수 있고 동결 해시와 일치하므로 이 소스는 비공개가 아닙니다. (다) 기록과 외부 링크만: GALENOS C11 커널은 검증 기록과 링크로 보여 주며 이 브라우저에서 실행하지 않습니다.")),
+         L("SHA-256 is published first, in three different forms. (a) Compiled binaries, frozen source closed: Core 24 v6.8 and Core 21 Rev 3 ship as .wasm, and this browser runs only the bytes whose hash it has just checked; their C++20 engine source is not published. (b) A browser-run bundle, source readable: DomainRE v0.7.0 ships its readable pure-Python engine in engine.zip alongside the separately loaded Capstone WASM disassembler, run here through Pyodide; the Python files inside engine.zip match the frozen hashes, so this source is not closed. (c) Records and external links only: the GALENOS C11 kernel is shown through its verification records and links; it does not run in this browser.",
+           "SHA-256을 먼저 공개하며 형태는 세 가지입니다. (가) 컴파일본, 동결 소스 비공개: Core 24 v6.8과 Core 21 Rev 3은 .wasm으로 내보내고, 이 브라우저는 방금 해시를 확인한 바로 그 바이트만 실행합니다. C++20 엔진 소스는 공개하지 않습니다. (나) 브라우저 실행 묶음, 소스 공개: DomainRE v0.7.0은 순수 Python 엔진을 담은 engine.zip과 별도로 내려받는 Capstone WASM 명령어 디코더를 이 브라우저에서 Pyodide로 함께 실행합니다. 안의 Python 파일은 그대로 읽을 수 있고 동결 해시와 일치하므로 이 소스는 비공개가 아닙니다. (다) 기록과 외부 링크만: GALENOS C11 커널은 검증 기록과 링크로 보여 주며 이 브라우저에서 실행하지 않습니다.")),
         ("tier-3", L("Tier 3 · zero bytes out", "3계층 · 0바이트 비공개"),
          L("Private source data and strategy never leave: 0 bytes are published. What is shown instead is the wall itself: the OS Seatbelt denial, HSM signing receipts over digests only, and BLOCK records when a gate refuses.", "비공개 원료와 전략은 0바이트도 공개하지 않습니다. 대신 차단 장치 자체를 공개합니다: 운영체제 Seatbelt 차단, 다이제스트만 서명한 HSM 영수증, 관문이 거부한 BLOCK 기록.")),
     ]
@@ -980,7 +980,7 @@ def domain_pages(lang: str):
     return [
         ("domainre", "/domainre/", L("Reader", "분석기"), L("Read a Mach-O arm64 or stripped ELF64 AArch64 program in this browser. The file does not leave it.", "Mach-O arm64·스트립된 ELF64 AArch64 프로그램을 브라우저 안에서 분석합니다. 파일은 브라우저 밖으로 전송되지 않습니다.")),
         ("domain-how", "/domainre/how/", L("How it reads", "분석 방법"), L("Four readers, the grades they give, the seal, and what runs in your browser.", "분석기 네 가지와 등급 체계, 봉인 방식, 브라우저 실행 환경을 설명합니다.")),
-        ("domain-record", "/domainre/record/", L("Measured record", "실측 기록"), L("How often each grade was right on programs the engine had never seen, and the ELF v0.6.0 held-out score against five public tools.", "엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지, 그리고 ELF v0.6.0 홀드아웃 점수를 공개 도구 5종과 비교한 기록입니다.")),
+        ("domain-record", "/domainre/record/", L("Measured record", "실측 기록"), L("How often each grade was right on programs the engine had never seen, the ELF score against public tools, and a correction to it.", "엔진이 처음 접한 프로그램에서 등급별 판정이 얼마나 자주 맞았는지, ELF 점수를 공개 도구와 비교한 기록과 그 정정 내용입니다.")),
         ("domain-limits", "/domainre/limits/", L("Scope and limits", "범위와 한계"), L("What it reads, what it leaves open, and what it does not do.", "분석 범위, 판정 유보 항목, 미지원 범위를 안내합니다.")),
     ]
 
@@ -1028,6 +1028,37 @@ def _rate(counted):
 
 
 ELF_RECORD = PUB / "domainre" / "evidence" / "elf-v06-record.json"
+ELF_RECORD_V07 = PUB / "domainre" / "evidence" / "elf-v07-record.json"
+
+
+def elf_v07_section(lang: str) -> str:
+    """v0.7.0 on programs that are open now, next to the reader the v0.6.0 comparison left out."""
+    L = pick(lang)
+    rec = json.loads(ELF_RECORD_V07.read_text(encoding="utf-8"))
+    scores, web = rec["scores"]["v06_comparison_programs"], rec["browser_vs_command_line"]
+    heads = (L("Reader", "분석기"), L("With .eh_frame: starts right / wrong / missed", ".eh_frame 있음: 시작 정답 / 오탐 / 누락"), L("With .eh_frame: start F1", ".eh_frame 있음: 시작 F1"),
+             L("With .eh_frame: exact bound F1", ".eh_frame 있음: 정확 경계 F1"), L("Without: start F1", ".eh_frame 없음: 시작 F1"), L("Without: exact bound F1", ".eh_frame 없음: 정확 경계 F1"))
+    names = (("domainre_v07", "<strong>DomainRE v0.7.0</strong>"), ("eh_frame_table", L("The .eh_frame table, repeated as it stands", ".eh_frame 표를 그대로 옮긴 결과")), ("domainre_v06", "DomainRE v0.6.0"))
+    def cell(label, value, numeric=True):
+        return f'<td data-label="{html.escape(label)}"{" class=\"num\"" if numeric else ""}>{value}</td>'
+    rows = []
+    for key, name in names:
+        w, n = scores[key]["with_eh_frame"], scores[key].get("no_eh_frame")
+        c = w["start"]
+        rows.append("            <tr>" + cell(heads[0], name, False) + cell(heads[1], f"{c['tp']:,} / {c['fp']} / {c['fn']}") + cell(heads[2], f"{c['f1']:.4f}") + cell(heads[3], f"{w['bound']['f1']:.4f}")
+                    + cell(heads[4], f"{n['start']['f1']:.4f}" if n else "—") + cell(heads[5], f"{n['bound']['f1']:.4f}" if n else "—") + "</tr>")
+    v7, v6, table = (scores[k]["with_eh_frame"]["start"]["f1"] for k in ("domainre_v07", "domainre_v06", "eh_frame_table"))
+    return f"""          <h2 class="heading dom-gap" id="vd-elf-v07">{L("ELF64 AArch64, v0.7.0: a correction", "ELF64 AArch64 v0.7.0: 정정 기록")}</h2>
+          <p class="body-sm mt-8">{L(f"Our v0.6.0 comparison left out the simplest reader: one that repeats the function starts and ends already written in a program's .eh_frame table. We ran it on 25 December 2026. Where the table is present it scores {table:.4f} on starts, and v0.6.0 scored {v6:.4f}. v0.6.0 used the table last and let weaker evidence overrule it. v0.7.0 reads the table first, leaves out entries that are only split-off pieces of a function, and lets only direct evidence, such as a call, overrule it. The engine on this site is v0.7.0.",
+             f"v0.6.0을 비교할 때 가장 단순한 분석기를 빠뜨렸습니다. 프로그램의 .eh_frame 표에 적힌 함수 시작과 끝을 그대로 옮기는 방법입니다. 2026년 12월 25일에 실행해 보니, 표가 있는 프로그램에서 시작 F1은 {table:.4f}로 v0.6.0의 {v6:.4f}보다 높았습니다. v0.6.0은 이 표를 마지막에만 참고했고, 더 약한 근거가 표를 이기도록 두었습니다. v0.7.0은 표를 먼저 읽고, 함수에서 떨어져 나온 조각만 가리키는 항목은 제외하며, 호출처럼 직접적인 근거가 있을 때만 표와 다르게 판단합니다. 이 사이트의 엔진은 v0.7.0입니다.")}</p>
+          <table class="dom-table" id="vd-elf-v07-table"><thead><tr>{"".join(f'<th scope="col">{h}</th>' for h in heads)}</tr></thead><tbody>
+{chr(10).join(rows)}
+          </tbody></table>
+          <p class="body-sm mt-8">{L("This is a regression check, not a held-out score. The 112 programs have been open since 4 December, and v0.7.0 was written after reading v0.6.0's errors on them. Without .eh_frame the two versions give the same score. A score on a benchmark published by other researchers comes next, and it will be posted here whatever it shows.",
+             "이 표는 수정 확인용이며 홀드아웃 점수가 아닙니다. 프로그램 112개는 12월 4일에 이미 열렸고, v0.7.0은 v0.6.0이 틀린 곳을 읽은 뒤에 만들었습니다. .eh_frame이 없는 조건에서는 두 버전의 점수가 같습니다. 다음 단계로 다른 연구자가 공개한 벤치마크에서 채점하고, 결과가 어떻든 여기에 싣겠습니다.")}</p>
+          <p class="body-sm mt-8">{L(f"The engine on this page and the command line gave the same starts and the same ends on {web['same_starts']} of {web['programs']} ELF programs, and the reports for {len(web['macho'])} Mach-O programs did not change. Evidence file: ",
+             f"이 페이지의 엔진과 명령줄 엔진은 ELF 프로그램 {web['programs']}개 중 {web['same_starts']}개에서 시작과 끝을 똑같이 찾았고, Mach-O 프로그램 {len(web['macho'])}개의 보고서는 이전과 같습니다. 근거 파일: ")}<a href="/domainre/evidence/elf-v07-record.json">/domainre/evidence/elf-v07-record.json</a>.</p>
+          <p class="body-sm mt-8">{L("Two notes on the v0.6.0 table below. Ghidra 12.2 has an open report that it no longer creates functions from .eh_frame entries (", "아래 v0.6.0 표를 읽을 때 참고할 점이 두 가지 있습니다. Ghidra 12.2에는 .eh_frame 항목으로 함수를 만들지 않게 됐다는 문제가 접수되어 있어(")}<a href="https://github.com/NationalSecurityAgency/ghidra/issues/9998">{L("issue 9998", "이슈 9998")}</a>{L("), so an earlier version should be compared as well. FunProbe's authors report a start F1 of 99.79 to 99.82 percent on their own AArch64 programs; the lower figure below is for ours.", ") 이전 버전과도 비교해야 합니다. FunProbe 저자들이 자신들의 AArch64 프로그램에서 보고한 시작 F1은 99.79~99.82%이며, 아래의 낮은 수치는 저희 프로그램에서 나온 값입니다.")}</p>"""
 
 
 def elf_record_sections(lang: str) -> str:
@@ -1072,7 +1103,7 @@ def elf_record_sections(lang: str) -> str:
           </tbody></table>
           <p class="body-sm mt-8">{L(f"Interval: {hold['interval']}. Every lower bound is above 0 (smallest {min(lows):+.4f}). ", f"구간: 프로젝트 7개를 묶음으로 한 대응 부트스트랩(B=10,000, 시드 20261204)의 95% 구간입니다. 모든 하한이 0을 웃돕니다(가장 작은 값 {min(lows):+.4f}). ")}{L(html.escape(hold['funprobe_note']), "FunProbe는 .eh_frame이 있는 56개 모두에서 멈췄습니다(AArch64 PAC CFI 명령 DW_CFA_AARCH64_negate_ra_state, 0x2d에서 B2R2 NotImplementedException). 그래서 이 조건의 F1은 0이고 그 구간은 정확도의 근거가 되지 않습니다. FunProbe는 시작 위치만 보고하므로 경계 점수가 없습니다.")} {L(html.escape(hold['not_compared']), "IDA Pro와는 비교하지 않았습니다: IDA Free는 AArch64를 지원하지 않고 상용 라이선스는 사거나 실행하지 않았습니다. 문헌에 보고된 값만 있으며 이 홀드아웃과 비교할 수 없습니다.")}</p>
 
-          <h2 class="heading dom-gap" id="vd-elf-browser">{L("The ELF engine in this browser against the command line", "이 브라우저의 ELF 엔진과 명령줄 엔진 대조")}</h2>
+          <h2 class="heading dom-gap" id="vd-elf-browser">{L("The v0.6.0 browser engine against the command line", "v0.6.0 브라우저 엔진과 명령줄 엔진 대조")}</h2>
           <table class="dom-table" id="vd-elf-browser-table"><thead><tr>{th(L("What was compared", "대조 항목"), L("This page (Capstone WebAssembly)", "이 페이지(Capstone WebAssembly)"), L("Command line (LLVM)", "명령줄(LLVM)"))}</tr></thead><tbody>
             <tr>{cell(L("What was compared", "대조 항목"), L(f"Function starts, {bvc['elf_binaries']} DEV ELF programs (TP / FP / FN, F1)", f"함수 시작, DEV ELF 프로그램 {bvc['elf_binaries']}개 (TP / FP / FN, F1)"), False)}{cell(L("This page (Capstone WebAssembly)", "이 페이지(Capstone WebAssembly)"), f"{mc['tp_s']:,} / {mc['fp_s']} / {mc['fn_s']} · {mc['start_f1']:.3f}")}{cell(L("Command line (LLVM)", "명령줄(LLVM)"), f"{ll['tp_s']:,} / {ll['fp_s']} / {ll['fn_s']} · {ll['start_f1']:.3f}")}</tr>
             <tr>{cell(L("What was compared", "대조 항목"), L("Exact start-and-end pairs, same programs", "정확한 시작·끝 주소 조합, 같은 프로그램"), False)}{cell(L("This page (Capstone WebAssembly)", "이 페이지(Capstone WebAssembly)"), f"{mc['tp_b']:,} / {mc['fp_b']} / {mc['fn_b']} · {mc['exact_bound_f1']:.3f}")}{cell(L("Command line (LLVM)", "명령줄(LLVM)"), f"{ll['tp_b']:,} / {ll['fp_b']} / {ll['fn_b']} · {ll['exact_bound_f1']:.3f}")}</tr>
@@ -1146,6 +1177,8 @@ def render_domain_doc(lang: str, page: str, head: str, nav: str, footer: str) ->
           <h2 class="heading dom-gap">{L("This page's engine against the command line", "이 페이지 엔진과 명령줄 엔진 대조")}</h2>
           <p class="body-sm mt-8" id="vd-record-path">{L(f"Measured {path['measured']} on development programs only. Of {_n(analysis['programs'])} programs with {_n(analysis['functions'])} functions, {_n(analysis['programs_with_every_statement_identical'])} gave statements identical down to the hash. The other: {html.escape(differ)}.", f"{path['measured']}에 개발용 프로그램만으로 측정했습니다. 함수 {_n(analysis['functions'])}개가 포함된 프로그램 {_n(analysis['programs'])}개 가운데 {_n(analysis['programs_with_every_statement_identical'])}개는 분석 결과가 해시까지 일치했습니다. 나머지: {html.escape(differ)}.")}</p>
           <p class="body-sm mt-8">{L(f"The decoder here is Capstone; the command line uses LLVM. On {len(real['programs'])} real programs, {_n(real['same_mnemonic_operands_and_branch_target'])} of {_n(real['words_read_by_either_decoder'])} instruction words read the same; {_n(real['read_only_by_llvm'])} was read by LLVM only.", f"이 페이지의 디코더는 Capstone이고 명령줄은 LLVM을 씁니다. 실제 프로그램 {len(real['programs'])}개에서 명령어 워드 {_n(real['words_read_by_either_decoder'])}개 중 {_n(real['same_mnemonic_operands_and_branch_target'])}개를 똑같이 읽었고, LLVM만 읽은 것은 {_n(real['read_only_by_llvm'])}개였습니다.")}</p>
+
+{elf_v07_section(lang)}
 
 {elf_record_sections(lang)}
 

@@ -79,7 +79,7 @@
             <ul class="site-menu-list">
               <li><a href="/domainre/"><strong>Reader</strong><span>Read a Mach-O arm64 or stripped ELF64 AArch64 program in this browser. The file does not leave it.</span></a></li>
               <li><a href="/domainre/how/"><strong>How it reads</strong><span>Four readers, the grades they give, the seal, and what runs in your browser.</span></a></li>
-              <li><a href="/domainre/record/"><strong>Measured record</strong><span>How often each grade was right on programs the engine had never seen, and the ELF v0.6.0 held-out score against five public tools.</span></a></li>
+              <li><a href="/domainre/record/"><strong>Measured record</strong><span>How often each grade was right on programs the engine had never seen, the ELF score against public tools, and a correction to it.</span></a></li>
               <li><a href="/domainre/limits/"><strong>Scope and limits</strong><span>What it reads, what it leaves open, and what it does not do.</span></a></li>
             </ul>
           </section>
@@ -143,7 +143,7 @@
           </article>
           <article class="case-tier" id="tier-2">
             <h3 class="heading-sm">Tier 2 · hash first, three forms</h3>
-            <p class="body-sm">SHA-256 is published first, in three different forms. (a) Compiled binaries, frozen source closed: Core 24 v6.8 and Core 21 Rev 3 ship as .wasm, and this browser runs only the bytes whose hash it has just checked; their C++20 engine source is not published. (b) A browser-run bundle, source readable: DomainRE v0.6.0 ships its readable pure-Python engine in engine.zip alongside the separately loaded Capstone WASM disassembler, run here through Pyodide; the Python files inside engine.zip match the frozen hashes, so this source is not closed. (c) Records and external links only: the GALENOS C11 kernel is shown through its verification records and links; it does not run in this browser.</p>
+            <p class="body-sm">SHA-256 is published first, in three different forms. (a) Compiled binaries, frozen source closed: Core 24 v6.8 and Core 21 Rev 3 ship as .wasm, and this browser runs only the bytes whose hash it has just checked; their C++20 engine source is not published. (b) A browser-run bundle, source readable: DomainRE v0.7.0 ships its readable pure-Python engine in engine.zip alongside the separately loaded Capstone WASM disassembler, run here through Pyodide; the Python files inside engine.zip match the frozen hashes, so this source is not closed. (c) Records and external links only: the GALENOS C11 kernel is shown through its verification records and links; it does not run in this browser.</p>
           </article>
           <article class="case-tier" id="tier-3">
             <h3 class="heading-sm">Tier 3 · zero bytes out</h3>
@@ -692,7 +692,7 @@
             <tr>
               <td data-label="Asset & scope"><strong>DomainRE v0.6.0</strong><br>Stripped AArch64 ELF function start and exact boundary recovery<br><code>2026-12-05 · Tier 2 (compiled bundle / public specs)</code></td>
               <td data-label="Pre-locked non-author result">Unseen holdout (7 projects, 112 binaries: 56 with_eh_frame, 56 no_eh_frame): Start F1 0.9963/0.9967, Exact Boundary F1 0.9941/0.9955; beat 5 open tools (Ghidra 12.2, FunProbe, angr 10.0.8, rizin 0.9.1, objdump), narrowest 95% CI lower bound +0.0155 (delta +0.0310 vs FunProbe no_eh_frame).</td>
-              <td data-label="Scope limits & prior misses">IDA Pro not executed (literature reference only); single macOS arm64 host; GCC 13.3 / Clang 18.1.</td>
+              <td data-label="Scope limits & prior misses">Correction 2026-12-25: the comparison left out a plain reading of the .eh_frame table, which scores 0.9988 where that table is present, above v0.6.0; v0.7.0 fixes this. IDA Pro not executed (literature reference only); single macOS arm64 host; GCC 13.3 / Clang 18.1.</td>
               <td data-label="Public Sillok hash"><code>seq 2544</code><br><code class="triage-hash" title="738c76018a031ca0eb977ec78262faf08644d6a57f2c956e9148ba72eff2b441">738c76018a031ca0…</code></td>
             </tr>
             <tr>

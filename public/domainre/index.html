@@ -79,7 +79,7 @@
             <ul class="site-menu-list">
               <li><a href="/domainre/" aria-current="page"><strong>Reader</strong><span>Read a Mach-O arm64 or stripped ELF64 AArch64 program in this browser. The file does not leave it.</span></a></li>
               <li><a href="/domainre/how/"><strong>How it reads</strong><span>Four readers, the grades they give, the seal, and what runs in your browser.</span></a></li>
-              <li><a href="/domainre/record/"><strong>Measured record</strong><span>How often each grade was right on programs the engine had never seen, and the ELF v0.6.0 held-out score against five public tools.</span></a></li>
+              <li><a href="/domainre/record/"><strong>Measured record</strong><span>How often each grade was right on programs the engine had never seen, the ELF score against public tools, and a correction to it.</span></a></li>
               <li><a href="/domainre/limits/"><strong>Scope and limits</strong><span>What it reads, what it leaves open, and what it does not do.</span></a></li>
             </ul>
           </section>
@@ -197,7 +197,7 @@
           </details>
           <h2 class="heading-sm dom-gap" id="vd-scope-title">What it does, and what it does not</h2>
           <ul class="dom-list" id="vd-scope">
-          <li>Reads Mach-O arm64 files, thin or universal, and stripped little-endian ELF64 AArch64 files with a .text section (flow engine 0.6.0 for ELF).</li>
+          <li>Reads Mach-O arm64 files, thin or universal, and stripped little-endian ELF64 AArch64 files with a .text section (flow engine 0.7.0 for ELF).</li>
           <li>States function starts, calls between functions, jump tables, and what it could not explain.</li>
           <li>Does not decompile, does not say what a function is for, and does not read PE files, 32-bit ELF or x86_64 code.</li>
           <li>For ELF files the grade table shows “not measured”: the grade records were calibrated on Mach-O. The ELF record is a separate held-out score of function starts and bounds on the Measured record page.</li>

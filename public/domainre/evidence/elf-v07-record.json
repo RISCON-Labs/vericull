@@ -1,0 +1,247 @@
+{
+ "schema": "vericull.domainre-elf-v07-record.v1",
+ "engine": {
+  "name": "DomainRE",
+  "version": "0.7.0",
+  "format": "ELF64 little-endian AArch64",
+  "bundle_zip_sha256": "df2fce514317ebb7fe6908dc177703547bf137b3411ae6de1a37553a2d11789f",
+  "files_sha256_list_sha256": "3fb72bf25b81135522c01af2e9fd1043d337fb66212fa1d389b6eb9033c971d7"
+ },
+ "date": "2026-12-25",
+ "status": "Regression check on programs that are open now. Not a held-out result: the 112 programs of the v0.6.0 comparison were opened on 2026-12-04, and v0.7.0 was written after their errors were read.",
+ "correction": "The v0.6.0 comparison published earlier left out the simplest reader, one that repeats the starts and ends in the .eh_frame table. Where that table is present it scores higher than v0.6.0 did.",
+ "scores": {
+  "development": {
+   "domainre_v07": {
+    "no_eh_frame": {
+     "programs": 56,
+     "start": {
+      "tp": 24445,
+      "fp": 1,
+      "fn": 11,
+      "f1": 0.999755
+     },
+     "bound": {
+      "tp": 24212,
+      "fp": 10,
+      "fn": 20,
+      "f1": 0.999381
+     }
+    },
+    "with_eh_frame": {
+     "programs": 56,
+     "start": {
+      "tp": 24460,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0
+     },
+     "bound": {
+      "tp": 24236,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0
+     }
+    }
+   },
+   "domainre_v06": {
+    "no_eh_frame": {
+     "programs": 56,
+     "start": {
+      "tp": 24445,
+      "fp": 1,
+      "fn": 11,
+      "f1": 0.999755
+     },
+     "bound": {
+      "tp": 24212,
+      "fp": 10,
+      "fn": 20,
+      "f1": 0.999381
+     }
+    },
+    "with_eh_frame": {
+     "programs": 56,
+     "start": {
+      "tp": 24459,
+      "fp": 1,
+      "fn": 1,
+      "f1": 0.999959
+     },
+     "bound": {
+      "tp": 24233,
+      "fp": 3,
+      "fn": 3,
+      "f1": 0.999876
+     }
+    }
+   },
+   "eh_frame_table": {
+    "with_eh_frame": {
+     "programs": 56,
+     "start": {
+      "tp": 24404,
+      "fp": 0,
+      "fn": 56,
+      "f1": 0.998854
+     },
+     "bound": {
+      "tp": 24180,
+      "fp": 0,
+      "fn": 56,
+      "f1": 0.998843
+     }
+    }
+   }
+  },
+  "v06_comparison_programs": {
+   "domainre_v07": {
+    "no_eh_frame": {
+     "programs": 56,
+     "start": {
+      "tp": 23604,
+      "fp": 91,
+      "fn": 64,
+      "f1": 0.996727
+     },
+     "bound": {
+      "tp": 23353,
+      "fp": 118,
+      "fn": 91,
+      "f1": 0.995545
+     }
+    },
+    "with_eh_frame": {
+     "programs": 56,
+     "start": {
+      "tp": 23870,
+      "fp": 0,
+      "fn": 1,
+      "f1": 0.999979
+     },
+     "bound": {
+      "tp": 23643,
+      "fp": 3,
+      "fn": 4,
+      "f1": 0.999852
+     }
+    }
+   },
+   "domainre_v06": {
+    "no_eh_frame": {
+     "programs": 56,
+     "start": {
+      "tp": 23604,
+      "fp": 91,
+      "fn": 64,
+      "f1": 0.996727
+     },
+     "bound": {
+      "tp": 23353,
+      "fp": 118,
+      "fn": 91,
+      "f1": 0.995545
+     }
+    },
+    "with_eh_frame": {
+     "programs": 56,
+     "start": {
+      "tp": 23810,
+      "fp": 115,
+      "fn": 61,
+      "f1": 0.996318
+     },
+     "bound": {
+      "tp": 23535,
+      "fp": 166,
+      "fn": 112,
+      "f1": 0.994129
+     }
+    }
+   },
+   "eh_frame_table": {
+    "with_eh_frame": {
+     "programs": 56,
+     "start": {
+      "tp": 23814,
+      "fp": 0,
+      "fn": 57,
+      "f1": 0.998805
+     },
+     "bound": {
+      "tp": 23590,
+      "fp": 0,
+      "fn": 57,
+      "f1": 0.998793
+     }
+    }
+   }
+  }
+ },
+ "browser_vs_command_line": {
+  "engine_zip_sha256": "df2fce514317ebb7fe6908dc177703547bf137b3411ae6de1a37553a2d11789f",
+  "programs": 44,
+  "same_starts": 44,
+  "same_bounds": 44,
+  "macho": [
+   {
+    "binary": "codec_lz_huff-arm64-O2-stripped.macho",
+    "same_full_report": true
+   },
+   {
+    "binary": "crypto_hashes-arm64-O2-stripped.macho",
+    "same_full_report": true
+   },
+   {
+    "binary": "graph_algos-arm64-O2-stripped.macho",
+    "same_full_report": true
+   }
+  ],
+  "micro": {
+   "dev": {
+    "capstone": {
+     "tp_s": 2014,
+     "fp_s": 0,
+     "fn_s": 0,
+     "tp_b": 1950,
+     "fp_b": 0,
+     "fn_b": 0,
+     "start_f1": 1.0,
+     "exact_bound_f1": 1.0
+    },
+    "llvm": {
+     "tp_s": 2014,
+     "fp_s": 0,
+     "fn_s": 0,
+     "tp_b": 1950,
+     "fp_b": 0,
+     "fn_b": 0,
+     "start_f1": 1.0,
+     "exact_bound_f1": 1.0
+    }
+   },
+   "holdout": {
+    "capstone": {
+     "tp_s": 9162,
+     "fp_s": 21,
+     "fn_s": 20,
+     "tp_b": 9042,
+     "fp_b": 29,
+     "fn_b": 28,
+     "start_f1": 0.9977674925129322,
+     "exact_bound_f1": 0.9968579460889697
+    },
+    "llvm": {
+     "tp_s": 9162,
+     "fp_s": 21,
+     "fn_s": 20,
+     "tp_b": 9042,
+     "fp_b": 29,
+     "fn_b": 28,
+     "start_f1": 0.9977674925129322,
+     "exact_bound_f1": 0.9968579460889697
+    }
+   }
+  }
+ }
+}
