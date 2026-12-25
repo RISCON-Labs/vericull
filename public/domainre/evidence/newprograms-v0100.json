@@ -1,0 +1,1602 @@
+{
+ "schema": "vericull.domainre-new-programs.v1",
+ "date": "2026-12-25",
+ "engines": {
+  "0.8.0": {
+   "bundle_zip_sha256": "245f9068f0fda7037e4002f26bd24a544a42cd3b5c5f4a1bdd83d2c33a4fa559"
+  },
+  "0.10.0": {
+   "bundle_zip_sha256": "f87918d372e40032bf2a95b6360b12b8a91abc9bb7a761ac2c7b88e747c1d373"
+  }
+ },
+ "status": {
+  "debian_v0.8.0": "First score. The programs, the answer key and the scoring rule were fixed, with their hashes recorded, before v0.8.0 ran on them.",
+  "talos_v0.8.0": "First score.",
+  "talos_v0.9.0_candidate": "First score of a version written after the errors on the Debian programs were read, and fixed, with its hash recorded, before any score on the Talos programs was seen. It was not published as an engine.",
+  "debian_and_talos_v0.10.0": "Scores after improvement. v0.10.0 was written after the errors of both earlier versions on these programs were read.",
+  "not_yet": "We drew these programs ourselves. A first score of v0.10.0 needs programs drawn by someone else."
+ },
+ "material": {
+  "debian": {
+   "what": "Debian 13 arm64. 300 source packages drawn at random with the seed 20261225, one binary package of each, at most two programs of each package.",
+   "list": "/domainre/evidence/newprograms/packages.json",
+   "packages": 300,
+   "counted": "C and C++ programs. The Go programs among them were set aside by the rule before any score was seen and are listed in debian_go_programs.",
+   "answer_key": "function symbols in .text of the debug packages that Debian builds for the same files, without .cold parts"
+  },
+  "talos": {
+   "what": "Cisco Talos Dataset-1, arm64: clamav, curl, nmap, unrar and z3, built with several GCC and Clang versions at several optimization levels.",
+   "url": "https://github.com/Cisco-Talos/binary_function_similarity",
+   "sha256": "f45edac9a7414c3bef77b271bcba083656e148d08d2da8ed5d667d887af35e46",
+   "answer_key": "function symbols in .text of the same files, without .cold parts",
+   "left_out": "openssl and zlib, because DomainRE has been measured on them before"
+  },
+  "conditions": {
+   "as_shipped": "symbols and debug data removed",
+   "unwind_table_removed": "symbols, debug data, .eh_frame and .eh_frame_hdr removed"
+  }
+ },
+ "rule": {
+  "end": "the last byte before the next start, the same for every reader, compared with start plus symbol size",
+  "limit_seconds_per_program": 600,
+  "no_answer": "counted as all functions missed",
+  "ci95": "source packages (Debian) or programs (Talos) drawn again 10,000 times",
+  "one_hour": "The rule fixed before the test gives every reader ten minutes per program. In the sheet named one_hour, the programs that Ghidra did not finish in ten minutes ran again with one hour."
+ },
+ "debian": {
+  "as_shipped": {
+   "programs": 373,
+   "units": 289,
+   "functions": 241398,
+   "functions_with_a_stated_size": 239862,
+   "scores": {
+    "v0.10.0": {
+     "programs_without_an_answer": 0,
+     "names": [],
+     "start": {
+      "tp": 241392,
+      "fp": 12,
+      "fn": 6,
+      "f1": 99.9963,
+      "ci95": [
+       99.9918,
+       99.9993
+      ]
+     },
+     "end": {
+      "tp": 239815,
+      "fp": 53,
+      "fn": 47,
+      "f1": 99.9792,
+      "ci95": [
+       99.9689,
+       99.9865
+      ]
+     }
+    },
+    "v0.8.0": {
+     "programs_without_an_answer": 0,
+     "names": [],
+     "start": {
+      "tp": 241392,
+      "fp": 12,
+      "fn": 6,
+      "f1": 99.9963,
+      "ci95": [
+       99.9918,
+       99.9993
+      ]
+     },
+     "end": {
+      "tp": 239815,
+      "fp": 53,
+      "fn": 47,
+      "f1": 99.9792,
+      "ci95": [
+       99.9689,
+       99.9865
+      ]
+     }
+    },
+    "eh_frame_table": {
+     "programs_without_an_answer": 0,
+     "names": [],
+     "start": {
+      "tp": 238953,
+      "fp": 8,
+      "fn": 2445,
+      "f1": 99.4893,
+      "ci95": [
+       98.4906,
+       99.896
+      ]
+     },
+     "end": {
+      "tp": 237465,
+      "fp": 8,
+      "fn": 2397,
+      "f1": 99.4962,
+      "ci95": [
+       98.5,
+       99.899
+      ]
+     }
+    }
+   }
+  },
+  "unwind_table_removed": {
+   "programs": 373,
+   "units": 289,
+   "functions": 241398,
+   "functions_with_a_stated_size": 239862,
+   "scores": {
+    "v0.10.0": {
+     "programs_without_an_answer": 0,
+     "names": [],
+     "start": {
+      "tp": 241386,
+      "fp": 24,
+      "fn": 12,
+      "f1": 99.9925,
+      "ci95": [
+       99.9869,
+       99.9972
+      ]
+     },
+     "end": {
+      "tp": 239764,
+      "fp": 94,
+      "fn": 98,
+      "f1": 99.96,
+      "ci95": [
+       99.9435,
+       99.973
+      ]
+     }
+    },
+    "v0.8.0": {
+     "programs_without_an_answer": 0,
+     "names": [],
+     "start": {
+      "tp": 241389,
+      "fp": 30079,
+      "fn": 9,
+      "f1": 94.1334,
+      "ci95": [
+       90.2743,
+       96.6884
+      ]
+     },
+     "end": {
+      "tp": 224603,
+      "fp": 45320,
+      "fn": 15259,
+      "f1": 88.1168,
+      "ci95": [
+       80.4398,
+       93.2065
+      ]
+     }
+    }
+   }
+  }
+ },
+ "talos": {
+  "as_shipped": {
+   "programs": 330,
+   "units": 12,
+   "functions": 3291630,
+   "functions_with_a_stated_size": 3289997,
+   "scores": {
+    "v0.10.0": {
+     "programs_without_an_answer": 0,
+     "names": [],
+     "start": {
+      "tp": 3290083,
+      "fp": 1069,
+      "fn": 1547,
+      "f1": 99.9603,
+      "ci95": [
+       99.9112,
+       99.972
+      ]
+     },
+     "end": {
+      "tp": 3286101,
+      "fp": 3421,
+      "fn": 3896,
+      "f1": 99.8888,
+      "ci95": [
+       99.7377,
+       99.929
+      ]
+     }
+    },
+    "v0.8.0": {
+     "programs_without_an_answer": 0,
+     "names": [],
+     "start": {
+      "tp": 3280638,
+      "fp": 60682,
+      "fn": 10992,
+      "f1": 98.9194,
+      "ci95": [
+       95.1036,
+       99.7739
+      ]
+     },
+     "end": {
+      "tp": 3267502,
+      "fp": 71088,
+      "fn": 22495,
+      "f1": 98.5882,
+      "ci95": [
+       93.8203,
+       99.68
+      ]
+     }
+    },
+    "v0.9.0_candidate": {
+     "programs_without_an_answer": 0,
+     "names": [],
+     "start": {
+      "tp": 3280638,
+      "fp": 60675,
+      "fn": 10992,
+      "f1": 98.9195,
+      "ci95": [
+       95.1036,
+       99.774
+      ]
+     },
+     "end": {
+      "tp": 3267504,
+      "fp": 71079,
+      "fn": 22493,
+      "f1": 98.5884,
+      "ci95": [
+       93.8203,
+       99.6802
+      ]
+     }
+    }
+   }
+  },
+  "unwind_table_removed": {
+   "programs": 330,
+   "units": 12,
+   "functions": 3291630,
+   "functions_with_a_stated_size": 3289997,
+   "scores": {
+    "v0.10.0": {
+     "programs_without_an_answer": 0,
+     "names": [],
+     "start": {
+      "tp": 3281987,
+      "fp": 3523,
+      "fn": 9643,
+      "f1": 99.7998,
+      "ci95": [
+       99.7649,
+       99.9345
+      ]
+     },
+     "end": {
+      "tp": 3268756,
+      "fp": 14720,
+      "fn": 21241,
+      "f1": 99.4529,
+      "ci95": [
+       99.3712,
+       99.7497
+      ]
+     }
+    },
+    "v0.8.0": {
+     "programs_without_an_answer": 0,
+     "names": [],
+     "start": {
+      "tp": 3265569,
+      "fp": 725433,
+      "fn": 26061,
+      "f1": 89.681,
+      "ci95": [
+       88.1605,
+       95.9947
+      ]
+     },
+     "end": {
+      "tp": 2879240,
+      "fp": 1108944,
+      "fn": 410757,
+      "f1": 79.1198,
+      "ci95": [
+       75.3375,
+       94.1625
+      ]
+     }
+    },
+    "v0.9.0_candidate": {
+     "programs_without_an_answer": 0,
+     "names": [],
+     "start": {
+      "tp": 3238378,
+      "fp": 170533,
+      "fn": 53252,
+      "f1": 96.6602,
+      "ci95": [
+       94.4594,
+       97.6185
+      ]
+     },
+     "end": {
+      "tp": 3155568,
+      "fp": 248975,
+      "fn": 134429,
+      "f1": 94.2729,
+      "ci95": [
+       93.2764,
+       96.8734
+      ]
+     }
+    }
+   }
+  }
+ },
+ "debian_one_program_of_150_packages": {
+  "as_shipped": {
+   "programs": 150,
+   "units": 150,
+   "functions": 131611,
+   "functions_with_a_stated_size": 130995,
+   "scores": {
+    "v0.10.0": {
+     "programs_without_an_answer": 0,
+     "names": [],
+     "start": {
+      "tp": 131609,
+      "fp": 4,
+      "fn": 2,
+      "f1": 99.9977,
+      "ci95": [
+       99.9944,
+       99.9996
+      ],
+      "median_f1_of_a_program": 100.0
+     },
+     "end": {
+      "tp": 130977,
+      "fp": 20,
+      "fn": 18,
+      "f1": 99.9855,
+      "ci95": [
+       99.9708,
+       99.9935
+      ]
+     }
+    },
+    "ghidra_12.0.4": {
+     "programs_without_an_answer": 1,
+     "names": [
+      "mednafen__mednafen"
+     ],
+     "start": {
+      "tp": 109799,
+      "fp": 237,
+      "fn": 21812,
+      "f1": 90.8755,
+      "ci95": [
+       72.4854,
+       99.9474
+      ],
+      "v0.10.0_lead_ci95": [
+       0.0505,
+       27.5143
+      ],
+      "median_f1_of_a_program": 100.0
+     },
+     "end": {
+      "tp": 95499,
+      "fp": 13928,
+      "fn": 35496,
+      "f1": 79.4428,
+      "ci95": [
+       63.4962,
+       90.0294
+      ],
+      "v0.10.0_lead_ci95": [
+       9.9534,
+       36.4995
+      ]
+     }
+    },
+    "rizin_0.9.1": {
+     "programs_without_an_answer": 1,
+     "names": [
+      "gogglesmm__gogglesmm"
+     ],
+     "start": {
+      "tp": 55112,
+      "fp": 46026,
+      "fn": 76499,
+      "f1": 47.3575,
+      "ci95": [
+       36.4016,
+       60.8648
+      ],
+      "v0.10.0_lead_ci95": [
+       39.1347,
+       63.6056
+      ],
+      "median_f1_of_a_program": 61.5385
+     },
+     "end": {
+      "tp": 34129,
+      "fp": 63926,
+      "fn": 96866,
+      "f1": 29.8005,
+      "ci95": [
+       22.0681,
+       39.8161
+      ],
+      "v0.10.0_lead_ci95": [
+       60.1714,
+       77.9259
+      ]
+     }
+    },
+    "ddisasm_1.9.5": {
+     "programs_without_an_answer": 2,
+     "names": [
+      "goo__g2c",
+      "mednafen__mednafen"
+     ],
+     "start": {
+      "tp": 99420,
+      "fp": 32632,
+      "fn": 32191,
+      "f1": 75.4144,
+      "ci95": [
+       60.855,
+       84.8932
+      ],
+      "v0.10.0_lead_ci95": [
+       15.1088,
+       39.1537
+      ],
+      "median_f1_of_a_program": 96.2581
+     },
+     "end": {
+      "tp": 75664,
+      "fp": 55780,
+      "fn": 55331,
+      "f1": 57.6622,
+      "ci95": [
+       46.1506,
+       67.0319
+      ],
+      "v0.10.0_lead_ci95": [
+       32.9523,
+       53.8677
+      ]
+     }
+    },
+    "angr_10.0.10": {
+     "programs_without_an_answer": 0,
+     "names": [],
+     "start": {
+      "tp": 131236,
+      "fp": 79830,
+      "fn": 375,
+      "f1": 76.5946,
+      "ci95": [
+       71.4039,
+       81.819
+      ],
+      "v0.10.0_lead_ci95": [
+       18.1796,
+       28.5936
+      ],
+      "median_f1_of_a_program": 98.6108
+     },
+     "end": {
+      "tp": 115055,
+      "fp": 95396,
+      "fn": 15940,
+      "f1": 67.3928,
+      "ci95": [
+       60.7677,
+       74.0979
+      ],
+      "v0.10.0_lead_ci95": [
+       25.8931,
+       39.2245
+      ]
+     }
+    },
+    "eh_frame_table": {
+     "programs_without_an_answer": 0,
+     "names": [],
+     "start": {
+      "tp": 129493,
+      "fp": 0,
+      "fn": 2118,
+      "f1": 99.1888,
+      "ci95": [
+       97.1288,
+       99.9204
+      ],
+      "v0.10.0_lead_ci95": [
+       0.0778,
+       2.8747
+      ],
+      "median_f1_of_a_program": 99.3912
+     },
+     "end": {
+      "tp": 128897,
+      "fp": 0,
+      "fn": 2098,
+      "f1": 99.1927,
+      "ci95": [
+       97.143,
+       99.9201
+      ],
+      "v0.10.0_lead_ci95": [
+       0.0688,
+       2.8472
+      ]
+     }
+    }
+   },
+   "share_of_redrawn_tests_in_which_v0.10.0_leads_every_reader": {
+    "share": 1.0,
+    "tests": 400,
+    "source_packages_per_test": 150
+   }
+  },
+  "unwind_table_removed": {
+   "programs": 150,
+   "units": 150,
+   "functions": 131611,
+   "functions_with_a_stated_size": 130995,
+   "scores": {
+    "v0.10.0": {
+     "programs_without_an_answer": 0,
+     "names": [],
+     "start": {
+      "tp": 131602,
+      "fp": 11,
+      "fn": 9,
+      "f1": 99.9924,
+      "ci95": [
+       99.9864,
+       99.998
+      ],
+      "median_f1_of_a_program": 100.0
+     },
+     "end": {
+      "tp": 130938,
+      "fp": 43,
+      "fn": 57,
+      "f1": 99.9618,
+      "ci95": [
+       99.9355,
+       99.9808
+      ]
+     }
+    },
+    "ghidra_12.0.4": {
+     "programs_without_an_answer": 1,
+     "names": [
+      "mednafen__mednafen"
+     ],
+     "start": {
+      "tp": 89647,
+      "fp": 1367,
+      "fn": 41964,
+      "f1": 80.5363,
+      "ci95": [
+       63.2849,
+       92.9659
+      ],
+      "v0.10.0_lead_ci95": [
+       7.0291,
+       36.7215
+      ],
+      "median_f1_of_a_program": 93.3333
+     },
+     "end": {
+      "tp": 76415,
+      "fp": 13899,
+      "fn": 54580,
+      "f1": 69.0573,
+      "ci95": [
+       53.9586,
+       81.8004
+      ],
+      "v0.10.0_lead_ci95": [
+       18.1703,
+       46.0106
+      ]
+     }
+    },
+    "rizin_0.9.1": {
+     "programs_without_an_answer": 0,
+     "names": [],
+     "start": {
+      "tp": 61693,
+      "fp": 49764,
+      "fn": 69918,
+      "f1": 50.7619,
+      "ci95": [
+       39.9876,
+       63.1989
+      ],
+      "v0.10.0_lead_ci95": [
+       36.7987,
+       60.0049
+      ],
+      "median_f1_of_a_program": 61.5385
+     },
+     "end": {
+      "tp": 38404,
+      "fp": 69872,
+      "fn": 92591,
+      "f1": 32.1008,
+      "ci95": [
+       24.3201,
+       41.5572
+      ],
+      "v0.10.0_lead_ci95": [
+       58.4097,
+       75.6588
+      ]
+     }
+    },
+    "ddisasm_1.9.5": {
+     "programs_without_an_answer": 2,
+     "names": [
+      "goo__g2c",
+      "mednafen__mednafen"
+     ],
+     "start": {
+      "tp": 99420,
+      "fp": 32632,
+      "fn": 32191,
+      "f1": 75.4144,
+      "ci95": [
+       60.855,
+       84.8932
+      ],
+      "v0.10.0_lead_ci95": [
+       15.1069,
+       39.1443
+      ],
+      "median_f1_of_a_program": 96.2581
+     },
+     "end": {
+      "tp": 75666,
+      "fp": 55778,
+      "fn": 55329,
+      "f1": 57.6637,
+      "ci95": [
+       46.1528,
+       67.0377
+      ],
+      "v0.10.0_lead_ci95": [
+       32.9351,
+       53.8235
+      ]
+     }
+    },
+    "angr_10.0.10": {
+     "programs_without_an_answer": 0,
+     "names": [],
+     "start": {
+      "tp": 100894,
+      "fp": 108184,
+      "fn": 30717,
+      "f1": 59.2294,
+      "ci95": [
+       50.3784,
+       68.031
+      ],
+      "v0.10.0_lead_ci95": [
+       31.9643,
+       49.618
+      ],
+      "median_f1_of_a_program": 76.7316
+     },
+     "end": {
+      "tp": 87046,
+      "fp": 121565,
+      "fn": 43949,
+      "f1": 51.2629,
+      "ci95": [
+       41.9066,
+       60.1089
+      ],
+      "v0.10.0_lead_ci95": [
+       39.8577,
+       58.0784
+      ]
+     }
+    },
+    "funprobe": {
+     "programs_without_an_answer": 1,
+     "names": [
+      "r-cran-webgestaltr__WebGestaltR.so"
+     ],
+     "start": {
+      "tp": 121644,
+      "fp": 11123,
+      "fn": 9967,
+      "f1": 92.0228,
+      "ci95": [
+       89.7877,
+       94.2851
+      ],
+      "v0.10.0_lead_ci95": [
+       5.7118,
+       10.2025
+      ],
+      "median_f1_of_a_program": 95.7991
+     }
+    }
+   },
+   "share_of_redrawn_tests_in_which_v0.10.0_leads_every_reader": {
+    "share": 1.0,
+    "tests": 400,
+    "source_packages_per_test": 150
+   }
+  }
+ },
+ "debian_go_programs": {
+  "as_shipped": {
+   "programs": 14,
+   "units": 11,
+   "functions": 119920,
+   "functions_with_a_stated_size": 119866,
+   "scores": {
+    "v0.8.0": {
+     "programs_without_an_answer": 0,
+     "names": [],
+     "start": {
+      "tp": 119744,
+      "fp": 1172,
+      "fn": 176,
+      "f1": 99.4403,
+      "ci95": [
+       99.1337,
+       99.5991
+      ]
+     },
+     "end": {
+      "tp": 29659,
+      "fp": 91216,
+      "fn": 90207,
+      "f1": 24.6398,
+      "ci95": [
+       24.4292,
+       24.8846
+      ]
+     }
+    },
+    "eh_frame_table": {
+     "programs_without_an_answer": 0,
+     "names": [],
+     "start": {
+      "tp": 593,
+      "fp": 10,
+      "fn": 119327,
+      "f1": 0.984,
+      "ci95": [
+       0.6139,
+       1.6016
+      ],
+      "v0.10.0_lead_ci95": [
+       97.6248,
+       98.9416
+      ]
+     },
+     "end": {
+      "tp": 553,
+      "fp": 10,
+      "fn": 119313,
+      "f1": 0.9184,
+      "ci95": [
+       0.5648,
+       1.5136
+      ],
+      "v0.10.0_lead_ci95": [
+       23.2578,
+       24.0176
+      ]
+     }
+    }
+   }
+  },
+  "unwind_table_removed": {
+   "programs": 14,
+   "units": 11,
+   "functions": 119920,
+   "functions_with_a_stated_size": 119866,
+   "scores": {
+    "v0.8.0": {
+     "programs_without_an_answer": 0,
+     "names": [],
+     "start": {
+      "tp": 119744,
+      "fp": 1181,
+      "fn": 176,
+      "f1": 99.4366,
+      "ci95": [
+       99.1298,
+       99.5958
+      ]
+     },
+     "end": {
+      "tp": 29650,
+      "fp": 91234,
+      "fn": 90216,
+      "f1": 24.6314,
+      "ci95": [
+       24.4212,
+       24.8751
+      ]
+     }
+    }
+   }
+  }
+ },
+ "own_programs_224": {
+  "development": {
+   "domainre_v10": {
+    "no_eh_frame": {
+     "programs": 56,
+     "start": {
+      "tp": 24445,
+      "fp": 0,
+      "fn": 11,
+      "f1": 0.999775
+     },
+     "bound": {
+      "tp": 24213,
+      "fp": 8,
+      "fn": 19,
+      "f1": 0.999443
+     }
+    },
+    "with_eh_frame": {
+     "programs": 56,
+     "start": {
+      "tp": 24460,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0
+     },
+     "bound": {
+      "tp": 24236,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0
+     }
+    }
+   },
+   "domainre_v08": {
+    "no_eh_frame": {
+     "programs": 56,
+     "start": {
+      "tp": 24445,
+      "fp": 1,
+      "fn": 11,
+      "f1": 0.999755
+     },
+     "bound": {
+      "tp": 24212,
+      "fp": 10,
+      "fn": 20,
+      "f1": 0.999381
+     }
+    },
+    "with_eh_frame": {
+     "programs": 56,
+     "start": {
+      "tp": 24460,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0
+     },
+     "bound": {
+      "tp": 24236,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0
+     }
+    }
+   },
+   "eh_frame_table": {
+    "with_eh_frame": {
+     "programs": 56,
+     "start": {
+      "tp": 24404,
+      "fp": 0,
+      "fn": 56,
+      "f1": 0.998854
+     },
+     "bound": {
+      "tp": 24180,
+      "fp": 0,
+      "fn": 56,
+      "f1": 0.998843
+     }
+    }
+   }
+  },
+  "v06_comparison_programs": {
+   "domainre_v10": {
+    "no_eh_frame": {
+     "programs": 56,
+     "start": {
+      "tp": 23665,
+      "fp": 20,
+      "fn": 3,
+      "f1": 0.999514
+     },
+     "bound": {
+      "tp": 23423,
+      "fp": 38,
+      "fn": 21,
+      "f1": 0.998742
+     }
+    },
+    "with_eh_frame": {
+     "programs": 56,
+     "start": {
+      "tp": 23871,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0
+     },
+     "bound": {
+      "tp": 23644,
+      "fp": 3,
+      "fn": 3,
+      "f1": 0.999873
+     }
+    }
+   },
+   "domainre_v08": {
+    "no_eh_frame": {
+     "programs": 56,
+     "start": {
+      "tp": 23665,
+      "fp": 20,
+      "fn": 3,
+      "f1": 0.999514
+     },
+     "bound": {
+      "tp": 23423,
+      "fp": 38,
+      "fn": 21,
+      "f1": 0.998742
+     }
+    },
+    "with_eh_frame": {
+     "programs": 56,
+     "start": {
+      "tp": 23871,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0
+     },
+     "bound": {
+      "tp": 23644,
+      "fp": 3,
+      "fn": 3,
+      "f1": 0.999873
+     }
+    }
+   },
+   "eh_frame_table": {
+    "with_eh_frame": {
+     "programs": 56,
+     "start": {
+      "tp": 23814,
+      "fp": 0,
+      "fn": 57,
+      "f1": 0.998805
+     },
+     "bound": {
+      "tp": 23590,
+      "fp": 0,
+      "fn": 57,
+      "f1": 0.998793
+     }
+    }
+   }
+  }
+ },
+ "browser_vs_command_line": {
+  "own_programs": {
+   "engine_zip_sha256": "f87918d372e40032bf2a95b6360b12b8a91abc9bb7a761ac2c7b88e747c1d373",
+   "programs": 44,
+   "same_starts": 44,
+   "same_bounds": 44,
+   "macho": [
+    {
+     "binary": "codec_lz_huff-arm64-O2-stripped.macho",
+     "same_full_report": true
+    },
+    {
+     "binary": "crypto_hashes-arm64-O2-stripped.macho",
+     "same_full_report": true
+    },
+    {
+     "binary": "graph_algos-arm64-O2-stripped.macho",
+     "same_full_report": true
+    }
+   ],
+   "micro": {
+    "dev": {
+     "capstone": {
+      "tp_s": 2014,
+      "fp_s": 0,
+      "fn_s": 0,
+      "tp_b": 1950,
+      "fp_b": 0,
+      "fn_b": 0,
+      "start_f1": 1.0,
+      "exact_bound_f1": 1.0
+     },
+     "llvm": {
+      "tp_s": 2014,
+      "fp_s": 0,
+      "fn_s": 0,
+      "tp_b": 1950,
+      "fp_b": 0,
+      "fn_b": 0,
+      "start_f1": 1.0,
+      "exact_bound_f1": 1.0
+     }
+    },
+    "holdout": {
+     "capstone": {
+      "tp_s": 9181,
+      "fp_s": 9,
+      "fn_s": 1,
+      "tp_b": 9063,
+      "fp_b": 15,
+      "fn_b": 7,
+      "start_f1": 0.999455693446549,
+      "exact_bound_f1": 0.9987877452060833
+     },
+     "llvm": {
+      "tp_s": 9181,
+      "fp_s": 9,
+      "fn_s": 1,
+      "tp_b": 9063,
+      "fp_b": 15,
+      "fn_b": 7,
+      "start_f1": 0.999455693446549,
+      "exact_bound_f1": 0.9987877452060833
+     }
+    }
+   },
+   "rows": [
+    {
+     "binary_id": "bzip2__clang__O2__no_eh_frame",
+     "split": "dev",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "bzip2__gcc__O2__no_eh_frame",
+     "split": "dev",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "cjson__clang__O2__no_eh_frame",
+     "split": "dev",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "cjson__gcc__O2__no_eh_frame",
+     "split": "dev",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "cmark__clang__O2__no_eh_frame",
+     "split": "dev",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "cmark__gcc__O2__no_eh_frame",
+     "split": "dev",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "zlib__clang__O2__no_eh_frame",
+     "split": "dev",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "zlib__gcc__O2__no_eh_frame",
+     "split": "dev",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "bzip2__clang__O2__with_eh_frame",
+     "split": "dev",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "bzip2__gcc__O2__with_eh_frame",
+     "split": "dev",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "cjson__clang__O2__with_eh_frame",
+     "split": "dev",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "cjson__gcc__O2__with_eh_frame",
+     "split": "dev",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "cmark__clang__O2__with_eh_frame",
+     "split": "dev",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "cmark__gcc__O2__with_eh_frame",
+     "split": "dev",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "zlib__clang__O2__with_eh_frame",
+     "split": "dev",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "zlib__gcc__O2__with_eh_frame",
+     "split": "dev",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "brotli__clang__O2__no_eh_frame",
+     "split": "holdout",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "brotli__gcc__O2__no_eh_frame",
+     "split": "holdout",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "expat__clang__O2__no_eh_frame",
+     "split": "holdout",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "expat__gcc__O2__no_eh_frame",
+     "split": "holdout",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "jsoncpp__clang__O2__no_eh_frame",
+     "split": "holdout",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "jsoncpp__gcc__O2__no_eh_frame",
+     "split": "holdout",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "libtommath__clang__O2__no_eh_frame",
+     "split": "holdout",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "libtommath__gcc__O2__no_eh_frame",
+     "split": "holdout",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "libyaml__clang__O2__no_eh_frame",
+     "split": "holdout",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "libyaml__gcc__O2__no_eh_frame",
+     "split": "holdout",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "pcre2__clang__O2__no_eh_frame",
+     "split": "holdout",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "pcre2__gcc__O2__no_eh_frame",
+     "split": "holdout",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "zstd__clang__O2__no_eh_frame",
+     "split": "holdout",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "zstd__gcc__O2__no_eh_frame",
+     "split": "holdout",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "brotli__clang__O2__with_eh_frame",
+     "split": "holdout",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "brotli__gcc__O2__with_eh_frame",
+     "split": "holdout",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "expat__clang__O2__with_eh_frame",
+     "split": "holdout",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "expat__gcc__O2__with_eh_frame",
+     "split": "holdout",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "jsoncpp__clang__O2__with_eh_frame",
+     "split": "holdout",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "jsoncpp__gcc__O2__with_eh_frame",
+     "split": "holdout",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "libtommath__clang__O2__with_eh_frame",
+     "split": "holdout",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "libtommath__gcc__O2__with_eh_frame",
+     "split": "holdout",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "libyaml__clang__O2__with_eh_frame",
+     "split": "holdout",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "libyaml__gcc__O2__with_eh_frame",
+     "split": "holdout",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "pcre2__clang__O2__with_eh_frame",
+     "split": "holdout",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "pcre2__gcc__O2__with_eh_frame",
+     "split": "holdout",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "zstd__clang__O2__with_eh_frame",
+     "split": "holdout",
+     "same_starts": true,
+     "same_bounds": true
+    },
+    {
+     "binary_id": "zstd__gcc__O2__with_eh_frame",
+     "split": "holdout",
+     "same_starts": true,
+     "same_bounds": true
+    }
+   ]
+  },
+  "new_programs": {
+   "engine_zip_sha256": "f87918d372e40032bf2a95b6360b12b8a91abc9bb7a761ac2c7b88e747c1d373",
+   "programs": 13,
+   "same_starts": 13,
+   "same_ranges": 12,
+   "rows": [
+    {
+     "program": "clamav__gcc-4.8-O2__libclamav.so.9.0.0",
+     "starts": 12199,
+     "same_starts": true,
+     "same_ranges": false
+    },
+    {
+     "program": "clamav__gcc-9-O2__freshclam",
+     "starts": 8678,
+     "same_starts": true,
+     "same_ranges": true
+    },
+    {
+     "program": "curl__gcc-5-O0__curl",
+     "starts": 4758,
+     "same_starts": true,
+     "same_ranges": true
+    },
+    {
+     "program": "curl__gcc-7-O0__curl",
+     "starts": 4760,
+     "same_starts": true,
+     "same_ranges": true
+    },
+    {
+     "program": "curl__gcc-9-O2__curl",
+     "starts": 851,
+     "same_starts": true,
+     "same_ranges": true
+    },
+    {
+     "program": "greetd__agreety",
+     "starts": 1105,
+     "same_starts": true,
+     "same_ranges": true
+    },
+    {
+     "program": "libmccs-ocaml__dllmccs_stubs.so",
+     "starts": 275,
+     "same_starts": true,
+     "same_ranges": true
+    },
+    {
+     "program": "libmccs-ocaml__mccs_hostglpk_shared.cmxs",
+     "starts": 6,
+     "same_starts": true,
+     "same_ranges": true
+    },
+    {
+     "program": "libpp-ocaml__pp.cmxs",
+     "starts": 70,
+     "same_starts": true,
+     "same_ranges": true
+    },
+    {
+     "program": "libxmlezout8__libxmlezout.so.8",
+     "starts": 109,
+     "same_starts": true,
+     "same_ranges": true
+    },
+    {
+     "program": "mccs__mccs",
+     "starts": 1572,
+     "same_starts": true,
+     "same_ranges": true
+    },
+    {
+     "program": "nmap__clang-9-O2__nmap",
+     "starts": 6623,
+     "same_starts": true,
+     "same_ranges": true
+    },
+    {
+     "program": "unrar__gcc-9-O2__unrar",
+     "starts": 606,
+     "same_starts": true,
+     "same_ranges": true
+    }
+   ]
+  }
+ },
+ "reproduce": {
+  "debian": "/domainre/evidence/newprograms/deb_get.py",
+  "talos": "/domainre/evidence/newprograms/talos_prep.py",
+  "draw": "/domainre/evidence/newprograms/deb_pick.py",
+  "library": "/domainre/evidence/newprograms/ntlib.py",
+  "run": "/domainre/evidence/newprograms/run.py",
+  "score": "/domainre/evidence/newprograms/nt_score.py",
+  "decoder": "/domainre/evidence/funprobe/llvm_decoder.py"
+ },
+ "debian_one_program_of_150_packages_one_hour": {
+  "as_shipped": {
+   "programs": 150,
+   "units": 150,
+   "functions": 131611,
+   "functions_with_a_stated_size": 130995,
+   "scores": {
+    "v0.10.0": {
+     "programs_without_an_answer": 0,
+     "names": [],
+     "start": {
+      "tp": 131609,
+      "fp": 4,
+      "fn": 2,
+      "f1": 99.9977,
+      "ci95": [
+       99.9944,
+       99.9996
+      ]
+     },
+     "end": {
+      "tp": 130977,
+      "fp": 20,
+      "fn": 18,
+      "f1": 99.9855,
+      "ci95": [
+       99.9708,
+       99.9935
+      ]
+     }
+    },
+    "ghidra_12.0.4": {
+     "programs_without_an_answer": 0,
+     "names": [],
+     "start": {
+      "tp": 131536,
+      "fp": 250,
+      "fn": 75,
+      "f1": 99.8766,
+      "ci95": [
+       99.7092,
+       99.9573
+      ],
+      "v0.10.0_lead_ci95": [
+       0.0404,
+       0.2883
+      ]
+     },
+     "end": {
+      "tp": 116728,
+      "fp": 14445,
+      "fn": 14267,
+      "f1": 89.0482,
+      "ci95": [
+       85.0299,
+       92.989
+      ],
+      "v0.10.0_lead_ci95": [
+       7.0014,
+       14.9491
+      ]
+     }
+    }
+   },
+   "share_of_redrawn_tests_in_which_v0.10.0_leads_every_reader": {
+    "share": 1.0,
+    "tests": 400,
+    "source_packages_per_test": 150
+   }
+  },
+  "unwind_table_removed": {
+   "programs": 150,
+   "units": 150,
+   "functions": 131611,
+   "functions_with_a_stated_size": 130995,
+   "scores": {
+    "v0.10.0": {
+     "programs_without_an_answer": 0,
+     "names": [],
+     "start": {
+      "tp": 131602,
+      "fp": 11,
+      "fn": 9,
+      "f1": 99.9924,
+      "ci95": [
+       99.9864,
+       99.998
+      ]
+     },
+     "end": {
+      "tp": 130938,
+      "fp": 43,
+      "fn": 57,
+      "f1": 99.9618,
+      "ci95": [
+       99.9355,
+       99.9808
+      ]
+     }
+    },
+    "ghidra_12.0.4": {
+     "programs_without_an_answer": 0,
+     "names": [],
+     "start": {
+      "tp": 106490,
+      "fp": 1381,
+      "fn": 25121,
+      "f1": 88.9336,
+      "ci95": [
+       84.4653,
+       93.1659
+      ],
+      "v0.10.0_lead_ci95": [
+       6.8269,
+       15.5333
+      ]
+     },
+     "end": {
+      "tp": 92833,
+      "fp": 14323,
+      "fn": 38162,
+      "f1": 77.9615,
+      "ci95": [
+       71.003,
+       83.4502
+      ],
+      "v0.10.0_lead_ci95": [
+       16.5044,
+       28.9757
+      ]
+     }
+    }
+   },
+   "share_of_redrawn_tests_in_which_v0.10.0_leads_every_reader": {
+    "share": 1.0,
+    "tests": 400,
+    "source_packages_per_test": 150
+   }
+  }
+ },
+ "talos_programs_scored_before_the_search_settled": {
+  "what": "All are builds of z3. DomainRE stops after 240 seconds of computing time and gives the answer it has at that point; these answers were scored as they stood.",
+  "limit_seconds": 240,
+  "programs_of_z3": 35,
+  "v0.8.0": {
+   "as_shipped": 4,
+   "unwind_table_removed": 25
+  },
+  "v0.10.0": {
+   "as_shipped": 0,
+   "unwind_table_removed": 28
+  }
+ }
+}

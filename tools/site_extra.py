@@ -562,8 +562,8 @@ def tiers_band(lang: str) -> str:
         ("tier-1", L("Tier 1 · open source", "1계층 · 소스 공개"),
          L("Verifiers and sealers, 100% source: the Vericull verifier in three runtimes (C11, Python, JavaScript), the independent Core 24 C11 KKT verifier, the four PQC tools, and the Sillok verification rules. Anyone can rebuild them and check our receipts without us.", "검증기와 봉인기는 소스를 모두 공개합니다: 세 실행 환경(C11·Python·JavaScript)의 Vericull 검증기, 독립 Core 24 C11 KKT 검증기, PQC 도구 4종, 실록 검증 규약. 누구나 다시 빌드해 우리 없이 영수증을 확인할 수 있습니다.")),
         ("tier-2", L("Tier 2 · hash first, three forms", "2계층 · 해시 우선 공개, 세 가지 형태"),
-         L("SHA-256 is published first, in three different forms. (a) Compiled binaries, frozen source closed: Core 24 v6.8 and Core 21 Rev 3 ship as .wasm, and this browser runs only the bytes whose hash it has just checked; their C++20 engine source is not published. (b) A browser-run bundle, source readable: DomainRE v0.8.0 ships its readable pure-Python engine in engine.zip alongside the separately loaded Capstone WASM disassembler, run here through Pyodide; the Python files inside engine.zip match the frozen hashes, so this source is not closed. (c) Records and external links only: the GALENOS C11 kernel is shown through its verification records and links; it does not run in this browser.",
-           "SHA-256을 먼저 공개하며 형태는 세 가지입니다. (가) 컴파일본, 동결 소스 비공개: Core 24 v6.8과 Core 21 Rev 3은 .wasm으로 내보내고, 이 브라우저는 방금 해시를 확인한 바로 그 바이트만 실행합니다. C++20 엔진 소스는 공개하지 않습니다. (나) 브라우저 실행 묶음, 소스 공개: DomainRE v0.8.0은 순수 Python 엔진을 담은 engine.zip과 별도로 내려받는 Capstone WASM 명령어 디코더를 이 브라우저에서 Pyodide로 함께 실행합니다. 안의 Python 파일은 그대로 읽을 수 있고 동결 해시와 일치하므로 이 소스는 비공개가 아닙니다. (다) 기록과 외부 링크만: GALENOS C11 커널은 검증 기록과 링크로 보여 주며 이 브라우저에서 실행하지 않습니다.")),
+         L("SHA-256 is published first, in three different forms. (a) Compiled binaries, frozen source closed: Core 24 v6.8 and Core 21 Rev 3 ship as .wasm, and this browser runs only the bytes whose hash it has just checked; their C++20 engine source is not published. (b) A browser-run bundle, source readable: DomainRE v0.10.0 ships its readable pure-Python engine in engine.zip alongside the separately loaded Capstone WASM disassembler, run here through Pyodide; the Python files inside engine.zip match the frozen hashes, so this source is not closed. (c) Records and external links only: the GALENOS C11 kernel is shown through its verification records and links; it does not run in this browser.",
+           "SHA-256을 먼저 공개하며 형태는 세 가지입니다. (가) 컴파일본, 동결 소스 비공개: Core 24 v6.8과 Core 21 Rev 3은 .wasm으로 내보내고, 이 브라우저는 방금 해시를 확인한 바로 그 바이트만 실행합니다. C++20 엔진 소스는 공개하지 않습니다. (나) 브라우저 실행 묶음, 소스 공개: DomainRE v0.10.0은 순수 Python 엔진을 담은 engine.zip과 별도로 내려받는 Capstone WASM 명령어 디코더를 이 브라우저에서 Pyodide로 함께 실행합니다. 안의 Python 파일은 그대로 읽을 수 있고 동결 해시와 일치하므로 이 소스는 비공개가 아닙니다. (다) 기록과 외부 링크만: GALENOS C11 커널은 검증 기록과 링크로 보여 주며 이 브라우저에서 실행하지 않습니다.")),
         ("tier-3", L("Tier 3 · zero bytes out", "3계층 · 0바이트 비공개"),
          L("Private source data and strategy never leave: 0 bytes are published. What is shown instead is the wall itself: the OS Seatbelt denial, HSM signing receipts over digests only, and BLOCK records when a gate refuses.", "비공개 원료와 전략은 0바이트도 공개하지 않습니다. 대신 차단 장치 자체를 공개합니다: 운영체제 Seatbelt 차단, 다이제스트만 서명한 HSM 영수증, 관문이 거부한 BLOCK 기록.")),
     ]
@@ -1117,6 +1117,58 @@ def elf_oraclegt_section(lang: str) -> str:
 
 
 ELF_DEVELOPMENT = PUB / "domainre" / "evidence" / "development-v080.json"
+ELF_NEW = PUB / "domainre" / "evidence" / "newprograms-v0100.json"
+
+
+def elf_new_section(lang: str) -> str:
+    """The programs drawn on 2026-12-25: v0.8.0 seeing them for the first time, v0.10.0 after improvement, and other readers."""
+    L = pick(lang)
+    rec = json.loads(ELF_NEW.read_text(encoding="utf-8"))
+    deb, tal, small, hour = rec["debian"], rec["talos"], rec["debian_one_program_of_150_packages"], rec["debian_one_program_of_150_packages_one_hour"]
+    shipped, bare = "as_shipped", "unwind_table_removed"
+    def cell(label, value, numeric=True):
+        return f'<td data-label="{html.escape(label)}"{" class=\"num\"" if numeric else ""}>{value}</td>'
+    def table(name, heads, rows):
+        body = "\n".join("            <tr>" + "".join(cell(h, v, i > 0) for i, (h, v) in enumerate(zip(heads, row))) + "</tr>" for row in rows)
+        return f'''<table class="dom-table" id="{name}"><thead><tr>{"".join(f'<th scope="col">{h}</th>' for h in heads)}</tr></thead><tbody>
+{body}
+          </tbody></table>'''
+    def two(x):
+        """Two decimals, and more where two would turn a score with errors into 100.00."""
+        return next(t for t in (f"{x:.{n}f}" for n in (2, 3, 4, 5, 6)) if x == 100 or float(t) < 100)
+    score = lambda s, k: two(s[k]["f1"]) if k in s else "—"
+    heads = (L("Data", "시험"), L("v0.8.0, first score: start F1", "v0.8.0 1차 점수: 시작 F1"), L("v0.8.0, first score: exact bound F1", "v0.8.0 1차 점수: 정확 경계 F1"),
+             L("v0.10.0, after improvement: start F1", "v0.10.0 개선 뒤 점수: 시작 F1"), L("95% interval", "95% 구간"), L("v0.10.0, after improvement: exact bound F1", "v0.10.0 개선 뒤 점수: 정확 경계 F1"))
+    rows = []
+    for name, sheet in ((L("Debian, with .eh_frame", "Debian, .eh_frame 있음"), deb[shipped]), (L("Debian, .eh_frame removed", "Debian, .eh_frame 없음"), deb[bare]),
+                        (L("Talos, with .eh_frame", "Talos, .eh_frame 있음"), tal[shipped]), (L("Talos, .eh_frame removed", "Talos, .eh_frame 없음"), tal[bare])):
+        a, b = sheet["scores"]["v0.8.0"], sheet["scores"]["v0.10.0"]
+        rows.append((name, score(a, "start"), score(a, "end"), score(b, "start"), "–".join(map(two, b["start"]["ci95"])), score(b, "end")))
+    others = (L("Reader", "분석기"), L("With .eh_frame: start F1", ".eh_frame 있음: 시작 F1"), L("With .eh_frame: exact bound F1", ".eh_frame 있음: 정확 경계 F1"),
+              L("Without: start F1", ".eh_frame 없음: 시작 F1"), L("Without: exact bound F1", ".eh_frame 없음: 정확 경계 F1"), L("No answer, with / without", "답 없음, 있음 / 없음"))
+    lines = []
+    for key, name in (("v0.10.0", "<strong>DomainRE v0.10.0</strong>"), ("eh_frame_table", L("The .eh_frame table, repeated as it stands", ".eh_frame 표를 그대로 옮긴 결과")), ("ghidra_12.0.4", "Ghidra 12.0.4"),
+                      ("one_hour", L("Ghidra 12.0.4, one hour per program", "Ghidra 12.0.4, 제한 1시간")), ("ddisasm_1.9.5", "ddisasm 1.9.5"), ("funprobe", "FunProbe"), ("angr_10.0.10", "angr 10.0.10"), ("rizin_0.9.1", "rizin 0.9.1")):
+        a, b = (hour[c]["scores"]["ghidra_12.0.4"] if key == "one_hour" else small[c]["scores"].get(key) for c in (shipped, bare))
+        if a or b:
+            lines.append((name, *(score(x or {}, k) for x in (a, b) for k in ("start", "end")), " / ".join(str(x["programs_without_an_answer"]) if x else "—" for x in (a, b))))
+    old, new = deb[bare]["scores"]["v0.8.0"]["start"]["f1"], tal[bare]["scores"]["v0.8.0"]["start"]["f1"]
+    web, fresh = rec["browser_vs_command_line"]["own_programs"], rec["browser_vs_command_line"]["new_programs"]
+    late = rec["talos_programs_scored_before_the_search_settled"]
+    return f"""          <h2 class="heading dom-gap" id="vd-elf-new">{L("ELF64 AArch64, programs new to DomainRE", "ELF64 AArch64, 처음 보는 프로그램")}</h2>
+          <p class="body-sm mt-8">{L(f"On December 25, 2026 we drew new test programs: {deb[shipped]['programs']} C and C++ programs from {deb[shipped]['units']} Debian 13 source packages taken at random, and {tal[shipped]['programs']} builds of clamav, curl, nmap, unrar and z3 from a set published by Cisco Talos. We fixed the programs, the answers and the scoring rule, and recorded their hashes, before v0.8.0 ran on them.",
+             f"2026년 12월 25일에 새 시험 프로그램을 모았습니다. Debian 13 소스 꾸러미 {deb[shipped]['units']}개에서 무작위로 고른 C·C++ 프로그램 {deb[shipped]['programs']}개와, Cisco Talos가 공개한 자료 가운데 clamav, curl, nmap, unrar, z3를 여러 방식으로 빌드한 {tal[shipped]['programs']}개입니다. v0.8.0을 실행하기 전에 프로그램과 정답, 채점 규칙을 정하고 해시를 기록했습니다.")}</p>
+          <p class="body-sm mt-8">{L(f"With the .eh_frame table removed, v0.8.0 scored {old:.2f} percent on Debian and {new:.2f} percent on Talos. We read the errors and wrote v0.10.0, which is the engine on this site now. Because v0.10.0 was made with these answers known, its scores here are scores after improvement. They do not show how it does on programs it has not seen.",
+             f".eh_frame 표를 지우면 v0.8.0의 점수는 Debian에서 {old:.2f}%, Talos에서 {new:.2f}%였습니다. 이 오답을 읽고 v0.10.0을 만들었고, 지금 이 사이트의 엔진은 v0.10.0입니다. v0.10.0은 정답을 아는 상태에서 만들었으므로 아래 점수는 개선 뒤 점수입니다. 이 점수로는 처음 보는 프로그램에서의 성능을 알 수 없습니다.")}</p>
+          {table("vd-elf-new-table", heads, rows)}
+          <p class="body-sm mt-8">{L(f"With .eh_frame removed, v0.10.0 did not settle on {late['v0.10.0'][bare]} of the {late['programs_of_z3']} builds of z3 within its limit of {late['limit_seconds']} seconds. We scored the answer it had at that point.",
+             f".eh_frame을 지운 z3 빌드 {late['programs_of_z3']}개 가운데 {late['v0.10.0'][bare]}개는 v0.10.0이 계산 제한 {late['limit_seconds']}초 안에 분석을 끝내지 못했습니다. 이 프로그램은 그때까지 나온 답으로 채점했습니다.")}</p>
+          <h3 class="heading dom-gap">{L("Next to other tools", "다른 분석기와 비교")}</h3>
+          <p class="body-sm mt-8">{L(f"Slow tools ran on one program from each of {small[shipped]['programs']} Debian packages, chosen before any of them ran, with ten minutes per program. A program without an answer counts as all functions missed. With .eh_frame, Ghidra did not finish one large program, mednafen, and that alone takes its score from {hour[shipped]['scores']['ghidra_12.0.4']['start']['f1']:.2f} to {small[shipped]['scores']['ghidra_12.0.4']['start']['f1']:.2f}. The table also shows its result with one hour. FunProbe stopped with an error on every program that still had .eh_frame, and it reports only starts.",
+             f"느린 도구는 Debian 꾸러미 {small[shipped]['programs']}개에서 프로그램을 하나만 정해 실행했습니다. 목록은 실행 전에 정했고, 제한 시간은 프로그램마다 10분입니다. 답을 내지 못한 프로그램은 함수를 모두 놓친 것으로 계산합니다. .eh_frame이 있을 때 Ghidra는 큰 프로그램 하나(mednafen)를 끝내지 못했고, 그 하나 때문에 점수가 {hour[shipped]['scores']['ghidra_12.0.4']['start']['f1']:.2f}에서 {small[shipped]['scores']['ghidra_12.0.4']['start']['f1']:.2f}로 낮아졌습니다. 그래서 제한을 1시간으로 늘린 결과도 함께 적었습니다. FunProbe는 .eh_frame이 있는 프로그램에서 모두 오류로 멈추었고, 시작 위치만 알려 줍니다.")}</p>
+          {table("vd-elf-new-readers", others, lines)}
+          <p class="body-sm mt-8">{L(f"We drew these programs ourselves. A first score for v0.10.0 needs programs drawn by someone else, and that is the next test. The engine on this page and the command line gave the same starts on all {web['same_starts'] + fresh['same_starts']} ELF programs we compared, and the same ends on {web['same_bounds'] + fresh['same_ranges']}. All counts are in ",
+             f"이 프로그램은 우리가 직접 정했습니다. v0.10.0의 1차 점수는 다른 사람이 고른 프로그램으로 채점해야 하며, 이것이 다음 시험입니다. 이 페이지의 엔진과 명령줄 엔진은 비교한 ELF 프로그램 {web['same_starts'] + fresh['same_starts']}개 모두에서 시작을 똑같이 찾았고, 끝까지 모두 같은 프로그램은 {web['same_bounds'] + fresh['same_ranges']}개입니다. 모든 수치는 ")}<a href="/domainre/evidence/newprograms-v0100.json">newprograms-v0100.json</a>{L(". The scripts that draw, run and score are listed there under ", "에 있습니다. 자료를 고르고 실행하고 채점하는 스크립트는 그 파일의 ")}<code>reproduce</code>{L(".", " 항목에 적었습니다.")}</p>"""
 
 
 def elf_v08_section(lang: str) -> str:
@@ -1140,8 +1192,8 @@ def elf_v08_section(lang: str) -> str:
     faster = oracle["engine_seconds_in_total"][old] / oracle["engine_seconds_in_total"][new]
     site = "https://vericull.risconlabs.com"
     return f"""          <h2 class="heading dom-gap" id="vd-elf-v08">{L("ELF64 AArch64, v0.8.0: scores after improvement", "ELF64 AArch64 v0.8.0: 개선 뒤 점수")}</h2>
-          <p class="body-sm mt-8">{L(f"We read the errors of v0.7.0 on both outside benchmarks and used them to write v0.8.0, which is the engine on this site now. On OracleGT it scores {s['f1']:.2f} percent, and all {oracle['programs']:,} programs finish within the time limit ({limit[old]} did not with v0.7.0). Added up over all programs, the analysis is {faster:.0f} times as fast.",
-             f"두 외부 벤치마크에서 나온 v0.7.0의 오답을 읽고 v0.8.0을 만들었습니다. 지금 이 사이트의 엔진은 v0.8.0입니다. OracleGT 점수는 {s['f1']:.2f}%이고, 프로그램 {oracle['programs']:,}개를 모두 제한 시간 안에 분석했습니다(v0.7.0에서는 {limit[old]}개가 시간 초과였습니다). 모든 프로그램의 분석 시간을 더해 비교하면 {faster:.0f}배 빠릅니다.")}</p>
+          <p class="body-sm mt-8">{L(f"We read the errors of v0.7.0 on both outside benchmarks and used them to write v0.8.0. On OracleGT it scores {s['f1']:.2f} percent, and all {oracle['programs']:,} programs finish within the time limit ({limit[old]} did not with v0.7.0). Added up over all programs, the analysis is {faster:.0f} times as fast.",
+             f"두 외부 벤치마크에서 나온 v0.7.0의 오답을 읽고 v0.8.0을 만들었습니다. OracleGT 점수는 {s['f1']:.2f}%이고, 프로그램 {oracle['programs']:,}개를 모두 제한 시간 안에 분석했습니다(v0.7.0에서는 {limit[old]}개가 시간 초과였습니다). 모든 프로그램의 분석 시간을 더해 비교하면 {faster:.0f}배 빠릅니다.")}</p>
           <p class="body-sm mt-8">{L("v0.8.0 was made with the answers known, so these numbers do not show how it does on programs it has not seen. The score of 100 on FunProbe means that every error we knew of there is fixed, not that the engine makes no errors. The first scores above stay as they are. A new first score needs a benchmark that we have not opened.",
              "v0.8.0은 정답을 아는 상태에서 만들었으므로, 이 점수로는 처음 보는 프로그램에서의 성능을 알 수 없습니다. FunProbe의 100점은 이 자료에서 알려진 오답을 모두 고쳤다는 뜻이며, 엔진이 틀리지 않는다는 뜻은 아닙니다. 위의 1차 점수는 바꾸지 않습니다. 새 1차 점수는 아직 열어 보지 않은 벤치마크로 채점해야 합니다.")}</p>
           <table class="dom-table" id="vd-elf-v08-table"><thead><tr>{"".join(f'<th scope="col">{h}</th>' for h in heads)}</tr></thead><tbody>
@@ -1149,8 +1201,8 @@ def elf_v08_section(lang: str) -> str:
           </tbody></table>
           <p class="body-sm mt-8">{L("Most of the change comes from four places: jump tables whose address is computed far from the jump or kept on the stack, functions reached only through a table of addresses, functions that start right after a call that never returns, and the short pieces that a linker adds for the Cortex-A53 erratum 843419.",
              "달라진 결과는 대부분 네 가지에서 나왔습니다. 주소를 멀리서 계산하거나 스택에 보관하는 분기표, 주소 표에 적힌 주소로만 실행되는 함수, 돌아오지 않는 호출 바로 뒤에서 시작하는 함수, 링커가 Cortex-A53 오류(843419)를 피하려고 넣는 작은 코드 조각입니다.")}</p>
-          <p class="body-sm mt-8">{L(f"The engine on this page and the command line gave the same starts and the same ends on {web['same_starts']} of {web['programs']} ELF programs. To compute these scores, use the commands above with ",
-             f"이 페이지의 엔진과 명령줄 엔진은 ELF 프로그램 {web['programs']}개 중 {web['same_starts']}개에서 시작과 끝을 똑같이 찾았습니다. 이 점수를 직접 계산하려면 위 명령에서 엔진만 ")}<a href="/domainre/engine/engine.zip">{site}/domainre/engine/engine.zip</a>{L(". All counts are in ", "으로 바꾸면 됩니다. 모든 수치는 ")}<a href="/domainre/evidence/development-v080.json">development-v080.json</a>{L(".", "에 있습니다.")}</p>"""
+          <p class="body-sm mt-8">{L(f"The v0.8.0 engine built for the browser and the command line gave the same starts and the same ends on {web['same_starts']} of {web['programs']} ELF programs. To compute these scores, use the commands above with ",
+             f"브라우저용 v0.8.0 엔진과 명령줄 엔진은 ELF 프로그램 {web['programs']}개 중 {web['same_starts']}개에서 시작과 끝을 똑같이 찾았습니다. 이 점수를 직접 계산하려면 위 명령에서 엔진만 ")}<a href="/domainre/evidence/engine-v080.zip">engine-v080.zip</a>{L(". All counts are in ", "으로 바꾸면 됩니다. 모든 수치는 ")}<a href="/domainre/evidence/development-v080.json">development-v080.json</a>{L(".", "에 있습니다.")}</p>"""
 
 
 def elf_v07_section(lang: str) -> str:
@@ -1303,6 +1355,7 @@ def render_domain_doc(lang: str, page: str, head: str, nav: str, footer: str) ->
 {elf_external_section(lang)}
 {elf_oraclegt_section(lang)}
 
+{elf_new_section(lang)}
 {elf_v08_section(lang)}
 
 {elf_v07_section(lang)}

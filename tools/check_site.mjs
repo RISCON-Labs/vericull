@@ -2606,7 +2606,7 @@ if (process.argv.includes("--python")) {
 }
 
 // 9. Stage 1 front end: tiered openness, GALENOS before APOSTOLUS, Sillok and SIMUL records, in-card
-//    Ed25519 receipt re-verification, the external triage ledger, Core 21 Rev 3 and DomainRE v0.8.0 ELF.
+//    Ed25519 receipt re-verification, the external triage ledger, Core 21 Rev 3 and DomainRE v0.10.0 ELF.
 {
   const textOf9 = (html) => html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   const subset9 = new Set(readFileSync(join(SITE, "tools/fonts/subset-chars.txt"), "utf8"));
@@ -2654,8 +2654,8 @@ if (process.argv.includes("--python")) {
   for (const [lang, rel] of [["en", "cases/index.html"], ["ko", "ko/cases/index.html"]]) {
     const html = read(rel);
     const pos = (id) => html.indexOf(`id="${id}"`);
-    check(["tier-1", "tier-2", "tier-3"].every((id) => pos(id) > 0) && ["Core 24 v6.8", "Core 21 Rev 3", "DomainRE v0.8.0", "GALENOS C11"].every((w) => html.slice(pos("tier-2"), pos("tier-3")).includes(w)),
-      `S1-2 ${rel}: three openness tiers, with Core 24 v6.8, Core 21 Rev 3, DomainRE v0.8.0 and the GALENOS C11 kernel in Tier 2`);
+    check(["tier-1", "tier-2", "tier-3"].every((id) => pos(id) > 0) && ["Core 24 v6.8", "Core 21 Rev 3", "DomainRE v0.10.0", "GALENOS C11"].every((w) => html.slice(pos("tier-2"), pos("tier-3")).includes(w)),
+      `S1-2 ${rel}: three openness tiers, with Core 24 v6.8, Core 21 Rev 3, DomainRE v0.10.0 and the GALENOS C11 kernel in Tier 2`);
     check(pos("case-galenos") > 0 && pos("case-galenos") < pos("case-apostolus") && pos("case-sillok") > 0 && pos("case-simul") > 0,
       `S1-2 ${rel}: the GALENOS card comes before APOSTOLUS, and Sillok and SIMUL have cards`);
     const card = (id) => (html.match(new RegExp(`<article class="case-card" id="${id}">([\\s\\S]*?)</article>`)) || ["", ""])[1];
@@ -2762,7 +2762,7 @@ if (process.argv.includes("--python")) {
       check(lang === "en"
         ? ["frozen source closed: Core 24 v6.8 and Core 21 Rev 3", "pure-Python engine in engine.zip alongside the separately loaded Capstone WASM disassembler", "this source is not closed", "it does not run in this browser"].every((w) => tier2.includes(w)) && !tier2.includes("the frozen source stays closed: Core 24 v6.8, Core 21 Rev 3, DomainRE")
         : ["동결 소스 비공개: Core 24 v6.8과 Core 21 Rev 3", "순수 Python 엔진을 담은 engine.zip과 별도로 내려받는 Capstone WASM 명령어 디코더", "이 소스는 비공개가 아닙니다", "이 브라우저에서 실행하지 않습니다"].every((w) => tier2.includes(w)) && !tier2.includes("명령어 디코더를 담은 engine.zip"),
-        `F2 ${rel}: Tier 2 separates closed compiled .wasm (Core 24 v6.8, Core 21 Rev 3), the readable pure-Python engine.zip alongside separately loaded Capstone WASM (DomainRE v0.8.0) and records-only GALENOS`);
+        `F2 ${rel}: Tier 2 separates closed compiled .wasm (Core 24 v6.8, Core 21 Rev 3), the readable pure-Python engine.zip alongside separately loaded Capstone WASM (DomainRE v0.10.0) and records-only GALENOS`);
       check((lang === "en"
           ? ["(C11, C++20, Python and Z3)", "13/13 normal and rigged controls", "identity check on all 20 years", `${pq.rows}-row chain`, `the next ${pq.tail} rows`, pq.at, "0e75fb74"]
           : ["(C11, C++20, Python과 Z3)", "정상·조작 대조 13/13개", "20년 전체 항등식 검사", `체인 ${pq.rows}행`, `이후 ${pq.tail}행`, pq.at, "0e75fb74"]).every((w) => deep.includes(w))
@@ -3129,14 +3129,16 @@ if (process.argv.includes("--python")) {
     }
   }
 
-  // S1-6 DomainRE v0.8.0: engine, sample, reader page and record page. v0.7.0 is kept for its first scores.
+  // S1-6 DomainRE v0.10.0: engine, sample, reader page and record page. v0.7.0 and v0.8.0 are kept for the scores they made.
   const dm = JSON.parse(read("domainre/engine/manifest.json"));
   const KEPT_V07 = "df2fce514317ebb7fe6908dc177703547bf137b3411ae6de1a37553a2d11789f";
-  check(pinned("domainre/engine/engine.zip", "245f9068f0fda7037e4002f26bd24a544a42cd3b5c5f4a1bdd83d2c33a4fa559", 110821)
-      && pinned("domainre/engine/manifest.json", "be2b381d1ecc2fb10e361cb0eef0f605b102903816baad1cc425b708e3f6cd4c")
-      && dm.files["engine.zip"].sha256 === "245f9068f0fda7037e4002f26bd24a544a42cd3b5c5f4a1bdd83d2c33a4fa559" && dm.engine.flow_by_format?.elf === "0.8.0" && dm.limits.takes.includes("ELF64 AArch64")
-      && pinned("domainre/evidence/engine-v070.zip", KEPT_V07, 106735),
-    "S1-6 DomainRE v0.8.0: engine.zip (245f9068…) and manifest.json (be2b381d…) pinned; the manifest takes ELF64 AArch64 with flow engine 0.8.0; the v0.7.0 engine is kept for its first scores");
+  const KEPT_V08 = "245f9068f0fda7037e4002f26bd24a544a42cd3b5c5f4a1bdd83d2c33a4fa559";
+  check(pinned("domainre/engine/engine.zip", "f87918d372e40032bf2a95b6360b12b8a91abc9bb7a761ac2c7b88e747c1d373", 118066)
+      && pinned("domainre/engine/manifest.json", "cd0728385110a4ba95669a58157fca17ca30d021105ac0a27c102619ff117591")
+      && dm.files["engine.zip"].sha256 === "f87918d372e40032bf2a95b6360b12b8a91abc9bb7a761ac2c7b88e747c1d373" && dm.engine.flow_by_format?.elf === "0.10.0" && dm.limits.takes.includes("ELF64 AArch64")
+      && pinned("domainre/evidence/engine-v070.zip", KEPT_V07, 106735)
+      && pinned("domainre/evidence/engine-v080.zip", KEPT_V08, 110821),
+    "S1-6 DomainRE v0.10.0: engine.zip (f87918d3…) and manifest.json (cd072838…) pinned; the manifest takes ELF64 AArch64 with flow engine 0.10.0; the v0.7.0 and v0.8.0 engines are kept for their first scores");
   check(pinned("domainre/samples/cjson-aarch64.elf", "e479613f6783b7593589d4b85ac06d44ddbed17120ef0a754546811ddc36060d", 67784)
       && pinned("domainre/samples/cJSON-LICENSE.txt", "a36dda207c36db5818729c54e7ad4e8b0c6fba847491ba64f372c1a2037b6d5c")
       && readFileSync(join(PUB, "domainre/samples/cjson-aarch64.elf")).subarray(0, 4).equals(Buffer.from([0x7f, 0x45, 0x4c, 0x46])),
@@ -3225,7 +3227,34 @@ if (process.argv.includes("--python")) {
     }
   }
 
-  // S1-6 DomainRE v0.8.0: scores after improvement stay apart from the first scores, and match the installed engine and their file.
+  // S1-6 DomainRE on programs drawn on 2026-12-25: the first score belongs to v0.8.0, v0.10.0 is after improvement, and the counts add up.
+  {
+    const x = JSON.parse(read("domainre/evidence/newprograms-v0100.json"));
+    const f1 = (v) => 200 * v.tp / (2 * v.tp + v.fp + v.fn);
+    const sheets = ["debian", "talos", "debian_one_program_of_150_packages", "debian_one_program_of_150_packages_one_hour"].flatMap((k) => Object.values(x[k]));
+    const web = x.browser_vs_command_line, late = x.talos_programs_scored_before_the_search_settled;
+    // Two decimals, and more where two would turn a score with errors into 100.00.
+    const two = (v) => [2, 3, 4, 5, 6].map((n) => v.toFixed(n)).find((t) => v === 100 || Number(t) < 100);
+    check(x.engines["0.8.0"].bundle_zip_sha256 === KEPT_V08 && x.engines["0.10.0"].bundle_zip_sha256 === dm.files["engine.zip"].sha256
+        && web.own_programs.engine_zip_sha256 === dm.files["engine.zip"].sha256 && web.new_programs.engine_zip_sha256 === dm.files["engine.zip"].sha256
+        && /before v0\.8\.0 ran on them/.test(x.status["debian_v0.8.0"]) && /after the errors of both earlier versions on these programs were read/.test(x.status["debian_and_talos_v0.10.0"])
+        && sheets.length === 8 && sheets.every((d) => Object.values(d.scores).every((r) => ["start", "end"].every((k) => !r[k]
+            || (r[k].tp + r[k].fn === (k === "start" ? d.functions : d.functions_with_a_stated_size) && Math.abs(f1(r[k]) - r[k].f1) < 1e-3))))
+        && Object.values(x.reproduce).every((p) => existsSync(join(PUB, p))) && existsSync(join(PUB, x.material.debian.list)),
+      "S1-6 DomainRE on new programs: tied to the kept v0.8.0 and the installed v0.10.0 engine.zip, the counts of every reader add up, and the scripts are there");
+    for (const rel of ["domainre/record/index.html", "ko/domainre/record/index.html"]) {
+      const html = read(rel);
+      const part = html.slice(html.indexOf('id="vd-elf-new"'), html.indexOf('id="vd-elf-v08"'));
+      check(html.indexOf('id="vd-elf-oraclegt"') < html.indexOf('id="vd-elf-new"') && html.indexOf('id="vd-elf-new"') < html.indexOf('id="vd-elf-v08"')
+          && ["debian", "talos"].every((k) => Object.values(x[k]).every((d) => ["v0.8.0", "v0.10.0"].every((v) => ["start", "end"].every((e) => part.includes(`>${two(d.scores[v][e].f1)}<`)))))
+          && part.includes(rel.startsWith("ko/") ? "정답을 아는 상태에서 만들었으므로" : "made with these answers known") && part.includes(rel.startsWith("ko/") ? "우리가 직접 정했습니다" : "We drew these programs ourselves")
+          && !part.includes(">100.00<") && ["programs_of_z3", "limit_seconds"].every((k) => part.includes(String(late[k]))) && part.includes(String(late["v0.10.0"].unwind_table_removed))
+          && part.includes("/domainre/evidence/newprograms-v0100.json"),
+        `S1-6 ${rel}: the first scores of v0.8.0 on new programs stand next to v0.10.0 after improvement, no score with errors reads 100.00, and the page says who drew them and how many z3 builds did not settle`);
+    }
+  }
+
+  // S1-6 DomainRE v0.8.0: scores after improvement stay apart from the first scores, and match the kept engine and their file.
   {
     const x = JSON.parse(read("domainre/evidence/development-v080.json"));
     const [old, now] = ["v0.7.0_first_score", "v0.8.0_after_improvement"];
@@ -3233,11 +3262,11 @@ if (process.argv.includes("--python")) {
     const f1 = (v) => 200 * v.tp / (2 * v.tp + v.fp + v.fn);
     const own = x.own_programs_224.v06_comparison_programs;
     const web = x.browser_vs_command_line;
-    check(x.engine.bundle_zip_sha256 === dm.files["engine.zip"].sha256 && web.engine_zip_sha256 === dm.files["engine.zip"].sha256 && /after the errors of v0\.7\.0 on these same programs were read/.test(x.status)
+    check(x.engine.bundle_zip_sha256 === KEPT_V08 && web.engine_zip_sha256 === KEPT_V08 && /after the errors of v0\.7\.0 on these same programs were read/.test(x.status)
         && Object.entries(first).every(([k, v]) => { const [a, b] = [x[k].start[old], x[k].start[now]]; return JSON.stringify(a) === JSON.stringify(v.scores.domainre_v07.start) && b.tp + b.fn === x[k].functions && Math.abs(f1(b) - b.f1) < 1e-3
             && ["tp", "fp", "fn"].every((c) => x[k].by_compiler[now].gcc[c] + x[k].by_compiler[now].clang[c] === b[c]); })
         && web.same_starts === web.programs && web.same_bounds === web.programs && web.macho.every((m) => m.same_full_report),
-      "S1-6 DomainRE v0.8.0 after improvement: tied to the installed engine.zip, the first-score column equals the published first scores, and the counts add up");
+      "S1-6 DomainRE v0.8.0 after improvement: tied to the kept v0.8.0 engine.zip, the first-score column equals the published first scores, and the counts add up");
     for (const rel of ["domainre/record/index.html", "ko/domainre/record/index.html"]) {
       const html = read(rel);
       const part = html.slice(html.indexOf('id="vd-elf-v08"'), html.indexOf('id="vd-elf-v07"'));
