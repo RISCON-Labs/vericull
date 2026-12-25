@@ -1072,6 +1072,50 @@ def elf_external_section(lang: str) -> str:
           <pre class="pre-wrap-code mt-8">{html.escape(commands)}</pre>"""
 
 
+ELF_ORACLEGT = PUB / "domainre" / "evidence" / "external-oraclegt-v070.json"
+
+
+def elf_oraclegt_section(lang: str) -> str:
+    """The first score of v0.7.0 on OracleGT, next to the answers the authors stored. Every number comes from the evidence file."""
+    L = pick(lang)
+    rec = json.loads(ELF_ORACLEGT.read_text(encoding="utf-8"))
+    bench, scores, limit = rec["benchmark"], rec["scores"], rec["time_limit"]
+    ours = scores["domainre_v07"]
+    s, early = ours["start"], limit["correction"]["first_sum"]
+    heads = (L("Reader", "분석기"), L("Starts right / wrong / missed", "시작 정답 / 오탐 / 누락"), L("Start F1, percent", "시작 F1(%)"), L("95% interval", "95% 구간"), L("GCC programs", "GCC 프로그램"), L("Clang programs", "Clang 프로그램"),
+             L("v0.7.0 lead, 95% interval", "v0.7.0과의 차이, 95% 구간"))
+    def cell(label, value, numeric=True):
+        return f'<td data-label="{html.escape(label)}"{" class=\"num\"" if numeric else ""}>{value}</td>'
+    def row(key):
+        r = scores[key]
+        c, by = r["start"], r["by_compiler"]
+        name = "<strong>DomainRE v0.7.0</strong>" if key == "domainre_v07" else L("The .eh_frame table, repeated as it stands", ".eh_frame 표를 그대로 옮긴 결과") if key == "eh_frame_table" else r["name"]
+        lead = "—" if key == "domainre_v07" else "{:+.1f} ~ {:+.1f}".format(*r["domainre_lead_ci95"]) if lang == "ko" else "{:+.1f} to {:+.1f}".format(*r["domainre_lead_ci95"])
+        return ("            <tr>" + cell(heads[0], name, False) + cell(heads[1], f"{c['tp']:,} / {c['fp']:,} / {c['fn']:,}") + cell(heads[2], f"{c['f1']:.2f}") + cell(heads[3], f"{r['ci95'][0]:.1f}–{r['ci95'][1]:.1f}")
+                + cell(heads[4], f"{by['gcc']['f1']:.2f}") + cell(heads[5], f"{by['clang']['f1']:.2f}") + cell(heads[6], lead) + "</tr>")
+    rows = [row(k) for k in sorted(scores, key=lambda k: -scores[k]["start"]["f1"])]
+    site = "https://vericull.risconlabs.com"
+    raw = rec["reproduce"]["authors_script"].replace("github.com", "raw.githubusercontent.com").replace("/blob/", "/")
+    commands = "\n".join([f"curl -O {site}/domainre/engine/engine.zip", f"curl -O {site}{rec['reproduce']['run']}", f"curl -O {site}{rec['reproduce']['decoder']}", f"curl -O {site}{rec['reproduce']['score']}", f"curl -O {raw}",
+                          "python3 run.py engine.zip aarch64_executables answers", "python3 score.py aarch64_executables answers compareFuncsArmMips.py"])
+    source = f'<a href="{bench["url"]}" target="_blank" rel="noopener noreferrer">{bench["file"]}</a>'
+    return f"""          <h2 class="heading dom-gap" id="vd-elf-oraclegt">{L("ELF64 AArch64, v0.7.0: first score on OracleGT, a second outside benchmark", "ELF64 AArch64 v0.7.0: 두 번째 외부 벤치마크 OracleGT 1차 점수")}</h2>
+          <p class="body-sm mt-8">{L(f"OracleGT is a data set of real programs with answers recorded by the compiler, published in May 2022 together with the answers of other tools. We scored v0.7.0 on its {bench['programs']:,} AArch64 programs on 25 December 2026, with the engine and the authors' scoring rule fixed beforehand. v0.7.0 scored {s['f1']:.2f} percent. On these programs it cannot be told apart from Ghidra and Binary Ninja, and it is ahead of the other readers in the table.",
+             f"OracleGT는 컴파일러가 기록한 정답이 붙은 실제 프로그램 자료이고, 다른 도구의 답과 함께 2022년 5월에 공개됐습니다. 엔진과 저자들의 채점 규칙을 먼저 고정한 뒤, 2026년 12월 25일에 AArch64 프로그램 {bench['programs']:,}개로 v0.7.0을 채점했습니다. 점수는 {s['f1']:.2f}%입니다. 이 자료에서 Ghidra, Binary Ninja와는 우열을 가릴 수 없고, 표에 있는 다른 분석기보다는 높습니다.")}</p>
+          <table class="dom-table" id="vd-elf-oraclegt-table"><thead><tr>{"".join(f'<th scope="col">{h}</th>' for h in heads)}</tr></thead><tbody>
+{chr(10).join(rows)}
+          </tbody></table>
+          <p class="body-sm mt-8">{L(f"The weak point is speed. {limit['programs_over_the_limit']} programs ran past the limit of {limit['seconds_per_program']} seconds, all of them built with Clang, among them builds of git, busybox and Xalan. All of their functions count as missed, which is more than 98,000 of the {s['fn']:,} missed starts. With GCC, where no program ran out of time, v0.7.0 scored {ours['by_compiler']['gcc']['f1']:.2f} percent.",
+             f"약점은 속도입니다. 프로그램 {limit['programs_over_the_limit']}개가 제한 시간 {limit['seconds_per_program']}초 안에 끝나지 않았고, 모두 Clang으로 만든 것입니다(git, busybox, Xalan 등). 이 프로그램들의 함수는 전부 누락으로 계산했으며, 누락 {s['fn']:,}개 중 98,000개 이상이 여기서 나왔습니다. 시간 초과가 없는 GCC에서는 {ours['by_compiler']['gcc']['f1']:.2f}%입니다.")}</p>
+          <p class="body-sm mt-8">{L(f"One correction: our runner stopped programs at 300 seconds instead of the {limit['seconds_per_program']} fixed in the rule. The first sum came to {early['f1']:.2f} percent because it counted three answers that arrived too late. The table uses the fixed rule.",
+             f"정정이 하나 있습니다. 실행기가 규칙에 정한 {limit['seconds_per_program']}초가 아니라 300초에서 프로그램을 멈췄습니다. 그래서 처음 합산한 값은 제한 시간 뒤에 나온 답 3개까지 포함해 {early['f1']:.2f}%였습니다. 표의 값은 정한 규칙대로 다시 합산한 것입니다.")}</p>
+          <p class="body-sm mt-8">{L("The answers of Ghidra, Binary Ninja, IDA Pro, radare2 and angr are the ones stored in the data set. We did not run these tools, and newer versions may score differently. Each of them is missing a few programs, so the last column compares v0.7.0 on the same programs only.",
+             "Ghidra, Binary Ninja, IDA Pro, radare2, angr의 답은 자료에 저장된 것을 그대로 썼습니다. 직접 실행한 것이 아니므로 최신 버전의 점수는 다를 수 있습니다. 도구마다 답이 없는 프로그램이 일부 있어, 맨 오른쪽 열은 같은 프로그램에서만 비교한 값입니다.")}</p>
+          <h3 class="heading-sm dom-gap">{L("Compute the OracleGT score yourself", "OracleGT 점수 직접 계산하기")}</h3>
+          <p class="body-sm mt-8">{L("Download ", "")}{source}{L(" (10.3 GB, CC BY 4.0) and unpack testsuite/aarch64_executables. The commands strip the programs, run the engine published on this site and score the answers. They need libLLVM and take about 20 minutes on 8 cores. A slower computer can score lower because of the time limit. All counts are in ", "(10.3GB, CC BY 4.0)를 받아 testsuite/aarch64_executables를 풀어 주세요. 아래 명령은 심볼을 지우고, 이 사이트에 공개된 엔진을 실행한 뒤 채점합니다. libLLVM이 필요하고 8코어에서 약 20분 걸립니다. 제한 시간이 있어 느린 컴퓨터에서는 점수가 낮게 나올 수 있습니다. 모든 수치는 ")}<a href="/domainre/evidence/external-oraclegt-v070.json">external-oraclegt-v070.json</a>{L(".", "에 있습니다.")}</p>
+          <pre class="pre-wrap-code mt-8">{html.escape(commands)}</pre>"""
+
+
 def elf_v07_section(lang: str) -> str:
     """v0.7.0 on programs that are open now, next to the reader the v0.6.0 comparison left out."""
     L = pick(lang)
@@ -1220,6 +1264,7 @@ def render_domain_doc(lang: str, page: str, head: str, nav: str, footer: str) ->
           <p class="body-sm mt-8">{L(f"The decoder here is Capstone; the command line uses LLVM. On {len(real['programs'])} real programs, {_n(real['same_mnemonic_operands_and_branch_target'])} of {_n(real['words_read_by_either_decoder'])} instruction words read the same; {_n(real['read_only_by_llvm'])} was read by LLVM only.", f"이 페이지의 디코더는 Capstone이고 명령줄은 LLVM을 씁니다. 실제 프로그램 {len(real['programs'])}개에서 명령어 워드 {_n(real['words_read_by_either_decoder'])}개 중 {_n(real['same_mnemonic_operands_and_branch_target'])}개를 똑같이 읽었고, LLVM만 읽은 것은 {_n(real['read_only_by_llvm'])}개였습니다.")}</p>
 
 {elf_external_section(lang)}
+{elf_oraclegt_section(lang)}
 
 {elf_v07_section(lang)}
 
