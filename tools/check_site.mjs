@@ -3203,6 +3203,30 @@ if (process.argv.includes("--python")) {
     }
   }
 
+  // S1-6 pqc-inventory: scores after improvement stay apart from the first scores, and both match their files.
+  {
+    const first = JSON.parse(read("pqc/evidence/external-v060.json"));
+    const dev = JSON.parse(read("pqc/evidence/development-v073.json"));
+    const rows = [...Object.values(dev.groundtruth_pqc_v0_24), dev.scanoss_suite_c_files, dev.scanoss_suite_a];
+    const pairs = [...rows, dev.holdout_a3_retired].flatMap((r) => [r["v0.6.0_first_score"], r["v0.7.3_after_improvement"]]);
+    const mine = first.groundtruth_pqc.rows.filter((r) => r.tool === "pqc-inventory");
+    const bare = first.groundtruth_pqc.our_output_format.without_the_family_field.python;
+    check(pairs.every((v) => Math.abs(2 * v.tp / (2 * v.tp + v.fp + v.fn) - v.f1) < 1e-9) && mine.length === 4
+        && mine.every((r) => ["tp", "fp", "fn"].every((k) => dev.groundtruth_pqc_v0_24[r.language]["v0.6.0_first_score"][k] === r[k]))
+        && dev.rule.includes("not first scores") && dev.cyclonedx_1_6_schema_errors_on_groundtruth_pqc["v0.7.3"] === 0,
+      "S1-6 pqc-inventory v0.7.3: the counts and F1 add up, the first scores are the ones in external-v060.json, and the file says these are not first scores");
+    for (const rel of ["pqc/index.html", "ko/pqc/index.html"]) {
+      const html = read(rel);
+      const at = html.indexOf('id="pqc-development"');
+      const part = html.slice(at, html.indexOf('id="pqc-gate"'));
+      check(at > html.indexOf('id="pqc-external-recompute"') && part.length > 0
+          && rows.every((r) => part.includes(r["v0.6.0_first_score"].f1.toFixed(4)) && part.includes(r["v0.7.3_after_improvement"].f1.toFixed(4)))
+          && part.includes(dev.holdout_a3_retired["v0.7.3_after_improvement"].f1.toFixed(3)) && part.includes(rel.startsWith("ko/") ? "개선 뒤 점수" : "after improvement")
+          && part.includes(dev.engine.commit) && html.slice(0, at).includes(bare.f1.toFixed(4)),
+        `S1-6 ${rel}: shows the scores after improvement below the first scores, the test that went down, and how our output files were reshaped`);
+    }
+  }
+
   // S1-7 leaks: no internal Sillok receipt numbers, local paths or handoff paths in ANY textual file under public/.
   // The only exceptions are the two sealed v5.0.0 Phase 19 files, which are grandfathered bit-for-bit by SHA-256
   // (they are covered by the v5 assurance manifest and must not be rewritten). Future bundles use the public

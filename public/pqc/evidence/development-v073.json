@@ -1,0 +1,117 @@
+{
+ "schema": "vericull.development-scores.v1",
+ "engine": {
+  "name": "pqc-inventory",
+  "version": "0.7.3",
+  "repository": "https://github.com/RISCON-Labs/pqc-inventory",
+  "commit": "3605f56558ee3f1b33d9ee1eab3af3c0147f13c6"
+ },
+ "rule": "v0.7.3 was improved after the answer keys of these benchmarks had been opened. These are not first scores, do not show how it does on code it has not seen, and are not compared with other tools.",
+ "definition": "v0.6.0 did not report certificates, protocols, key material or random draws. The new rules follow the annotation guide of SCANOSS, so part of the gain on its suites is a change of definition.",
+ "cyclonedx_1_6_schema_errors_on_groundtruth_pqc": {
+  "v0.6.0": 375,
+  "v0.7.3": 0,
+  "checker": "jsonschema 4.26.0"
+ },
+ "groundtruth_pqc_v0_24": {
+  "python": {
+   "v0.6.0_first_score": {
+    "tp": 52,
+    "fp": 0,
+    "fn": 16,
+    "f1": 0.8666666666666667
+   },
+   "v0.7.3_after_improvement": {
+    "tp": 67,
+    "fp": 0,
+    "fn": 1,
+    "f1": 0.9925925925925926
+   }
+  },
+  "java": {
+   "v0.6.0_first_score": {
+    "tp": 50,
+    "fp": 4,
+    "fn": 29,
+    "f1": 0.7518796992481203
+   },
+   "v0.7.3_after_improvement": {
+    "tp": 79,
+    "fp": 0,
+    "fn": 0,
+    "f1": 1.0
+   }
+  },
+  "go": {
+   "v0.6.0_first_score": {
+    "tp": 49,
+    "fp": 2,
+    "fn": 21,
+    "f1": 0.8099173553719008
+   },
+   "v0.7.3_after_improvement": {
+    "tp": 68,
+    "fp": 0,
+    "fn": 2,
+    "f1": 0.9855072463768116
+   }
+  },
+  "c": {
+   "v0.6.0_first_score": {
+    "tp": 68,
+    "fp": 2,
+    "fn": 41,
+    "f1": 0.7597765363128491
+   },
+   "v0.7.3_after_improvement": {
+    "tp": 109,
+    "fp": 0,
+    "fn": 0,
+    "f1": 1.0
+   }
+  }
+ },
+ "scanoss_suite_c_files": {
+  "v0.6.0_first_score": {
+   "tp": 107,
+   "fp": 6,
+   "fn": 107,
+   "f1": 0.654434250764526
+  },
+  "v0.7.3_after_improvement": {
+   "tp": 204,
+   "fp": 6,
+   "fn": 10,
+   "f1": 0.9622641509433962
+  }
+ },
+ "scanoss_suite_a": {
+  "v0.6.0_first_score": {
+   "tp": 477,
+   "fp": 88,
+   "fn": 939,
+   "f1": 0.4815749621403332
+  },
+  "v0.7.3_after_improvement": {
+   "tp": 1011,
+   "fp": 68,
+   "fn": 405,
+   "f1": 0.8104208416833667
+  }
+ },
+ "holdout_a3_retired": {
+  "v0.6.0_first_score": {
+   "tp": 472,
+   "fp": 6,
+   "fn": 63,
+   "f1": 0.9318854886475815
+  },
+  "v0.7.3_after_improvement": {
+   "tp": 474,
+   "fp": 19,
+   "fn": 61,
+   "f1": 0.9221789883268483
+  },
+  "note": "Measured with v0.7.2, which detects the same. The added false reports are the parts of hybrid algorithms, which this ground truth counts as one item."
+ }
+}

@@ -1413,6 +1413,9 @@ def pqc_external_section(lang: str) -> str:
     a_other = 2 * a_first["tp"] / (2 * a_first["tp"] + a_first["fp"] + a_first["fn"])
     m = micro["pqc-inventory"].values()
     calls, hit, decoys, false_hits = (sum(r[k] for r in m) for k in ("calls", "strict", "decoys", "decoys_hit"))
+    py, bare = by_tool["pqc-inventory"]["python"], gt["our_output_format"]["without_the_family_field"]["python"]
+    if bare["f1"] <= max(by_tool[t]["python"]["f1"] for t in order[1:] if "python" in by_tool[t]):
+        raise ValueError("the sentence below says the order of the tools does not change")
     commands = (f"git clone {gt['repository']}\ngit -C groundtruth-pqc checkout {gt['commit']}\nfor f in score.py ours-python.cdx.json ours-java.cdx.json ours-go.cdx.json ours-c.cdx.json; do\n"
                 "  curl -sO https://vericull.risconlabs.com/pqc/evidence/groundtruth/$f\ndone\npython3 score.py groundtruth-pqc")
     return f"""    <section class="dom-band" id="pqc-external" aria-label="{L("External benchmark scores", "외부 벤치마크 점수")}">
@@ -1445,6 +1448,47 @@ def pqc_external_section(lang: str) -> str:
         <h3 class="heading dom-gap" id="pqc-external-recompute">{L("Compute the first table yourself", "맨 위 표 직접 계산하기")}</h3>
         <p class="body-sm mt-8">{L("These commands download our output files and score them with the benchmark's code. All scores, tool versions and intervals are in ", "아래 명령은 pqc-inventory의 출력 파일을 받아 벤치마크의 코드로 채점합니다. 모든 점수와 도구 버전, 구간은 ")}<a href="/pqc/evidence/external-v060.json">external-v060.json</a>{L(". The scanner itself is ", "에 있습니다. 채점한 스캐너는 ")}{link(rec["engine"]["repository"] + "/tree/" + rec["engine"]["commit"], "pqc-inventory " + rec["engine"]["commit"][:7])}{L(".", "입니다.")}</p>
         <pre class="pre-wrap-code mt-8">{html.escape(commands)}</pre>
+        <p class="body-sm mt-8">{L(f"The output files hold what the scanner found, with two changes of form: the file and the line are in separate fields, and the algorithm family it had written elsewhere is in the field the benchmark reads. Without the second change Python drops from {py['tp']} to {bare['tp']} right answers, F1 {bare['f1']:.4f}. The other three languages and the order of the tools stay the same.",
+            f"출력 파일에 담긴 결과는 스캐너가 찾은 그대로이고 형식만 두 가지 다릅니다. 파일과 줄 번호를 서로 다른 항목에 적었고, 스캐너가 따로 적은 알고리즘 계열을 벤치마크가 읽는 항목으로 옮겼습니다. 계열을 옮기지 않으면 Python은 정답이 {py['tp']}건에서 {bare['tp']}건으로 줄어 F1이 {bare['f1']:.4f}가 됩니다. 나머지 세 언어의 점수와 도구 순위는 그대로입니다.")}</p>
+      </div>
+    </section>
+
+"""
+
+
+PQC_DEVELOPMENT = PQC_EXTERNAL.with_name("development-v073.json")
+
+
+def pqc_development_section(lang: str) -> str:
+    """Scores of pqc-inventory v0.7.3 on benchmarks that were already open, kept apart from the first scores."""
+    L = pick(lang)
+    rec = json.loads(PQC_DEVELOPMENT.read_text(encoding="utf-8"))
+    gt, retired = rec["groundtruth_pqc_v0_24"], rec["holdout_a3_retired"]
+    old, new = "v0.6.0_first_score", "v0.7.3_after_improvement"
+    labels = (L("Data", "시험"), L("v0.6.0, first score", "v0.6.0 1차 점수"), L("v0.7.3, after improvement", "v0.7.3 개선 뒤 점수"), L("Right / wrong / missed, v0.7.3", "v0.7.3 정답 / 오탐 / 누락"))
+    data = [(f"groundtruth-pqc, {name}", gt[k]) for k, name in (("python", "Python"), ("java", "Java"), ("go", "Go"), ("c", "C"))]
+    data += [("SCANOSS Suite C", rec["scanoss_suite_c_files"]), ("SCANOSS Suite A", rec["scanoss_suite_a"])]
+    rows = []
+    for name, r in data:
+        cells = (name, f"{r[old]['f1']:.4f}", f"{r[new]['f1']:.4f}", f"{r[new]['tp']} / {r[new]['fp']} / {r[new]['fn']}")
+        rows.append("            <tr>" + "".join(f'<td{"" if i == 0 else " class=\"num\""} data-label="{html.escape(label)}">{cell}</td>' for i, (label, cell) in enumerate(zip(labels, cells))) + "</tr>")
+    schema = rec["cyclonedx_1_6_schema_errors_on_groundtruth_pqc"]
+    if retired[new]["f1"] >= retired[old]["f1"] or schema["v0.7.3"]:
+        raise ValueError("the sentences below say the retired test went down and the schema errors are gone")
+    head = "<thead><tr>" + "".join(f'<th scope="col">{c}</th>' for c in labels) + "</tr></thead>"
+    source = f'{rec["engine"]["repository"]}/tree/{rec["engine"]["commit"]}'
+    return f"""    <section class="dom-band" id="pqc-development" aria-label="{L("Scores after improvement", "개선 뒤 점수")}">
+      <div class="wrap dom-doc">
+        <h2 class="heading">{L("pqc-inventory v0.7.3 after improvement", "개선한 pqc-inventory v0.7.3의 점수")}</h2>
+        <p class="body-sm mt-8">{L("We used the misses above to improve the scanner, then measured it again on the same data. v0.7.3 was made with the answers known, so these numbers do not show how it does on code it has not seen, and we do not compare them with other tools.",
+            "위 시험에서 놓친 것을 보고 스캐너를 고친 뒤 같은 자료로 다시 채점했습니다. 정답을 아는 상태에서 고친 버전이므로, 처음 보는 코드에서도 같은 점수가 나온다는 뜻은 아닙니다. 다른 도구와도 비교하지 않습니다.")}</p>
+        <table class="dom-table" id="pqc-development-table">{head}<tbody>
+{chr(10).join(rows)}
+        </tbody></table>
+        <p class="body-sm mt-8">{L(f"Part of the gain on the SCANOSS data is a change of definition: v0.7.3 also reports certificates, protocols, key material and random number generation, which v0.6.0 left out. On our own retired test of 24 projects F1 went down from {retired[old]['f1']:.3f} to {retired[new]['f1']:.3f}, because v0.7.3 also lists the parts of a hybrid algorithm and that test counts a hybrid as one item.",
+            f"SCANOSS 자료에서 오른 점수의 일부는 보고 범위를 넓힌 결과입니다. v0.6.0이 보고하지 않은 인증서, 통신 규약, 키 관련 자료, 난수 생성을 v0.7.3은 함께 보고합니다. 사용을 마친 자체 시험(프로젝트 24개)에서는 F1이 {retired[old]['f1']:.3f}에서 {retired[new]['f1']:.3f}로 낮아졌습니다. v0.7.3은 하이브리드 알고리즘의 구성 요소도 따로 적는데, 이 시험은 하이브리드 알고리즘을 하나로 세기 때문입니다.")}</p>
+        <p class="body-sm mt-8">{L(f"v0.7.3 also corrects the output format. The v0.6.0 files broke the CycloneDX 1.6 schema in {schema['v0.6.0']} places on the groundtruth-pqc code, and the v0.7.3 files break it in none. The counts are in ",
+            f"출력 형식도 바로잡았습니다. groundtruth-pqc 코드를 검사한 v0.6.0의 출력에는 CycloneDX 1.6 표준에 맞지 않는 부분이 {schema['v0.6.0']}건 있었고, v0.7.3의 출력에는 없습니다. 건수는 ")}<a href="/pqc/evidence/development-v073.json">development-v073.json</a>{L(", and the code is ", "에, 코드는 ")}<a href="{html.escape(source)}" target="_blank" rel="noopener noreferrer">pqc-inventory {rec["engine"]["commit"][:7]}</a>{L(".", "에 있습니다.")}</p>
       </div>
     </section>
 
@@ -1532,7 +1576,7 @@ def render_pqc(lang: str, head: str, nav: str, footer: str) -> str:
       </div>
     </section>
 
-{pqc_external_section(lang)}    <section class="dom-band" id="pqc-gate" aria-label="{L("Vericull PQC evidence gate", "Vericull PQC 증거 게이트")}">
+{pqc_external_section(lang)}{pqc_development_section(lang)}    <section class="dom-band" id="pqc-gate" aria-label="{L("Vericull PQC evidence gate", "Vericull PQC 증거 게이트")}">
       <div class="wrap dom-doc">
         <h2 class="heading">{L("Vericull PQC evidence gate (pure standard library)", "Vericull PQC 증거 게이트 (표준 라이브러리 단독 실행)")}</h2>
         <p class="body-sm mt-8">{L("Run tools/vericull_pqc_gate.py under python3 -I with zero third-party packages. Every subcommand emits a canonical SHA-256 receipt (vericull.pqc-gate-receipt.v1) with composite_score set to none and is_human_approval set to false.", "외부 패키지 없이 python3 -I 환경에서 tools/vericull_pqc_gate.py를 실행합니다. 모든 하위 명령은 종합 점수를 쓰지 않고(composite_score: none) 인간 승인으로 표기하지 않는(is_human_approval: false) 정규 SHA-256 영수증(vericull.pqc-gate-receipt.v1)을 출력합니다.")}</p>

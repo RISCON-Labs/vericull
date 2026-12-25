@@ -21,6 +21,18 @@
    "go": "/pqc/evidence/groundtruth/ours-go.cdx.json",
    "c": "/pqc/evidence/groundtruth/ours-c.cdx.json"
   },
+  "our_output_format": {
+   "from": "The scanner writes the file and the line as one text and the algorithm family as a property. The files published here hold the same findings with the file and the line in separate fields and the family in algorithmFamily, the field the benchmark reads.",
+   "without_the_family_field": {
+    "python": {
+     "tp": 51,
+     "fp": 0,
+     "fn": 17,
+     "f1": 0.8571428571428571
+    },
+    "java, go, c": "no change"
+   }
+  },
   "our_recall_by_case_type": {
    "direct": {
     "found": 179,

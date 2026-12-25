@@ -230,6 +230,24 @@ for f in score.py ours-python.cdx.json ours-java.cdx.json ours-go.cdx.json ours-
   curl -sO https://vericull.risconlabs.com/pqc/evidence/groundtruth/$f
 done
 python3 score.py groundtruth-pqc</pre>
+        <p class="body-sm mt-8">출력 파일에 담긴 결과는 스캐너가 찾은 그대로이고 형식만 <span class="ko-keep">두 가지</span> 다릅니다. 파일과 줄 번호를 서로 다른 항목에 적었고, 스캐너가 따로 적은 알고리즘 계열을 벤치마크가 읽는 항목으로 옮겼습니다. 계열을 옮기지 않으면 Python은 정답이 52건에서 51건으로 줄어 F1이 0.8571가 됩니다. 나머지 세 언어의 점수와 도구 순위는 그대로입니다.</p>
+      </div>
+    </section>
+
+    <section class="dom-band" id="pqc-development" aria-label="개선 뒤 점수">
+      <div class="wrap dom-doc">
+        <h2 class="heading">개선한 pqc-inventory v0.7.3의 점수</h2>
+        <p class="body-sm mt-8">위 시험에서 놓친 것을 보고 스캐너를 <span class="ko-keep">고친 뒤</span> 같은 자료로 다시 채점했습니다. 정답을 아는 상태에서 고친 버전이므로, 처음 보는 코드에서도 같은 점수가 나온다는 뜻은 아닙니다. 다른 도구와도 비교하지 않습니다.</p>
+        <table class="dom-table" id="pqc-development-table"><thead><tr><th scope="col">시험</th><th scope="col">v0.6.0 1차 점수</th><th scope="col">v0.7.3 개선 뒤 점수</th><th scope="col">v0.7.3 정답 / 오탐 / 누락</th></tr></thead><tbody>
+            <tr><td data-label="시험">groundtruth-pqc, Python</td><td class="num" data-label="v0.6.0 1차 점수">0.8667</td><td class="num" data-label="v0.7.3 개선 뒤 점수">0.9926</td><td class="num" data-label="v0.7.3 정답 / 오탐 / 누락">67 / 0 / 1</td></tr>
+            <tr><td data-label="시험">groundtruth-pqc, Java</td><td class="num" data-label="v0.6.0 1차 점수">0.7519</td><td class="num" data-label="v0.7.3 개선 뒤 점수">1.0000</td><td class="num" data-label="v0.7.3 정답 / 오탐 / 누락">79 / 0 / 0</td></tr>
+            <tr><td data-label="시험">groundtruth-pqc, Go</td><td class="num" data-label="v0.6.0 1차 점수">0.8099</td><td class="num" data-label="v0.7.3 개선 뒤 점수">0.9855</td><td class="num" data-label="v0.7.3 정답 / 오탐 / 누락">68 / 0 / 2</td></tr>
+            <tr><td data-label="시험">groundtruth-pqc, C</td><td class="num" data-label="v0.6.0 1차 점수">0.7598</td><td class="num" data-label="v0.7.3 개선 뒤 점수">1.0000</td><td class="num" data-label="v0.7.3 정답 / 오탐 / 누락">109 / 0 / 0</td></tr>
+            <tr><td data-label="시험">SCANOSS Suite C</td><td class="num" data-label="v0.6.0 1차 점수">0.6544</td><td class="num" data-label="v0.7.3 개선 뒤 점수">0.9623</td><td class="num" data-label="v0.7.3 정답 / 오탐 / 누락">204 / 6 / 10</td></tr>
+            <tr><td data-label="시험">SCANOSS Suite A</td><td class="num" data-label="v0.6.0 1차 점수">0.4816</td><td class="num" data-label="v0.7.3 개선 뒤 점수">0.8104</td><td class="num" data-label="v0.7.3 정답 / 오탐 / 누락">1011 / 68 / 405</td></tr>
+        </tbody></table>
+        <p class="body-sm mt-8">SCANOSS 자료에서 오른 점수의 일부는 보고 범위를 넓힌 결과입니다. v0.6.0이 보고하지 않은 인증서, 통신 규약, 키 관련 자료, 난수 생성을 v0.7.3은 함께 보고합니다. 사용을 마친 자체 시험(프로젝트 24개)에서는 F1이 0.932에서 0.922로 낮아졌습니다. v0.7.3은 하이브리드 알고리즘의 구성 요소도 따로 적는데, 이 시험은 하이브리드 알고리즘을 하나로 <span class="ko-keep">세기 때</span>문입니다.</p>
+        <p class="body-sm mt-8">출력 형식도 바로잡았습니다. groundtruth-pqc 코드를 검사한 v0.6.0의 출력에는 CycloneDX 1.6 표준에 맞지 않는 부분이 375건 있었고, v0.7.3의 출력에는 없습니다. 건수는 <a href="/pqc/evidence/development-v073.json">development-v073.json</a>에, 코드는 <a href="https://github.com/RISCON-Labs/pqc-inventory/tree/3605f56558ee3f1b33d9ee1eab3af3c0147f13c6" target="_blank" rel="noopener noreferrer">pqc-inventory 3605f56</a>에 있습니다.</p>
       </div>
     </section>
 

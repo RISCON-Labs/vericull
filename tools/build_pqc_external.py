@@ -25,6 +25,10 @@ def main() -> None:
             "scorer": "scoring.ingest and scoring.score, unchanged, 1 line of tolerance", "bootstrap": gt["bootstrap"],
             "other_tools": "Findings stored in the benchmark repository, scored again here. Every count equals the stored one.",
             "our_output": {lang: f"/pqc/evidence/groundtruth/ours-{lang}.cdx.json" for lang in ("python", "java", "go", "c")},
+            "our_output_format": {
+                "from": "The scanner writes the file and the line as one text and the algorithm family as a property. The files published here hold the same findings with the file and the line in separate fields and the family in algorithmFamily, the field the benchmark reads.",
+                "without_the_family_field": {"python": {"tp": 51, "fp": 0, "fn": 17, "f1": 0.8571428571428571}, "java, go, c": "no change"},
+            },
             "our_recall_by_case_type": {k: {"found": sum(r["categories"][k][0] for r in ours), "of": sum(r["categories"][k][0] + r["categories"][k][2] for r in ours)} for k in ("direct", "alias", "wrapper", "runtime-config")},
             "rows": [dict(tool=r["tool"], version=r["version"] or "0.6.0", language=r["language"], **slim(r), f1_ci95=r["f1_ci95"], our_lead_ci95=r["ours_minus_tool_ci95"]) for r in gt["rows"]],
         },

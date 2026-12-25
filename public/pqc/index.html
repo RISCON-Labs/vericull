@@ -229,6 +229,24 @@ for f in score.py ours-python.cdx.json ours-java.cdx.json ours-go.cdx.json ours-
   curl -sO https://vericull.risconlabs.com/pqc/evidence/groundtruth/$f
 done
 python3 score.py groundtruth-pqc</pre>
+        <p class="body-sm mt-8">The output files hold what the scanner found, with two changes of form: the file and the line are in separate fields, and the algorithm family it had written elsewhere is in the field the benchmark reads. Without the second change Python drops from 52 to 51 right answers, F1 0.8571. The other three languages and the order of the tools stay the same.</p>
+      </div>
+    </section>
+
+    <section class="dom-band" id="pqc-development" aria-label="Scores after improvement">
+      <div class="wrap dom-doc">
+        <h2 class="heading">pqc-inventory v0.7.3 after improvement</h2>
+        <p class="body-sm mt-8">We used the misses above to improve the scanner, then measured it again on the same data. v0.7.3 was made with the answers known, so these numbers do not show how it does on code it has not seen, and we do not compare them with other tools.</p>
+        <table class="dom-table" id="pqc-development-table"><thead><tr><th scope="col">Data</th><th scope="col">v0.6.0, first score</th><th scope="col">v0.7.3, after improvement</th><th scope="col">Right / wrong / missed, v0.7.3</th></tr></thead><tbody>
+            <tr><td data-label="Data">groundtruth-pqc, Python</td><td class="num" data-label="v0.6.0, first score">0.8667</td><td class="num" data-label="v0.7.3, after improvement">0.9926</td><td class="num" data-label="Right / wrong / missed, v0.7.3">67 / 0 / 1</td></tr>
+            <tr><td data-label="Data">groundtruth-pqc, Java</td><td class="num" data-label="v0.6.0, first score">0.7519</td><td class="num" data-label="v0.7.3, after improvement">1.0000</td><td class="num" data-label="Right / wrong / missed, v0.7.3">79 / 0 / 0</td></tr>
+            <tr><td data-label="Data">groundtruth-pqc, Go</td><td class="num" data-label="v0.6.0, first score">0.8099</td><td class="num" data-label="v0.7.3, after improvement">0.9855</td><td class="num" data-label="Right / wrong / missed, v0.7.3">68 / 0 / 2</td></tr>
+            <tr><td data-label="Data">groundtruth-pqc, C</td><td class="num" data-label="v0.6.0, first score">0.7598</td><td class="num" data-label="v0.7.3, after improvement">1.0000</td><td class="num" data-label="Right / wrong / missed, v0.7.3">109 / 0 / 0</td></tr>
+            <tr><td data-label="Data">SCANOSS Suite C</td><td class="num" data-label="v0.6.0, first score">0.6544</td><td class="num" data-label="v0.7.3, after improvement">0.9623</td><td class="num" data-label="Right / wrong / missed, v0.7.3">204 / 6 / 10</td></tr>
+            <tr><td data-label="Data">SCANOSS Suite A</td><td class="num" data-label="v0.6.0, first score">0.4816</td><td class="num" data-label="v0.7.3, after improvement">0.8104</td><td class="num" data-label="Right / wrong / missed, v0.7.3">1011 / 68 / 405</td></tr>
+        </tbody></table>
+        <p class="body-sm mt-8">Part of the gain on the SCANOSS data is a change of definition: v0.7.3 also reports certificates, protocols, key material and random number generation, which v0.6.0 left out. On our own retired test of 24 projects F1 went down from 0.932 to 0.922, because v0.7.3 also lists the parts of a hybrid algorithm and that test counts a hybrid as one item.</p>
+        <p class="body-sm mt-8">v0.7.3 also corrects the output format. The v0.6.0 files broke the CycloneDX 1.6 schema in 375 places on the groundtruth-pqc code, and the v0.7.3 files break it in none. The counts are in <a href="/pqc/evidence/development-v073.json">development-v073.json</a>, and the code is <a href="https://github.com/RISCON-Labs/pqc-inventory/tree/3605f56558ee3f1b33d9ee1eab3af3c0147f13c6" target="_blank" rel="noopener noreferrer">pqc-inventory 3605f56</a>.</p>
       </div>
     </section>
 
