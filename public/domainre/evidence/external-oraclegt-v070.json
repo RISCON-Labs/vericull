@@ -1,0 +1,433 @@
+{
+ "schema": "vericull.domainre-external.v1",
+ "engine": {
+  "name": "DomainRE",
+  "version": "0.7.0",
+  "bundle_zip_sha256": "df2fce514317ebb7fe6908dc177703547bf137b3411ae6de1a37553a2d11789f"
+ },
+ "scored_at": "2026-12-25T11:48:00+09:00",
+ "rule": "The engine and the scoring rule were frozen before any of its output was compared with this answer key. The engine ran once, and the score is the first one.",
+ "benchmark": {
+  "name": "OracleGT",
+  "url": "https://zenodo.org/records/6566082",
+  "file": "arm_mips_dataset.tar.gz",
+  "md5": "710d765d716336753ab7d94d31caf488",
+  "license": "CC BY 4.0",
+  "authors": "Chengbin Pang, Ruotong Yu, Tiantai Zhang, Jun Xu, Bing Mao",
+  "part": "every AArch64 program that has an answer file",
+  "programs": 1268,
+  "programs_without_an_answer_file": 1,
+  "functions": 604007,
+  "input": "stripped here: every section that is not loaded was removed, and all loaded sections were compared with the original (1,269 of 1,269 the same)",
+  "scoring_rule": "the authors' compare/compareFuncsArmMips.py at commit 23679a5e4fa1; answers outside .text are not counted for any tool"
+ },
+ "scores": {
+  "domainre_v07": {
+   "name": "DomainRE v0.7.0",
+   "programs": 1268,
+   "start": {
+    "tp": 503037,
+    "fp": 6422,
+    "fn": 100970,
+    "precision": 98.7394,
+    "recall": 83.2833,
+    "f1": 90.3552
+   },
+   "ci95": [
+    84.1448,
+    95.4885
+   ],
+   "by_compiler": {
+    "gcc": {
+     "tp": 341967,
+     "fp": 819,
+     "fn": 97,
+     "f1": 99.8662
+    },
+    "clang": {
+     "tp": 161070,
+     "fp": 5603,
+     "fn": 100873,
+     "f1": 75.1582
+    }
+   },
+   "symbol_table_rule": {
+    "tp": 500499,
+    "fp": 8960,
+    "fn": 100841,
+    "precision": 98.2413,
+    "recall": 83.2306,
+    "f1": 90.1151
+   }
+  },
+  "eh_frame_table": {
+   "name": "The .eh_frame table, repeated as it stands",
+   "programs": 1268,
+   "start": {
+    "tp": 428167,
+    "fp": 2,
+    "fn": 175840,
+    "precision": 99.9995,
+    "recall": 70.8878,
+    "f1": 82.964
+   },
+   "ci95": [
+    75.8231,
+    88.5951
+   ],
+   "by_compiler": {
+    "gcc": {
+     "tp": 328013,
+     "fp": 2,
+     "fn": 14051,
+     "f1": 97.9028
+    },
+    "clang": {
+     "tp": 100154,
+     "fp": 0,
+     "fn": 161789,
+     "f1": 55.3189
+    }
+   },
+   "symbol_table_rule": {
+    "tp": 425629,
+    "fp": 2540,
+    "fn": 175711,
+    "precision": 99.4068,
+    "recall": 70.7801,
+    "f1": 82.6858
+   },
+   "domainre_v07_on_the_same_programs": {
+    "tp": 503037,
+    "fp": 6422,
+    "fn": 100970,
+    "precision": 98.7394,
+    "recall": 83.2833,
+    "f1": 90.3552
+   },
+   "domainre_lead_ci95": [
+    0.2935,
+    15.0521
+   ]
+  },
+  "Ghidra": {
+   "name": "Ghidra",
+   "programs": 1254,
+   "start": {
+    "tp": 541011,
+    "fp": 60762,
+    "fn": 49175,
+    "precision": 89.9028,
+    "recall": 91.6679,
+    "f1": 90.7768
+   },
+   "ci95": [
+    88.9309,
+    92.568
+   ],
+   "by_compiler": {
+    "gcc": {
+     "tp": 334465,
+     "fp": 54088,
+     "fn": 1276,
+     "f1": 92.3561
+    },
+    "clang": {
+     "tp": 206546,
+     "fp": 6674,
+     "fn": 47899,
+     "f1": 88.3307
+    }
+   },
+   "symbol_table_rule": {
+    "tp": 538473,
+    "fp": 63300,
+    "fn": 49046,
+    "precision": 89.4811,
+    "recall": 91.652,
+    "f1": 90.5535
+   },
+   "domainre_v07_on_the_same_programs": {
+    "tp": 489216,
+    "fp": 6422,
+    "fn": 100970,
+    "precision": 98.7043,
+    "recall": 82.8918,
+    "f1": 90.1096
+   },
+   "domainre_lead_ci95": [
+    -6.9274,
+    4.8628
+   ]
+  },
+  "Ninja": {
+   "name": "Binary Ninja",
+   "programs": 1254,
+   "start": {
+    "tp": 551111,
+    "fp": 79673,
+    "fn": 39075,
+    "precision": 87.3692,
+    "recall": 93.3792,
+    "f1": 90.2743
+   },
+   "ci95": [
+    87.9339,
+    92.9532
+   ],
+   "by_compiler": {
+    "gcc": {
+     "tp": 317422,
+     "fp": 46455,
+     "fn": 18319,
+     "f1": 90.7415
+    },
+    "clang": {
+     "tp": 233689,
+     "fp": 33218,
+     "fn": 20756,
+     "f1": 89.6473
+    }
+   },
+   "symbol_table_rule": {
+    "tp": 548597,
+    "fp": 82187,
+    "fn": 38922,
+    "precision": 86.9707,
+    "recall": 93.3752,
+    "f1": 90.0592
+   },
+   "domainre_v07_on_the_same_programs": {
+    "tp": 489216,
+    "fp": 6422,
+    "fn": 100970,
+    "precision": 98.7043,
+    "recall": 82.8918,
+    "f1": 90.1096
+   },
+   "domainre_lead_ci95": [
+    -6.9393,
+    5.6486
+   ]
+  },
+  "Ida": {
+   "name": "IDA Pro",
+   "programs": 1253,
+   "start": {
+    "tp": 406416,
+    "fp": 11762,
+    "fn": 187481,
+    "precision": 97.1873,
+    "recall": 68.4321,
+    "f1": 80.3134
+   },
+   "ci95": [
+    75.0095,
+    84.9335
+   ],
+   "by_compiler": {
+    "gcc": {
+     "tp": 234975,
+     "fp": 6117,
+     "fn": 103837,
+     "f1": 81.0393
+    },
+    "clang": {
+     "tp": 171441,
+     "fp": 5645,
+     "fn": 83644,
+     "f1": 79.3394
+    }
+   },
+   "symbol_table_rule": {
+    "tp": 404118,
+    "fp": 14060,
+    "fn": 187115,
+    "precision": 96.6378,
+    "recall": 68.3517,
+    "f1": 80.0701
+   },
+   "domainre_v07_on_the_same_programs": {
+    "tp": 492942,
+    "fp": 6422,
+    "fn": 100955,
+    "precision": 98.714,
+    "recall": 83.0013,
+    "f1": 90.1783
+   },
+   "domainre_lead_ci95": [
+    2.3703,
+    18.2964
+   ]
+  },
+  "Radare": {
+   "name": "radare2",
+   "programs": 1258,
+   "start": {
+    "tp": 433751,
+    "fp": 64237,
+    "fn": 160745,
+    "precision": 87.1007,
+    "recall": 72.9611,
+    "f1": 79.4064
+   },
+   "ci95": [
+    75.0183,
+    83.6564
+   ],
+   "by_compiler": {
+    "gcc": {
+     "tp": 265472,
+     "fp": 22562,
+     "fn": 72184,
+     "f1": 84.8574
+    },
+    "clang": {
+     "tp": 168279,
+     "fp": 41675,
+     "fn": 88561,
+     "f1": 72.0999
+    }
+   },
+   "symbol_table_rule": {
+    "tp": 431436,
+    "fp": 66552,
+    "fn": 160401,
+    "precision": 86.6358,
+    "recall": 72.8978,
+    "f1": 79.1753
+   },
+   "domainre_v07_on_the_same_programs": {
+    "tp": 493526,
+    "fp": 6422,
+    "fn": 100970,
+    "precision": 98.7155,
+    "recall": 83.0159,
+    "f1": 90.1875
+   },
+   "domainre_lead_ci95": [
+    5.4495,
+    16.5579
+   ]
+  },
+  "Angr": {
+   "name": "angr",
+   "programs": 1247,
+   "start": {
+    "tp": 436334,
+    "fp": 205122,
+    "fn": 44539,
+    "precision": 68.0224,
+    "recall": 90.7379,
+    "f1": 77.7551
+   },
+   "ci95": [
+    74.6826,
+    81.0535
+   ],
+   "by_compiler": {
+    "gcc": {
+     "tp": 257427,
+     "fp": 149411,
+     "fn": 31980,
+     "f1": 73.9472
+    },
+    "clang": {
+     "tp": 178907,
+     "fp": 55711,
+     "fn": 12559,
+     "f1": 83.9773
+    }
+   },
+   "symbol_table_rule": {
+    "tp": 434194,
+    "fp": 207262,
+    "fn": 44365,
+    "precision": 67.6888,
+    "recall": 90.7295,
+    "f1": 77.5336
+   },
+   "domainre_v07_on_the_same_programs": {
+    "tp": 446138,
+    "fp": 6422,
+    "fn": 34735,
+    "precision": 98.581,
+    "recall": 92.7767,
+    "f1": 95.5908
+   },
+   "domainre_lead_ci95": [
+    10.8819,
+    23.4908
+   ]
+  }
+ },
+ "domainre_v07_by_program_group": {
+  "clients": {
+   "tp": 131021,
+   "fp": 888,
+   "fn": 24468,
+   "precision": 99.3268,
+   "recall": 84.2638,
+   "f1": 91.1774
+  },
+  "cpu2006": {
+   "tp": 209792,
+   "fp": 220,
+   "fn": 75876,
+   "precision": 99.8952,
+   "recall": 73.4391,
+   "f1": 84.6482
+  },
+  "libs": {
+   "tp": 29062,
+   "fp": 2,
+   "fn": 47,
+   "precision": 99.9931,
+   "recall": 99.8385,
+   "f1": 99.9158
+  },
+  "servers": {
+   "tp": 6504,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100.0,
+   "recall": 100.0,
+   "f1": 100.0
+  },
+  "utils": {
+   "tp": 126658,
+   "fp": 5312,
+   "fn": 579,
+   "precision": 95.9748,
+   "recall": 99.5449,
+   "f1": 97.7273
+  }
+ },
+ "bootstrap": "301 source programs drawn again 10,000 times, seed 20261225",
+ "time_limit": {
+  "seconds_per_program": 240,
+  "programs_over_the_limit": 18,
+  "all_built_with": "clang",
+  "how_counted": "every function of these programs counts as missed",
+  "correction": {
+   "what": "The runner stopped programs at 300 seconds, not at the 240 seconds fixed in the rule. The first sum therefore counted three answers that came after 256 to 297 seconds. The sum above leaves them out.",
+   "first_sum": {
+    "tp": 525077,
+    "fp": 6473,
+    "fn": 78930,
+    "precision": 98.7822,
+    "recall": 86.9323,
+    "f1": 92.4792
+   },
+   "programs_over_300_seconds": 15
+  }
+ },
+ "stored_answers": "The answers of Ghidra, Binary Ninja, IDA Pro, radare2 and angr are the ones the authors stored in the data set, published in May 2022. We did not run these tools. Newer versions may score differently.",
+ "reproduce": {
+  "engine": "/domainre/evidence/engine-v070.zip",
+  "run": "/domainre/evidence/oraclegt/run.py",
+  "decoder": "/domainre/evidence/funprobe/llvm_decoder.py",
+  "score": "/domainre/evidence/oraclegt/score.py",
+  "authors_script": "https://github.com/junxzm1990/x86-sok/blob/23679a5e4fa1/compare/compareFuncsArmMips.py"
+ }
+}

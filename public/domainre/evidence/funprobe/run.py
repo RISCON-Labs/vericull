@@ -4,7 +4,8 @@
 
 usage: python3 run.py <engine.zip> <bench folder> <new answers folder> [workers]
 
-engine.zip   https://vericull.risconlabs.com/domainre/engine/engine.zip
+engine.zip   https://vericull.risconlabs.com/domainre/engine/engine.zip (now),
+             https://vericull.risconlabs.com/domainre/evidence/engine-v070.zip (v0.7.0, whose first score is published)
 bench folder "bench" from bench.zip, https://zenodo.org/records/10205548 (8.7 GB)
 
 engine.zip is the browser engine. On the command line it needs an instruction decoder: llvm_decoder.py, which must sit next to
@@ -17,16 +18,17 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 ONE = """
-import importlib.util, json, sys
+import importlib, importlib.util, json, re, sys, zipfile
 engine, decoder, program = sys.argv[1:]
 sys.path.insert(0, engine)
-import domainre.elf_v07.engines
-name = "domainre.elf_v07.engines.llvm"
+reader = next(m[0] for m in map(re.compile(r"domainre/elf_v\\d+").match, zipfile.ZipFile(engine).namelist()) if m).replace("/", ".")
+importlib.import_module(reader + ".engines")
+name = reader + ".engines.llvm"
 spec = importlib.util.spec_from_file_location(name, decoder)
 llvm = sys.modules[name] = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(llvm)
 if not llvm.available("arm64"): sys.exit("libLLVM not found")
-from domainre.elf_v07.engines import flow
+flow = importlib.import_module(reader + ".engines.flow")
 r = flow.analyze_file(program, budget=240)
 print(json.dumps({"version": flow.VERSION, "decoder": llvm._load()._name, "starts": sorted(r["functions"])}))
 """
