@@ -4,7 +4,8 @@
 
 usage: python3 run.py <engine.zip> <aarch64_executables> <new answers folder> [workers]
 
-engine.zip           https://vericull.risconlabs.com/domainre/engine/engine.zip
+engine.zip           https://vericull.risconlabs.com/domainre/engine/engine.zip (now),
+                     https://vericull.risconlabs.com/domainre/evidence/engine-v070.zip (v0.7.0, whose first score is published)
 aarch64_executables  testsuite/aarch64_executables from arm_mips_dataset.tar.gz, https://zenodo.org/records/6566082 (10.3 GB)
 
 The data set has no stripped programs, so this file removes every section that is not loaded: symbols, debug data and kept
@@ -23,16 +24,17 @@ from concurrent.futures import ThreadPoolExecutor
 SECONDS = 240
 HEAD = "<IIQQQQIIQQ"
 ONE = """
-import importlib.util, json, sys
+import importlib, importlib.util, json, re, sys, zipfile
 engine, decoder, program, seconds = sys.argv[1:]
 sys.path.insert(0, engine)
-import domainre.elf_v07.engines
-name = "domainre.elf_v07.engines.llvm"
+reader = next(m[0] for m in map(re.compile(r"domainre/elf_v\\d+").match, zipfile.ZipFile(engine).namelist()) if m).replace("/", ".")
+importlib.import_module(reader + ".engines")
+name = reader + ".engines.llvm"
 spec = importlib.util.spec_from_file_location(name, decoder)
 llvm = sys.modules[name] = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(llvm)
 if not llvm.available("arm64"): sys.exit("libLLVM not found")
-from domainre.elf_v07.engines import flow
+flow = importlib.import_module(reader + ".engines.flow")
 r = flow.analyze_file(program, budget=float(seconds))
 print(json.dumps({"version": flow.VERSION, "decoder": llvm._load()._name, "starts": sorted(r["functions"])}))
 """

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 """Copy the first external score of DomainRE v0.7.0 into public/domainre/evidence/.
 usage: build_domain_external.py <first_score_funprobe.json>"""
-import json, sys
+import hashlib, json, sys
 from pathlib import Path
 
 PUB = Path(__file__).resolve().parent.parent / "public" / "domainre"
@@ -11,11 +11,10 @@ PUB = Path(__file__).resolve().parent.parent / "public" / "domainre"
 def main() -> None:
     d = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     ours, table = d["scores"]["domainre"], d["scores"]["table"]
-    manifest = json.loads((PUB / "engine" / "manifest.json").read_text(encoding="utf-8"))
     pick = lambda s: {"start": s["start"], "by_compiler": s["by"]["compiler"], "by_optimization": s["by"]["opt"], "by_package": s["by"]["package"]}
     record = {
         "schema": "vericull.domainre-external.v1",
-        "engine": {"name": "DomainRE", "version": "0.7.0", "bundle_zip_sha256": manifest["files"]["engine.zip"]["sha256"]},
+        "engine": {"name": "DomainRE", "version": "0.7.0", "bundle_zip_sha256": hashlib.sha256((PUB / "evidence" / "engine-v070.zip").read_bytes()).hexdigest()},
         "scored_at": "2026-12-25T05:56:55+09:00",
         "rule": "The engine and the scoring rule were frozen before any of its output was compared with this answer key. The benchmark was scored once, and that score is the one shown.",
         "benchmark": {"name": "FunProbe artifact (ESEC/FSE 2023)", "url": "https://zenodo.org/records/10205548", "file": "bench.zip", "md5": "f9fd382ccdc40c087bd45ca9b6268d47",
@@ -29,7 +28,7 @@ def main() -> None:
                    "note": "A linker stub here is an e843419@ symbol: a short piece the linker adds to work around Cortex-A53 erratum 843419."},
         "decoder": "LLVM 18.1.3 (libLLVM C API)",
         "published_by_the_benchmark_authors": {"tool": "FunProbe", "start_f1_percent": {"gcc": 99.79, "clang": 99.82}, "source": "FunProbe paper, table 3, AArch64", "note": "Copied from the paper. FunProbe has not been run again here, so no interval is given for the difference."},
-        "reproduce": {"run": "/domainre/evidence/funprobe/run.py", "decoder": "/domainre/evidence/funprobe/llvm_decoder.py", "score": "/domainre/evidence/funprobe/score.py"},
+        "reproduce": {"engine": "/domainre/evidence/engine-v070.zip", "run": "/domainre/evidence/funprobe/run.py", "decoder": "/domainre/evidence/funprobe/llvm_decoder.py", "score": "/domainre/evidence/funprobe/score.py"},
     }
     e, s = record["errors"], ours["start"]
     if e["missed_real_functions"] + e["missed_linker_stubs"] != s["fn"] or e["wrong_within_4_bytes_of_a_linker_stub"] + e["wrong_elsewhere"] != s["fp"]:

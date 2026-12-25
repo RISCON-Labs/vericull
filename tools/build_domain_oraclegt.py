@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 """Copy the first OracleGT score of DomainRE v0.7.0 into public/domainre/evidence/.
 usage: build_domain_oraclegt.py <first_score_oraclegt.json> <first_score_oraclegt_300s.json>"""
-import json, sys
+import hashlib, json, sys
 from pathlib import Path
 
 PUB = Path(__file__).resolve().parent.parent / "public" / "domainre"
@@ -16,7 +16,6 @@ def add(rows):
 
 def main() -> None:
     d, early = (json.loads(Path(p).read_text(encoding="utf-8")) for p in sys.argv[1:3])
-    manifest = json.loads((PUB / "engine" / "manifest.json").read_text(encoding="utf-8"))
     scores = {}
     for key, name in NAMES.items():
         s = d["scores"][key]
@@ -28,7 +27,7 @@ def main() -> None:
     ours = d["scores"]["domainre_v07"]
     record = {
         "schema": "vericull.domainre-external.v1",
-        "engine": {"name": "DomainRE", "version": "0.7.0", "bundle_zip_sha256": manifest["files"]["engine.zip"]["sha256"]},
+        "engine": {"name": "DomainRE", "version": "0.7.0", "bundle_zip_sha256": hashlib.sha256((PUB / "evidence" / "engine-v070.zip").read_bytes()).hexdigest()},
         "scored_at": "2026-12-25T11:48:00+09:00",
         "rule": "The engine and the scoring rule were frozen before any of its output was compared with this answer key. The engine ran once, and the score is the first one.",
         "benchmark": {"name": "OracleGT", "url": "https://zenodo.org/records/6566082", "file": "arm_mips_dataset.tar.gz", "md5": "710d765d716336753ab7d94d31caf488", "license": "CC BY 4.0",
@@ -43,7 +42,7 @@ def main() -> None:
                        "correction": {"what": "The runner stopped programs at 300 seconds, not at the 240 seconds fixed in the rule. The first sum therefore counted three answers that came after 256 to 297 seconds. The sum above leaves them out.",
                                       "first_sum": early["scores"]["domainre_v07"]["start"], "programs_over_300_seconds": early["scores"]["domainre_v07"]["failed"]}},
         "stored_answers": "The answers of Ghidra, Binary Ninja, IDA Pro, radare2 and angr are the ones the authors stored in the data set, published in May 2022. We did not run these tools. Newer versions may score differently.",
-        "reproduce": {"run": "/domainre/evidence/oraclegt/run.py", "decoder": "/domainre/evidence/funprobe/llvm_decoder.py", "score": "/domainre/evidence/oraclegt/score.py", "authors_script": "https://github.com/junxzm1990/x86-sok/blob/23679a5e4fa1/compare/compareFuncsArmMips.py"},
+        "reproduce": {"engine": "/domainre/evidence/engine-v070.zip", "run": "/domainre/evidence/oraclegt/run.py", "decoder": "/domainre/evidence/funprobe/llvm_decoder.py", "score": "/domainre/evidence/oraclegt/score.py", "authors_script": "https://github.com/junxzm1990/x86-sok/blob/23679a5e4fa1/compare/compareFuncsArmMips.py"},
     }
     s = ours["start"]
     if s["tp"] + s["fn"] != d["functions"] or any(sum(c[k] for c in scores["domainre_v07"]["by_compiler"].values()) != s[k] for k in ("tp", "fp", "fn")):
