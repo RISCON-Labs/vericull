@@ -1,0 +1,718 @@
+{
+ "schema": "vericull.domainre-development.v1",
+ "engine": {
+  "name": "DomainRE",
+  "version": "0.8.0",
+  "format": "ELF64 little-endian AArch64",
+  "bundle_zip_sha256": "245f9068f0fda7037e4002f26bd24a544a42cd3b5c5f4a1bdd83d2c33a4fa559",
+  "files_sha256_list_sha256": "6fc80c0fe2befb7a3ff6558ee5a80dafdba1c306123fb7bf5caec5f4c6046ad1"
+ },
+ "date": "2026-12-25",
+ "status": "Scores after improvement. v0.8.0 was written after the errors of v0.7.0 on these same programs were read, so these numbers do not show how it does on programs it has not seen. The first scores are those of v0.7.0.",
+ "oraclegt": {
+  "programs": 1268,
+  "functions": 604007,
+  "start": {
+   "v0.7.0_first_score": {
+    "tp": 503037,
+    "fp": 6422,
+    "fn": 100970,
+    "precision": 98.7394,
+    "recall": 83.2833,
+    "f1": 90.3552
+   },
+   "v0.8.0_after_improvement": {
+    "tp": 603690,
+    "fp": 180,
+    "fn": 317,
+    "precision": 99.9702,
+    "recall": 99.9475,
+    "f1": 99.9589,
+    "ci95": [
+     99.9406,
+     99.9723
+    ]
+   }
+  },
+  "by_compiler": {
+   "v0.7.0_first_score": {
+    "gcc": {
+     "tp": 341967,
+     "fp": 819,
+     "fn": 97,
+     "f1": 99.8662
+    },
+    "clang": {
+     "tp": 161070,
+     "fp": 5603,
+     "fn": 100873,
+     "f1": 75.1582
+    }
+   },
+   "v0.8.0_after_improvement": {
+    "gcc": {
+     "tp": 341972,
+     "fp": 2,
+     "fn": 92,
+     "f1": 99.9863
+    },
+    "clang": {
+     "tp": 261718,
+     "fp": 178,
+     "fn": 225,
+     "f1": 99.9231
+    }
+   }
+  },
+  "symbol_table_rule": {
+   "tp": 601152,
+   "fp": 2718,
+   "fn": 188,
+   "precision": 99.5499,
+   "recall": 99.9687,
+   "f1": 99.7589
+  },
+  "programs_over_the_limit_of_240_seconds": {
+   "v0.7.0_first_score": 18,
+   "v0.8.0_after_improvement": 0
+  },
+  "engine_seconds_in_total": {
+   "v0.7.0_first_score": 9801.6,
+   "v0.8.0_after_improvement": 1546.0
+  },
+  "stored_answers_of_other_readers": {
+   "The .eh_frame table, repeated as it stands": {
+    "start_f1": 82.964,
+    "programs": 1268,
+    "v0.8.0_lead_ci95": [
+     11.3679,
+     24.123
+    ]
+   },
+   "IDA Pro": {
+    "start_f1": 80.3134,
+    "programs": 1253,
+    "v0.8.0_lead_ci95": [
+     15.0226,
+     24.9402
+    ]
+   },
+   "Ghidra": {
+    "start_f1": 90.7768,
+    "programs": 1254,
+    "v0.8.0_lead_ci95": [
+     7.3957,
+     11.0198
+    ]
+   },
+   "Binary Ninja": {
+    "start_f1": 90.2743,
+    "programs": 1254,
+    "v0.8.0_lead_ci95": [
+     6.9977,
+     12.0189
+    ]
+   },
+   "angr": {
+    "start_f1": 77.7551,
+    "programs": 1247,
+    "v0.8.0_lead_ci95": [
+     18.9097,
+     25.2801
+    ]
+   },
+   "radare2": {
+    "start_f1": 79.4064,
+    "programs": 1258,
+    "v0.8.0_lead_ci95": [
+     16.3087,
+     24.9265
+    ]
+   }
+  }
+ },
+ "funprobe": {
+  "programs": 2928,
+  "functions": 1031894,
+  "start": {
+   "v0.7.0_first_score": {
+    "tp": 1031684,
+    "fp": 177,
+    "fn": 210,
+    "precision": 99.9828,
+    "recall": 99.9796,
+    "f1": 99.9812
+   },
+   "v0.8.0_after_improvement": {
+    "tp": 1031894,
+    "fp": 0,
+    "fn": 0,
+    "precision": 100.0,
+    "recall": 100.0,
+    "f1": 100.0,
+    "ci95": [
+     100.0,
+     100.0
+    ]
+   }
+  },
+  "by_compiler": {
+   "v0.7.0_first_score": {
+    "clang": {
+     "tp": 509328,
+     "fp": 0,
+     "fn": 0,
+     "precision": 100.0,
+     "recall": 100.0,
+     "f1": 100.0
+    },
+    "gcc": {
+     "tp": 522356,
+     "fp": 177,
+     "fn": 210,
+     "precision": 99.9661,
+     "recall": 99.9598,
+     "f1": 99.963
+    }
+   },
+   "v0.8.0_after_improvement": {
+    "clang": {
+     "tp": 509328,
+     "fp": 0,
+     "fn": 0,
+     "precision": 100.0,
+     "recall": 100.0,
+     "f1": 100.0
+    },
+    "gcc": {
+     "tp": 522566,
+     "fp": 0,
+     "fn": 0,
+     "precision": 100.0,
+     "recall": 100.0,
+     "f1": 100.0
+    }
+   }
+  },
+  "engine_seconds_in_total": {
+   "v0.7.0_first_score": 4443.2,
+   "v0.8.0_after_improvement": 2367.6
+  }
+ },
+ "own_programs_224": {
+  "development": {
+   "domainre_v08": {
+    "no_eh_frame": {
+     "programs": 56,
+     "start": {
+      "tp": 24445,
+      "fp": 1,
+      "fn": 11,
+      "f1": 0.999755
+     },
+     "bound": {
+      "tp": 24212,
+      "fp": 10,
+      "fn": 20,
+      "f1": 0.999381
+     }
+    },
+    "with_eh_frame": {
+     "programs": 56,
+     "start": {
+      "tp": 24460,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0
+     },
+     "bound": {
+      "tp": 24236,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0
+     }
+    }
+   },
+   "domainre_v07": {
+    "no_eh_frame": {
+     "programs": 56,
+     "start": {
+      "tp": 24445,
+      "fp": 1,
+      "fn": 11,
+      "f1": 0.999755
+     },
+     "bound": {
+      "tp": 24212,
+      "fp": 10,
+      "fn": 20,
+      "f1": 0.999381
+     }
+    },
+    "with_eh_frame": {
+     "programs": 56,
+     "start": {
+      "tp": 24460,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0
+     },
+     "bound": {
+      "tp": 24236,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0
+     }
+    }
+   },
+   "eh_frame_table": {
+    "with_eh_frame": {
+     "programs": 56,
+     "start": {
+      "tp": 24404,
+      "fp": 0,
+      "fn": 56,
+      "f1": 0.998854
+     },
+     "bound": {
+      "tp": 24180,
+      "fp": 0,
+      "fn": 56,
+      "f1": 0.998843
+     }
+    }
+   }
+  },
+  "v06_comparison_programs": {
+   "domainre_v08": {
+    "no_eh_frame": {
+     "programs": 56,
+     "start": {
+      "tp": 23665,
+      "fp": 20,
+      "fn": 3,
+      "f1": 0.999514
+     },
+     "bound": {
+      "tp": 23423,
+      "fp": 38,
+      "fn": 21,
+      "f1": 0.998742
+     }
+    },
+    "with_eh_frame": {
+     "programs": 56,
+     "start": {
+      "tp": 23871,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0
+     },
+     "bound": {
+      "tp": 23644,
+      "fp": 3,
+      "fn": 3,
+      "f1": 0.999873
+     }
+    }
+   },
+   "domainre_v07": {
+    "no_eh_frame": {
+     "programs": 56,
+     "start": {
+      "tp": 23604,
+      "fp": 91,
+      "fn": 64,
+      "f1": 0.996727
+     },
+     "bound": {
+      "tp": 23353,
+      "fp": 118,
+      "fn": 91,
+      "f1": 0.995545
+     }
+    },
+    "with_eh_frame": {
+     "programs": 56,
+     "start": {
+      "tp": 23870,
+      "fp": 0,
+      "fn": 1,
+      "f1": 0.999979
+     },
+     "bound": {
+      "tp": 23643,
+      "fp": 3,
+      "fn": 4,
+      "f1": 0.999852
+     }
+    }
+   },
+   "eh_frame_table": {
+    "with_eh_frame": {
+     "programs": 56,
+     "start": {
+      "tp": 23814,
+      "fp": 0,
+      "fn": 57,
+      "f1": 0.998805
+     },
+     "bound": {
+      "tp": 23590,
+      "fp": 0,
+      "fn": 57,
+      "f1": 0.998793
+     }
+    }
+   }
+  }
+ },
+ "browser_vs_command_line": {
+  "engine_zip_sha256": "245f9068f0fda7037e4002f26bd24a544a42cd3b5c5f4a1bdd83d2c33a4fa559",
+  "programs": 44,
+  "same_starts": 44,
+  "same_bounds": 44,
+  "macho": [
+   {
+    "binary": "codec_lz_huff-arm64-O2-stripped.macho",
+    "same_full_report": true
+   },
+   {
+    "binary": "crypto_hashes-arm64-O2-stripped.macho",
+    "same_full_report": true
+   },
+   {
+    "binary": "graph_algos-arm64-O2-stripped.macho",
+    "same_full_report": true
+   }
+  ],
+  "micro": {
+   "dev": {
+    "capstone": {
+     "tp_s": 2014,
+     "fp_s": 0,
+     "fn_s": 0,
+     "tp_b": 1950,
+     "fp_b": 0,
+     "fn_b": 0,
+     "start_f1": 1.0,
+     "exact_bound_f1": 1.0
+    },
+    "llvm": {
+     "tp_s": 2014,
+     "fp_s": 0,
+     "fn_s": 0,
+     "tp_b": 1950,
+     "fp_b": 0,
+     "fn_b": 0,
+     "start_f1": 1.0,
+     "exact_bound_f1": 1.0
+    }
+   },
+   "holdout": {
+    "capstone": {
+     "tp_s": 9181,
+     "fp_s": 9,
+     "fn_s": 1,
+     "tp_b": 9063,
+     "fp_b": 15,
+     "fn_b": 7,
+     "start_f1": 0.999455693446549,
+     "exact_bound_f1": 0.9987877452060833
+    },
+    "llvm": {
+     "tp_s": 9181,
+     "fp_s": 9,
+     "fn_s": 1,
+     "tp_b": 9063,
+     "fp_b": 15,
+     "fn_b": 7,
+     "start_f1": 0.999455693446549,
+     "exact_bound_f1": 0.9987877452060833
+    }
+   }
+  },
+  "rows": [
+   {
+    "binary_id": "bzip2__clang__O2__no_eh_frame",
+    "split": "dev",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "bzip2__gcc__O2__no_eh_frame",
+    "split": "dev",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "cjson__clang__O2__no_eh_frame",
+    "split": "dev",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "cjson__gcc__O2__no_eh_frame",
+    "split": "dev",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "cmark__clang__O2__no_eh_frame",
+    "split": "dev",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "cmark__gcc__O2__no_eh_frame",
+    "split": "dev",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "zlib__clang__O2__no_eh_frame",
+    "split": "dev",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "zlib__gcc__O2__no_eh_frame",
+    "split": "dev",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "bzip2__clang__O2__with_eh_frame",
+    "split": "dev",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "bzip2__gcc__O2__with_eh_frame",
+    "split": "dev",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "cjson__clang__O2__with_eh_frame",
+    "split": "dev",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "cjson__gcc__O2__with_eh_frame",
+    "split": "dev",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "cmark__clang__O2__with_eh_frame",
+    "split": "dev",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "cmark__gcc__O2__with_eh_frame",
+    "split": "dev",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "zlib__clang__O2__with_eh_frame",
+    "split": "dev",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "zlib__gcc__O2__with_eh_frame",
+    "split": "dev",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "brotli__clang__O2__no_eh_frame",
+    "split": "holdout",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "brotli__gcc__O2__no_eh_frame",
+    "split": "holdout",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "expat__clang__O2__no_eh_frame",
+    "split": "holdout",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "expat__gcc__O2__no_eh_frame",
+    "split": "holdout",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "jsoncpp__clang__O2__no_eh_frame",
+    "split": "holdout",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "jsoncpp__gcc__O2__no_eh_frame",
+    "split": "holdout",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "libtommath__clang__O2__no_eh_frame",
+    "split": "holdout",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "libtommath__gcc__O2__no_eh_frame",
+    "split": "holdout",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "libyaml__clang__O2__no_eh_frame",
+    "split": "holdout",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "libyaml__gcc__O2__no_eh_frame",
+    "split": "holdout",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "pcre2__clang__O2__no_eh_frame",
+    "split": "holdout",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "pcre2__gcc__O2__no_eh_frame",
+    "split": "holdout",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "zstd__clang__O2__no_eh_frame",
+    "split": "holdout",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "zstd__gcc__O2__no_eh_frame",
+    "split": "holdout",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "brotli__clang__O2__with_eh_frame",
+    "split": "holdout",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "brotli__gcc__O2__with_eh_frame",
+    "split": "holdout",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "expat__clang__O2__with_eh_frame",
+    "split": "holdout",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "expat__gcc__O2__with_eh_frame",
+    "split": "holdout",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "jsoncpp__clang__O2__with_eh_frame",
+    "split": "holdout",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "jsoncpp__gcc__O2__with_eh_frame",
+    "split": "holdout",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "libtommath__clang__O2__with_eh_frame",
+    "split": "holdout",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "libtommath__gcc__O2__with_eh_frame",
+    "split": "holdout",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "libyaml__clang__O2__with_eh_frame",
+    "split": "holdout",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "libyaml__gcc__O2__with_eh_frame",
+    "split": "holdout",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "pcre2__clang__O2__with_eh_frame",
+    "split": "holdout",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "pcre2__gcc__O2__with_eh_frame",
+    "split": "holdout",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "zstd__clang__O2__with_eh_frame",
+    "split": "holdout",
+    "same_starts": true,
+    "same_bounds": true
+   },
+   {
+    "binary_id": "zstd__gcc__O2__with_eh_frame",
+    "split": "holdout",
+    "same_starts": true,
+    "same_bounds": true
+   }
+  ]
+ },
+ "reproduce": {
+  "engine": "/domainre/engine/engine.zip",
+  "oraclegt": {
+   "engine": "/domainre/engine/engine.zip",
+   "run": "/domainre/evidence/oraclegt/run.py",
+   "decoder": "/domainre/evidence/funprobe/llvm_decoder.py",
+   "score": "/domainre/evidence/oraclegt/score.py",
+   "authors_script": "https://github.com/junxzm1990/x86-sok/blob/23679a5e4fa1/compare/compareFuncsArmMips.py"
+  },
+  "funprobe": {
+   "engine": "/domainre/engine/engine.zip",
+   "run": "/domainre/evidence/funprobe/run.py",
+   "decoder": "/domainre/evidence/funprobe/llvm_decoder.py",
+   "score": "/domainre/evidence/funprobe/score.py"
+  }
+ }
+}

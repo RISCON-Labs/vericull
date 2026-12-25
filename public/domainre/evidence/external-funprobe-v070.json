@@ -266,6 +266,7 @@
   "note": "Copied from the paper. FunProbe has not been run again here, so no interval is given for the difference."
  },
  "reproduce": {
+  "engine": "/domainre/evidence/engine-v070.zip",
   "run": "/domainre/evidence/funprobe/run.py",
   "decoder": "/domainre/evidence/funprobe/llvm_decoder.py",
   "score": "/domainre/evidence/funprobe/score.py"
