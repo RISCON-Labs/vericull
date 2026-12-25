@@ -3203,6 +3203,28 @@ if (process.argv.includes("--python")) {
     }
   }
 
+  // S1-6 OracleGT: the second external first score, with the correction of the time limit and the readers that score higher.
+  {
+    const x = JSON.parse(read("domainre/evidence/external-oraclegt-v070.json"));
+    const zip = JSON.parse(read("domainre/engine/manifest.json")).files["engine.zip"].sha256;
+    const f1 = (v) => 200 * v.tp / (2 * v.tp + v.fp + v.fn);
+    const all = Object.values(x.scores);
+    const c = x.scores.domainre_v07.start;
+    const early = x.time_limit.correction.first_sum;
+    check(x.engine.bundle_zip_sha256 === zip && c.tp + c.fn === x.benchmark.functions && early.tp + early.fn === x.benchmark.functions
+        && all.every((r) => Math.abs(f1(r.start) - r.start.f1) < 1e-3 && ["tp", "fp", "fn"].every((k) => r.by_compiler.gcc[k] + r.by_compiler.clang[k] === r.start[k]))
+        && x.time_limit.programs_over_the_limit === 18 && x.time_limit.seconds_per_program === 240,
+      "S1-6 OracleGT score: tied to the installed engine.zip, the counts and F1 of all 7 readers add up, and the corrected time limit is recorded");
+    for (const rel of ["domainre/record/index.html", "ko/domainre/record/index.html"]) {
+      const html = read(rel);
+      const part = html.slice(html.indexOf('id="vd-elf-oraclegt"'), html.indexOf('id="vd-elf-v07"'));
+      const order = all.slice().sort((a, b) => b.start.f1 - a.start.f1).map((r) => part.indexOf(`${r.start.tp.toLocaleString("en-US")} / ${r.start.fp.toLocaleString("en-US")} / ${r.start.fn.toLocaleString("en-US")}`));
+      check(order.every((at, i) => at > 0 && (i === 0 || at > order[i - 1])) && part.includes(early.f1.toFixed(2)) && part.includes("240") && part.includes("300") && part.includes(x.benchmark.url)
+          && ["run", "decoder", "score"].every((k) => part.includes(x.reproduce[k]) && existsSync(join(PUB, x.reproduce[k]))),
+        `S1-6 ${rel}: shows all 7 readers from the highest score down, the corrected sum and the commands`);
+    }
+  }
+
   // S1-6 pqc-inventory: scores after improvement stay apart from the first scores, and both match their files.
   {
     const first = JSON.parse(read("pqc/evidence/external-v060.json"));
