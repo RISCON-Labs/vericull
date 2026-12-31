@@ -1,0 +1,305 @@
+{
+  "schema": "vericull.pbr-manifest.v1",
+  "note": "Camera-derived CC0 sources for the hacker codex. Raw files live in assets-raw/ (git-ignored) and never under public/. A slot in assets-raw/fab/<slot>/ replaces the CC0 slot of the same name on the next build.",
+  "size": 1024,
+  "slots": {
+    "steel": {
+      "origin": "cc0",
+      "title": "Metal 063",
+      "author": "Lennart Demes",
+      "publisher": "ambientCG",
+      "page": "https://ambientcg.com/view?id=Metal063",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "capture": "PBRApproximated (photograph-based, as labelled by ambientCG; not PBRProcedural)",
+      "maps": {
+        "albedo": {
+          "path": "/pbr/steel-albedo.19b2819139.webp",
+          "bytes": 187422,
+          "sha256": "19b281913968201b6008a32cc75325ee6abee45408d8a5672ebf9a4991d1ab64",
+          "source": {
+            "file": "Metal063_2K-PNG_Color.png",
+            "url": "https://ambientcg.com/get?file=Metal063_2K-PNG.zip",
+            "sha256": "d0f78bbb96665a00707bf6ddf7ef67de055c72673bf5fa5b2952705cfcfbbe65",
+            "bytes": 8429621
+          }
+        },
+        "normal": {
+          "path": "/pbr/steel-normal.67679ddee9.webp",
+          "bytes": 3058,
+          "sha256": "67679ddee9c3d18f28a29e36ed4b6eadf0da6510247daae7640c8b24bec13b7a",
+          "source": {
+            "file": "Metal063_2K-PNG_NormalGL.png",
+            "url": "https://ambientcg.com/get?file=Metal063_2K-PNG.zip",
+            "sha256": "862f0ccb0be58d2c02b9abb23806a6b1fc8cc18ed7a2daa5797b040ac23588d3",
+            "bytes": 14409871
+          }
+        },
+        "roughness": {
+          "path": "/pbr/steel-roughness.81caa11e2a.webp",
+          "bytes": 211292,
+          "sha256": "81caa11e2ae86795fe829d43c506a2e19a075554a2197fbc3c84d54a21956889",
+          "source": {
+            "file": "Metal063_2K-PNG_Roughness.png",
+            "url": "https://ambientcg.com/get?file=Metal063_2K-PNG.zip",
+            "sha256": "468abd4cbbea5f26e682a412775802d4a6ff7736390db9595af97c9087fec999",
+            "bytes": 3005784
+          }
+        },
+        "metalness": {
+          "path": "/pbr/steel-metalness.edfb84e892.webp",
+          "bytes": 181248,
+          "sha256": "edfb84e892754a53be3b49b2071d1574cc765e2ec56582a05d6d9c3317acb004",
+          "source": {
+            "file": "Metal063_2K-PNG_Metalness.png",
+            "url": "https://ambientcg.com/get?file=Metal063_2K-PNG.zip",
+            "sha256": "000e19ba2bbad28ae3fff2a1b67e86c7a9ce5ec2db98cf7f8b5de6826be98e12",
+            "bytes": 1217228
+          }
+        },
+        "ao": {
+          "path": "/pbr/steel-ao.0a6bedcfc3.webp",
+          "bytes": 289148,
+          "sha256": "0a6bedcfc358f27d47e9c69f4c56cb8b23bd7cd01eaa1254b093ec52b09e0b35",
+          "source": {
+            "file": "Metal063_2K-PNG_Displacement.png",
+            "url": "https://ambientcg.com/get?file=Metal063_2K-PNG.zip",
+            "sha256": "2f57fd3a3cb55c562a0c492d853d977b0517c0004a167e1d1107e9212804f5b4",
+            "bytes": 7874189
+          },
+          "note": "The source set has no AO map. This one is a cavity map computed from its displacement map."
+        }
+      }
+    },
+    "brass": {
+      "origin": "cc0",
+      "title": "Metal Plate 02",
+      "author": "Rob Tuytel",
+      "publisher": "Poly Haven",
+      "page": "https://polyhaven.com/a/metal_plate_02",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "capture": "Poly Haven photo scan",
+      "crop": {
+        "x": 0.349,
+        "y": 0.2,
+        "size": 0.158,
+        "note": "One plate between two seams. It tiles with mirrored repeat."
+      },
+      "maps": {
+        "albedo": {
+          "path": "/pbr/brass-albedo.6f5fea8a57.webp",
+          "bytes": 92460,
+          "sha256": "6f5fea8a57644341a0b8ca3dc3d297df3d05058523b9b0616455c7654b145634",
+          "source": {
+            "file": "metal_plate_02_diff_4k.png",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/metal_plate_02/metal_plate_02_diff_4k.png",
+            "sha256": "ce4378f5259806a4087d1bf4d2fecea6816246a12852561eb28c6bdae4224925",
+            "bytes": 86951489
+          }
+        },
+        "normal": {
+          "path": "/pbr/brass-normal.2911760088.webp",
+          "bytes": 6470,
+          "sha256": "29117600887e12316b6a1c33ddec0d499bb9a082df37ecc010777da0ef189b19",
+          "source": {
+            "file": "metal_plate_02_nor_gl_4k.png",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/metal_plate_02/metal_plate_02_nor_gl_4k.png",
+            "sha256": "1149bf62d1d23c7d5ea702bd44f9c2ef0931d519b0ad7f80729b4ae6d78eda4d",
+            "bytes": 38299512
+          }
+        },
+        "roughness": {
+          "path": "/pbr/brass-roughness.6767e10888.webp",
+          "bytes": 236362,
+          "sha256": "6767e1088834331c6f9d24e9d3686ca6b9292567bc33e7afc412b4b73fecd12a",
+          "source": {
+            "file": "metal_plate_02_rough_4k.png",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/metal_plate_02/metal_plate_02_rough_4k.png",
+            "sha256": "b00a3a93ce56673c13789a1e2c1003b564bf36513ef7536e299ca5f9b39a7785",
+            "bytes": 31839581
+          }
+        },
+        "metalness": {
+          "path": "/pbr/brass-metalness.84e3a01aa9.webp",
+          "bytes": 75716,
+          "sha256": "84e3a01aa94c1c6714dc93d48581d55dfd03438ceeee35f55434ca4b6e92cbd4",
+          "source": {
+            "file": "metal_plate_02_metal_4k.png",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/metal_plate_02/metal_plate_02_metal_4k.png",
+            "sha256": "791a3686b6bdd00991f964824b6f89b270466be37bb85de8f720fc1b598b1d39",
+            "bytes": 26541660
+          }
+        },
+        "ao": {
+          "path": "/pbr/brass-ao.1005ecc747.webp",
+          "bytes": 3778,
+          "sha256": "1005ecc747223922e91c64c25680fad9bcc0173d0ad024df965f871f223f7335",
+          "source": {
+            "file": "metal_plate_02_ao_4k.png",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/metal_plate_02/metal_plate_02_ao_4k.png",
+            "sha256": "e64551e28f366ea43b8635248257b7778f45143bfe30e8a34683d0cf66f40c2d",
+            "bytes": 16135310
+          }
+        }
+      }
+    },
+    "enamel": {
+      "origin": "cc0",
+      "title": "Green Metal Rust",
+      "author": "Rob Tuytel",
+      "publisher": "Poly Haven",
+      "page": "https://polyhaven.com/a/green_metal_rust",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "capture": "Poly Haven photo scan",
+      "maps": {
+        "albedo": {
+          "path": "/pbr/enamel-albedo.d5cfd86c67.webp",
+          "bytes": 23812,
+          "sha256": "d5cfd86c67e152d8e65c74739ce0aee22604ebd6722d548a85d928afd9496fcc",
+          "source": {
+            "file": "green_metal_rust_diff_2k.png",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/green_metal_rust/green_metal_rust_diff_2k.png",
+            "sha256": "c9172ec45f10bca0a9c23b5f1bf462c4a85d314e1230b948bb6b96ada08e897c",
+            "bytes": 4100810
+          }
+        },
+        "normal": {
+          "path": "/pbr/enamel-normal.513ab76ba8.webp",
+          "bytes": 12232,
+          "sha256": "513ab76ba88bd405a537c16352a41a2f4a552d0ae77ef9968b4d7c2e3df6f6f1",
+          "source": {
+            "file": "green_metal_rust_nor_gl_2k.png",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/green_metal_rust/green_metal_rust_nor_gl_2k.png",
+            "sha256": "103eeb774e68bee61292e5a95de1b9ad040c56185c39a7485c5cefca8b064326",
+            "bytes": 11611798
+          }
+        },
+        "roughness": {
+          "path": "/pbr/enamel-roughness.82b9167092.webp",
+          "bytes": 6152,
+          "sha256": "82b9167092eb52553f189cd3337220eaf4006a5d212ddaf6db3ee5db764c1e57",
+          "source": {
+            "file": "green_metal_rust_rough_2k.png",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/green_metal_rust/green_metal_rust_rough_2k.png",
+            "sha256": "ed751a95fdd2be0c5552e962d54b1f5263097f8c61c11affe5ad0f8344483689",
+            "bytes": 6973000
+          }
+        },
+        "metalness": {
+          "path": "/pbr/enamel-metalness.c6092a2edc.webp",
+          "bytes": 1926,
+          "sha256": "c6092a2edc0bc128cac7a79f28e7f45139001c3a55356b94e18bbffebf6298ef",
+          "source": {
+            "file": "green_metal_rust_arm_2k.png",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/green_metal_rust/green_metal_rust_arm_2k.png",
+            "sha256": "b55b0fef500418f6c66867ee8fc774a019ea07c53e555b42afe195e552e1f121",
+            "bytes": 4993433
+          },
+          "note": "Metalness is the blue channel of the ARM map. It is 0 everywhere, because the surface is paint."
+        },
+        "ao": {
+          "path": "/pbr/enamel-ao.51596c3040.webp",
+          "bytes": 102066,
+          "sha256": "51596c30408a5ae1b021648429959b2d7b1451921108be63b09de62fd7c7a664",
+          "source": {
+            "file": "green_metal_rust_ao_2k.png",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/green_metal_rust/green_metal_rust_ao_2k.png",
+            "sha256": "77b3964e654bea691f32a7311614e44f3c69ba12d84cae9b0fb44360adce6c27",
+            "bytes": 2865810
+          }
+        }
+      }
+    },
+    "leather": {
+      "origin": "cc0",
+      "title": "Fabric Leather 01",
+      "author": "Rob Tuytel",
+      "publisher": "Poly Haven",
+      "page": "https://polyhaven.com/a/fabric_leather_01",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "capture": "Poly Haven photo scan",
+      "maps": {
+        "albedo": {
+          "path": "/pbr/leather-albedo.f39541de2c.webp",
+          "bytes": 211316,
+          "sha256": "f39541de2cae48507fd54ba46289a1a76e509a240856afb4862488fb4213c065",
+          "source": {
+            "file": "fabric_leather_01_diff_2k.png",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/fabric_leather_01/fabric_leather_01_diff_2k.png",
+            "sha256": "2252919fff787b9b349f678f8549b1d47b59b611b75e60e141e334b6ed35830a",
+            "bytes": 8694239
+          }
+        },
+        "normal": {
+          "path": "/pbr/leather-normal.242f016219.webp",
+          "bytes": 256476,
+          "sha256": "242f0162197b974cdcc3f68d05d3e307229a924f6616ac7c1dd3705d24605844",
+          "source": {
+            "file": "fabric_leather_01_nor_gl_2k.png",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/fabric_leather_01/fabric_leather_01_nor_gl_2k.png",
+            "sha256": "043ae65f4f6c64e9827a9f8c75a88ea9da51ba1c8651e5a94c0a5d8def27a3a0",
+            "bytes": 6870649
+          }
+        },
+        "roughness": {
+          "path": "/pbr/leather-roughness.a2bdfb1e1e.webp",
+          "bytes": 247144,
+          "sha256": "a2bdfb1e1e702569cee7e6b5e1045d2e661fd64d700eb2882295f59ded7580aa",
+          "source": {
+            "file": "fabric_leather_01_rough_2k.png",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/fabric_leather_01/fabric_leather_01_rough_2k.png",
+            "sha256": "11a84c6844e8df81923c01cb9621e96ccdbaa57c02b9de8d50da6848738b5437",
+            "bytes": 3673663
+          }
+        },
+        "metalness": {
+          "path": "/pbr/leather-metalness.c6092a2edc.webp",
+          "bytes": 1926,
+          "sha256": "c6092a2edc0bc128cac7a79f28e7f45139001c3a55356b94e18bbffebf6298ef",
+          "source": {
+            "file": "fabric_leather_01_arm_2k.png",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/fabric_leather_01/fabric_leather_01_arm_2k.png",
+            "sha256": "635554745dae3b3dd8fb17f70d58c67329bdfdd4e699e3e37c5b8e3583dab8ba",
+            "bytes": 7888338
+          },
+          "note": "Metalness is the blue channel of the ARM map. It is 0 everywhere, because leather is a dielectric."
+        },
+        "ao": {
+          "path": "/pbr/leather-ao.38519b2d96.webp",
+          "bytes": 249306,
+          "sha256": "38519b2d96f46d07eb011d92400453e733ffcec47c11e333a2b1cadd9e8e8b0e",
+          "source": {
+            "file": "fabric_leather_01_ao_2k.png",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/fabric_leather_01/fabric_leather_01_ao_2k.png",
+            "sha256": "5a73bca5b81b014005e88896483683ca97f02f1c7ba63e89ed915fc9dfb30097",
+            "bytes": 3539448
+          }
+        }
+      }
+    }
+  },
+  "light": {
+    "origin": "cc0",
+    "title": "Studio Small 09",
+    "author": "Sergej Majboroda",
+    "publisher": "Poly Haven",
+    "page": "https://polyhaven.com/a/studio_small_09",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "capture": "Bracketed panorama photograph",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/studio_small_09_1k.hdr",
+    "path": "/pbr/light.b3aac8ea85.webp",
+    "bytes": 60260,
+    "sha256": "b3aac8ea8558faff299d9fdb5f3d4b75eb80d8c9396db72aeb616296b06372b9",
+    "size": [
+      512,
+      256
+    ],
+    "encoding": "log2(1 + 64 * x) / 18, 8 bits per channel",
+    "source_sha256": "e7cfda5f4e98e623db12b8bfd0184e048488e4855d9c83e2751fb44a32e80c45"
+  },
+  "total_bytes": 2459570
+}

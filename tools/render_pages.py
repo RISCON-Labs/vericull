@@ -39,6 +39,7 @@ sys.path.insert(0, str(SITE))
 from vericull.core import build_bundle_message, build_canonical_record_string
 import site_extra
 import site_about
+import site_codex
 import ko_typography
 
 SUITE_SERVICE_LABELS = {
@@ -652,6 +653,7 @@ def head_block(
   <link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/red-hat-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>{ko_preload}
   <link rel="stylesheet" href="/styles/site.css">
+  <link rel="stylesheet" href="/styles/charm-dock.css">
 </head>"""
 
 
@@ -710,7 +712,8 @@ def nav_block(lang: str, active: str, counterpart_href: str) -> str:
     </div>
   </header>
   <div class="menu-scrim" aria-hidden="true"></div>
-  <script type="module" src="/scripts/menu.js"></script>"""
+  <script type="module" src="/scripts/menu.js"></script>
+  <script type="module" src="/scripts/charm-dock.js"></script>"""
 
 
 def footer_block(lang: str, en_path: str, ko_path: str) -> str:
@@ -1073,7 +1076,8 @@ def render_home(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
         else "Open-source evidence gate with source-span checks, a 64-tree VCSF-36 classifier, RTL checks, and Ed25519 receipts."
     )
 
-    return f"""{head_block(lang, title, desc, "/", "/ko/", pretendard_href)}
+    head = head_block(lang, title, desc, "/", "/ko/", pretendard_href).replace("</head>", '  <link rel="stylesheet" href="/styles/codex.css">\n</head>')
+    return f"""{head}
 {nav_block(lang, "home", "/" if is_ko else "/ko/")}
 
   <main id="main-content">
@@ -1286,6 +1290,7 @@ def render_home(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
       </div>
     </section>
 
+{site_codex.codex_section(lang)}
     <section class="suite-band" id="suite-overview" aria-labelledby="suite-sec-title">
       <div class="wrap">
         <p class="eyebrow">{"UNIFIED DETERMINISTIC VERIFICATION SUITE · " if not is_ko else "통합 결정론적 검증 스위트 · "}<span class="ember-inline">{"CLI + BROWSER + EDGE API" if not is_ko else "CLI + 브라우저 + EDGE API"}</span></p>
@@ -1356,7 +1361,7 @@ def render_home(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
       <div class="wrap feature-grid">
         <div class="feature-copy">
           <p class="eyebrow">{"01 · 7-MODE LEXICAL CLASSIFIER &amp; VCND AUTOMATON" if not is_ko else "01 · 7-모드 렉서 분류기 &amp; VCND 오토마톤"}</p>
-          <h2 class="heading-lg" id="feat-1-title">{"Every claim must anchor to active code bytes — never comments or raw literals." if not is_ko else "모든 클레임은 주석이나 문자열이 아닌 실제 활성 코드 바이트에 고정되어야 합니다."}</h2>
+          <h2 class="heading-lg" id="feat-1-title">{"Every claim must anchor to active code bytes, never comments or raw literals." if not is_ko else "모든 클레임은 주석이나 문자열이 아닌 실제 활성 코드 바이트에 고정되어야 합니다."}</h2>
           <p class="serif-prose">
             {"Simple 4-state lexers break on C char literals ('\"'), backslash-newline spliced // comments, Rust lifetimes (<'a, 'b>), Rust r#\"...\"# raw strings, or C++11 R\"delim(...)delim\" literals. Vericull v5.0's 7-mode byte classifier returns the same spans in C++17, Python and JS on the reference dossiers, the 480-record corpus and the pinned counterexamples, up to VERICULL_MAX_CLAIMS = 32. A positive claim needs at least one byte outside string literals; an absence claim fails on any occurrence outside comments." if not is_ko else "단순 4-상태 파서는 C 문자 리터럴('\"'), 역슬래시 개행(// \\\\n) 주석, Rust 라이프타임(<'a, 'b>), Rust r#\"...\"# 및 C++11 R\"delim(...)delim\" 원시 문자열에서 오작동합니다. Vericull v5.0의 7-모드 바이트 분류기는 기준 사건 기록, 480건 코퍼스, 고정 반례에서 C++17·Python·JS 모두 같은 구간을 반환합니다. 한도는 VERICULL_MAX_CLAIMS = 32입니다. 존재 확인 클레임은 문자열 리터럴 밖에 바이트가 하나 이상 있어야 성립하고, 부재(ABSENT=1) 클레임은 주석 밖에 한 번이라도 나타나면 실패합니다."}
           </p>
@@ -1633,6 +1638,7 @@ def render_home(lang: str, manifest: dict, dossiers_doc: dict, pretendard_href: 
 {strings_json}
   </script>
   <script type="module" src="/scripts/verifier.js"></script>
+  <script type="module" src="/scripts/codex.js"></script>
 </body>
 </html>
 """
@@ -3196,6 +3202,7 @@ def render_404() -> str:
   {FAVICON_ICO_LINK}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles/site.css">
+  <link rel="stylesheet" href="/styles/charm-dock.css">
 </head>
 {nav_block("en", "", "/ko/")}
   <main class="wrap feature-band" id="main-content">
@@ -3247,6 +3254,7 @@ def main() -> None:
 
     write_page("404.html", render_404())
 
+    site_codex.write_charm_data()     # /scripts/charm-data.js: tool names and dock labels
     site_extra.write_cases_assets()   # /scripts/family-gates.js and /cases/receipts/manifest.json, before the page prints the manifest hash
     for lang, prefix in (("en", ""), ("ko", "ko/")):
         about_title = "회사 소개 — Vericull" if lang == "ko" else "About Vericull — RISCON Labs"

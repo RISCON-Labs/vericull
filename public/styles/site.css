@@ -239,8 +239,11 @@ h1 code, h2 code, h3 code {
 .skip-link {
   position: absolute;
   left: -9999px;
-  top: 8px;
-  padding: 8px 12px;
+  top: 4px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
   background: var(--ink);
   color: var(--parchment);
   border-radius: var(--radius);
@@ -2683,13 +2686,64 @@ h1, h2, h3, .heading-lg, .heading, .heading-sm {
   }
 }
 
-@media (max-width: 680px) {
-  .site-nav.has-domain:not(.site-nav--glass) .nav-links {
+/* 1024 to 1320px: brand, page links and products share one 52px row. */
+@media (min-width: 1024px) and (max-width: 1320px) {
+  .site-nav.has-domain:not(.site-nav--glass) {
+    height: 52px;
+    padding: 0;
+  }
+  .site-nav.has-domain:not(.site-nav--glass) .nav-inner {
+    flex-wrap: nowrap;
     gap: 12px;
   }
-  .site-nav.has-domain:not(.site-nav--glass) .nav-links a {
-    font-size: 13px;
+  .site-nav.has-domain:not(.site-nav--glass) .nav-links {
+    order: 0;
+    width: auto;
+    gap: clamp(11px, 1.5vw, 20px);
+    overflow: visible;
+    border: 0;
   }
+  .site-nav.has-domain:not(.site-nav--glass) .nav-links a,
+  .site-nav.has-domain:not(.site-nav--glass) .nav-right .ghost-link {
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+  .site-nav.has-domain:not(.site-nav--glass) .nav-right {
+    gap: 12px;
+  }
+}
+
+/* Below 1024px the bar is one row and the Menu panel lists every page, so no link is cut at the edge. */
+@media (max-width: 1023px) {
+  .site-nav.has-domain:not(.site-nav--glass) {
+    padding: 0;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+  .site-nav.has-domain:not(.site-nav--glass) .nav-inner {
+    height: 56px;
+    flex-wrap: nowrap;
+  }
+  .site-nav.has-domain:not(.site-nav--glass) .nav-links {
+    display: none;
+  }
+  .site-nav.has-domain:not(.site-nav--glass) .site-menu-toggle,
+  .site-nav.has-domain:not(.site-nav--glass) .lang-toggle a {
+    min-height: 44px;
+  }
+}
+
+/* Phones: the window dots keep their size and get a 44px target each. */
+@media (max-width: 680px) {
+  .macos-dots {
+    margin-left: -16px;
+  }
+  .macos-dot {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 680px) {
   .hero {
     padding-top: 28px;
   }

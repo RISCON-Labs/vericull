@@ -1,0 +1,82 @@
+{
+  "schema": "vericull.pbr-sources.v1",
+  "note": "Camera-derived CC0 sources for the hacker codex. Raw files live in assets-raw/ (git-ignored) and never under public/. A slot in assets-raw/fab/<slot>/ replaces the CC0 slot of the same name on the next build.",
+  "slots": {
+    "steel": {
+      "title": "Metal 063",
+      "author": "Lennart Demes",
+      "publisher": "ambientCG",
+      "page": "https://ambientcg.com/view?id=Metal063",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "capture": "PBRApproximated (photograph-based, as labelled by ambientCG; not PBRProcedural)",
+      "archive": { "url": "https://ambientcg.com/get?file=Metal063_2K-PNG.zip", "file": "Metal063_2K-PNG.zip" },
+      "maps": {
+        "albedo": { "member": "Metal063_2K-PNG_Color.png" },
+        "normal": { "member": "Metal063_2K-PNG_NormalGL.png" },
+        "roughness": { "member": "Metal063_2K-PNG_Roughness.png" },
+        "metalness": { "member": "Metal063_2K-PNG_Metalness.png" },
+        "ao": { "member": "Metal063_2K-PNG_Displacement.png", "derive": "cavity", "note": "The source set has no AO map. This one is a cavity map computed from its displacement map." }
+      }
+    },
+    "brass": {
+      "title": "Metal Plate 02",
+      "author": "Rob Tuytel",
+      "publisher": "Poly Haven",
+      "page": "https://polyhaven.com/a/metal_plate_02",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "capture": "Poly Haven photo scan",
+      "crop": { "x": 0.349, "y": 0.2, "size": 0.158, "note": "One plate between two seams. It tiles with mirrored repeat." },
+      "maps": {
+        "albedo": { "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/metal_plate_02/metal_plate_02_diff_4k.png" },
+        "normal": { "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/metal_plate_02/metal_plate_02_nor_gl_4k.png" },
+        "roughness": { "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/metal_plate_02/metal_plate_02_rough_4k.png" },
+        "metalness": { "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/metal_plate_02/metal_plate_02_metal_4k.png" },
+        "ao": { "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/metal_plate_02/metal_plate_02_ao_4k.png" }
+      }
+    },
+    "enamel": {
+      "title": "Green Metal Rust",
+      "author": "Rob Tuytel",
+      "publisher": "Poly Haven",
+      "page": "https://polyhaven.com/a/green_metal_rust",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "capture": "Poly Haven photo scan",
+      "maps": {
+        "albedo": { "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/green_metal_rust/green_metal_rust_diff_2k.png" },
+        "normal": { "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/green_metal_rust/green_metal_rust_nor_gl_2k.png" },
+        "roughness": { "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/green_metal_rust/green_metal_rust_rough_2k.png" },
+        "metalness": { "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/green_metal_rust/green_metal_rust_arm_2k.png", "channel": "B", "note": "Metalness is the blue channel of the ARM map. It is 0 everywhere, because the surface is paint." },
+        "ao": { "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/green_metal_rust/green_metal_rust_ao_2k.png" }
+      }
+    },
+    "leather": {
+      "title": "Fabric Leather 01",
+      "author": "Rob Tuytel",
+      "publisher": "Poly Haven",
+      "page": "https://polyhaven.com/a/fabric_leather_01",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "capture": "Poly Haven photo scan",
+      "maps": {
+        "albedo": { "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/fabric_leather_01/fabric_leather_01_diff_2k.png" },
+        "normal": { "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/fabric_leather_01/fabric_leather_01_nor_gl_2k.png" },
+        "roughness": { "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/fabric_leather_01/fabric_leather_01_rough_2k.png" },
+        "metalness": { "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/fabric_leather_01/fabric_leather_01_arm_2k.png", "channel": "B", "note": "Metalness is the blue channel of the ARM map. It is 0 everywhere, because leather is a dielectric." },
+        "ao": { "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/fabric_leather_01/fabric_leather_01_ao_2k.png" }
+      }
+    }
+  },
+  "hdri": {
+    "title": "Studio Small 09",
+    "author": "Sergej Majboroda",
+    "publisher": "Poly Haven",
+    "page": "https://polyhaven.com/a/studio_small_09",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "capture": "Bracketed panorama photograph",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/studio_small_09_1k.hdr"
+  }
+}

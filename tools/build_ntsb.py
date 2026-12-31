@@ -28,6 +28,9 @@ PAGES = {
 }
 AIID_RECORD = "https://incidentdatabase.ai/cite/{}/"
 STATIC_STYLESHEET = "/ntsb/static.css"
+DOCK_STYLESHEET = "/styles/charm-dock.css"
+NAV_STYLESHEET = "/styles/ntsb-nav.css"
+DOCK_IMPORT = 'import("/scripts/charm-dock.js");\n'
 # The labels the console prints for the same values.
 CATEGORY = {
     "medical": ("Life and medical", "인명·의료"),
@@ -264,12 +267,14 @@ def finalize_shell(shell, lang, cases):
     path, subtitle, description = PAGES[lang]
     icon = FAVICON_ICO_LINK.replace(">", " />")
     stylesheet = f'<link rel="stylesheet" href="{STATIC_STYLESHEET}" />'
-    for added in (re.escape(icon), re.escape(stylesheet), r'<script type="application/ld\+json">.*?</script>'):
+    dock = f'<link rel="stylesheet" href="{DOCK_STYLESHEET}" />'
+    nav = f'<link rel="stylesheet" href="{NAV_STYLESHEET}" />'
+    for added in (re.escape(icon), re.escape(stylesheet), re.escape(dock), re.escape(nav), r'<script type="application/ld\+json">.*?</script>'):
         shell = re.sub(rf"[ \t]*{added}\n", "", shell, flags=re.S)
     structured = json_ld_script(page_json_ld(lang, f"Vericull NTSB: {subtitle}", description, PAGES["en"][0], PAGES["ko"][0]))
     # The JSON-LD block writes "&", "<" and ">" as \u0026, \u003c and \u003e. A replacement string would be read
     # as a regex template, where "\u" is a bad escape, so the text is handed over through a callback as it is.
-    head_replacement = f"    {icon}\n    {stylesheet}\n    {structured}\n  </head>"
+    head_replacement = f"    {icon}\n    {stylesheet}\n    {nav}\n    {dock}\n    {structured}\n  </head>"
     shell, heads = re.subn(r"[ \t]*</head>", lambda _match: head_replacement, shell, count=1)
     shell, roots = re.subn(
         r'<div id="root">.*?</div>(\s*</body>)',
@@ -372,6 +377,19 @@ def prepare(english, korean):
     return len(cases), outputs
 
 
+def link_dock(english):
+    """Let the page's module bundle start the shared charm dock. The shells keep their two script elements, so the
+    dock is one import on the bundle's last line. The file name and every byte before that line stay as built."""
+    source = (english / "index.html").read_text(encoding="utf-8")
+    script = re.search(r'\bsrc="(/ntsb/assets/[^"/]+\.js)"', source)
+    if not script:
+        raise ValueError("The English shell does not name its /ntsb/ JavaScript bundle.")
+    path = english / script[1].removeprefix("/ntsb/")
+    text = path.read_text(encoding="utf-8")
+    if not text.endswith(DOCK_IMPORT):
+        path.write_text(text.rstrip("\n") + "\n" + DOCK_IMPORT, encoding="utf-8")
+
+
 def finish(english, korean):
     """Write cases.json, static.css and the two finished shells into a built /ntsb/ and /ko/ntsb/ pair.
     Both pages and the shared files are built and checked in memory first, and the module bundle each shell
@@ -408,6 +426,7 @@ def main():
     parser.add_argument("app", type=Path, nargs="?", help="Path to the AI-NTSB app directory; omit it to refresh the installed pages")
     selected = parser.parse_args().app
     if selected is None:
+        link_dock(PUBLIC / "ntsb")
         count = finish(PUBLIC / "ntsb", PUBLIC / "ko/ntsb")
     else:
         app = selected.resolve()
@@ -429,6 +448,7 @@ def main():
             korean.mkdir()
             index.write_text(localized_shell(source, "en"), encoding="utf-8")
             (korean / "index.html").write_text(localized_shell(source, "ko"), encoding="utf-8")
+            link_dock(english)
             count = finish(english, korean)
             install_outputs(staging, ((english, PUBLIC / "ntsb"), (korean, PUBLIC / "ko/ntsb")))
     print(f"OK  /ntsb/ and /ko/ntsb/ carry a static reading copy of {count} AIID cases")

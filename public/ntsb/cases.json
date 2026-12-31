@@ -3,7 +3,7 @@
   "source": "AI Incident Database (https://incidentdatabase.ai)",
   "note": "Titles summarize the linked AIID records. Scenario results come from generated traces and configured risk inputs.",
   "bundle": "/ntsb/assets/index-Dmbj-Xpw.js",
-  "bundle_sha256": "56a91de7524fd341e336799f68bb8e7f5f2ed95d814735977f45bff5cde5ea79",
+  "bundle_sha256": "2f4d814def21f4f4d524e8ce6ac75481c979c6bb116d4181222ae08657d505eb",
   "count": 25,
   "cases": [
     {
