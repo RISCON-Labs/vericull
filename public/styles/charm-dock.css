@@ -1,0 +1,202 @@
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
+/* Copyright (c) 2026 RISCON Co., Ltd. and Vericull Contributors */
+/* Charm dock: the tools a reader wears, on every page. Colours fall back to the site palette because the
+   Vericull NTSB pages load this file without site.css. */
+.charm-dock {
+  --dock-ink: var(--ink, #26251e);
+  --dock-bone: var(--bone, #f2f1ed);
+  --dock-paper: var(--parchment, #f7f7f4);
+  --dock-line: var(--border-strong, rgba(38, 37, 30, 0.18));
+  position: fixed;
+  z-index: 12;
+  color: var(--dock-ink);
+}
+
+.charm-dock[hidden],
+.charm-dock-list[hidden] {
+  display: none;
+}
+
+.charm-dock-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+
+.charm-dock .charm {
+  position: relative;
+  display: block;
+  color: var(--dock-ink);
+  border-radius: 4px;
+}
+
+.charm-dock .charm svg,
+.charm-dock .charm canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.charm-dock .charm svg {
+  box-sizing: border-box;
+  padding: 14px;
+}
+
+.charm-dock .charm[data-ready] svg {
+  visibility: hidden;
+}
+
+.charm-dock svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.charm-dock-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 500 12px/1 "Red Hat Mono", ui-monospace, monospace;
+  cursor: pointer;
+}
+
+.charm-dock-toggle svg {
+  width: 16px;
+  height: 16px;
+}
+
+.charm-dock :focus-visible {
+  outline: 2px solid var(--dock-ink);
+  outline-offset: -2px;
+}
+
+/* Rail: in the page margin, wide windows only. */
+.charm-dock[data-mode="rail"] {
+  right: 0;
+  bottom: 20px;
+  width: min(92px, calc((100vw - 1252px) / 2 - 8px));
+  transition: transform 180ms ease;
+}
+
+.charm-dock[data-mode="rail"] .charm-dock-list {
+  flex-direction: column;
+}
+
+.charm-dock[data-mode="rail"] .charm {
+  height: min(104px, calc((100vh - 140px) / 5));
+}
+
+.charm-dock[data-mode="rail"] .charm-dock-toggle {
+  margin: 0 auto;
+}
+
+/* The page reaches under the rail here, so the rail steps out until the page has moved on. */
+.charm-dock[data-mode="rail"][data-aside]:not(:hover):not(:focus-within) {
+  transform: translateX(calc(100% - 14px));
+}
+
+/* Tab: 16px of ink in the gutter with a 44px target around it. */
+.charm-dock[data-mode="tab"] {
+  right: 0;
+  bottom: var(--dock-bottom, 20px);
+}
+
+.charm-dock[data-mode="tab"] .charm-dock-toggle {
+  position: relative;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.charm-dock[data-mode="tab"] .charm-dock-toggle::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 28px;
+  background: var(--dock-ink);
+  border-radius: 4px 0 0 4px;
+}
+
+.charm-dock[data-mode="tab"] .charm-dock-toggle > * {
+  position: relative;
+  color: var(--dock-paper);
+  width: 16px;
+  text-align: center;
+}
+
+.charm-dock[data-mode="tab"] .charm-dock-toggle svg {
+  box-sizing: border-box;
+  padding: 1px;
+  stroke-width: 4;
+}
+
+.charm-dock[data-mode="tab"][data-slim] .charm-dock-toggle {
+  width: 18px;
+}
+
+.charm-dock[data-mode="tab"][data-slim] .charm-dock-toggle::before {
+  left: 2px;
+}
+
+/* Tray: opened by hand on a narrower window. The page gets the same height back below its footer. */
+.charm-dock[data-mode="tray"] {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(84px + env(safe-area-inset-bottom, 0px));
+  padding: 0 8px env(safe-area-inset-bottom, 0px);
+  box-sizing: border-box;
+  background: var(--dock-bone);
+  border-top: 1px solid var(--dock-line);
+}
+
+.charm-dock[data-mode="tray"] .charm-dock-list {
+  flex: 0 1 420px;
+  min-width: 0;
+}
+
+.charm-dock[data-mode="tray"] li {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.charm-dock[data-mode="tray"] .charm {
+  height: 84px;
+}
+
+.charm-dock[data-mode="tray"] .charm-dock-toggle {
+  flex: 0 0 44px;
+}
+
+html[data-charm-tray] {
+  scroll-padding-bottom: 96px;
+}
+
+html[data-charm-tray] body {
+  padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .charm-dock[data-mode="rail"] {
+    transition: none;
+  }
+}
+
+@media print {
+  .charm-dock {
+    display: none;
+  }
+}

@@ -20,6 +20,7 @@
   <link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/red-hat-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles/site.css">
+  <link rel="stylesheet" href="/styles/charm-dock.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -73,22 +74,22 @@
             <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL NTSB</span> AI incident investigation</h2>
             <ul class="site-menu-list">
               <li><a href="/ntsb/"><strong>Investigation console</strong><span>Preserve incident logs, inspect the evidence and replay the analysis.</span></a></li>
-              <li><a href="/ntsb/#intake"><strong>Report an incident</strong><span>Hand in the logs of an incident for investigation.</span></a></li>
+              <li><a href="/ntsb/#intake"><strong>Report an incident</strong><span>Submit incident logs for investigation.</span></a></li>
             </ul>
           </section>
           <section class="site-menu-section">
             <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL DOMAIN</span> Executable reverse engineering</h2>
             <ul class="site-menu-list">
-              <li><a href="/domainre/"><strong>Reader</strong><span>Read a Mach-O arm64 or stripped ELF64 AArch64 program in this browser. The file does not leave it.</span></a></li>
+              <li><a href="/domainre/"><strong>Reader</strong><span>Read a Mach-O arm64 or stripped ELF64 AArch64 program in your browser. The file never leaves the browser.</span></a></li>
               <li><a href="/domainre/how/"><strong>How it reads</strong><span>Four readers, the grades they give, the seal, and what runs in your browser.</span></a></li>
-              <li><a href="/domainre/record/"><strong>Measured record</strong><span>How often each grade was right on programs the engine had never seen, the ELF score against public tools, and a correction to it.</span></a></li>
+              <li><a href="/domainre/record/"><strong>Measured record</strong><span>How often each grade was right on programs the engine had never seen, plus the ELF score against public tools and its correction.</span></a></li>
               <li><a href="/domainre/limits/"><strong>Scope and limits</strong><span>What it reads, what it leaves open, and what it does not do.</span></a></li>
             </ul>
           </section>
           <section class="site-menu-section">
             <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL PQC</span> Post-quantum cryptography</h2>
             <ul class="site-menu-list">
-              <li><a href="/pqc/" aria-current="page"><strong>PQC hub</strong><span>NIST FIPS 203, 204 and 205 open tools, evidence gates and preparedness guide.</span></a></li>
+              <li><a href="/pqc/" aria-current="page"><strong>PQC hub</strong><span>Open tools for NIST FIPS 203, 204 and 205, evidence gates and a preparedness guide.</span></a></li>
               <li><a href="/pqc/#pqc-gate"><strong>CBOM, TLS and sidecar gate</strong><span>Fail-closed Vericull gate for CBOM, TLS KEX and dual C11/Go hybrid signatures.</span></a></li>
             </ul>
           </section>
@@ -122,6 +123,7 @@
   </header>
   <div class="menu-scrim" aria-hidden="true"></div>
   <script type="module" src="/scripts/menu.js"></script>
+  <script type="module" src="/scripts/charm-dock.js"></script>
 
   <main id="main-content">
     <section class="subpage-hero" aria-labelledby="pqc-title">
@@ -173,7 +175,7 @@
           <p class="case-chips"><span class="case-field">Preparedness guide</span><span class="case-chip">Public portal</span><span class="case-state case-state-published">Record published</span></p>
           <h2 class="heading"><a href="https://pq-firstaid.risconlabs.com" target="_blank" rel="noopener noreferrer">PQ First-Aid</a></h2>
           <dl class="case-facts">
-            <dt>Role</dt><dd>Plain-language migration guide covering 8 practical steps for small and mid-size organizations and 7 steps for individuals. Written as advance preparedness, not an emergency alert.</dd>
+            <dt>Role</dt><dd>Plain-language migration guide covering 8 practical steps for small and mid-size organizations and 7 steps for individuals. Written for advance preparation, not as an emergency alert.</dd>
             <dt>Measured evidence</dt><dd>Live public preparedness portal at pq-firstaid.risconlabs.com, linked under the Vericull PQC Hub contract.</dd>
             <dt>Vericull gate</dt><dd><code>docs/audit/pqc-hub-spoke-contract.json (public_guidance_portal)</code></dd>
             <dt>Repository / URL</dt><dd><a href="https://pq-firstaid.risconlabs.com" target="_blank" rel="noopener noreferrer">https://pq-firstaid.risconlabs.com</a></dd>
@@ -205,10 +207,10 @@
             <tr><td data-label="Tool">cbomkit</td><td class="num" data-label="Python F1">0.2105</td><td class="num" data-label="Java F1">0.6723</td><td class="num" data-label="Go F1">not supported</td><td class="num" data-label="C F1">not supported</td></tr>
             <tr><td data-label="Tool">torvon</td><td class="num" data-label="Python F1">not supported</td><td class="num" data-label="Java F1">0.6379</td><td class="num" data-label="Go F1">not supported</td><td class="num" data-label="C F1">not supported</td></tr>
         </tbody></table>
-        <p class="body-sm mt-8">Its weak spot is an algorithm chosen at run time: it found 2 of 27. It found 18 of 43 uses behind a wrapper function and 179 of 224 direct calls. The other tools' findings are the ones stored in the benchmark repository, scored again here.</p>
+        <p class="body-sm mt-8">pqc-inventory is weakest when the algorithm is chosen at run time: it found 2 of 27 such uses. It found 18 of 43 uses behind a wrapper function and 179 of 224 direct calls. The other tools' findings are the ones stored in the benchmark repository, scored again here.</p>
 
         <h3 class="heading dom-gap" id="pqc-external-scanoss"><a href="https://github.com/scanoss/crypto-benchmark" target="_blank" rel="noopener noreferrer">SCANOSS crypto-benchmark, Suite C</a></h3>
-        <p class="body-sm mt-8">Ten real open-source repositories. crypto-finder is the scanner of SCANOSS, the company that built the benchmark.</p>
+        <p class="body-sm mt-8">Suite C covers ten real open-source repositories. crypto-finder is made by SCANOSS, the company that also built the benchmark.</p>
         <table class="dom-table" id="pqc-external-suite-c"><thead><tr><th scope="col">Tool</th><th scope="col">Right</th><th scope="col">Wrong</th><th scope="col">Missed</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th></tr></thead><tbody>
             <tr><td data-label="Tool"><strong>pqc-inventory 0.6.0</strong></td><td class="num" data-label="Right">107</td><td class="num" data-label="Wrong">6</td><td class="num" data-label="Missed">107</td><td class="num" data-label="Precision">0.9469</td><td class="num" data-label="Recall">0.5000</td><td class="num" data-label="F1">0.6544</td></tr>
             <tr><td data-label="Tool">crypto-finder 0.53.1, first run</td><td class="num" data-label="Right">108</td><td class="num" data-label="Wrong">8</td><td class="num" data-label="Missed">106</td><td class="num" data-label="Precision">0.9310</td><td class="num" data-label="Recall">0.5047</td><td class="num" data-label="F1">0.6545</td></tr>
@@ -216,10 +218,10 @@
             <tr><td data-label="Tool">sonar-cryptography 1.7.0, 6 repositories</td><td class="num" data-label="Right">28</td><td class="num" data-label="Wrong">0</td><td class="num" data-label="Missed">97</td><td class="num" data-label="Precision">1.0000</td><td class="num" data-label="Recall">0.2240</td><td class="num" data-label="F1">0.3660</td></tr>
             <tr><td data-label="Tool">cdxgen 13.6.0</td><td class="num" data-label="Right">18</td><td class="num" data-label="Wrong">33</td><td class="num" data-label="Missed">196</td><td class="num" data-label="Precision">0.3529</td><td class="num" data-label="Recall">0.0841</td><td class="num" data-label="F1">0.1358</td></tr>
         </tbody></table>
-        <p class="body-sm mt-8">The two first runs are level. SCANOSS then ran its scanner again with test folders included, after seeing its first score, and that run is well ahead of ours. pqc-inventory v0.6.0 found none of the 11 certificate, 18 protocol and 17 key-material entries. On Suite A, a larger set by the same company, pqc-inventory scores F1 0.4816. The published counts for crypto-finder 0.54.0 give 0.9958.</p>
+        <p class="body-sm mt-8">The two first runs are effectively tied. SCANOSS then ran its scanner again with test folders included, after seeing its first score, and that run is well ahead of ours. pqc-inventory v0.6.0 found none of the 11 certificate, 18 protocol and 17 key-material entries. On Suite A, a larger set by the same company, pqc-inventory scores F1 0.4816. The published counts for crypto-finder 0.54.0 give 0.9958.</p>
 
         <h3 class="heading dom-gap" id="pqc-external-micro"><a href="https://github.com/SEG-UNIBE/BF-CBOM" target="_blank" rel="noopener noreferrer">BF-CBOM micro</a></h3>
-        <p class="body-sm mt-8">Short programs in Python, Java and Go. pqc-inventory found all 42 of 42 calls and reported 0 of the 24 decoys. Several other tools also reach the maximum in some languages, so this test does not separate the leaders.</p>
+        <p class="body-sm mt-8">Short programs in Python, Java and Go. pqc-inventory found 42 of 42 calls and reported 0 of the 24 decoys. Several other tools also reach the maximum in some languages, so this test does not separate the leaders.</p>
 
         <h3 class="heading dom-gap" id="pqc-external-recompute">Compute the first table yourself</h3>
         <p class="body-sm mt-8">These commands download our output files and score them with the benchmark's code. All scores, tool versions and intervals are in <a href="/pqc/evidence/external-v060.json">external-v060.json</a>. The scanner itself is <a href="https://github.com/RISCON-Labs/pqc-inventory/tree/bc8fbdeed24155782faa9803c94d9a92f1d1e40d" target="_blank" rel="noopener noreferrer">pqc-inventory bc8fbde</a>.</p>
@@ -229,14 +231,14 @@ for f in score.py ours-python.cdx.json ours-java.cdx.json ours-go.cdx.json ours-
   curl -sO https://vericull.risconlabs.com/pqc/evidence/groundtruth/$f
 done
 python3 score.py groundtruth-pqc</pre>
-        <p class="body-sm mt-8">The output files hold what the scanner found, with two changes of form: the file and the line are in separate fields, and the algorithm family it had written elsewhere is in the field the benchmark reads. Without the second change Python drops from 52 to 51 right answers, F1 0.8571. The other three languages and the order of the tools stay the same.</p>
+        <p class="body-sm mt-8">The output files hold what the scanner found, with two format changes: the file and line are in separate fields, and the algorithm family, which the scanner had written elsewhere, is in the field the benchmark reads. Without the second change Python drops from 52 to 51 right answers, F1 0.8571. The other three languages and the order of the tools stay the same.</p>
       </div>
     </section>
 
     <section class="dom-band" id="pqc-development" aria-label="Scores after improvement">
       <div class="wrap dom-doc">
         <h2 class="heading">pqc-inventory v0.7.3 after improvement</h2>
-        <p class="body-sm mt-8">We used the misses above to improve the scanner, then measured it again on the same data. v0.7.3 was made with the answers known, so these numbers do not show how it does on code it has not seen, and we do not compare them with other tools.</p>
+        <p class="body-sm mt-8">We used the misses above to improve the scanner, then measured it again on the same data. We built v0.7.3 with the answers known, so these numbers do not show how it performs on unseen code, and we do not compare them with other tools.</p>
         <table class="dom-table" id="pqc-development-table"><thead><tr><th scope="col">Data</th><th scope="col">v0.6.0, first score</th><th scope="col">v0.7.3, after improvement</th><th scope="col">Right / wrong / missed, v0.7.3</th></tr></thead><tbody>
             <tr><td data-label="Data">groundtruth-pqc, Python</td><td class="num" data-label="v0.6.0, first score">0.8667</td><td class="num" data-label="v0.7.3, after improvement">0.9926</td><td class="num" data-label="Right / wrong / missed, v0.7.3">67 / 0 / 1</td></tr>
             <tr><td data-label="Data">groundtruth-pqc, Java</td><td class="num" data-label="v0.6.0, first score">0.7519</td><td class="num" data-label="v0.7.3, after improvement">1.0000</td><td class="num" data-label="Right / wrong / missed, v0.7.3">79 / 0 / 0</td></tr>
@@ -245,14 +247,14 @@ python3 score.py groundtruth-pqc</pre>
             <tr><td data-label="Data">SCANOSS Suite C</td><td class="num" data-label="v0.6.0, first score">0.6544</td><td class="num" data-label="v0.7.3, after improvement">0.9623</td><td class="num" data-label="Right / wrong / missed, v0.7.3">204 / 6 / 10</td></tr>
             <tr><td data-label="Data">SCANOSS Suite A</td><td class="num" data-label="v0.6.0, first score">0.4816</td><td class="num" data-label="v0.7.3, after improvement">0.8104</td><td class="num" data-label="Right / wrong / missed, v0.7.3">1011 / 68 / 405</td></tr>
         </tbody></table>
-        <p class="body-sm mt-8">Part of the gain on the SCANOSS data is a change of definition: v0.7.3 also reports certificates, protocols, key material and random number generation, which v0.6.0 left out. On our own retired test of 24 projects F1 went down from 0.932 to 0.922, because v0.7.3 also lists the parts of a hybrid algorithm and that test counts a hybrid as one item.</p>
+        <p class="body-sm mt-8">Part of the gain on the SCANOSS data is a change of definition: v0.7.3 also reports certificates, protocols, key material and random number generation, which v0.6.0 left out. On our own retired 24-project test, F1 fell from 0.932 to 0.922, because v0.7.3 also lists the parts of a hybrid algorithm and that test counts a hybrid as one item.</p>
         <p class="body-sm mt-8">v0.7.3 also corrects the output format. The v0.6.0 files broke the CycloneDX 1.6 schema in 375 places on the groundtruth-pqc code, and the v0.7.3 files break it in none. The counts are in <a href="/pqc/evidence/development-v073.json">development-v073.json</a>, and the code is <a href="https://github.com/RISCON-Labs/pqc-inventory/tree/3605f56558ee3f1b33d9ee1eab3af3c0147f13c6" target="_blank" rel="noopener noreferrer">pqc-inventory 3605f56</a>.</p>
       </div>
     </section>
 
     <section class="dom-band" id="pqc-gate" aria-label="Vericull PQC evidence gate">
       <div class="wrap dom-doc">
-        <h2 class="heading">Vericull PQC evidence gate (pure standard library)</h2>
+        <h2 class="heading">Vericull PQC evidence gate (standard library only)</h2>
         <p class="body-sm mt-8">Run tools/vericull_pqc_gate.py under python3 -I with zero third-party packages. Every subcommand emits a canonical SHA-256 receipt (vericull.pqc-gate-receipt.v1) with composite_score set to none and is_human_approval set to false.</p>
         <table class="dom-table" id="pqc-gate-table">
           <thead><tr><th scope="col">Subcommand</th><th scope="col">Input</th><th scope="col">Verdict and fail-closed rule</th></tr></thead>
@@ -260,7 +262,7 @@ python3 score.py groundtruth-pqc</pre>
             <tr><td data-label="Subcommand"><code>cbom &lt;cbom.json&gt;</code></td><td data-label="Input">pqc-inventory CycloneDX v1.6 CBOM</td><td data-label="Verdict and fail-closed rule">Re-derives broken, survives and unknown counts directly from raw components. Returns BLOCK when broken > 0, HOLD when unknown > 0, PASS when all survive, and FAIL on tampered metadata counts, duplicate keys or empty input.</td></tr>
             <tr><td data-label="Subcommand"><code>tls &lt;probe.json&gt;</code></td><td data-label="Input">tls-pq-probe JSON output</td><td data-label="Verdict and fail-closed rule">Re-derives KEX and certificate verdicts from negotiated_group and chain fields. Classical-only KEX returns BLOCK; unreachable or unknown KEX returns HOLD; hybrid PQ KEX with classical transition certificates returns HOLD under strict and PASS under kex-only.</td></tr>
             <tr><td data-label="Subcommand"><code>verify-sidecar</code></td><td data-label="Input">Artifact + .sig + .pqsig.json + pinned bundle</td><td data-label="Verdict and fail-closed rule">Requires strict RFC 8032 Ed25519 verification AND both independent pq-verify engines (C11 and Go) to return PASS. Missing engines, identical engine paths, algorithm downgrades, small-order keys or 1-bit tampers fail closed.</td></tr>
-            <tr><td data-label="Subcommand"><code>check-contract</code></td><td data-label="Input">docs/audit/pqc-hub-spoke-contract.json</td><td data-label="Verdict and fail-closed rule">Checks public Hub-and-Spoke contract invariants: preparedness notice, verdict bounds, public spoke list, and zero private paths or internal repository names.</td></tr>
+            <tr><td data-label="Subcommand"><code>check-contract</code></td><td data-label="Input">docs/audit/pqc-hub-spoke-contract.json</td><td data-label="Verdict and fail-closed rule">Checks public Hub-and-Spoke contract invariants: preparedness notice, verdict bounds, public spoke list, and the absence of private paths and internal repository names.</td></tr>
           </tbody>
         </table>
         <pre class="pre-wrap-code mt-8">python3 -I tools/vericull_pqc_gate.py check-contract
@@ -270,9 +272,9 @@ python3 -I tools/vericull_pqc_gate.py verify-sidecar --artifact release.tar.gz -
 
         <h2 class="heading dom-gap" id="pqc-boundary">Scope, frozen SDK boundary and public-private separation</h2>
         <ul class="dom-list">
-          <li>Frozen v5.0.1 SDK untouched: the PQC gate is strictly additive and modifies zero bytes of the sealed v5.0.1 SDK, Epoch 21 manifest or offline verifier.</li>
+          <li>The frozen v5.0.1 SDK is unchanged: the PQC gate is strictly additive and does not modify any byte of the sealed v5.0.1 SDK, Epoch 21 manifest or offline verifier.</li>
           <li>No single-engine pass and no HMAC stand-ins: hybrid sidecar verification fails closed unless Ed25519 AND both independent pq-verify binaries (C11 and Go) succeed.</li>
-          <li>Private defense tier stays private: operational incident response, harvest-now-decrypt-later triage, pre-shared-key fallback and long-term archive resealing remain in private repositories outside this public hub.</li>
+          <li>The private defense tier is not published here: operational incident response, harvest-now-decrypt-later triage, pre-shared-key fallback and long-term archive resealing remain in private repositories outside this public hub.</li>
         </ul>
       </div>
     </section>
@@ -300,7 +302,7 @@ python3 -I tools/vericull_pqc_gate.py verify-sidecar --artifact release.tar.gz -
               <a href="/suite/">Vericull 5-Service Suite</a>
               <ul class="footer-links footer-suite-links">
                 <li><a href="/suite/#audit">Mechanized Audit Gate</a></li>
-                <li><a href="/suite/#arena">1-Person ASI Red-Team Arena</a></li>
+                <li><a href="/suite/#arena">Red-Team Arena</a></li>
                 <li><a href="/suite/#rtl-prove">Dry-Lab RTL Checks</a></li>
                 <li><a href="/suite/#route-budget">Cost-Aware Triage Router</a></li>
                 <li><a href="/suite/#memory-promote">Post-Mortem Memory Promoter</a></li>

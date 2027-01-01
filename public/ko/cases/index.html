@@ -21,6 +21,7 @@
   <link rel="preload" href="/fonts/red-hat-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/pretendard-ko-10de70955c.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles/site.css">
+  <link rel="stylesheet" href="/styles/charm-dock.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
@@ -123,6 +124,7 @@
   </header>
   <div class="menu-scrim" aria-hidden="true"></div>
   <script type="module" src="/scripts/menu.js"></script>
+  <script type="module" src="/scripts/charm-dock.js"></script>
 
   <main id="main-content">
     <section class="subpage-hero" aria-labelledby="cases-title">
@@ -492,7 +494,7 @@
               <li>Vericull이 맡은 자료: 2026-11-23 신청한 PhysioNet 자격은 2026-12-13 승인됐고 자격 8종과 개방 2종의 1계층 129/129개 파일 SHA-256을 대조했습니다. MIMIC-IV 전체 자료를 열기 전에 <span class="ko-keep">모델·특징·임계값·HOLD</span> 규칙을 SHA-256으로 잠금 처리했고, 환자 단위 부트스트랩 2,000회를 미리 정했습니다. 원자료는 git에서 제외한 폴더(추적 파일 0개)에만 두고 PhysioNet LLM 책임 이용 지침(호스팅 LLM 입력 0바이트)을 지키며 사이트로 옮기지 않습니다.</li>
               <li>상태는 NOT_CLEARED_DRY_LAB_ONLY입니다. 전향적 IRB 임상 0건, 외부 CRO 실행 0건, 의사 서명 없음이며 <span class="ko-keep">임상·상업</span> 승인이 아닙니다. D5는 <span class="ko-keep">명세·재현·코호트를</span> 독립적으로 블라인드 검사했다는 뜻이며 진료 허가가 아닙니다.</li>
               <li>불리한 기록도 공개합니다: omics11_63(특발성 간질성 폐 질환 전사체)은 블라인드 D5 시험 3회를 모두 놓쳐 D4/L5에 머뭅니다. C11 커널은 D5 통과와 함께 24시간 블라인드 시험 미달(1,413/1,419, pk 394/400)을 함께 공개합니다. ecg11_36은 1차 시도 미달을 <span class="ko-keep">남긴 뒤</span> <span class="ko-keep">두 번</span>째 코호트에서 통과했습니다. 서명 릴리스 이후 달라진 파일 4개는 다시 <span class="ko-keep">서명할 때까지</span> 대기합니다.</li>
-              <li>승인 외부 코호트 취급: 6개 외부 코호트(OASIS-3 40/40, ADNI 75/75, PhysioNet 1계층 129/129, TUH EEG 접속 확인, EPAD LCS v.IMI 승인, NACC #<span class="ko-keep">20949·ADSP-PHC</span> 7/7)가 승인됐고 CPAD <span class="ko-keep">V2·Vivli</span>(#00018544·#00018551)·NSRR(#31728)은 심사 중입니다. 기계 판독 약관 표시, 열람 전 피험자 단위 잠금, 집계 전용 반출(원시 ID 유출 0건), OASIS-3 보정 보류(AUROC 0.7228, ECE 0.4678)와 ADNI 1차 채점 미달(Harrell C 0.754174 대 Cox L2 0.761361) 보존을 적용하며 실록 지갑의 <span class="ko-keep">생체·신경</span> 관문(bio_dna_vein, neural_bci)에는 쓰지 않습니다.</li>
+              <li>승인 외부 코호트 취급: 6개 외부 코호트(OASIS-3 40/40, ADNI 75/75, PhysioNet 1계층 129/129, TUH EEG 접속 확인, EPAD LCS v.IMI 승인, NACC #<span class="ko-keep">20949·ADSP-PHC</span> 7/7)가 승인됐고 CPAD <span class="ko-keep">V2·Vivli</span>(#00018544·#00018551)는 심사 중입니다. 기계 판독 약관 표시, 열람 전 피험자 단위 잠금, 집계 전용 반출(원시 ID 유출 0건), OASIS-3 보정 보류(AUROC 0.7228, ECE 0.4678)와 ADNI 1차 채점 미달(Harrell C 0.754174 대 Cox L2 0.761361) 보존을 적용하며 실록 지갑의 <span class="ko-keep">생체·신경</span> 관문(bio_dna_vein, neural_bci)에는 쓰지 않습니다.</li>
             </ul></dd>
             <dt><span class="ko-keep">담당 검사</span></dt><dd>운영 중인 풀이 14개에 대한 Vericull 감사 관문 M1–<span class="ko-keep">M5·G1</span>–G4(풀이 코드와 분리된 AST 검사, 환자 격리, <span class="ko-keep">한·영</span> 식약처 DUR 일치, 정답 <span class="ko-keep">복사·상수</span> 출력 거부, output_hash 재현), 5개 사이트 연합 Merkle 루트, Sigstore Rekor·FreeTSA·DigiCert RFC <span class="ko-keep">3161·실록</span> 고정.</dd>
           </dl>
@@ -622,13 +624,12 @@
           </tbody>
         </table>
         <div class="mt-8" id="cohort-pending-reviews">
-          <p class="body-sm"><strong>현재 기관 심사 중인 추가 신청(수령 파일 0건):</strong> CPAD V2(C-Path CODR, 2026-12-11 제출, seq 4071), Vivli(#00018544·#00018551, 2026-12-12 <span class="ko-keep">제출·2026-12-13</span> 보충, seq 4491), NSRR(#31728, 2026-12-08 재제출)은 심사 결과를 기다리고 있습니다.</p>
+          <p class="body-sm"><strong>현재 기관 심사 중인 추가 신청(수령 파일 0건):</strong> CPAD V2(C-Path CODR, 2026-12-11 제출, seq 4071), Vivli(#00018544·#00018551, 2026-12-12 <span class="ko-keep">제출·2026-12-13</span> 보충, seq 4491)는 심사 결과를 기다리고 있습니다.</p>
           <details class="dom-files mt-8">
-            <summary>심사 중 코호트 상세 목록 (CPAD · Vivli · NSRR)</summary>
+            <summary>심사 중 코호트 상세 목록 (CPAD · Vivli)</summary>
             <ul class="dom-list" lang="en">
             <li><strong>CPAD V2 (Critical Path Institute CODR)</strong> (SUBMITTED_UNDER_REVIEW, 2026-12-11) · Application submitted to C-Path Online Data Repository; under committee review. Zero files acquired.</li>
             <li><strong>Vivli (#00018544 · #00018551)</strong> (SUBMITTED_UNDER_REVIEW, 2026-12-12) · Control-arm Alzheimer&#x27;s clinical trial data requests submitted with supplementary documentation on 2026-12-13; under review. Zero files acquired.</li>
-            <li><strong>NSRR (Request #31728)</strong> (RESUBMITTED_UNDER_REVIEW, 2026-12-08) · Sleep cohort request (SHHS, MrOS, SOF; MESA Commercial Use, STAGES) resubmitted; under review. Zero files acquired.</li>
             </ul>
           </details>
         </div>

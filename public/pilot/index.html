@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Free Open-Source CI Keys &amp; Enclave Verifier Key Registry — Vericull v5.0</title>
-  <meta name="description" content="Mint a free 500-call / 30-day Ed25519 vc_oss_ Bearer token or register a self-hosted enclave Ed25519 verifier key under VERICULL-ATTEST-V4.">
+  <meta name="description" content="Get a free Ed25519 vc_oss_ Bearer token (500 calls, 30 days), or register the Ed25519 verifier key of a self-hosted enclave under VERICULL-ATTEST-V4.">
   <link rel="canonical" href="https://vericull.risconlabs.com/pilot/">
   <link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/pilot/">
   <link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/pilot/">
   <link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/pilot/">
   <meta property="og:title" content="Free Open-Source CI Keys &amp; Enclave Verifier Key Registry — Vericull v5.0">
-  <meta property="og:description" content="Mint a free 500-call / 30-day Ed25519 vc_oss_ Bearer token or register a self-hosted enclave Ed25519 verifier key under VERICULL-ATTEST-V4.">
+  <meta property="og:description" content="Get a free Ed25519 vc_oss_ Bearer token (500 calls, 30 days), or register the Ed25519 verifier key of a self-hosted enclave under VERICULL-ATTEST-V4.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vericull.risconlabs.com/pilot/">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -20,6 +20,7 @@
   <link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/red-hat-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles/site.css">
+  <link rel="stylesheet" href="/styles/charm-dock.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -57,7 +58,7 @@
               <li><a href="/security/"><strong>Cybersecurity</strong><span>The evidence behind security decisions, from asset inventory to incident recovery.</span></a></li>
               <li><a href="/security/disclosure/"><strong>Disclosure policy</strong><span>How to report a vulnerability to us, and how we report to other projects.</span></a></li>
               <li><a href="/security/ledger/"><strong>Disclosure ledger</strong><span>Every private report we have sent, counted by outcome.</span></a></li>
-              <li><a href="/cases/"><strong>Security by business</strong><span>Law, defence, finance, medicine, design: what each RISCON business has to be able to prove.</span></a></li>
+              <li><a href="/cases/"><strong>Security by business</strong><span>Law, defence, finance, medicine, design: what each RISCON business must be able to prove.</span></a></li>
             </ul>
           </section>
           <section class="site-menu-section">
@@ -73,7 +74,7 @@
             <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL NTSB</span> AI incident investigation</h2>
             <ul class="site-menu-list">
               <li><a href="/ntsb/"><strong>Investigation console</strong><span>Preserve incident logs, inspect the evidence and replay the analysis.</span></a></li>
-              <li><a href="/ntsb/#intake"><strong>Report an incident</strong><span>Hand in the logs of an incident for investigation.</span></a></li>
+              <li><a href="/ntsb/#intake"><strong>Report an incident</strong><span>Submit incident logs for investigation.</span></a></li>
             </ul>
           </section>
           <section class="site-menu-section">
@@ -81,14 +82,14 @@
             <ul class="site-menu-list">
               <li><a href="/domainre/"><strong>Reader</strong><span>Read a Mach-O arm64 or stripped ELF64 AArch64 program in this browser. The file does not leave it.</span></a></li>
               <li><a href="/domainre/how/"><strong>How it reads</strong><span>Four readers, the grades they give, the seal, and what runs in your browser.</span></a></li>
-              <li><a href="/domainre/record/"><strong>Measured record</strong><span>How often each grade was right on programs the engine had never seen, the ELF score against public tools, and a correction to it.</span></a></li>
+              <li><a href="/domainre/record/"><strong>Measured record</strong><span>How often each grade was right on programs the engine had never seen, the ELF score against public tools, and a correction to that score.</span></a></li>
               <li><a href="/domainre/limits/"><strong>Scope and limits</strong><span>What it reads, what it leaves open, and what it does not do.</span></a></li>
             </ul>
           </section>
           <section class="site-menu-section">
             <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL PQC</span> Post-quantum cryptography</h2>
             <ul class="site-menu-list">
-              <li><a href="/pqc/"><strong>PQC hub</strong><span>NIST FIPS 203, 204 and 205 open tools, evidence gates and preparedness guide.</span></a></li>
+              <li><a href="/pqc/"><strong>PQC hub</strong><span>Open tools, evidence gates and a preparedness guide for NIST FIPS 203, 204 and 205.</span></a></li>
               <li><a href="/pqc/#pqc-gate"><strong>CBOM, TLS and sidecar gate</strong><span>Fail-closed Vericull gate for CBOM, TLS KEX and dual C11/Go hybrid signatures.</span></a></li>
             </ul>
           </section>
@@ -122,12 +123,13 @@
   </header>
   <div class="menu-scrim" aria-hidden="true"></div>
   <script type="module" src="/scripts/menu.js"></script>
+  <script type="module" src="/scripts/charm-dock.js"></script>
 
   <main id="main-content">
     <section class="subpage-hero" aria-labelledby="pilot-title">
       <div class="wrap">
-        <p class="eyebrow">FREE PUBLIC OPEN-SOURCE INFRASTRUCTURE · <span class="ember-inline">CLOUDFLARE KV + RFC 8032 ED25519</span></p>
-        <h1 class="subpage-title" id="pilot-title">Issue a free 500-call CI/Suite key, or register your enclave verifier key.</h1>
+        <p class="eyebrow">FREE OPEN-SOURCE INFRASTRUCTURE · <span class="ember-inline">CLOUDFLARE KV + RFC 8032 ED25519</span></p>
+        <h1 class="subpage-title" id="pilot-title">Get a free 500-call CI/Suite key, or register your enclave verifier key.</h1>
         <p class="serif-lead">
           The Vericull v5.0 engine, CLI and Worker sources are open-source (
           <a href="/LICENSE.txt"><code>MIT OR Apache-2.0</code></a>
@@ -173,7 +175,7 @@
               </div>
 
               <div class="cta-row">
-                <button class="btn btn-primary btn-compact" id="token-submit-btn" type="submit" disabled>Mint Free 500-Call Key</button>
+                <button class="btn btn-primary btn-compact" id="token-submit-btn" type="submit" disabled>Get Free 500-Call Key</button>
                 <span class="mono text-ash" id="token-status" role="status">Ready</span>
               </div>
 
@@ -187,7 +189,7 @@
 
                 <div class="editor-caption-row mt-8">
                   <span>RUN AUTHENTICATED CLI GATE</span>
-                  <button class="copy-btn" type="button" data-copy-target="token-cli-cmd" data-copied-announce="Copied CLI command">Copy CLI</button>
+                  <button class="copy-btn" type="button" data-copy-target="token-cli-cmd" data-copied-announce="Copied CLI command">Copy Command</button>
                 </div>
                 <pre class="pre-wrap-code" id="token-cli-cmd"></pre>
 
@@ -253,7 +255,7 @@
               </div>
 
               <div class="form-field">
-                <label class="form-label" for="attest-pubkey">SELF-GENERATED ED25519 PUBLIC KEY HEX (OPTIONAL, 64 HEX)</label>
+                <label class="form-label" for="attest-pubkey">SELF-GENERATED ED25519 PUBLIC KEY (OPTIONAL, 64 HEX CHARACTERS)</label>
                 <input class="input-control mono-input" id="attest-pubkey" name="verifier_pubkey_hex" type="text" placeholder="Leave blank to use the Edge verifier key" pattern="[0-9a-fA-F]{64}">
               </div>
 
@@ -280,7 +282,7 @@
 
                 <div class="editor-caption-row mt-8">
                   <span>VERIFY ATTESTATION OFFLINE</span>
-                  <button class="copy-btn" type="button" data-copy-target="attest-verify-cmd" data-copied-announce="Copied verify command">Copy Verify</button>
+                  <button class="copy-btn" type="button" data-copy-target="attest-verify-cmd" data-copied-announce="Copied verify command">Copy Command</button>
                 </div>
                 <pre class="pre-wrap-code" id="attest-verify-cmd"></pre>
 
@@ -303,7 +305,7 @@
             <span class="brand-aperture" aria-hidden="true"></span>
             <span>Vericull</span>
           </a>
-          <p class="body-sm mt-12">Vericull is the cybersecurity R&amp;D group within RISCON Labs. We develop open-source engines and browser, CLI and API tools for checking security claims against submitted evidence.</p>
+          <p class="body-sm mt-12">Vericull is the cybersecurity R&amp;D group within RISCON Labs. We develop open-source engines, along with browser, CLI and API tools, that check security claims against submitted evidence.</p>
           <a class="footer-about-link" href="/about/">About Vericull<span aria-hidden="true">→</span></a>
         </div>
         <div>
@@ -317,7 +319,7 @@
               <a href="/suite/">Vericull 5-Service Suite</a>
               <ul class="footer-links footer-suite-links">
                 <li><a href="/suite/#audit">Mechanized Audit Gate</a></li>
-                <li><a href="/suite/#arena">1-Person ASI Red-Team Arena</a></li>
+                <li><a href="/suite/#arena">Red-Team Arena</a></li>
                 <li><a href="/suite/#rtl-prove">Dry-Lab RTL Checks</a></li>
                 <li><a href="/suite/#route-budget">Cost-Aware Triage Router</a></li>
                 <li><a href="/suite/#memory-promote">Post-Mortem Memory Promoter</a></li>
@@ -337,7 +339,7 @@
             <li><a href="/ntsb/#highlights">Why Vericull NTSB</a></li>
             <li><a href="/ntsb/#technology">Technology</a></li>
             <li><a href="/ntsb/#principles">Research principles</a></li>
-            <li><a href="/ntsb/#intake">Report incident</a></li>
+            <li><a href="/ntsb/#intake">Report an incident</a></li>
           </ul>
         </div>
         <div>

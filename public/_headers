@@ -1,5 +1,5 @@
 /*
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' https://static.cloudflareinsights.com; worker-src 'none'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; worker-src 'none'; font-src 'self'; connect-src 'self' https://azmile.risconlabs.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
@@ -9,6 +9,13 @@
 
 /fonts/*
   Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=31536000, immutable
+
+# File names carry a content hash, so every page after the first reads them from cache.
+/pbr/*.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/vendor/*.js
   Cache-Control: public, max-age=31536000, immutable
 
 /data/*
@@ -72,11 +79,11 @@
 # Vericull Domain: the reader runs WebAssembly inside a same-origin worker. Everything else stays as on the rest of the site.
 /domainre/*
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob: https://static.cloudflareinsights.com; worker-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self'; font-src 'self'; connect-src 'self' https://azmile.risconlabs.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
 /ko/domainre/*
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob: https://static.cloudflareinsights.com; worker-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self'; font-src 'self'; connect-src 'self' https://azmile.risconlabs.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
 /domainre/engine/*
   Cache-Control: no-cache
@@ -84,11 +91,11 @@
 # WSTiger C++20/C11 WebAssembly kernel lab: same-origin .wasm inside a same-origin worker.
 /cases/*
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; worker-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; font-src 'self'; connect-src 'self' https://azmile.risconlabs.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
 /ko/cases/*
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; worker-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; font-src 'self'; connect-src 'self' https://azmile.risconlabs.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
 /cases/engines/*
   Cache-Control: no-cache

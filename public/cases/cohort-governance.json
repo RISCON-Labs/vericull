@@ -1,7 +1,7 @@
 {
   "schema": "vericull.cohort-governance.v1",
   "updated_utc": "2026-12-14T05:30Z",
-  "scope_notice": "Data-handling governance, pre-read holdout sealing, and aggregate-only audit trail for approved external clinical and neurodegeneration cohorts under GALENOS (6 approved: OASIS-3, ADNI, PhysioNet, TUH EEG, EPAD LCS v.IMI, NACC + ADSP-PHC; 2 under review: CPAD V2, Vivli; plus NSRR resubmitted under review). Data access approval is permission to access data, not endorsement, certification, or evaluation of results. Zero participant-level records, zero subject IDs, zero cells with n < 10, and zero model weights are published.",
+  "scope_notice": "Data-handling governance, pre-read holdout sealing, and aggregate-only audit trail for approved external clinical and neurodegeneration cohorts under GALENOS (6 approved: OASIS-3, ADNI, PhysioNet, TUH EEG, EPAD LCS v.IMI, NACC + ADSP-PHC; 2 under review: CPAD V2, Vivli). Data access approval is permission to access data, not endorsement, certification, or evaluation of results. Zero participant-level records, zero subject IDs, zero cells with n < 10, and zero model weights are published.",
   "wallet_gate_boundary": {
     "bio_dna_vein_used": false,
     "neural_bci_used": false,
@@ -202,13 +202,6 @@
       "status": "SUBMITTED_UNDER_REVIEW",
       "submitted_date_kst": "2026-12-12",
       "note": "Control-arm Alzheimer's clinical trial data requests submitted with supplementary documentation on 2026-12-13; under review. Zero files acquired."
-    },
-    {
-      "cohort_id": "nsrr",
-      "name": "NSRR (Request #31728)",
-      "status": "RESUBMITTED_UNDER_REVIEW",
-      "submitted_date_kst": "2026-12-08",
-      "note": "Sleep cohort request (SHHS, MrOS, SOF; MESA Commercial Use, STAGES) resubmitted; under review. Zero files acquired."
     }
   ],
   "sillok_anchors": [

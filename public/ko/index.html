@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vericull v5.0 — 오픈소스 근거 게이트, RTL 검사 &amp; 5대 서비스 스위트</title>
-  <meta name="description" content="소스 구간 검사, VCSF-36 64-트리 분류기, RTL 검사, Ed25519 영수증을 갖춘 오픈소스 근거 게이트.">
+  <title>Vericull v5.0 — 오픈소스 근거 게이트, RTL 검사, 5대 서비스</title>
+  <meta name="description" content="소스 구간과 RTL을 검사하고, VCSF-36 64-트리 분류기로 탐지 결과를 분류해 Ed25519 영수증을 발급하는 오픈소스 근거 게이트입니다.">
   <link rel="canonical" href="https://vericull.risconlabs.com/ko/">
   <link rel="alternate" hreflang="en" href="https://vericull.risconlabs.com/">
   <link rel="alternate" hreflang="ko" href="https://vericull.risconlabs.com/ko/">
   <link rel="alternate" hreflang="x-default" href="https://vericull.risconlabs.com/">
-  <meta property="og:title" content="Vericull v5.0 — 오픈소스 근거 게이트, RTL 검사 &amp; 5대 서비스 스위트">
-  <meta property="og:description" content="소스 구간 검사, VCSF-36 64-트리 분류기, RTL 검사, Ed25519 영수증을 갖춘 오픈소스 근거 게이트.">
+  <meta property="og:title" content="Vericull v5.0 — 오픈소스 근거 게이트, RTL 검사, 5대 서비스">
+  <meta property="og:description" content="소스 구간과 RTL을 검사하고, VCSF-36 64-트리 분류기로 탐지 결과를 분류해 Ed25519 영수증을 발급하는 오픈소스 근거 게이트입니다.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vericull.risconlabs.com/ko/">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -21,6 +21,8 @@
   <link rel="preload" href="/fonts/red-hat-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/pretendard-ko-10de70955c.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles/site.css">
+  <link rel="stylesheet" href="/styles/charm-dock.css">
+  <link rel="stylesheet" href="/styles/codex.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
@@ -54,7 +56,7 @@
             <ul class="site-menu-list">
               <li><a href="/ko/" aria-current="page"><strong>워크벤치</strong><span>주장을 인용된 소스와 대조하고, 기각·보류까지 포함한 판정에 서명합니다.</span></a></li>
               <li><a href="/ko/about/"><strong>회사 소개</strong><span>연구 조직과 구현한 도구, 검증 범위를 소개합니다.</span></a></li>
-              <li><a href="/ko/suite/"><strong>5대 서비스</strong><span>감사 게이트, 레드팀 아레나, RTL 검사, 트리아지 라우터, 사후강평 기억.</span></a></li>
+              <li><a href="/ko/suite/"><strong>5대 서비스</strong><span>감사 게이트, 레드팀 아레나, RTL 검사, 트리아지 라우터, 사후강평 기억을 제공합니다.</span></a></li>
               <li><a href="/ko/security/"><strong>사이버 보안</strong><span>자산 목록부터 사고 복구까지, 보안 판정의 근거를 검토합니다.</span></a></li>
               <li><a href="/ko/security/disclosure/"><strong>취약점 제보·공개 정책</strong><span>취약점을 제보하는 방법과 다른 프로젝트에 제보하는 절차입니다.</span></a></li>
               <li><a href="/ko/security/ledger/"><strong>취약점 제보 현황</strong><span>비공개로 보낸 제보를 결과별로 집계합니다.</span></a></li>
@@ -64,9 +66,9 @@
           <section class="site-menu-section">
             <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL</span> 연동 및 다운로드</h2>
             <ul class="site-menu-list">
-              <li><a href="/ko/docs/"><strong>기술 사양</strong><span>기록 형식, 판정 규칙, Edge API, C11 인터페이스.</span></a></li>
-              <li><a href="/ko/integrations/"><strong>CI 연동</strong><span>GitHub Actions와 GitLab CI용 풀 리퀘스트 게이트.</span></a></li>
-              <li><a href="/ko/downloads/"><strong>다운로드</strong><span>CLI, 소스 SDK, 서명된 기준 번들.</span></a></li>
+              <li><a href="/ko/docs/"><strong>기술 사양</strong><span>기록 형식, 판정 규칙, Edge API, C11 인터페이스를 설명합니다.</span></a></li>
+              <li><a href="/ko/integrations/"><strong>CI 연동</strong><span>GitHub Actions와 GitLab CI에 풀 리퀘스트 게이트를 연결합니다.</span></a></li>
+              <li><a href="/ko/downloads/"><strong>다운로드</strong><span>CLI, 소스 SDK, 서명된 기준 번들을 내려받습니다.</span></a></li>
               <li><a href="/ko/pilot/"><strong>키 발급·레지스트리</strong><span>무료 CI 키를 받거나 자체 검증키를 등록합니다.</span></a></li>
             </ul>
           </section>
@@ -97,9 +99,9 @@
             <h2 class="site-menu-title"><span class="site-menu-kicker">기록</span> 배포·빌드 검증 기록</h2>
             <ul class="site-menu-list">
               <li><a href="/ko/downloads/#pkg-running-worker"><strong>운영 Worker 기록</strong><span>프로덕션 Worker 배포 기록과 빌드 원본 소스.</span></a></li>
-              <li><a href="/ko/downloads/#pkg-binary-facts"><strong>바이너리 분석 결과</strong><span>컴파일된 네이티브 엔진의 분석 결과.</span></a></li>
-              <li><a href="/ko/downloads/#pkg-manifest"><strong>릴리스 목록</strong><span>모든 릴리스 파일의 해시와 발행자 키.</span></a></li>
-              <li><a href="/ko/downloads/#pkg-verifier"><strong>오프라인 검증기</strong><span>이 사이트에 접속하지 않고도 영수증을 검증할 수 있습니다.</span></a></li>
+              <li><a href="/ko/downloads/#pkg-binary-facts"><strong>바이너리 분석 결과</strong><span>컴파일된 네이티브 엔진을 분석한 결과입니다.</span></a></li>
+              <li><a href="/ko/downloads/#pkg-manifest"><strong>릴리스 목록</strong><span>모든 릴리스 파일의 해시와 발행자 키를 제공합니다.</span></a></li>
+              <li><a href="/ko/downloads/#pkg-verifier"><strong>오프라인 검증기</strong><span>이 사이트에 접속하지 않고 영수증을 검증합니다.</span></a></li>
             </ul>
           </section>
               </div>
@@ -123,6 +125,7 @@
   </header>
   <div class="menu-scrim" aria-hidden="true"></div>
   <script type="module" src="/scripts/menu.js"></script>
+  <script type="module" src="/scripts/charm-dock.js"></script>
 
   <main id="main-content">
     <section class="hero" aria-labelledby="hero-title">
@@ -132,7 +135,7 @@
             <p class="eyebrow">오픈소스 (MIT OR APACHE-2.0) · <span class="ember-inline">7-모드 VCND · VCSF-36 · RTL 검사</span></p>
             <h1 class="display" id="hero-title">보안 보고서의 근거를 코드와 대조합니다.</h1>
             <p class="serif-lead">
-              Vericull은 인용한 <span class="ko-keep">바이트 구간을</span> 확인하고 결과를 분류합니다. 제출된 <span class="ko-keep">시행 횟수는</span> <span class="ko-keep">Wilson 기준으로</span> 검사합니다. 브라우저나 CI에서 <span class="ko-keep">판정 근거와</span> <span class="ko-keep">서명 영수증을</span> 확인하세요.
+              Vericull은 인용한 <span class="ko-keep">바이트 구간을</span> 확인하고 결과를 분류합니다. 제출된 <span class="ko-keep">시행 횟수는</span> <span class="ko-keep">Wilson 기준으로</span> 검사합니다. 브라우저나 CI에서 <span class="ko-keep">판정 근거와</span> <span class="ko-keep">서명 영수증을</span> 확인하십시오.
             </p>
             <div class="cta-row">
               <a class="btn btn-primary" href="#workbench">워크벤치 열기</a>
@@ -172,11 +175,11 @@
                   CASE-01..05에서 바이트를 직접 수정하거나 
                   <span class="ember-inline">탭 06 · RTL</span>
                   에서 Verilog를 검사하거나
-                  <code>CI GATE</code>.
+                  <code>CI GATE</code>에서 SARIF 페이로드를 판정해 보십시오.
                 </div>
               </div>
 
-              <div class="ide-center" id="wb-dossier-center" role="tabpanel" aria-label="사례 검사">
+              <div class="ide-center" id="wb-dossier-center" role="tabpanel" aria-label="사건 기록 검사">
                 <div class="ide-tabbar">
                   <span class="ide-tab-active" id="wb-file-path">src/http2/hpack_decoder.c</span>
                   <span id="wb-vuln-class">CWE-787</span>
@@ -247,7 +250,7 @@
 
                   <div class="stage-node">
                     <div class="stage-node-head">
-                      <span>단계 04 · VCVD 암호 영수증</span>
+                      <span>단계 04 · VCVD 서명 영수증</span>
                       <span id="wb-kv-seal">—</span>
                     </div>
                     <div class="stage-node-val text-ash" id="wb-kv-sha">—</div>
@@ -280,7 +283,7 @@
                     <div class="mono text-ash">RTL 검사 결과</div>
                     <div class="verdict-state-line" id="wb-rtl-status" role="status">—</div>
                     <p class="verdict-explain">
-                      Verilog/SV의 활성 구간과 <span class="ko-keep">구조상 위험</span> 패턴을 검사합니다. 회귀 기준에는 제출된 성공 횟수와 전체 <span class="ko-keep">시행 횟수를</span> 사용합니다.
+                      Verilog/SV의 활성 구간과 <span class="ko-keep">구조상 위험한</span> 패턴을 검사합니다. 회귀 기준에는 제출된 성공 횟수와 전체 <span class="ko-keep">시행 횟수를</span> 사용합니다.
                     </p>
                   </div>
                   <div class="stage-trace" id="wb-rtl-telemetry"></div>
@@ -304,7 +307,7 @@
                 <div class="sarif-right">
                   <div class="verdict-header-box">
                     <div class="mono text-ash">풀 리퀘스트 병합 게이트</div>
-                    <div class="verdict-state-line" id="wb-sarif-status" role="status">‘실시간 SARIF 2.1.0 게이트 실행’을 눌러 결과 3건을 Edge에서 판정하세요.</div>
+                    <div class="verdict-state-line" id="wb-sarif-status" role="status">‘실시간 SARIF 2.1.0 게이트 실행’을 눌러 결과 3건을 Edge에서 판정하십시오.</div>
                     <p class="verdict-explain">
                       주석 안에만 있는 HPACK 싱크 1건과 조작된 심볼 1건은 VCND 스윕에서 기각되고, pkg/raft/lease_renew.go에서 TryLock() 가드를 주석 처리한 합성 예제 1건만 병합을 차단하며 Ed25519로 서명됩니다.
                     </p>
@@ -320,7 +323,7 @@
 
     <section class="standards-row-section" aria-label="지원하는 보안 형식과 회로 설계 언어">
       <div class="wrap">
-        <p class="standards-caption">기존 입력 그대로, 출력은 오픈소스 · MIT OR APACHE-2.0 · 종속 없음</p>
+        <p class="standards-caption">기존 입력 형식 그대로 사용 · 오픈소스(MIT OR APACHE-2.0) · 종속 없음</p>
         <div class="standards-strip">
           <div class="standard-tile">SARIF 2.1.0</div>
           <div class="standard-tile">C11 / C++17</div>
@@ -332,6 +335,90 @@
           <div class="standard-tile">RFC 8032 Ed25519</div>
         </div>
       </div>
+    </section>
+
+    <section class="codex" id="codex" aria-labelledby="codex-title">
+      <div class="wrap">
+        <h2 class="heading-lg" id="codex-title">주장을 확인하는 도구 12점</h2>
+        <p class="serif-prose">하나씩 돌려 보고 직접 작동시켜 보십시오. 마음에 드는 도구는 <span class="ko-keep">다섯 개까지</span> 부적으로 <span class="ko-keep">달 수 있습니다.</span> 달아 둔 부적은 모든 페이지에 따라다닙니다.</p>
+
+        <div class="codex-bench">
+          <div class="codex-stage" id="codex-stage" data-state="loading">
+            <div class="codex-still" id="codex-still"><svg class="codex-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 15h18a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H12a7 7 0 0 1-7-7v-4a7 7 0 0 1 7-7zM35 18h9v12h-9M38 21h4M38 24h4M38 27h4M9.5 24a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0M20.5 24a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0"/></svg></div>
+            <canvas class="codex-canvas" id="codex-canvas" tabindex="0" role="application" aria-label="3D 화면입니다. 끌면 돌아가고 누르면 작동합니다. 방향키로 돌리고 +와 - 키로 확대하고 축소합니다."></canvas>
+            <p class="codex-load" id="codex-load"><span id="codex-load-text">3D 화면을 불러오는 중</span><span class="codex-bar" aria-hidden="true"><span></span></span></p>
+            <p class="codex-hint" id="codex-hint">끌어서 돌리고 눌러서 작동하세요.</p>
+            <div class="codex-zoom" id="codex-zoom">
+              <button type="button" id="codex-out" aria-label="축소"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+              <button type="button" id="codex-in" aria-label="확대"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button>
+              <button type="button" id="codex-reset" aria-label="처음 위치로"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6A5 5 0 1 1 3 9M3 3v3.4h3.4"/></svg></button>
+            </div>
+          </div>
+
+          <div class="codex-plate">
+            <h3 class="heading" id="codex-name">보안 키</h3>
+            <p id="codex-what">손으로 눌러야 서명하는 USB 토큰입니다. 개인키는 장치 밖으로 나가지 않습니다.</p>
+            <p class="codex-tie" id="codex-tie">Vericull 영수증도 Ed25519로 서명합니다. 공개키만 있으면 누구나 <span class="ko-keep">대조할 수 있습니다.</span></p>
+            <div class="codex-actions">
+              <button type="button" class="btn btn-primary btn-compact" id="codex-act">눌러 보기</button>
+              <button type="button" class="btn btn-secondary btn-compact" id="codex-wear" aria-pressed="false">부적으로 달기</button>
+            </div>
+            <p class="codex-said" id="codex-said" role="status"></p>
+            <div class="codex-scans">
+              <div class="codex-swatches" id="codex-swatches" aria-hidden="true"><canvas width="96" height="96" data-slot="steel"></canvas><canvas width="96" height="96" data-slot="brass"></canvas><canvas width="96" height="96" data-slot="enamel"></canvas><canvas width="96" height="96" data-slot="leather"></canvas></div>
+              <p><span id="codex-scan-text" role="status">표면: 단색</span> <a href="/pbr/manifest.json">출처와 라이선스</a></p>
+              <button type="button" class="btn btn-secondary btn-compact" id="codex-scan-btn" hidden>실물 질감 불러오기 (2.3 MB)</button>
+            </div>
+          </div>
+
+          <ul class="codex-drawer" id="codex-drawer">
+          <li><button type="button" class="codex-cell" data-tool="key" aria-pressed="true"><span class="codex-thumb"><svg class="codex-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 15h18a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H12a7 7 0 0 1-7-7v-4a7 7 0 0 1 7-7zM35 18h9v12h-9M38 21h4M38 24h4M38 27h4M9.5 24a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0M20.5 24a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0"/></svg></span><span class="codex-cell-name">보안 키</span></button></li>
+          <li><button type="button" class="codex-cell" data-tool="probe" aria-pressed="false"><span class="codex-thumb"><svg class="codex-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M31 17l-4-4 3-3 4 4zM30 10l8-6 2 2-6 8M27 13L16 24l4 4 11-11M16 24l-3 6 1 1 6-3M12 32c-6 4-6 10 0 11s10-3 8-7M24 26c5 3 4 8 9 9l6 1"/></svg></span><span class="codex-cell-name">오실로스코프 프로브</span></button></li>
+          <li><button type="button" class="codex-cell" data-tool="lock" aria-pressed="false"><span class="codex-thumb"><svg class="codex-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M14 10h26v14H14zM14 24v12h26V24M18 14v12M23 14v14M28 14v11M33 14v13M37 14v11M3 31h22l1-3M9 36v7h6"/></svg></span><span class="codex-cell-name">실린더 단면과 픽</span></button></li>
+          <li><button type="button" class="codex-cell" data-tool="signet" aria-pressed="false"><span class="codex-thumb"><svg class="codex-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 4c5 0 7 4 6 8-1 5-3 6-3 11h-6c0-5-2-6-3-11-1-4 1-8 6-8zM18 23h12M14 27h20v5H14zM6 38h36v6H6z"/></svg></span><span class="codex-cell-name">서명 인장</span></button></li>
+          <li><button type="button" class="codex-cell" data-tool="eprom" aria-pressed="false"><span class="codex-thumb"><svg class="codex-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 14h34v20H7v-7a3 3 0 0 0 0-6zM11 14V9M17 14V9M23 14V9M29 14V9M35 14V9M11 34v5M17 34v5M23 34v5M29 34v5M35 34v5M21 21h6v6h-6zM18 24a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"/></svg></span><span class="codex-cell-name">자외선 EPROM</span></button></li>
+          <li><button type="button" class="codex-cell" data-tool="blocker" aria-pressed="false"><span class="codex-thumb"><svg class="codex-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 18l8-6h30v18l-8 6H5zM5 18h30v18M35 18l8-6M9 24h9v6H9zM21 24h6v5h-6zM30 26v2M26 15l4-7"/></svg></span><span class="codex-cell-name">쓰기 방지기</span></button></li>
+          <li><button type="button" class="codex-cell" data-tool="caliper" aria-pressed="false"><span class="codex-thumb"><svg class="codex-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M4 14h40v7H16v5l-3 14-3-14V21H4zM4 14V8l4 6M20 11h13v13H20l-1 12-3 4M24 14v3M28 14v3M32 14v3M37 14v3M41 14v3"/></svg></span><span class="codex-cell-name">바이트 구간 측정자</span></button></li>
+          <li><button type="button" class="codex-cell" data-tool="pouch" aria-pressed="false"><span class="codex-thumb"><svg class="codex-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 14h32v26a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3zM8 14v8c0 5 8 8 16 8s16-3 16-8v-8M13 14C13 7 18 4 24 4s11 3 11 10M22 30a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/></svg></span><span class="codex-cell-name">패러데이 파우치</span></button></li>
+          <li><button type="button" class="codex-cell" data-tool="rotor" aria-pressed="false"><span class="codex-thumb"><svg class="codex-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 24a19 19 0 1 0 38 0a19 19 0 1 0 -38 0M10 24a14 14 0 1 0 28 0a14 14 0 1 0 -28 0M20 24a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M24 5v5M24 38v5M5 24h5M38 24h5M10.6 10.6l3.5 3.5M33.9 33.9l3.5 3.5M10.6 37.4l3.5-3.5M33.9 14.1l3.5-3.5"/></svg></span><span class="codex-cell-name">암호 로터</span></button></li>
+          <li><button type="button" class="codex-cell" data-tool="dice" aria-pressed="false"><span class="codex-thumb"><svg class="codex-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 5L6 22l4 7 14 14 14-14 4-7zM24 5l-9 22 9 16 9-16zM6 22l9 5M42 22l-9 5M10 29l5-2M38 29l-5-2M15 27l9 3 9-3"/></svg></span><span class="codex-cell-name">16진 주사위</span></button></li>
+          <li><button type="button" class="codex-cell" data-tool="canary" aria-pressed="false"><span class="codex-thumb"><svg class="codex-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M9 40h30v4H9zM11 40V20c0-8 6-13 13-13s13 5 13 13v20M17 40V10M24 40V7M31 40V10M11 22h26M11 32h26M21.5 4.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0"/></svg></span><span class="codex-cell-name">카나리 새장</span></button></li>
+          <li><button type="button" class="codex-cell" data-tool="core" aria-pressed="false"><span class="codex-thumb"><svg class="codex-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 6h36v36H6zM11 11h26v26H11zM17 11v26M24 11v26M31 11v26M11 17h26M11 24h26M11 31h26M14.4 17a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0M28.4 17a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0M21.4 24a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0M14.4 31a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0M28.4 31a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0"/></svg></span><span class="codex-cell-name">자기 코어 메모리</span></button></li>
+          </ul>
+        </div>
+
+        <div class="codex-belt">
+          <div class="codex-worn">
+            <h3 class="codex-label" id="codex-worn-title">달고 있는 부적</h3>
+            <ul id="codex-worn" aria-labelledby="codex-worn-title"></ul>
+            <p id="codex-worn-none">아직 없습니다. 도구를 선택해 달면 모든 페이지에 따라다닙니다.</p>
+          </div>
+          <div class="codex-finger" id="codex-finger" hidden>
+            <h3 class="codex-label">부적 지문</h3>
+            <p class="mono codex-hash" id="codex-hash"></p>
+            <p>이름을 순서대로 이은 값의 SHA-256입니다. 터미널에서 실행해 비교해 보세요.</p>
+            <code class="codex-cmd" id="codex-cmd"></code>
+          </div>
+          <details class="codex-clues" id="codex-clues">
+            <summary id="codex-found" aria-live="polite">찾은 숨은 검사: 0/5</summary>
+            <ul>
+            <li data-clue="bit">봉인을 눌러 보십시오.</li>
+            <li data-clue="page">메모리 덮개를 열어 보십시오.</li>
+            <li data-clue="order">부적 <span class="ko-keep">두 개를</span> 달고 순서를 바꾸어 보십시오.</li>
+            <li data-clue="dice">16진 주사위를 <span class="ko-keep">세 번</span> 돌려 보십시오.</li>
+            <li data-clue="ritual">키보드로 verify를 입력해 보십시오. <button type="button" class="codex-link codex-touch" id="codex-ritual-run">여기서 실행</button></li>
+            </ul>
+          </details>
+        </div>
+
+        <div class="codex-proof" id="codex-proof" role="region" aria-labelledby="codex-proof-title" tabindex="-1" hidden>
+          <div class="codex-proof-head"><h3 class="heading-sm" id="codex-proof-title"></h3><button type="button" class="btn btn-secondary btn-compact" id="codex-proof-close">닫기</button></div>
+          <p id="codex-proof-note"></p>
+          <div class="codex-proof-form" id="codex-proof-form"></div>
+          <dl class="codex-rows" id="codex-rows" aria-live="polite"></dl>
+        </div>
+      </div>
+      <script type="application/json" id="codex-data">{"tools":{"key":{"name":"보안 키","what":"손으로 눌러야 서명하는 USB 토큰입니다. 개인키는 장치 밖으로 나가지 않습니다.","tie":"Vericull 영수증도 Ed25519로 서명합니다. 공개키만 있으면 누구나 대조할 수 있습니다.","act":"눌러 보기","out":"확인했습니다. 한 번 누르면 한 번만 서명합니다."},"probe":{"name":"오실로스코프 프로브","what":"회로의 한 지점에 걸어 그 자리의 전압을 읽습니다.","tie":"보안 보고서도 한 지점을 가리켜야 합니다. Vericull은 그 지점을 바이트 구간으로 받습니다.","act":"고리 꺼내기","out":"덮개가 물러나고 고리가 드러났습니다."},"lock":{"name":"실린더 단면과 픽","what":"앞면을 잘라 속을 드러낸 실린더입니다. 안쪽 금속봉 다섯 개의 높이가 모두 맞아야 돌아갑니다.","tie":"게이트도 같은 방식입니다. 클레임이 하나라도 실패하면 통과하지 못합니다.","act":"높이 맞추기","out":"금속봉 5개가 모두 맞아 실린더가 돌아갑니다."},"signet":{"name":"서명 인장","what":"눌러서 봉인을 남기는 도장입니다. 봉인이 온전하면 그 뒤로 열린 적이 없다는 뜻입니다.","tie":"Ed25519 서명은 1비트만 바뀌어도 맞지 않습니다. 인장을 눌러 직접 확인해 보세요.","act":"봉인 누르기","out":"봉인했습니다. 서명된 기록을 아래에 열었습니다."},"eprom":{"name":"자외선 EPROM","what":"창으로 자외선을 받으면 지워지는 메모리입니다. 그래서 평소에는 창을 가려 놓습니다.","tie":"이 페이지도 바이트로 되어 있습니다. 덮개를 열면 읽을 수 있습니다.","act":"덮개 열기","out":"창이 열렸습니다. 이 페이지의 바이트를 아래에 표시했습니다."},"blocker":{"name":"쓰기 방지기","what":"압수한 디스크와 조사용 컴퓨터 사이에 두는 장치입니다. 읽기는 통과시키고 쓰기는 차단합니다.","tie":"Vericull NTSB도 로그 원본을 올리기 전에 SHA-256을 먼저 계산합니다.","act":"스위치 전환","out":"쓰기를 차단했습니다. 디스크는 읽기만 됩니다."},"caliper":{"name":"바이트 구간 측정자","what":"물건을 사이에 물려 크기를 재는 금속 자입니다. 여기서는 작은 눈금 하나가 1바이트입니다.","tie":"클레임마다 시작 바이트와 끝 바이트가 있습니다. 지금은 도구 이름의 크기를 재고 있습니다.","act":"다음 도구 재기","out":"{name}: 바이트 0부터 {n}까지, UTF-8 {n}바이트입니다."},"pouch":{"name":"패러데이 파우치","what":"전파를 차단하는 주머니입니다. 압수한 전화를 원격으로 지우지 못하게 합니다.","tie":"오프라인 검증기도 네트워크 없이 실행됩니다. 외부 응답에 따라 결과가 달라지지 않습니다.","act":"덮개 열기","out":"열었습니다. 전화가 다시 전파를 받습니다."},"rotor":{"name":"암호 로터","what":"접점 26개를 서로 다른 자리로 연결한 원판입니다. 한 단계 돌면 문자 대응이 모두 달라집니다.","tie":"설정이 같으면 언제나 같은 문자가 나옵니다. 배선은 에니그마 로터 I과 같습니다.","act":"한 단계 돌리기","out":"위치 {p}. 지금은 A가 {c}로 나갑니다."},"dice":{"name":"16진 주사위","what":"면이 16개이고 0부터 F까지 표시되어 있습니다. 한 번에 4비트가 나옵니다.","tie":"여기서는 SHA-256이 눈을 정합니다. 시드가 같으면 같은 눈이 같은 순서로 나옵니다.","act":"주사위 돌리기","out":"{n}회차 눈은 {v}, 2진수로 {b}입니다."},"canary":{"name":"카나리 새장","what":"지하 작업장에서 해로운 공기를 먼저 알려 주는 카나리를 두는 새장입니다.","tie":"아래 Wilson 게이트는 시행 4회 이상과 하한 0.50을 요구합니다.","act":"새장 건드리기","out":"카나리는 이상이 없습니다."},"core":{"name":"자기 코어 메모리","what":"고리 하나가 1비트를 기억합니다. 읽으면 지워지므로 바로 다시 기록해야 합니다.","tie":"고리 64개에 부적 지문의 앞 8바이트를 담습니다.","act":"8바이트 쓰기","out":"{h}를 썼습니다."}},"ui":{"loading":"3D 화면을 불러오는 중","still":"이 브라우저는 WebGPU와 WebGL2를 지원하지 않아 도면으로 표시합니다.","view":"3D 화면입니다. 끌면 돌아가고 누르면 작동합니다. 방향키로 돌리고 +와 - 키로 확대하고 축소합니다.","hint":"끌어서 돌리고 눌러서 작동하세요.","zoomIn":"확대","zoomOut":"축소","reset":"처음 위치로","wear":"부적으로 달기","unwear":"부적 해제","full":"부적 다섯 개를 모두 달았습니다. 하나를 먼저 해제하세요.","loadScans":"실물 질감 불러오기 (2.3 MB)","loadingScans":"실물 질감 불러오는 중, {n}/{t}","scansOn":"표면: CC0 실사 질감","scansOff":"표면: 단색","scansBlocked":"이 사이트에서는 실물 질감을 꺼 두었습니다.","scansFail":"질감을 불러오지 못했습니다. 연결을 확인하고 다시 시도하세요.","retry":"다시 시도 (2.3 MB)","sources":"출처와 라이선스","worn":"달고 있는 부적","wornNone":"아직 없습니다. 도구를 선택해 달면 모든 페이지에 따라다닙니다.","finger":"부적 지문","fingerNote":"이름을 순서대로 이은 값의 SHA-256입니다. 터미널에서 실행해 비교해 보세요.","earlier":"{name} 앞으로 옮기기","off":"{name} 해제","found":"찾은 숨은 검사: {n}/5","close":"닫기","run":"여기서 실행","bitTitle":"서명된 기록에서 1비트 바꾸기","bitNote":"CASE-01의 서명 대상 원문과 릴리스 서명입니다. 검증은 이 브라우저가 직접 합니다.","bitLabel":"변경할 비트, 0부터 {max}까지","flip":"비트 바꾸기","restore":"원본 복원","bitSame":"원본 그대로","bitByte":"바이트 {i}: {a}에서 {b}로","bitDiff":"다이제스트 256비트 중 {n}비트가 달라졌습니다","sigOk":"VALID · 유효","sigBad":"INVALID · 무효","sigNone":"이 브라우저는 Ed25519를 지원하지 않습니다. 변경 여부는 SHA-256으로 확인할 수 있습니다.","rowText":"서명 대상","rowChange":"변경","pageTitle":"이 페이지를 바이트로 읽기","pageNote":"브라우저가 이 페이지를 두 번 받아 서로 대조했습니다.","pageSame":"{n}바이트, 두 사본 일치","pageDiff":"바이트 {i}부터 두 사본이 다릅니다","pageOffset":"시작 바이트, 0부터 {max}까지","orderTitle":"같은 부적, 다른 순서, 다른 지문","orderNote":"부적 두 개의 순서를 바꾸었습니다. 이름은 같지만 해시는 다릅니다.","before":"이전","after":"이후","diceTitle":"다시 나오는 눈","diceNote":"n번째 눈은 SHA-256(시드:n)의 맨 앞 16진 자리입니다. 시드는 부적 지문입니다.","diceRolls":"나온 눈","diceReplay":"다시 계산","diceSame":"{n}개 모두 일치","ritualTitle":"세 번 계산해도 같은 답","ritualNote":"참조 사건 5건을 원문에서 세 번 다시 판정합니다. 실행할 때마다 봉인, SHA-256, 서명을 모두 확인합니다.","ritualRow":"{r}회차","ritualOk":"5건 중 {k}건 확인, {ms} ms, 다이제스트 {d}","ritualSame":"세 다이제스트가 모두 같습니다.","ritualDiff":"결과가 서로 다르거나 실패한 검사가 있습니다.","failed":"완료하지 못했습니다: {reason}"}}</script>
     </section>
 
     <section class="suite-band" id="suite-overview" aria-labelledby="suite-sec-title">
@@ -355,8 +442,8 @@
           <article class="suite-card" id="svc-card-arena">
             <div>
               <p class="eyebrow">02 · 레드팀 아레나</p>
-              <h3 class="heading-sm">Vericull 1인 ASI 레드팀 아레나</h3>
-              <p class="body-sm mt-8">제출된 승인 로그의 필수 가드 표지를 검사하고, 제공된 시행 결과의 Wilson 95% 신뢰구간을 표시합니다.</p>
+              <h3 class="heading-sm">Vericull 레드팀 아레나</h3>
+              <p class="body-sm mt-8">제출된 승인 로그에 필수 가드 표지가 있는지 검사하고, 함께 입력한 시행 결과의 Wilson 95% 신뢰구간을 표시합니다.</p>
             </div>
             <a class="btn btn-secondary btn-compact" href="/ko/suite/#arena">레드팀 아레나 열기 →</a>
           </article>
@@ -392,7 +479,7 @@
             <div>
               <p class="eyebrow">11-서브커맨드 CLI · PIP INSTALL .</p>
               <h3 class="heading-sm">통합 Python & C11 오픈소스 SDK</h3>
-              <p class="body-sm mt-8">pip install . 로 설치하거나 단일 파일 vericull_cli.py를 python3 -I로 실행해 11개 명령을 씁니다. 검증과 판정은 표준 라이브러리만 쓰고, keygen과 sign에는 cryptography 패키지가 필요합니다.</p>
+              <p class="body-sm mt-8">pip install . 로 설치하거나 단일 파일 vericull_cli.py를 python3 -I로 실행하면 11개 명령을 모두 사용할&nbsp;수 있습니다. 검증과 판정에는 표준 라이브러리만 쓰고, keygen과 sign에는 cryptography 패키지가 필요합니다.</p>
             </div>
             <a class="btn btn-primary btn-compact" href="/ko/downloads/">OSS SDK v5 다운로드 →</a>
           </article>
@@ -414,7 +501,7 @@
                src/http2/hpack_decoder.c에서 char quote_delim = '"' 뒤의 /* ... */ 주석 내부 memcpy를 인용한 오탐을 즉시 기각합니다.
             </p>
             <p class="editorial-point">
-              <strong>활성 코드의 락 부재 검사 (CASE-03, must_be_absent = 1)</strong>
+              <strong>활성 코드의 락 부재 검사 (CASE-03, must_be_absent = 1):</strong>
                VCND가 주석을 <span class="ko-keep">가린 뒤</span> 지정한 가드가 활성 구간에 있는지 확인합니다.
             </p>
           </div>
@@ -524,7 +611,7 @@
           <p class="eyebrow">03 · VC-R04 Wilson 95% 하한 게이트 &amp; VCVD 봉인</p>
           <h2 class="heading-lg" id="feat-3-title">최소 4회 실행과 Wilson 95% 신뢰하한 >= 0.50을 충족해야 S4 파급으로 확정합니다.</h2>
           <p class="serif-prose">
-            1/6 단발성 경합 크래시(CASE-04, Wilson 하한 0.0301)는 S2_CORRUPT로 자동 제한되며, 9/10 결정론적 UMEM 덮어쓰기(CASE-05, Wilson 하한 0.5958 >= 0.50)만 VERIFIED_DETERMINISTIC_IMPACT 판정을 받습니다.
+            1/6 단발성 경합 크래시(CASE-04, Wilson 하한 0.0301)는 S2_CORRUPT로 자동 제한합니다. VERIFIED_DETERMINISTIC_IMPACT 판정은 9/10 결정론적 UMEM 덮어쓰기(CASE-05, Wilson 하한 0.5958 >= 0.50)에만 내립니다.
           </p>
         </div>
 
@@ -605,7 +692,7 @@
              듀얼 라이선스로 공개됩니다.
           </p>
           <p class="legal-micro">
-            오픈소스 관리 주체: RISCON Co., Ltd.(주식회사 리스콘) · 대한민국 부산. 개념적 계보 고지: <code>Copyright (c) 2026 0 Labs</code> (<a href="https://github.com/0sec-labs/0" target="_blank" rel="noopener noreferrer"><code>github.com/0sec-labs/0</code></a>, <code>MIT OR Apache-2.0</code>); 자세한 내용은 <a href="/THIRD_PARTY_NOTICES.txt"><code>/THIRD_PARTY_NOTICES.txt</code></a>를 참고하세요.
+            오픈소스 관리 주체: RISCON Co., Ltd.(주식회사 리스콘) · 대한민국 부산. 개념적 계보 고지: <code>Copyright (c) 2026 0 Labs</code> (<a href="https://github.com/0sec-labs/0" target="_blank" rel="noopener noreferrer"><code>github.com/0sec-labs/0</code></a>, <code>MIT OR Apache-2.0</code>). 자세한 내용은 <a href="/THIRD_PARTY_NOTICES.txt"><code>/THIRD_PARTY_NOTICES.txt</code></a>를 참고하십시오.
           </p>
         </div>
 
@@ -615,7 +702,7 @@
               <p class="eyebrow">PIP INSTALL . · PYTHON3 -I · GITHUB ACTIONS</p>
               <h3 class="heading" id="dist-ci">11-서브커맨드 CLI & 무료 Edge CI 키</h3>
               <p class="rate-price mt-12">MIT / Apache-2.0 <span class="body-sm">· 무료</span></p>
-              <p class="rate-price-sub">무제한 오프라인 실행 + 30일 500회 무료 vc_oss_ Edge 서명 키</p>
+              <p class="rate-price-sub">오프라인 실행 무제한 + 30일간 500회 무료 vc_oss_ Edge 서명 키</p>
               <div class="cta-row">
                 <a class="btn btn-secondary btn-compact" href="/ko/pilot/?scope=ci-gate">무료 CI 키 발급 →</a>
               </div>
@@ -632,13 +719,13 @@
               <p class="eyebrow">감사 · 아레나 · RTL · 라우터 · 기억</p>
               <h3 class="heading" id="dist-suite">Vericull 5대 통합 검증 서비스</h3>
               <p class="rate-price mt-12">MIT / Apache-2.0 <span class="body-sm">· 스위트 v4</span></p>
-              <p class="rate-price-sub">배포 프리셋과 고정 반례를 입력하면 오프라인 CLI와 호스팅 API /api/v1/suite/*가 동일한 영수증을 발급합니다</p>
+              <p class="rate-price-sub">배포 프리셋과 고정 반례를 입력하면 오프라인 CLI와 호스팅 API /api/v1/suite/*가 동일한 영수증을 발급합니다.</p>
               <div class="cta-row">
                 <a class="btn btn-primary btn-compact" href="/ko/suite/">5대 서비스 워크벤치 열기</a>
               </div>
             </div>
             <ul class="rate-deliverables">
-              <li>+ 기계식 감사 게이트 &amp; 1인 ASI 레드팀 아레나</li>
+              <li>+ 기계식 감사 게이트 &amp; 레드팀 아레나</li>
               <li>+ Corvel Dry-Lab RTL 검사 (Verilog / SystemVerilog)</li>
               <li>+ 비용 인지형 트리아지 라우터 (패널 비용 추정, 모델 호출 없음) &amp; 사후강평 기억 승격기</li>
             </ul>
@@ -679,7 +766,7 @@
               <a class="btn btn-secondary btn-compact" href="/verify/vericull_verify.py" download="vericull_verify.py">vericull_verify.py 다운로드</a>
             </div>
             <p class="legal-micro">
-              Vericull은 <a href="https://simul.risconlabs.com" target="_blank" rel="noopener noreferrer">SIMUL</a>의 에디션 24입니다. <code>simul.risconlabs.com</code>이 구축한 오픈소스 프로젝트이며, 상주 인력 없이 오케스트레이션 방식으로 운영합니다. <a href="/LICENSE.txt"><code>MIT OR Apache-2.0</code></a> 라이선스로 배포합니다. 개념적 계보는 <code>Copyright (c) 2026 0 Labs</code>(<a href="https://github.com/0sec-labs/0" target="_blank" rel="noopener noreferrer"><code>github.com/0sec-labs/0</code></a>)에 있으며, 해당 표기는 <a href="/THIRD_PARTY_NOTICES.txt"><code>/THIRD_PARTY_NOTICES.txt</code></a><span class="ko-keep">에 수</span>록했습니다.
+              Vericull은 <a href="https://simul.risconlabs.com" target="_blank" rel="noopener noreferrer">SIMUL</a>의 에디션 24입니다. <code>simul.risconlabs.com</code>에서 구축한 오픈소스 프로젝트이며, 상주 인력 없이 오케스트레이션 방식으로 운영합니다. <a href="/LICENSE.txt"><code>MIT OR Apache-2.0</code></a> 라이선스로 배포합니다. 개념적 계보는 <code>Copyright (c) 2026 0 Labs</code>(<a href="https://github.com/0sec-labs/0" target="_blank" rel="noopener noreferrer"><code>github.com/0sec-labs/0</code></a>)에 있으며, 해당 표기는 <a href="/THIRD_PARTY_NOTICES.txt"><code>/THIRD_PARTY_NOTICES.txt</code></a><span class="ko-keep">에 수</span>록했습니다.
             </p>
           </div>
 
@@ -701,7 +788,7 @@
               <dt>벤치마크 v4</dt>
               <dd>f595b4ccc764e5fec8f61bf99d63a89dc2fb9fb9f54d99836a1fb9a6099e54f7</dd>
             </dl>
-            <p class="legal-micro" id="bundle-digest-note">번들 다이제스트(<code>95794f66e1f469b4…</code>)는 파일이 아니라 서명 대상 번들 메시지의 SHA-256입니다. <code>VERICULL-BUNDLE-V4.1</code> 줄, 모델 <span class="ko-keep">트리·패턴</span> 카탈로그 다이제스트, 정규화한 사건 기록 5건 각각의 SHA-256을 차례로 <span class="ko-keep">한 줄에</span> 하나 이어 붙인 값이며 <code>--bundle-hash</code>가 고정하는 값입니다. forensic-dossiers.json 파일 자체의 SHA-256은 <code>ba7a934322897c40ea441fb17c9c1592d64c0dd9a9eaa53322739c5416298c3e</code>입니다. 파일 SHA-256은 공백 하나만 바뀌어도 달라지지만 번들 다이제스트는 <span class="ko-keep">기록·모델·카탈로그가</span> 같으면 그대로입니다.</p>
+            <p class="legal-micro" id="bundle-digest-note">번들 다이제스트(<code>95794f66e1f469b4…</code>)는 파일이 아니라 서명 대상 번들 메시지의 SHA-256입니다. <code>VERICULL-BUNDLE-V4.1</code> 줄, 모델 <span class="ko-keep">트리·패턴</span> 카탈로그 다이제스트, 정규화한 사건 기록 5건 각각의 SHA-256을 <span class="ko-keep">한 줄에</span> 하나씩 차례로 이어 붙여 메시지를 만들고, 그 다이제스트를 <code>--bundle-hash</code>로 고정합니다. forensic-dossiers.json 파일 자체의 SHA-256은 <code>ba7a934322897c40ea441fb17c9c1592d64c0dd9a9eaa53322739c5416298c3e</code>입니다. 파일 SHA-256은 공백 하나만 바뀌어도 달라지지만 번들 다이제스트는 <span class="ko-keep">기록·모델·카탈로그가</span> 같으면 그대로입니다.</p>
           </div>
         </div>
       </div>
@@ -722,22 +809,22 @@
         <div>
           <p class="footer-col-title">오픈소스 스위트</p>
           <ul class="footer-links">
-            <li><a href="/ko/">워크벤치 (3-패널 검증 + RTL 탭)</a></li>
-            <li><a href="/ko/security/">사이버 보안</a></li>
+            <li><a href="/ko/">워크벤치 (3패널 검증 + RTL 탭)</a></li>
+            <li><a href="/ko/security/">사이버보안</a></li>
             <li><a href="/ko/security/disclosure/">취약점 제보·공개 정책</a></li>
             <li><a href="/ko/security/ledger/">취약점 제보 현황</a></li>
             <li>
-              <a href="/ko/suite/">Vericull 5대 통합 검증 서비스</a>
+              <a href="/ko/suite/">Vericull 통합 검증 서비스 5종</a>
               <ul class="footer-links footer-suite-links">
-                <li><a href="/ko/suite/#audit">기계식 감사 게이트</a></li>
-                <li><a href="/ko/suite/#arena">1인 ASI 레드팀 아레나</a></li>
+                <li><a href="/ko/suite/#audit">자동 감사 게이트</a></li>
+                <li><a href="/ko/suite/#arena">레드팀 아레나</a></li>
                 <li><a href="/ko/suite/#rtl-prove">Dry-Lab RTL 검사</a></li>
-                <li><a href="/ko/suite/#route-budget">비용 인지형 트리아지 라우터</a></li>
-                <li><a href="/ko/suite/#memory-promote">사후강평 기억 승격기</a></li>
+                <li><a href="/ko/suite/#route-budget">비용 반영 트리아지 라우터</a></li>
+                <li><a href="/ko/suite/#memory-promote">사후 검토 메모리 승격 도구</a></li>
               </ul>
             </li>
-            <li><a href="/ko/docs/">기술 사양 및 C11 ABI</a></li>
-            <li><a href="/ko/integrations/">CI 및 샌드박스 연동</a></li>
+            <li><a href="/ko/docs/">기술 사양·C11 ABI</a></li>
+            <li><a href="/ko/integrations/">CI·샌드박스 연동</a></li>
             <li><a href="/ko/downloads/">OSS SDK v5.0 다운로드</a></li>
             <li><a href="/ko/pilot/">무료 CI 키·검증키 레지스트리</a></li>
           </ul>
@@ -756,8 +843,8 @@
         <div>
           <p class="footer-col-title">파이프라인·라이선스</p>
           <ul class="footer-links">
-            <li><a href="/ko/#byte-span">7-모드 VCND 바이트 검증</a></li>
-            <li><a href="/ko/#router">VCSF-36 64-트리 분류기</a></li>
+            <li><a href="/ko/#byte-span">7모드 VCND 바이트 검증</a></li>
+            <li><a href="/ko/#router">VCSF-36 64트리 분류기</a></li>
             <li><a href="/LICENSE.txt">라이선스 (MIT OR Apache-2.0)</a></li>
             <li><a href="/THIRD_PARTY_NOTICES.txt">0 Labs 계보·고지</a></li>
             <li><a href="/fonts/OFL.txt">서체 라이선스 (OFL 1.1)</a></li>
@@ -888,5 +975,6 @@
 }
   </script>
   <script type="module" src="/scripts/verifier.js"></script>
+  <script type="module" src="/scripts/codex.js"></script>
 </body>
 </html>

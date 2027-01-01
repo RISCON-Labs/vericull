@@ -1,0 +1,41 @@
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
+/* Copyright (c) 2026 RISCON Co., Ltd. and Vericull Contributors */
+/* Vericull NTSB, on top of the console's own stylesheet: 44px targets, and a phone bar that shows every
+   section link in full instead of cutting the third one at the edge. */
+.skip-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (max-width: 820px) {
+  .site-nav .nav-links {
+    flex-wrap: wrap;
+    gap: 0 18px;
+    overflow: visible;
+  }
+  .site-nav .nav-links a,
+  .site-nav .locale-link,
+  .site-nav .nav-right .button {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-nav .nav-inner {
+    gap: 0 8px;
+  }
+  .site-nav .nav-right {
+    gap: 8px;
+  }
+  .site-nav .family-link {
+    font-size: 13px;
+  }
+  .site-nav .locale-link {
+    min-width: 24px;
+    justify-content: center;
+  }
+  .site-nav .nav-right .button {
+    padding-inline: 10px;
+  }
+}

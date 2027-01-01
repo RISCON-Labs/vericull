@@ -49,3 +49,20 @@ dist/
 .venv/
 venv/
 uv.lock
+
+# Raw texture scans, panoramas and meshes. Only the converted WebP files in public/pbr/ are tracked
+# (tools/build_pbr.mjs writes them, tools/check_raw_assets.mjs refuses raw files under public/).
+assets-raw/
+*.exr
+*.hdr
+*.tif
+*.tiff
+*.fbx
+*.uasset
+*.blend
+*.usdc
+public/**/*.png
+public/**/*.jpg
+public/**/*.jpeg
+public/**/*.zip
+!public/domainre/engine/**/*.zip
