@@ -59,7 +59,7 @@
               <li><a href="/security/"><strong>Cybersecurity</strong><span>The evidence behind security decisions, from asset inventory to incident recovery.</span></a></li>
               <li><a href="/security/disclosure/"><strong>Disclosure policy</strong><span>How to report a vulnerability to us, and how we report to other projects.</span></a></li>
               <li><a href="/security/ledger/"><strong>Disclosure ledger</strong><span>Every private report we have sent, counted by outcome.</span></a></li>
-              <li><a href="/cases/"><strong>Security by business</strong><span>Law, defence, finance, medicine, design: what each RISCON business has to be able to prove.</span></a></li>
+              <li><a href="/cases/"><strong>Security by business</strong><span>Law, defence, finance, medicine, design: what each RISCON business must be able to prove.</span></a></li>
             </ul>
           </section>
           <section class="site-menu-section">
@@ -81,9 +81,9 @@
           <section class="site-menu-section">
             <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL DOMAIN</span> Executable reverse engineering</h2>
             <ul class="site-menu-list">
-              <li><a href="/domainre/"><strong>Reader</strong><span>Read a Mach-O arm64 or stripped ELF64 AArch64 program in this browser. The file does not leave it.</span></a></li>
+              <li><a href="/domainre/"><strong>Reader</strong><span>Read a Mach-O arm64 or stripped ELF64 AArch64 program locally. The file stays in your browser.</span></a></li>
               <li><a href="/domainre/how/"><strong>How it reads</strong><span>Four readers, the grades they give, the seal, and what runs in your browser.</span></a></li>
-              <li><a href="/domainre/record/"><strong>Measured record</strong><span>How often each grade was right on programs the engine had never seen, the ELF score against public tools, and a correction to it.</span></a></li>
+              <li><a href="/domainre/record/"><strong>Measured record</strong><span>How often each grade was right on programs the engine had never seen, how the ELF score compares with public tools, and a correction to that score.</span></a></li>
               <li><a href="/domainre/limits/"><strong>Scope and limits</strong><span>What it reads, what it leaves open, and what it does not do.</span></a></li>
             </ul>
           </section>
@@ -139,7 +139,7 @@
             <div class="cta-row">
               <a class="btn btn-primary" href="#workbench">Open the Workbench</a>
               <a class="btn btn-secondary" href="#workbench" id="hero-open-rtl">Open RTL checks →</a>
-              <a class="btn btn-secondary" href="#workbench" id="hero-open-sarif">Live SARIF 2.1.0 Gate →</a>
+              <a class="btn btn-secondary" href="#workbench" id="hero-open-sarif">Open SARIF 2.1.0 gate →</a>
             </div>
             <p class="hero-disclosure">PUBLISHED DISCLOSURES · <a href="/about/#disclosures">VulnCheck CNA (CVE-2026-151186) →</a></p>
           </div>
@@ -306,7 +306,7 @@
                 <div class="sarif-right">
                   <div class="verdict-header-box">
                     <div class="mono text-ash">PULL-REQUEST MERGE GATE</div>
-                    <div class="verdict-state-line" id="wb-sarif-status" role="status">Click “Execute Live SARIF 2.1.0 Gate” to evaluate 3 findings on Edge.</div>
+                    <div class="verdict-state-line" id="wb-sarif-status" role="status">Click “Execute Live SARIF 2.1.0 Gate” to evaluate 3 findings through the Edge API.</div>
                     <p class="verdict-explain">
                       One comment-shadowed HPACK sink and one fabricated symbol are culled by the VCND sweep; one synthetic example with the TryLock() guard commented out in pkg/raft/lease_renew.go blocks merge with an Ed25519 signature.
                     </p>
@@ -322,7 +322,7 @@
 
     <section class="standards-row-section" aria-label="Supported security formats and hardware languages">
       <div class="wrap">
-        <p class="standards-caption">DROP-IN INPUTS &amp; OPEN-SOURCE OUTPUTS · MIT OR APACHE-2.0 · ZERO LOCK-IN</p>
+        <p class="standards-caption">SUPPORTED INPUTS &amp; OPEN-SOURCE OUTPUTS · MIT OR APACHE-2.0</p>
         <div class="standards-strip">
           <div class="standard-tile">SARIF 2.1.0</div>
           <div class="standard-tile">C11 / C++17</div>
@@ -339,14 +339,14 @@
     <section class="codex" id="codex" aria-labelledby="codex-title">
       <div class="wrap">
         <h2 class="heading-lg" id="codex-title">Twelve tools for checking a claim</h2>
-        <p class="serif-prose">Turn each one over and work it. Wear up to five as charms, and they follow you to every page of this site.</p>
+        <p class="serif-prose">Turn each tool over and try it. Wear up to five as charms, and they appear on every page of this site.</p>
 
         <div class="codex-bench">
           <div class="codex-stage" id="codex-stage" data-state="loading">
             <div class="codex-still" id="codex-still"><svg class="codex-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 15h18a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H12a7 7 0 0 1-7-7v-4a7 7 0 0 1 7-7zM35 18h9v12h-9M38 21h4M38 24h4M38 27h4M9.5 24a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0M20.5 24a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0"/></svg></div>
             <canvas class="codex-canvas" id="codex-canvas" tabindex="0" role="application" aria-label="3D view. Drag to turn it, click to work it. Arrow keys turn, plus and minus zoom."></canvas>
             <p class="codex-load" id="codex-load"><span id="codex-load-text">Loading the 3D view</span><span class="codex-bar" aria-hidden="true"><span></span></span></p>
-            <p class="codex-hint" id="codex-hint">Drag to turn. Click to work it.</p>
+            <p class="codex-hint" id="codex-hint">Drag to turn. Click to try it.</p>
             <div class="codex-zoom" id="codex-zoom">
               <button type="button" id="codex-out" aria-label="Zoom out"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
               <button type="button" id="codex-in" aria-label="Zoom in"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button>
@@ -390,7 +390,7 @@
           <div class="codex-worn">
             <h3 class="codex-label" id="codex-worn-title">Charms you wear</h3>
             <ul id="codex-worn" aria-labelledby="codex-worn-title"></ul>
-            <p id="codex-worn-none">None yet. Pick a tool and wear it, and it follows you to every page.</p>
+            <p id="codex-worn-none">None yet. Wear a tool as a charm, and it appears on every page.</p>
           </div>
           <div class="codex-finger" id="codex-finger" hidden>
             <h3 class="codex-label">Charm fingerprint</h3>
@@ -422,7 +422,7 @@
 
     <section class="suite-band" id="suite-overview" aria-labelledby="suite-sec-title">
       <div class="wrap">
-        <p class="eyebrow">UNIFIED DETERMINISTIC VERIFICATION SUITE · <span class="ember-inline">CLI + BROWSER + EDGE API</span></p>
+        <p class="eyebrow">DETERMINISTIC VERIFICATION SUITE · <span class="ember-inline">CLI + BROWSER + EDGE API</span></p>
         <h2 class="heading-lg" id="suite-sec-title">Five ways to check and record evidence.</h2>
         <p class="serif-prose">
           Every service runs offline via python3 -I vericull_cli.py or live at /api/v1/suite/* with canonical VERICULL-SUITE-V4 Ed25519 receipts.
@@ -441,7 +441,7 @@
           <article class="suite-card" id="svc-card-arena">
             <div>
               <p class="eyebrow">02 · RED-TEAM ARENA</p>
-              <h3 class="heading-sm">Vericull 1-Person ASI Red-Team Arena</h3>
+              <h3 class="heading-sm">Red-Team Arena</h3>
               <p class="body-sm mt-8">Checks required guard markers in submitted approval traces and reports a Wilson 95% interval across the supplied trials.</p>
             </div>
             <a class="btn btn-secondary btn-compact" href="/suite/#arena">Open Red-Team Arena →</a>
@@ -469,7 +469,7 @@
             <div>
               <p class="eyebrow">05 · MEMORY PROMOTER</p>
               <h3 class="heading-sm">Vericull Post-Mortem Memory Promoter</h3>
-              <p class="body-sm mt-8">Consolidates incident rules across 4 VCPC scopes. Episodes outside the development lane, and development copies of the same evidence, are left out of promotion; the catalog is chained by SHA-256.</p>
+              <p class="body-sm mt-8">Consolidates incident rules across 4 VCPC scopes. Episodes outside the development lane, and development copies of the same evidence, are not promoted. The catalog is chained by SHA-256.</p>
             </div>
             <a class="btn btn-secondary btn-compact" href="/suite/#memory-promote">Open Memory Promoter →</a>
           </article>
@@ -477,7 +477,7 @@
           <article class="suite-card" id="svc-card-cli">
             <div>
               <p class="eyebrow">11-SUBCOMMAND CLI · PIP INSTALL .</p>
-              <h3 class="heading-sm">Unified Python & C11 Open-Source SDK</h3>
+              <h3 class="heading-sm">Open-Source Python & C11 SDK</h3>
               <p class="body-sm mt-8">Install via pip install . or run the single-file vericull_cli.py under python3 -I. Verification and adjudication use the standard library only; keygen and sign need the cryptography package.</p>
             </div>
             <a class="btn btn-primary btn-compact" href="/downloads/">Download OSS SDK v5 →</a>
@@ -608,7 +608,7 @@
       <div class="wrap feature-grid">
         <div class="feature-copy">
           <p class="eyebrow">03 · VC-R04 WILSON 95% LOWER-BOUND GATE &amp; VCVD SEALS</p>
-          <h2 class="heading-lg" id="feat-3-title">Require Wilson 95% lower confidence >= 0.50 across >= 4 runs before S4 impact.</h2>
+          <h2 class="heading-lg" id="feat-3-title">S4 impact requires a Wilson 95% lower bound of at least 0.50 over at least 4 runs.</h2>
           <p class="serif-prose">
             A single 1/6 race crash (Wilson lower bound 0.0301 in CASE-04) is mechanically capped at S2_CORRUPT, whereas 9/10 deterministic UMEM overwrites in CASE-05 (Wilson lower bound 0.5958 >= 0.50) earn VERIFIED_DETERMINISTIC_IMPACT.
           </p>
@@ -701,7 +701,7 @@
               <p class="eyebrow">PIP INSTALL . · PYTHON3 -I · GITHUB ACTIONS</p>
               <h3 class="heading" id="dist-ci">11-Subcommand CLI & Public Edge CI Key</h3>
               <p class="rate-price mt-12">MIT / Apache-2.0 <span class="body-sm">· Free</span></p>
-              <p class="rate-price-sub">Unlimited offline runs + free 500-call / 30-day vc_oss_ Edge signing keys</p>
+              <p class="rate-price-sub">Unlimited offline runs, plus free vc_oss_ Edge signing keys (500 calls, 30 days)</p>
               <div class="cta-row">
                 <a class="btn btn-secondary btn-compact" href="/pilot/?scope=ci-gate">Mint Free CI Key →</a>
               </div>
@@ -709,7 +709,7 @@
             <ul class="rate-deliverables">
               <li>+ <code>pip install .</code> &rarr; <code>vericull</code> CLI (verify and adjudicate on the standard library; <code>keygen</code> and <code>sign</code> need <code>cryptography</code>)</li>
               <li>+ 7-mode lexical <code>VCND</code> sweeps across up to 32 byte-span claims</li>
-              <li>+ Offline <code>keygen</code>, <code>sign</code>, and <code>verify</code> RFC 8032 Ed25519 commands</li>
+              <li>+ Offline <code>keygen</code>, <code>sign</code>, and <code>verify</code> commands for RFC 8032 Ed25519</li>
             </ul>
           </article>
 
@@ -718,7 +718,7 @@
               <p class="eyebrow">AUDIT · ARENA · RTL · ROUTER · MEMORY</p>
               <h3 class="heading" id="dist-suite">Vericull 5-Service Verification Suite</h3>
               <p class="rate-price mt-12">MIT / Apache-2.0 <span class="body-sm">· Suite v4</span></p>
-              <p class="rate-price-sub">Same receipts from the offline CLI and the hosted /api/v1/suite/* endpoints on the shipped presets and pinned counterexamples</p>
+              <p class="rate-price-sub">The offline CLI and the hosted /api/v1/suite/* endpoints return the same receipts for the shipped presets and pinned counterexamples</p>
               <div class="cta-row">
                 <a class="btn btn-primary btn-compact" href="/suite/">Launch 5-Service Workbench</a>
               </div>
@@ -735,7 +735,7 @@
               <p class="eyebrow">MACOS .DYLIB · LINUX .SO · REPRODUCIBLE CORPUS</p>
               <h3 class="heading" id="dist-sdk">Native C11/C++17 & Corpus SDK v5</h3>
               <p class="rate-price mt-12">MIT / Apache-2.0 <span class="body-sm">· Source Tarball</span></p>
-              <p class="rate-price-sub">Checked after extraction with make test, the command on Downloads; make corpus train test also rebuilds the corpus and the 64-tree model before the same test</p>
+              <p class="rate-price-sub">After extraction, run make test, the command listed on Downloads, to check the tarball; make corpus train test rebuilds the corpus and the 64-tree model before running the same test</p>
               <div class="cta-row">
                 <a class="btn btn-secondary btn-compact" href="/downloads/">Download OSS SDK v5 →</a>
               </div>
@@ -765,7 +765,7 @@
               <a class="btn btn-secondary btn-compact" href="/verify/vericull_verify.py" download="vericull_verify.py">Download vericull_verify.py</a>
             </div>
             <p class="legal-micro">
-              Vericull is edition 24 of <a href="https://simul.risconlabs.com" target="_blank" rel="noopener noreferrer">SIMUL</a>, an unstaffed orchestrated open-source project built by <code>simul.risconlabs.com</code>. Released under <a href="/LICENSE.txt"><code>MIT OR Apache-2.0</code></a>, with conceptual lineage attribution to <code>Copyright (c) 2026 0 Labs</code> (<a href="https://github.com/0sec-labs/0" target="_blank" rel="noopener noreferrer"><code>github.com/0sec-labs/0</code></a>) in <a href="/THIRD_PARTY_NOTICES.txt"><code>/THIRD_PARTY_NOTICES.txt</code></a>.
+              Vericull is edition 24 of <a href="https://simul.risconlabs.com" target="_blank" rel="noopener noreferrer">SIMUL</a>, an unstaffed, orchestrated open-source project built by <code>simul.risconlabs.com</code>. Released under <a href="/LICENSE.txt"><code>MIT OR Apache-2.0</code></a>, with conceptual lineage attribution to <code>Copyright (c) 2026 0 Labs</code> (<a href="https://github.com/0sec-labs/0" target="_blank" rel="noopener noreferrer"><code>github.com/0sec-labs/0</code></a>) in <a href="/THIRD_PARTY_NOTICES.txt"><code>/THIRD_PARTY_NOTICES.txt</code></a>.
             </p>
           </div>
 

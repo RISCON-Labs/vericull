@@ -58,7 +58,7 @@
               <li><a href="/security/"><strong>Cybersecurity</strong><span>The evidence behind security decisions, from asset inventory to incident recovery.</span></a></li>
               <li><a href="/security/disclosure/"><strong>Disclosure policy</strong><span>How to report a vulnerability to us, and how we report to other projects.</span></a></li>
               <li><a href="/security/ledger/"><strong>Disclosure ledger</strong><span>Every private report we have sent, counted by outcome.</span></a></li>
-              <li><a href="/cases/"><strong>Security by business</strong><span>Law, defence, finance, medicine, design: what each RISCON business has to be able to prove.</span></a></li>
+              <li><a href="/cases/"><strong>Security by business</strong><span>Law, defence, finance, medicine, design: what each RISCON business must be able to prove.</span></a></li>
             </ul>
           </section>
           <section class="site-menu-section">
@@ -74,7 +74,7 @@
             <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL NTSB</span> AI incident investigation</h2>
             <ul class="site-menu-list">
               <li><a href="/ntsb/"><strong>Investigation console</strong><span>Preserve incident logs, inspect the evidence and replay the analysis.</span></a></li>
-              <li><a href="/ntsb/#intake"><strong>Report an incident</strong><span>Hand in the logs of an incident for investigation.</span></a></li>
+              <li><a href="/ntsb/#intake"><strong>Report an incident</strong><span>Submit incident logs for investigation.</span></a></li>
             </ul>
           </section>
           <section class="site-menu-section">
@@ -89,7 +89,7 @@
           <section class="site-menu-section">
             <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL PQC</span> Post-quantum cryptography</h2>
             <ul class="site-menu-list">
-              <li><a href="/pqc/"><strong>PQC hub</strong><span>NIST FIPS 203, 204 and 205 open tools, evidence gates and preparedness guide.</span></a></li>
+              <li><a href="/pqc/"><strong>PQC hub</strong><span>Open tools for NIST FIPS 203, 204 and 205, evidence gates and a preparedness guide.</span></a></li>
               <li><a href="/pqc/#pqc-gate"><strong>CBOM, TLS and sidecar gate</strong><span>Fail-closed Vericull gate for CBOM, TLS KEX and dual C11/Go hybrid signatures.</span></a></li>
             </ul>
           </section>
@@ -129,10 +129,10 @@
     <section class="subpage-hero" aria-labelledby="dl-title">
       <div class="wrap">
         <p class="eyebrow">OPEN-SOURCE RELEASE HUB · <span class="ember-inline">VERSION 5.0.0 · MIT OR APACHE-2.0</span></p>
-        <h1 class="subpage-title" id="dl-title">Pure-stdlib 11-command CLI, C11/C++17 SDK v5, and signed reference bundles.</h1>
+        <h1 class="subpage-title" id="dl-title">An 11-command CLI, the C11/C++17 SDK v5 and signed reference bundles.</h1>
         <p class="serif-lead">
           Vericull source uses
-          <a href="/LICENSE.txt"><code>MIT OR Apache-2.0</code></a>. The signed reference bundle verifies offline with Ed25519 public key
+          <a href="/LICENSE.txt"><code>MIT OR Apache-2.0</code></a>. The signed reference bundle can be verified offline with the Ed25519 public key
           <code>418f3ba915d9efa93729d6db323f307b65ffdf476c7228247320542a2b17e03e</code>.
         </p>
       </div>
@@ -196,9 +196,9 @@
             <div>
               <p class="eyebrow">NATIVE ENGINE · BINARY FACTS</p>
               <h2 class="heading" id="t-binary-facts"><code>libvericull_core.dylib</code> — Facts read from the compiled file (<code>sha256: 681e20a4d51e4a1a…</code>)</h2>
-              <p class="body-sm mt-8">Built from the source above; 2 fresh builds gave the same file. Of 57 function starts, 37 are stated by two or more engines and 20 by one (19 of those on import stubs, a reason not measured yet). 57 direct calls; 147 calls go to 19 of its 32 imported symbols. The other 13 (C++ type info and vtables, exception destructors, the unwinding personality routine and the stack guard) have no direct call in the code that was read. All 32 imported symbols are memory, C++ runtime and math only. Unknown: 6.</p>
+              <p class="body-sm mt-8">Built from the source above; 2 fresh builds gave the same file. Of 57 function starts, 37 are stated by two or more engines and 20 by one (19 of those are on import stubs; the reason has not been measured yet). 57 direct calls; 147 calls go to 19 of its 32 imported symbols. The other 13 (C++ type info and vtables, exception destructors, the unwinding personality routine and the stack guard) have no direct call in the code that was read. All 32 imported symbols are limited to memory, the C++ runtime and math. Unknown: 6.</p>
               <p class="body-sm mt-8">AI-NTSB forensics core: the Linux x86-64 file (<code>d1d35fe4e1602b62…</code>) exports 4 functions and imports 2 symbols (<code>expf, logf</code>). It is ELF, so function-level facts were not read. The macOS arm64 build (<code>6df25d40e5fa7482…</code>) has 7 function starts (4 by two or more engines, 3 by one).</p>
-              <p class="body-sm mt-8">14 checks confirmed, 0 refuted. Seal <code>25f5887a6456d4f6…</code>. Not signed with the Vericull receipt key; it is checked by running the reverse-engineering core again.</p>
+              <p class="body-sm mt-8">14 checks confirmed, 0 refuted. Seal <code>25f5887a6456d4f6…</code>. The record is not signed with the Vericull receipt key; to check it, run the reverse-engineering core again.</p>
             </div>
             <div class="release-actions">
               <a class="btn btn-secondary btn-compact" href="/audit/binary-facts.json" download="binary-facts.json">Download binary-facts.json</a>
@@ -209,9 +209,9 @@
           <article class="release-row" id="pkg-running-worker" aria-labelledby="t-running-worker">
             <div>
               <p class="eyebrow">EDGE WORKER · REBUILT BUNDLE AND DEPLOYMENT RECORD</p>
-              <h2 class="heading" id="t-running-worker"><code>worker.js</code> — Rebuilt Worker bundle (local SHA-256) (<code>58d99fb18bc61436…</code>)</h2>
+              <h2 class="heading" id="t-running-worker"><code>worker.js</code> — Rebuilt Worker bundle (local SHA-256: <code>58d99fb18bc61436…</code>)</h2>
               <p class="body-sm mt-8">The live site runs a JavaScript Worker on Cloudflare. It is bundled from 6 source files, all 6 published in the SDK archive with the same bytes, and no external package goes into it. 2 builds with wrangler 4.162.0 gave the same bundle.</p>
-              <p class="body-sm mt-8">The SHA-256 in the heading (<code>58d99fb18bc61436…</code>) is of the bundle rebuilt here from those sources; it was not read from Cloudflare. What was observed on the deployment is stated separately: deployed version <code>6b4e8403…</code>, read on 2026-11-23, and Cloudflare's identifier for the deployed script (etag <code>3fd115ea94de2208…</code>) was read from the 1 deployed version listed in the record. It is Cloudflare's value, not a SHA-256 of the bundle, and only the account holder can read it. It does not prove that Cloudflare executes these exact bytes.</p>
+              <p class="body-sm mt-8">The SHA-256 in the heading (<code>58d99fb18bc61436…</code>) is of the bundle rebuilt here from those sources; it was not read from Cloudflare. The deployment is recorded separately. The deployed version read on 2026-11-23 was <code>6b4e8403…</code>. Cloudflare's identifier for the deployed script (etag <code>3fd115ea94de2208…</code>) was read from the 1 deployed version listed in the record. The etag is Cloudflare's value, not a SHA-256 of the bundle, and only the account holder can read it. It does not prove that Cloudflare executes these exact bytes.</p>
               <p class="body-sm mt-8">4 checks confirmed, 0 refuted.</p>
             </div>
             <div class="release-actions">
@@ -223,11 +223,11 @@
             <div>
               <p class="eyebrow">H-00 HUMAN AUDIT · REFERENCE ORACLES · FORMAL VERIFICATION · SIGNED MANIFEST</p>
               <h2 class="heading" id="t-h00-assurance">H-00 Assurance, Reference Oracles and Signed Records (<code>NOT_ACCREDITED_DRY_LAB_ONLY</code>)</h2>
-              <p class="body-sm mt-8">One human audits one ASI. What leads is existence, not capability. All 7 verification pillars remain non-aggregated (<code>composite_score: none</code>), with machine gate verdict <code>REQUIRES_HUMAN_AUDIT</code> and <code>human_auditor_decision: null</code>. All 37 assurance artifacts are cryptographically sealed by the publisher Ed25519 manifest (<code>SIGNED_RELEASE_KEY</code>). Of those 37, 25 are downloads in this row, 5 are other files this site serves (binary-facts.json, running-worker.json, forensic-dossiers.json, manifest.json, vericull-oss-sdk-v4.tar.gz), and 7 are source-tree files the site does not serve (corpus/adversarial-redteam-512.v1.json, corpus/spub-cwe-owasp-juliet-cve.v1.json, data/standards/external-security-oracles.v1.json, docs/audit/ASSURANCE-DOSSIER.md, docs/audit/VERICULL-AUDIT-PROTOCOL-v1.md, docs/audit/VVA-REPORT.md, docs/audit/integration-contract.json). The other 9 downloads in this row are not entries of that manifest (v5-assurance-manifest.json, merkle-dossier-v5.json, attestation-chain-v5.json, audit-defect-ledger-v5.json, assurance-manifest.json, vericull-witness-kit-v4-dist.tar.gz, vericull-witness-kit-v4-dist.tar.gz.sha256, vericull-refutation-kit-20261123-20674f12-dist.tar.gz, vericull-refutation-kit-20261123-20674f12-dist.tar.gz.sha256).</p>
-              <p class="body-sm mt-8">Pre-committed (<code>accf01c85c</code>) reference oracle suites combining external published vectors and internal specification contracts pass 6/6 (57/57 checks, 0 runtime divergences; O2 pairs the published Wilson formula with Vericull's internal quorum policy, while O4 thresholds and O6 micro-dollar rules are explicitly tagged as internal contracts), backed by 9/9 constant-mutation negative controls (5 three-runtime full-reseal + 3 two-runtime full-reseal + 1 C++17-only, strict 6x6 diagonal matrix: <code>true</code>). Formal verification runs <code>CBMC 6.11.0</code> (159 properties, 0 failed), <code>Z3 5.3.3</code> (7 universal theorems; exact rational Wilson separated from binary32 ABI with 110 measured boundary disagreements), and ASan+UBSan on unmodified <code>native/vericull_core.cpp</code> (2,048 seeded vectors, 21,232 assertions) with 13/13 fault-injection negative controls caught. The pre-committed (<code>545f9e62f6</code>) 256-case adversarial benchmark runs 212 core cases across 3 runtimes and 44 suite cases across 2 runtimes (0 runtime divergences, 224/224 non-blind-spot cases, 0 FP) and discloses all 32/32 by-design blind-spot misses (16 FN, 16 FP).</p>
-              <p class="body-sm mt-8">The Git-versioned defect ledger records 8 closed defects and 12 open limitations (including the 2026-11-16 0/21 TP source-only CVE blind negative result), alongside NIST SSDF SP 800-218 v1.1, SLSA v1.0 (no hosted builder claimed), OASIS SARIF 2.1.0 mapping (field exploit execution: 0), 2 verified 8-stage Linux cloud witness runs (<code>MATCH</code>), and the deterministic Phase 4 witness kit.</p>
+              <p class="body-sm mt-8">The machine gate stops at <code>REQUIRES_HUMAN_AUDIT</code>. It cannot sign off on itself, and no human decision is recorded yet (<code>human_auditor_decision: null</code>). The 7 verification pillars are reported separately, with no combined score (<code>composite_score: none</code>). The publisher's signed Ed25519 manifest covers all 37 assurance artifacts (<code>SIGNED_RELEASE_KEY</code>). Of those 37, 25 are downloads in this row, 5 are other files this site serves (binary-facts.json, running-worker.json, forensic-dossiers.json, manifest.json, vericull-oss-sdk-v4.tar.gz), and 7 are source-tree files the site does not serve (corpus/adversarial-redteam-512.v1.json, corpus/spub-cwe-owasp-juliet-cve.v1.json, data/standards/external-security-oracles.v1.json, docs/audit/ASSURANCE-DOSSIER.md, docs/audit/VERICULL-AUDIT-PROTOCOL-v1.md, docs/audit/VVA-REPORT.md, docs/audit/integration-contract.json). The other 9 downloads in this row are not entries of that manifest (v5-assurance-manifest.json, merkle-dossier-v5.json, attestation-chain-v5.json, audit-defect-ledger-v5.json, assurance-manifest.json, vericull-witness-kit-v4-dist.tar.gz, vericull-witness-kit-v4-dist.tar.gz.sha256, vericull-refutation-kit-20261123-20674f12-dist.tar.gz, vericull-refutation-kit-20261123-20674f12-dist.tar.gz.sha256).</p>
+              <p class="body-sm mt-8">The pre-committed (<code>accf01c85c</code>) reference oracle suites combine published external vectors with internal specification contracts and pass 6/6 (57/57 checks, 0 runtime divergences). O2 pairs the published Wilson formula with Vericull's internal quorum policy; the O4 thresholds and O6 micro-dollar rules are tagged as internal contracts. Constant-mutation negative controls stand at 9/9 (5 three-runtime full-reseal + 3 two-runtime full-reseal + 1 C++17-only, strict 6x6 diagonal matrix: <code>true</code>). Formal verification runs <code>CBMC 6.11.0</code> (159 properties, 0 failed), <code>Z3 5.3.3</code> (7 universal theorems; exact rational Wilson separated from binary32 ABI with 110 measured boundary disagreements), and ASan+UBSan on unmodified <code>native/vericull_core.cpp</code> (2,048 seeded vectors, 21,232 assertions) with 13/13 fault-injection negative controls caught. The pre-committed (<code>545f9e62f6</code>) 256-case adversarial benchmark runs 212 core cases across 3 runtimes and 44 suite cases across 2 runtimes (0 runtime divergences, 224/224 non-blind-spot cases, 0 FP) and discloses all 32/32 by-design blind-spot misses (16 FN, 16 FP).</p>
+              <p class="body-sm mt-8">The Git-versioned defect ledger records 8 closed defects and 12 open limitations (including the negative result of 2026-11-16: 0/21 TP in the source-only blind CVE test), alongside NIST SSDF SP 800-218 v1.1, SLSA v1.0 (no hosted builder claimed), OASIS SARIF 2.1.0 mapping (field exploit execution: 0), 2 verified 8-stage Linux cloud witness runs (<code>MATCH</code>), and the deterministic Phase 4 witness kit.</p>
               <p class="release-meta">assurance-manifest.json · SHA-256: 2f62e080924dfdf7276fe5bb4392a9e4cff39a4b3e90fd982b54b66614359ded · h00-audit-report.json · SHA-256: a2a7b26d3a2defecb1714d34a6a22d44c65b6f757a377038080d3f8c88996913</p>
-              <p class="release-meta">Standalone kit distribution bundles with the signed kit, licenses and NOTICE · <code>vericull-witness-kit-v4-dist.tar.gz</code> SHA-256 <code>bf8e0ca903fa6fbcfebc84b1e58c688ba34b86379a61cfd07c3651ce4ded7f3c</code> (signed inner kit <code>vericull-witness-kit-v4.tar.gz</code> SHA-256 <code>b32fb4d782a80098cc6d83e9e6df3042368ce436c85227e21f953e6358f084a9</code>) · <code>vericull-refutation-kit-20261123-20674f12-dist.tar.gz</code> SHA-256 <code>22a78b31288e660540b65ecba9596e17ffd7f8320920186b802e3368f0205eda</code> (signed inner kit <code>vericull-refutation-kit-20261123-20674f12.tar.gz</code> SHA-256 <code>15670d6aecf109f131136c4b51db3f6953a157eea0ea6ec2e0620d8eda7c5c8c</code>)</p>
+              <p class="release-meta">Standalone distribution bundles containing the signed kit, licenses and NOTICE · <code>vericull-witness-kit-v4-dist.tar.gz</code> SHA-256 <code>bf8e0ca903fa6fbcfebc84b1e58c688ba34b86379a61cfd07c3651ce4ded7f3c</code> (signed inner kit <code>vericull-witness-kit-v4.tar.gz</code> SHA-256 <code>b32fb4d782a80098cc6d83e9e6df3042368ce436c85227e21f953e6358f084a9</code>) · <code>vericull-refutation-kit-20261123-20674f12-dist.tar.gz</code> SHA-256 <code>22a78b31288e660540b65ecba9596e17ffd7f8320920186b802e3368f0205eda</code> (signed inner kit <code>vericull-refutation-kit-20261123-20674f12.tar.gz</code> SHA-256 <code>15670d6aecf109f131136c4b51db3f6953a157eea0ea6ec2e0620d8eda7c5c8c</code>)</p>
               <p class="release-meta">v5.0.0 · merkle-dossier-v5.json (62 leaves) · Root: 8f0f433c6166dad156aa96693ff6f596af5a23fe8757ea0698b4a2fa714a6ad5 · attestation-chain-v5.json (Epochs 17..20) · Head: 439c6007ab8dc9f36cfd6a27cf0f357cd2198e923fdb25d32957ac4a7cf2ec33</p>
             </div>
             <div class="release-actions">
@@ -293,7 +293,7 @@
           <article class="release-row" id="pkg-manifest" aria-labelledby="t-manifest">
             <div>
               <h2 class="heading" id="t-manifest">Release manifest</h2>
-              <p class="body-sm mt-8">The names, byte sizes and SHA-256 hashes of released files, together with the publisher key. Use this record to check downloaded files.</p>
+              <p class="body-sm mt-8">This record lists the name, byte size and SHA-256 hash of each released file, together with the publisher key. Use it to check downloaded files.</p>
               <p class="release-meta">Release files: 9 · SHA-256: 9a38ea2e128c5745e7f19338d6cce8acf9fadd6549bfe4c929192d819c78d6c4</p>
               <p class="release-meta">Publisher public key: 418f3ba915d9efa93729d6db323f307b65ffdf476c7228247320542a2b17e03e</p>
             </div>
@@ -389,7 +389,7 @@ cd vericull-oss-sdk-v5 &amp;&amp; make test</pre>
               <a href="/suite/">Vericull 5-Service Suite</a>
               <ul class="footer-links footer-suite-links">
                 <li><a href="/suite/#audit">Mechanized Audit Gate</a></li>
-                <li><a href="/suite/#arena">1-Person ASI Red-Team Arena</a></li>
+                <li><a href="/suite/#arena">Red-Team Arena</a></li>
                 <li><a href="/suite/#rtl-prove">Dry-Lab RTL Checks</a></li>
                 <li><a href="/suite/#route-budget">Cost-Aware Triage Router</a></li>
                 <li><a href="/suite/#memory-promote">Post-Mortem Memory Promoter</a></li>

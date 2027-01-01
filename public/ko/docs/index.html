@@ -132,28 +132,28 @@
         <p class="eyebrow">오픈소스 사양 · <span class="ember-inline">Vericull v5.0 · v4.0.0 고정 코어 엔진 간 일치 (MIT OR APACHE-2.0)</span></p>
         <h1 class="subpage-title" id="docs-title">7-모드 렉서 와이어 포맷, VCSF-36 <span class="ko-keep">64-트리 분류기</span> 및 C11 네이티브 ABI.</h1>
         <p class="serif-lead">
-          C11/C++17, Python, JavaScript 엔진은 클레임과 모델, 판정 규격을 공유합니다. CLI와 WebCrypto는 <span class="ko-keep">Ed25519 영수증을</span> 검증합니다.
+          C11/C++17, Python, JavaScript 엔진은 같은 클레임·모델·판정 규격을 사용합니다. CLI와 WebCrypto는 <span class="ko-keep">Ed25519 영수증을</span> 검증합니다.
         </p>
       </div>
     </section>
 
-    <section class="docs-band" aria-label="사양 장">
+    <section class="docs-band" aria-label="기술 사양 본문">
       <div class="wrap docs-layout">
         <aside class="docs-toc" aria-label="목차">
           <span class="eyebrow">목차</span>
           <a href="#sec-vcnd">01 · 7-모드 VCND 클레임</a>
           <a href="#sec-router">02 · VCSF-36 &amp; VCPC</a>
           <a href="#sec-canary">03 · VC-R04 &amp; VCVD v4</a>
-          <a href="#sec-api">04 · Edge REST 경로 14개</a>
+          <a href="#sec-api">04 · Edge REST 엔드포인트 14개</a>
           <a href="#sec-abi">05 · C11 ABI &amp; 계보</a>
         </aside>
 
         <div class="docs-main">
           <article class="docs-section" id="sec-vcnd" aria-labelledby="h-vcnd">
             <p class="eyebrow">01 · 7-모드 렉서 마스킹 오토마톤 · 매직 0x56434e44</p>
-            <h2 class="heading-lg" id="h-vcnd">VERICULL_MAX_CLAIMS = 32 한도까지 바이트 단위로 정확히 일치하는 7-모드 렉서 분류.</h2>
+            <h2 class="heading-lg" id="h-vcnd">7-모드 렉서 분류와 바이트 단위 클레임 대조(VERICULL_MAX_CLAIMS = 32).</h2>
             <p class="serif-prose">
-              Vericull은 모든 UTF-8 바이트를 CODE, LINE_COMMENT(역슬래시 개행 지원), BLOCK_COMMENT, DOUBLE_STRING, 범위 제한 SINGLE_CHAR(Rust 라이프타임 <'a, 'b> 보존 및 '"' 마스킹), Rust r#*"..."#* 원시 문자열, C++11 R"delim(...)delim" 원시 문자열의 7개 상태로 분류합니다.
+              Vericull은 모든 UTF-8 바이트를 다음 7개 상태 중 하나로 분류합니다: CODE, LINE_COMMENT(역슬래시 개행 지원), BLOCK_COMMENT, DOUBLE_STRING, 범위 제한 SINGLE_CHAR(Rust 라이프타임 <'a, 'b> 보존 및 '"' 마스킹), Rust r#*"..."#* 원시 문자열, C++11 R"delim(...)delim" 원시 문자열.
             </p>
             <div class="mockup-stage">
               <div class="macos-window">
@@ -191,7 +191,7 @@
             <p class="eyebrow">03 · VC-R04 Wilson 하한 게이트 &amp; VERICULL-VCVD-V4</p>
             <h2 class="heading-lg" id="h-canary">Wilson 회귀 기준과 영수증의 정규 직렬화.</h2>
             <p class="serif-prose">
-              동적 증거 판정을 통과하려면 보고된 <span class="ko-keep">시행 횟수가</span> 4회 이상이고 Wilson 95% 하한 0.50을 충족해야 합니다. 아래 서명 참조 예시에는 합성 사례를 사용했습니다.
+              동적 증거 판정을 통과하려면 보고된 <span class="ko-keep">시행 횟수가</span> 4회 이상이고 Wilson 95% 하한 0.50을 충족해야 합니다. 아래 서명 예시는 합성 사례로 만든 참조용입니다.
             </p>
             <div class="mockup-stage">
               <div class="macos-window">
@@ -208,7 +208,7 @@
 
           <article class="docs-section" id="sec-api" aria-labelledby="h-api">
             <p class="eyebrow">04 · EDGE REST 엔드포인트 14개</p>
-            <h2 class="heading-lg" id="h-api">핵심 판정, SARIF 게이트, KV 키, Vericull Suite 5대 서비스 전체.</h2>
+            <h2 class="heading-lg" id="h-api">핵심 판정, SARIF 게이트, KV 키, Vericull Suite 5대 서비스용 엔드포인트.</h2>
             <div class="ledger-scroll" role="region" aria-label="Edge REST 엔드포인트 표">
               <table class="seal-ledger" aria-label="Vericull v5.0 Edge REST 엔드포인트">
                 <thead>
@@ -219,7 +219,7 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td>GET /api/v1/health</td><td>공개</td><td><code>version</code> 4.0.0(v4 호환 코어), <code>release_version</code> 5.0.1, 64-트리 라우터 정보, 고정 번들 다이제스트, 5대 스위트 서비스와 KV 상태를 보고합니다</td></tr>
+                  <tr><td>GET /api/v1/health</td><td>공개</td><td><code>version</code> 4.0.0(v4 호환 코어), <code>release_version</code> 5.0.1, 64-트리 라우터 정보, 고정 번들 다이제스트, 5대 스위트 서비스와 KV 상태를 반환합니다</td></tr>
                   <tr><td>POST /api/v1/tokens/issue</td><td>공개</td><td>500회 무료 <code>vc_oss_...</code> 키를 발급합니다 (<code>ci-gate</code>, <code>kernel-lab</code>, <code>suite-api</code>)</td></tr>
                   <tr><td>GET /api/v1/tokens/inspect</td><td>Bearer</td><td><code>VERICULL-TOKEN-V4</code>를 검증하고 실시간 <code>quota_remaining</code>을 조회합니다</td></tr>
                   <tr><td>POST /api/v1/adjudicate</td><td>Bearer(선택)</td><td>사건 기록 1건을 판정하고 <code>VERICULL-VCVD-V4</code>로 서명합니다</td></tr>
@@ -240,7 +240,7 @@
 
           <article class="docs-section" id="sec-abi" aria-labelledby="h-abi">
             <p class="eyebrow">05 · C11 네이티브 ABI (VERICULL_ABI_VERSION = 401) &amp; 계보</p>
-            <h2 class="heading-lg" id="h-abi">MIT OR Apache-2.0로 배포하는 크로스플랫폼 include/vericull_core.h (.dylib·.so).</h2>
+            <h2 class="heading-lg" id="h-abi">MIT OR Apache-2.0으로 배포하는 크로스플랫폼 include/vericull_core.h (.dylib·.so).</h2>
             <div class="mockup-stage">
               <div class="macos-window">
                 <div class="macos-titlebar">
@@ -283,12 +283,12 @@ int32_t vericull_adjudicate(
 );</pre>
               </div>
             </div>
-            <p class="body-sm mt-12"><code>vericull_abi_version()</code>은 402(<code>VERICULL_ABI_VERSION_402</code>)를 돌려줍니다. <code>VERICULL_ABI_VERSION</code> = 401은 ABI 401 이후 시그니처가 바뀌지 않은 과거 재생용 진입점의 번호입니다. v5 SDK는 <code>include/vericull_core_v5.h</code>를 더하며 그 안의 <code>VERICULL_ABI_VERSION_500</code> = 500입니다. 내려받기 쪽의 ABI 500은 이 헤더를 가리킵니다.</p>
+            <p class="body-sm mt-12"><code>vericull_abi_version()</code>은 402(<code>VERICULL_ABI_VERSION_402</code>)를 반환합니다. <code>VERICULL_ABI_VERSION</code> = 401은 ABI 401 이후 시그니처가 바뀌지 않은 과거 재생용 진입점의 번호입니다. v5 SDK에는 <code>include/vericull_core_v5.h</code>가 추가되었으며, 이 헤더에 정의된 <code>VERICULL_ABI_VERSION_500</code> 값은 500입니다. 다운로드 페이지에 표기된 ABI 500은 이 헤더를 가리킵니다.</p>
           </article>
         </div>
       </div>
     </section>
-  <p class="visually-hidden" id="copy-status" role="status" data-copy-failed="자동으로 복사하지 못했습니다. 텍스트를 선택했으니 직접 복사하세요."></p>
+  <p class="visually-hidden" id="copy-status" role="status" data-copy-failed="자동으로 복사하지 못했습니다. 텍스트를 선택해 두었으니 직접 복사하십시오."></p>
   </main>
 
   <footer class="site-footer">
@@ -313,7 +313,7 @@ int32_t vericull_adjudicate(
               <a href="/ko/suite/">Vericull 5대 통합 검증 서비스</a>
               <ul class="footer-links footer-suite-links">
                 <li><a href="/ko/suite/#audit">기계식 감사 게이트</a></li>
-                <li><a href="/ko/suite/#arena">1인 ASI 레드팀 아레나</a></li>
+                <li><a href="/ko/suite/#arena">레드팀 아레나</a></li>
                 <li><a href="/ko/suite/#rtl-prove">Dry-Lab RTL 검사</a></li>
                 <li><a href="/ko/suite/#route-budget">비용 인지형 트리아지 라우터</a></li>
                 <li><a href="/ko/suite/#memory-promote">사후강평 기억 승격기</a></li>
