@@ -53,8 +53,8 @@
           <section class="site-menu-section">
             <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL</span> Evidence gate</h2>
             <ul class="site-menu-list">
-              <li><a href="/" aria-current="page"><strong>Workbench</strong><span>Check claims against the cited source. Sign the verdict, including cull and hold.</span></a></li>
-              <li><a href="/about/"><strong>About Vericull</strong><span>Our research group, implemented tools and verification scope.</span></a></li>
+              <li><a href="/" aria-current="page"><strong>Workbench</strong><span>Check claims against the cited source. Sign verdicts, including culls and holds.</span></a></li>
+              <li><a href="/about/"><strong>About Vericull</strong><span>Our research group, the tools we have built and the scope of verification.</span></a></li>
               <li><a href="/suite/"><strong>5-Service Suite</strong><span>Audit gate, red-team arena, RTL checks, triage router and post-mortem memory.</span></a></li>
               <li><a href="/security/"><strong>Cybersecurity</strong><span>The evidence behind security decisions, from asset inventory to incident recovery.</span></a></li>
               <li><a href="/security/disclosure/"><strong>Disclosure policy</strong><span>How to report a vulnerability to us, and how we report to other projects.</span></a></li>
@@ -75,7 +75,7 @@
             <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL NTSB</span> AI incident investigation</h2>
             <ul class="site-menu-list">
               <li><a href="/ntsb/"><strong>Investigation console</strong><span>Preserve incident logs, inspect the evidence and replay the analysis.</span></a></li>
-              <li><a href="/ntsb/#intake"><strong>Report an incident</strong><span>Hand in the logs of an incident for investigation.</span></a></li>
+              <li><a href="/ntsb/#intake"><strong>Report an incident</strong><span>Submit incident logs for investigation.</span></a></li>
             </ul>
           </section>
           <section class="site-menu-section">
@@ -90,7 +90,7 @@
           <section class="site-menu-section">
             <h2 class="site-menu-title"><span class="site-menu-kicker">VERICULL PQC</span> Post-quantum cryptography</h2>
             <ul class="site-menu-list">
-              <li><a href="/pqc/"><strong>PQC hub</strong><span>NIST FIPS 203, 204 and 205 open tools, evidence gates and preparedness guide.</span></a></li>
+              <li><a href="/pqc/"><strong>PQC hub</strong><span>Open tools for NIST FIPS 203, 204 and 205, with evidence gates and a preparedness guide.</span></a></li>
               <li><a href="/pqc/#pqc-gate"><strong>CBOM, TLS and sidecar gate</strong><span>Fail-closed Vericull gate for CBOM, TLS KEX and dual C11/Go hybrid signatures.</span></a></li>
             </ul>
           </section>
@@ -308,7 +308,7 @@
                     <div class="mono text-ash">PULL-REQUEST MERGE GATE</div>
                     <div class="verdict-state-line" id="wb-sarif-status" role="status">Click “Execute Live SARIF 2.1.0 Gate” to evaluate 3 findings on Edge.</div>
                     <p class="verdict-explain">
-                      One comment-shadowed HPACK sink and one fabricated symbol are culled by the VCND sweep; one synthetic example with the TryLock() guard commented out in pkg/raft/lease_renew.go blocks merge with an Ed25519 signature.
+                      One comment-shadowed HPACK sink and one fabricated symbol are culled by the VCND sweep; one synthetic example with the TryLock() guard commented out in pkg/raft/lease_renew.go blocks the merge, and the verdict is signed with Ed25519.
                     </p>
                   </div>
                   <div class="stage-trace" id="wb-sarif-results"></div>
@@ -610,7 +610,7 @@
           <p class="eyebrow">03 · VC-R04 WILSON 95% LOWER-BOUND GATE &amp; VCVD SEALS</p>
           <h2 class="heading-lg" id="feat-3-title">Require Wilson 95% lower confidence >= 0.50 across >= 4 runs before S4 impact.</h2>
           <p class="serif-prose">
-            A single 1/6 race crash (Wilson lower bound 0.0301 in CASE-04) is mechanically capped at S2_CORRUPT, whereas 9/10 deterministic UMEM overwrites in CASE-05 (Wilson lower bound 0.5958 >= 0.50) earn VERIFIED_DETERMINISTIC_IMPACT.
+            A single 1/6 race crash (Wilson lower bound 0.0301 in CASE-04) is capped at S2_CORRUPT, whereas 9/10 deterministic UMEM overwrites in CASE-05 (Wilson lower bound 0.5958 >= 0.50) earn VERIFIED_DETERMINISTIC_IMPACT.
           </p>
         </div>
 
